@@ -255,13 +255,19 @@ const locationRetiredTo = (cluster: LocationCluster, path: string): PageEntry["r
 /** The day each region's translations went up (its sitemap lastmod). */
 const LOCATION_TRANSLATED: Partial<Record<LocationCluster, string>> = { uttarakhand: "2026-11-24", dehradun: "2026-11-24", "delhi-ncr": "2026-11-24", jalandhar: "2026-11-24", visakhapatnam: "2026-11-24", hyderabad: "2026-11-24" };
 
+/**
+ * A jobs page. Its neutral URL (/jobs/packing) 308s to the English page in
+ * one hop, like every other page (owner direction, 29 Nov 2026): until then
+ * it answered 200 with a noindex language picker, so the unprefixed URLs
+ * Google still knew from September passed nothing to /en-in/jobs/...
+ * The header's language switch offers the other languages on the page.
+ */
 const jobsPage = (path: string, kind: PageKind, priority: number, changeFrequency: PageEntry["changeFrequency"] = "monthly"): PageEntry =>
   ({
     path,
     kind,
     audience: "jobs",
     locales: ALL,
-    neutral: "prompt",
     parent: path === "/jobs" ? "/" : "/jobs",
     updated: JOBS_RESTRUCTURE,
     changeFrequency,

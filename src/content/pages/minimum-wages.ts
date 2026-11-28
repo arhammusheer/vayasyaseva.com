@@ -406,6 +406,18 @@ export const wageDoors = {
 export type { Door as WageDoor };
 
 /**
+ * The state's own jobs hub (the jobs door's link), or null where the state
+ * has no jobs market with a live hub. Also the job-seeker line under a state
+ * page's H1, so a worker who lands on the rates (ChatGPT sends many) sees
+ * the work without scrolling to the foot.
+ */
+export function stateJobsLink(slug: WageStateSlug): LinkItem | null {
+  const home = marketForRegion(WAGE_STATE_REGIONS[slug]);
+  const hub = home && marketSurfaces()[home]?.jobs;
+  return home && hub ? { href: hub, label: jobsLinkLabel(home, "en-IN") ?? marketName(home, "en-IN") ?? home } : null;
+}
+
+/**
  * The doors at the foot of a state page, worked out from src/markets and
  * the published pages, so a new market reaches them with no edit here.
  * Jobs: the state's own market (marketForRegion) where its jobs hub is
@@ -421,14 +433,14 @@ export function stateDoors(slug: WageStateSlug, name: string, department: LinkIt
   const home = marketForRegion(region);
   const label = (id: string) => marketName(id, "en-IN") ?? id;
 
-  const jobsHub = home && surfaces[home]?.jobs;
+  const jobsLink = stateJobsLink(slug);
   const jobs =
-    home && jobsHub
+    home && jobsLink
       ? wageDoors.jobsIn(
           label(home),
           isStateWide(home, region),
           inState.filter((id) => id !== home && surfaces[id]?.jobs).map(label),
-          { href: jobsHub, label: jobsLinkLabel(home, "en-IN") ?? label(home) },
+          jobsLink,
         )
       : wageDoors.officialSource(name, department);
 
@@ -446,6 +458,9 @@ export function stateDoors(slug: WageStateSlug, name: string, department: LinkIt
 /** Labels the wage page components use. */
 export const wageUi = {
   minimumWages: "Minimum wages",
+  /** Before the jobs link under a page's H1 (stateJobsLink; the hub: every job market). */
+  lookingForWork: "Looking for work?",
+  seeJobs: "See jobs",
   /** The H1, dated as the title is (titleDate): "November 2026" while the last check is this month, else "2026". */
   stateHeading: (name: string, when: string | null) => `Minimum wages in ${name}${when ? `, ${when}` : ""}.`,
   /** After the answer when the rates predate the month of the check and no revision is overdue: the dated search's answer. */

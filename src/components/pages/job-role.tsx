@@ -7,8 +7,10 @@ import { QuickApply } from "@/components/jobs/quick-apply";
 import { JobsInRow } from "@/components/jobs/jobs-in-row";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { JsonLd, webPageSchema } from "@/lib/structured-data";
-import { RELATED_ROLES, getJobRole, jobRoleLabels, jobRoles } from "@/content/pages/job-roles";
+import { PAY_ROLES, RELATED_ROLES, getJobRole, jobRoleLabels, jobRoles, type JobRoleLabels } from "@/content/pages/job-roles";
+import { jobClusters } from "@/content/pages/job-clusters";
 import { jobsCopy } from "@/content/pages/jobs";
+import { marketName } from "@/markets/labels";
 import { copyIn, localePath, locales, localesOf, type Locale, jobsLocale } from "@/lib/i18n";
 import type { JobRole } from "@/lib/talent-intake/rules";
 
@@ -36,6 +38,35 @@ export function jobRoleMetadata(slug: string, locale: Locale) {
 }
 
 /**
+ * The day's pay by state, on entry-work role pages (PAY_ROLES): each state's
+ * figure as its market hubs state it (job-clusters.ts `pay`, checked against
+ * the wage dataset by tests/contributions.spec.mjs), states in alphabetical
+ * order, since no market comes first on a role page. The breakdown lives on
+ * the hubs.
+ */
+function RolePay({ locale, labels }: { locale: Locale; labels: JobRoleLabels["pay"] }) {
+  const byState = new Map<string, string>();
+  for (const c of jobClusters[jobsLocale(locale)]) if (c.pay && !byState.has(c.pay.basis.state)) byState.set(c.pay.basis.state, c.pay.figure);
+  const rows = [...byState]
+    .map(([state, figure]) => ({ state, figure, name: marketName(state, "en-IN") ?? state }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  if (!rows.length) return null;
+  return (
+    <div className="role-pay" role="group" aria-label={labels.label}>
+      <dl>
+        {rows.map((r) => (
+          <div key={r.state}>
+            <dt>{marketName(r.state, locale) ?? r.name}</dt>
+            <dd>{r.figure}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>{labels.note}</p>
+    </div>
+  );
+}
+
+/**
  * One kind of work: a one-sentence lede (the work and who it suits), the
  * jobs form tagged with the role, the duties as a numbered strip, two or
  * three questions about this work, then three related roles and All jobs.
@@ -57,6 +88,7 @@ export function JobRolePage({ slug, locale }: { slug: string; locale: Locale }) 
             <Breadcrumbs path={jobRolePath(role.slug)} locale={locale} name={role.name} />
             <h1 className="quick-title">{role.heading}</h1>
             <p className="quick-lede">{role.lede}</p>
+            {PAY_ROLES.includes(role.slug) && <RolePay locale={locale} labels={t.pay} />}
           </div>
           {/* #apply: the header's Apply scrolls here instead of leaving the role. */}
           <div id="apply" className="quick-anchor">

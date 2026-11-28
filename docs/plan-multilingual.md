@@ -34,7 +34,7 @@ Every page is at `/<locale><path>`, for example `/en-in/about`, `/hi-in/jobs`, `
 2. **`neutral` set to a locale:** the neutral URL redirects (308) to that locale.
 3. **`neutral` set to `"prompt"`:** the neutral URL shows a language picker. The address bar keeps the neutral URL, and each choice links to that page in one language. Query strings carry over, so `/jobs?utm_source=whatsapp` keeps its tag.
 
-`/jobs` and every `/jobs/<role>` page use `"prompt"`. Share `www.vayasyaseva.com/jobs` when you don't know which language the person reads.
+No page uses `"prompt"` since 29 Nov 2026. The jobs pages did until then; their pickers answered 200 at the neutral URL (noindex, self-canonical), so the unprefixed URLs Google kept from September passed nothing on. Every neutral jobs URL now 308s to English in one hop, query string kept (`/jobs/packing?utm_source=whatsapp` lands on `/en-in/jobs/packing?utm_source=whatsapp`), and the header's language switch offers the rest. Share the locale URL (`/hi-in/jobs`) when you know the person's language.
 
 Redirects from a neutral URL are permanent (308), so ranking moves to the locale URL. If a page's default changes later, browsers that cached the old redirect still land on a real page. The one catch: if a page is later switched to `"prompt"`, those browsers skip the picker until their cache clears. hreflang `x-default` is always the default language's page: never a redirect, and never the picker, which is noindex (18 Oct 2026: Google indexed the pickers in place of the pages they lead to).
 
@@ -63,7 +63,7 @@ The homepage and every business-facing page stay English. Translate a page only 
 |------|-----------|-------------|--------|
 | `/`, `/services`, `/services/factory-labour`, `/services/loading-unloading-labour`, `/services/housekeeping`, `/about`, `/vayasya-setu`, `/compliance`, `/contact`, `/brand`, `/privacy`, `/terms` | en-IN | English | Business buyers; legal text in one reviewed version. Business pages are English only since 16 Oct 2026: the Hinglish service landings 308 to English |
 | `/locations/<region>` and its estates | Per region (`LOCATION_LOCALES`, 24 Nov 2026): Haridwar, Uttarakhand, Dehradun and Delhi NCR in en-IN, hi-IN, hi-Latn-IN; the Jalandhar region in the same three (pa-IN retired 24 Nov 2026: no Punjabi buyer searches); Visakhapatnam, Hyderabad and Bengaluru English only (te-IN retired the same day) | English | Core local search terms in each region's scripts. Each page also lists the state's reference pages (`StateReference`): links only, never their figures |
-| `/jobs`, `/jobs/<role>` | en-IN, hi-IN, hi-Latn-IN; hi-IN first | Language picker | Workers read हिंदी and type in Latin script; skilled roles use English. The link is often shared on a call |
+| `/jobs`, `/jobs/<role>` | en-IN, hi-IN, hi-Latn-IN; hi-IN first | English (a language picker until 29 Nov 2026) | Workers read हिंदी and type in Latin script; skilled roles use English. The link is often shared on a call |
 
 Later: `/privacy` in hi-IN, so worker applicants can read the data notice (DPDP). Latin-script Hindi is too loose for legal text.
 

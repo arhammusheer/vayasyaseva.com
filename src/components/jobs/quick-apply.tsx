@@ -69,7 +69,16 @@ function pageAnswers(role?: JobRole, hub?: JobHub): Answers {
   };
 }
 
-type Phase = { name: "form" } | { name: "sending"; message: string } | { name: "done"; ref: string };
+/** `verifying`: Send is waiting for the browser check (Turnstile) before it goes. */
+type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: true } | { name: "done"; ref: string };
+
+/**
+ * How long Send waits for the browser check before saying it failed: the
+ * check finishing on a slow connection, or a token being renewed. Once the
+ * check asks for a tap, the person gets longer to make it.
+ */
+const CHECK_WAIT_MS = 15_000;
+const TAP_WAIT_MS = 120_000;
 
 /**
  * The guided jobs form. Questions unlock one below another and stay editable;
@@ -110,7 +119,7 @@ export function QuickApply({
   const [agreed, setAgreed] = useState(false);
   const [failedChecks, setFailedChecks] = useState<string[] | null>(null);
   const [phase, setPhase] = useState<Phase>({ name: "form" });
-  const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, reset: resetTurnstile, challenged } = useTurnstile("jobs_start", "quick", locale === "hi-IN" ? "hi" : "en");
+  const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, onError: onVerificationError, reset: resetTurnstile, fresh: freshToken, waitForToken, isChallenged, interactive, challenged } = useTurnstile("jobs_start", "quick", locale === "hi-IN" ? "hi" : "en");
   const started = useRef(false);
   const linkAnswers = useRef<Answers>({});
   const [hub, setHub] = useState<JobHub | null>(null);
@@ -242,6 +251,15 @@ export function QuickApply({
     return revealFormTarget(section ?? null, { focus: section?.querySelector<HTMLElement>(".quick-question") });
   }, [answers, confirmed]);
 
+  // Send is waiting and the check now asks for a tap: say so, and bring the box into view.
+  const waitingForTap = phase.name === "sending" && phase.verifying === true && interactive;
+  useEffect(() => {
+    if (!waitingForTap) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPhase((p) => (p.name === "sending" && p.verifying ? { ...p, message: form.verifyTap } : p));
+    return revealFormTarget(root.current?.querySelector<HTMLElement>("[data-turnstile]") ?? null, { focus: null });
+  }, [waitingForTap, form.verifyTap]);
+
   useEffect(() => {
     if (phase.name === "done") return revealFormTarget(doneHeading.current, { instant: true });
     if (phase.name !== "form" || !failedChecks?.length) return;
@@ -332,15 +350,27 @@ export function QuickApply({
     root.current?.querySelector<HTMLElement>(`#quick-q-${id}`)?.focus({ preventScroll: true });
   }, [reopened]);
 
+  /**
+   * A token for the start request. Send no longer fails while the check is
+   * still running or renewing a token: it waits (CHECK_WAIT_MS), and longer
+   * once the check asks for a tap (TAP_WAIT_MS, the box scrolled into view
+   * above). Null only when no token came at all.
+   */
+  async function verification(): Promise<string | null> {
+    const now = freshToken();
+    if (now) return now;
+    setPhase({ name: "sending", message: form.sending, verifying: true });
+    const token = await waitForToken(CHECK_WAIT_MS);
+    if (token) return token;
+    return isChallenged() ? waitForToken(TAP_WAIT_MS) : null;
+  }
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const failed: string[] = [];
     if (name.trim().length < 2) failed.push("name");
     if (!normaliseIndianMobile(phone)) failed.push("phone");
     if (!agreed) failed.push("agree");
-    // The browser check is reported only once the fields are right, so it
-    // never stacks with them (Turnstile is often still finishing then).
-    if (!failed.length && !turnstileToken && !submission.attempt) failed.push("verification");
     setFailedChecks(failed);
     if (failed.length) {
       track("job_form_error", { reason: "validation", checks: failed.join(","), challenged });
@@ -355,24 +385,43 @@ export function QuickApply({
     // The page the form sits on, without its locale segment (/jobs/haridwar).
     const path = splitLocalePath(window.location.pathname).path;
     const pagePath = isPagePath(path) ? path : null;
-    setPhase({ name: "sending", message: form.sending });
     let uploadFailed = null as string | null;
     try {
-      const ref = await submission.send({
-        start: { source: WEB_SOURCE, locale: jobsLocale(locale), pageCluster: cluster, pagePath, role, hub, turnstileToken: turnstileToken ?? "", files: declared },
-        payload: { phone, adult: true, consent: true, text: null, form: "quick", name: name.trim().slice(0, MAX_APPLICANT_NAME_LENGTH), answers: sent, adClick: currentAdClick(), measurement: measurementClaim() },
-        resetVerification: resetTurnstile,
-        upload: async (uploads) => {
-          try {
-            await uploadAll(uploads, files.map((f) => f.file), declared.map((d) => d.kind), (n, total, percent) => setPhase({ name: "sending", message: form.sendingFile(n, total, percent) }));
-          } catch (error) {
-            // The hook reports any failure as "network"; keep which upload failed for the error event.
-            if (error instanceof UploadFailed) uploadFailed = error.kind;
-            throw error;
-          }
-          setPhase({ name: "sending", message: form.sending });
-        },
-      });
+      let ref: string | null = null;
+      // A start the server refuses for the check (a token that expired on
+      // the way) is tried once more with a new token; every start resets the
+      // widget, since a token works once.
+      for (let tries = 0; ; tries++) {
+        const token = submission.attempt ? "" : await verification();
+        if (token === null) {
+          setFailedChecks(["verification"]);
+          setPhase({ name: "form" });
+          track("job_form_error", { reason: "validation", checks: "verification", challenged });
+          return;
+        }
+        setPhase({ name: "sending", message: form.sending });
+        try {
+          ref = await submission.send({
+            start: { source: WEB_SOURCE, locale: jobsLocale(locale), pageCluster: cluster, pagePath, role, hub, turnstileToken: token, files: declared },
+            payload: { phone, adult: true, consent: true, text: null, form: "quick", name: name.trim().slice(0, MAX_APPLICANT_NAME_LENGTH), answers: sent, adClick: currentAdClick(), measurement: measurementClaim() },
+            resetVerification: resetTurnstile,
+            upload: async (uploads) => {
+              try {
+                await uploadAll(uploads, files.map((f) => f.file), declared.map((d) => d.kind), (n, total, percent) => setPhase({ name: "sending", message: form.sendingFile(n, total, percent) }));
+              } catch (error) {
+                // The hook reports any failure as "network"; keep which upload failed for the error event.
+                if (error instanceof UploadFailed) uploadFailed = error.kind;
+                throw error;
+              }
+              setPhase({ name: "sending", message: form.sending });
+            },
+          });
+          break;
+        } catch (error) {
+          if (tries === 0 && error instanceof JobSubmissionFailure && error.reason === "verification") continue;
+          throw error;
+        }
+      }
       if (!ref) return;
       draft.clear();
       setPhase({ name: "done", ref });
@@ -426,7 +475,7 @@ export function QuickApply({
     <div ref={root} className="quick-apply">
       {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} restored={draft.restored} missingFiles={missingFiles && files.length === 0} disabled={sending} onClear={clearDraft} onResume={() => revealFormTarget(root.current?.querySelector<HTMLElement>(`#quick-q-${detailsUnlocked ? "details" : visible[visible.length - 1]?.id}`) ?? null)} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
-      <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} />
+      <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onError={onVerificationError} />
       <p className="quick-shifts">{t.shifts}</p>
       <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }} aria-hidden="true">
         {Array.from({ length: total }, (_, i) => (
@@ -548,6 +597,8 @@ export function QuickApply({
               <input type="checkbox" name="agree" aria-invalid={visibleChecks.includes("agree") || undefined} aria-describedby={errorFor("agree") ? "quick-agree-error quick-keep" : "quick-keep"} checked={agreed} onChange={(e) => setAgreed(e.target.checked)} disabled={locked} />
               <span>{form.steps.phone.agree}</span>
             </label>
+            {/* Straight under the box it is about, above the notice line. */}
+            {errorFor("agree") && <p id="quick-agree-error" className="jobs-error jobs-check-error" role="alert">{errorFor("agree")}</p>}
             {/* The applicant notice opens in a new tab, so this form and its
                 answers stay as they are; the tab's draft covers a reload. */}
             <p id="quick-keep" className="jobs-check-note">
@@ -556,7 +607,6 @@ export function QuickApply({
                 {form.steps.phone.details}&nbsp;<span aria-hidden="true">→</span>
               </a>
             </p>
-            {errorFor("agree") && <p id="quick-agree-error" className="jobs-error" role="alert">{errorFor("agree")}</p>}
             {summaryChecks.length > 0 && (
               <ul ref={errorSummary} id="quick-errors" tabIndex={-1} className="jobs-errors form-scroll-target" role="alert">
                 {summaryChecks.map((key) => form.errors[key as keyof typeof form.errors]).map((e) => (
@@ -579,7 +629,7 @@ export function QuickApply({
 
       {/* One Turnstile box for the whole flow: it checks the browser while the
           questions are answered, and only shows if it needs an interaction. */}
-      <div ref={turnstileBox} className="mt-5" />
+      <div ref={turnstileBox} data-turnstile className="mt-5" />
       <p className="quick-note">{t.noFee}</p>
     </div>
   );

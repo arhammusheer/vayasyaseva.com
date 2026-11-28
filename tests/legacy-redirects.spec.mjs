@@ -77,6 +77,44 @@ test("old prefixes and retired pages reach their final page in one 308", () => {
   }
 });
 
+// Every URL without a current locale segment that Search Console reported
+// from 29 Aug to 26 Nov 2026 (the 29 Nov audit): each takes one 308 to a page
+// that answers, never a 200 duplicate, a chain or a 404.
+const SEARCH_CONSOLE_LEGACY = [
+  "/", "/about", "/bonus", "/brand", "/compliance", "/haridwar-sidcul", "/hi/haridwar-sidcul", "/hi/jobs/factory-helper",
+  "/hi/services/contract-labour", "/hinglish/haridwar-sidcul", "/hinglish/jobs", "/hinglish/jobs/data-entry-operator",
+  "/hinglish/jobs/factory-helper", "/hinglish/jobs/housekeeping", "/hinglish/services/contract-labour", "/hinglish/services/housekeeping",
+  "/hinglish/services/warehouse-labour", "/how-we-operate", "/industries", "/jobs", "/jobs/apply", "/jobs/bengaluru",
+  "/jobs/data-entry-operator", "/jobs/factory-helper", "/jobs/fees-and-fraud", "/jobs/fitter", "/jobs/haridwar", "/jobs/housekeeping",
+  "/jobs/iti-trades", "/jobs/packing", "/jobs/privacy", "/jobs/punjab", "/jobs/uttarakhand", "/jobs/warehouse", "/jobs/welder",
+  "/locations/bengaluru/hoskote-narasapura", "/services", "/services/contract-labour", "/services/factory-labour", "/services/housekeeping",
+  "/services/loading-unloading-labour", "/services/warehouse-labour", "/terms", "/vayasya-setu",
+];
+
+test("every legacy URL Search Console still knows reaches a live page in one 308", () => {
+  for (const from of SEARCH_CONSOLE_LEGACY) {
+    const { status, location } = hop(`${WWW}${from}`);
+    assert.equal(status, 308, from);
+    const final = request(new URL(location, WWW).href);
+    assert.equal(final.headers.get("x-middleware-next"), "1", `${from} -> ${location} does not answer (${final.status} ${final.headers.get("x-middleware-rewrite") ?? ""})`);
+  }
+});
+
+test("unprefixed jobs URLs 308 to the English page, keeping the query", () => {
+  for (const [from, to] of [
+    ["/jobs", "/en-in/jobs"],
+    ["/jobs/packing", "/en-in/jobs/packing"],
+    ["/jobs/haridwar", "/en-in/jobs/haridwar"],
+    ["/jobs/kapurthala", "/en-in/jobs/kapurthala"],
+    ["/jobs/apply?role=packing&utm_source=whatsapp", "/en-in/jobs/apply?role=packing&utm_source=whatsapp"],
+    // The picker's old internal route goes straight to the page too.
+    ["/select-language/hi-hl-en/jobs/packing", "/en-in/jobs/packing"],
+  ]) {
+    assert.deepEqual(hop(`${WWW}${from}`), { status: 308, location: to }, from);
+  }
+  assert.deepEqual(hop("https://vayasyaseva.com/jobs/packing?utm_source=sms"), { status: 308, location: "/en-in/jobs/packing?utm_source=sms" });
+});
+
 test("the apex host takes the same single hop, onto www", () => {
   assert.deepEqual(hop("https://vayasyaseva.com/hi/services/contract-labour"), { status: 308, location: "/en-in/services" });
   assert.deepEqual(hop("https://vayasyaseva.com/industries"), { status: 308, location: "/en-in/services#sectors" });

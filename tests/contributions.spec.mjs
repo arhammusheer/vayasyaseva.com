@@ -66,21 +66,37 @@ test('Gratuity: 15/26 of monthly wages per year; 5 years (1 for fixed-term); a p
   assert.deepEqual([big.amount, big.capped], [2000000, true]);
 });
 
-// The pay a jobs page states (src/content/pay.ts): Kapurthala's "₹600+ a day,
-// including PF + ESI" must hold at the Punjab unskilled minimum, and the
-// breakdown lines must add up as shown. A wage revision that breaks the
-// claim fails here before the page or the ads say something untrue.
-test('Pay breakdown: Punjab unskilled minimum plus employer PF and ESI is ₹600+ a day', async () => {
+// The pay a jobs page states (src/content/pay.ts): "₹600+ a day, including
+// PF + ESI" in Punjab and "₹580+" in Uttarakhand must hold at the state's
+// unskilled minimum, and the breakdown lines must add up as shown. A wage
+// revision that breaks a claim fails here before a page or an ad says
+// something untrue. Role pages reuse the hubs' figures (job-role.tsx).
+test('Pay breakdown: unskilled minimum plus employer PF and ESI is ₹600+ a day in Punjab, ₹580+ in Uttarakhand', async () => {
   const { payBreakdown } = await importTs('src/content/pay.ts');
   const { jobClusters } = await importTs('src/content/pages/job-clusters.ts');
-  const b = payBreakdown({ state: 'punjab', skill: 'unskilled' });
-  assert.deepEqual(b, { monthly: 13486, wage: 519, employerPf: 67, employerEsic: 17, employer: 84, total: 603, workerShare: 66, takeHome: 453 });
+  const { getWageState, todayIso } = await importTs('src/content/wages/index.ts');
+  assert.deepEqual(payBreakdown({ state: 'punjab', skill: 'unskilled' }), { monthly: 13486, wage: 519, employerPf: 67, employerEsic: 17, employer: 84, total: 603, workerShare: 66, takeHome: 453 });
+  assert.deepEqual(payBreakdown({ state: 'uttarakhand', skill: 'unskilled' }), { monthly: 13134, wage: 505, employerPf: 66, employerEsic: 16, employer: 82, total: 587, workerShare: 64, takeHome: 441 });
+  const states = new Set();
   for (const [locale, clusters] of Object.entries(jobClusters)) {
     for (const cluster of clusters) {
       if (!cluster.pay) continue;
+      const { basis } = cluster.pay;
+      states.add(basis.state);
       const floor = Number(cluster.pay.figure.match(/₹([\d,]+)\+/)?.[1].replace(/,/g, ''));
       assert.ok(floor > 0, `${locale} ${cluster.slug}: the figure names a ₹ amount with +`);
-      assert.ok(payBreakdown(cluster.pay.basis).total >= floor, `${locale} ${cluster.slug}: ${cluster.pay.figure} is more than the breakdown supports`);
+      assert.ok(payBreakdown(basis).total >= floor, `${locale} ${cluster.slug}: ${cluster.pay.figure} is more than the breakdown supports`);
+      // The summary names the same floor as the figure.
+      assert.ok(cluster.pay.how.summary.includes(`₹${floor}+`), `${locale} ${cluster.slug}: the summary and the figure differ`);
+      // In force today: never a rate notified for a later date, and one rate for the whole state.
+      const table = getWageState(basis.state).tables.find((t) => t.headline);
+      assert.ok(table.effectiveFrom <= todayIso(), `${basis.state}: the headline rates take effect only on ${table.effectiveFrom}`);
+      assert.equal(table.zones.length, 1, `${basis.state}: a pay figure needs one rate for the whole state`);
     }
+  }
+  // Every market of a state states the same floor, in every language.
+  for (const state of states) {
+    const floors = new Set(Object.values(jobClusters).flat().filter((c) => c.pay?.basis.state === state).map((c) => c.pay.figure.match(/₹[\d,]+\+/)[0]));
+    assert.equal(floors.size, 1, `${state}: hubs state different floors (${[...floors].join(', ')})`);
   }
 });

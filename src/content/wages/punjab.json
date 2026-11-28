@@ -4,10 +4,10 @@
  "titleName": "Punjab",
  "nextRevision": {
   "expected": "2027-04-01",
-  "basis": "Until 2025 Punjab adjusted its rates with the consumer price index twice a year, from 1 March and 1 September (the department's own compilation of adjustments, 1995 to 2025). The 1 May 2026 notification under the Code on Wages resets the base rates and leaves later adjustments to 'such intervals and in such manner as prescribed by the Punjab Government' (note 10). Rule 5 of the draft Code on Wages (Punjab) Rules, 2026 (notification Labour-Lab0MISC/193/2025-42/1080 of 29 December 2025) has the Labour Commissioner review and adjust the rates twice a year, before 1 April and before 1 October. The rules were still a draft when checked, so no revision is treated as overdue; 1 April 2027 is the next date under the draft."
+  "basis": "Until 2025 Punjab adjusted its rates with the consumer price index twice a year, from 1 March and 1 September (the department's own compilation of adjustments, 1995 to 2025). The 1 May 2026 notification under the Code on Wages resets the base rates and leaves later adjustments to 'such intervals and in such manner as prescribed by the Punjab Government' (note 10). Rule 5 of the Code on Wages (Punjab) Rules, 2026 (G.S.R. 61 of 31 October 2026, in force from their publication in the Gazette on 5 November 2026) has the Labour Commissioner review and adjust the basic rates and the cost-of-living allowance twice a year, before 1 April and before 1 October, from the average consumer price index of the previous six months. The rules came after 1 October 2026, so the first adjustment under them is due on 1 April 2027."
  },
  "checked": {
-  "on": "2026-11-19"
+  "on": "2026-11-29"
  },
  "sources": [
   {
@@ -26,6 +26,24 @@
    "retrievedOn": "2026-10-17",
    "copy": "https://cdn.vayasyaseva.com/sources/punjab/pb-2026-05-228e7a12.pdf",
    "copyKb": 172
+  },
+  {
+   "id": "pb-2026-wage-rules",
+   "kind": "notification",
+   "title": "Code on Wages (Punjab) Rules, 2026 (Punjab Government Gazette, Extraordinary, 5 November 2026)",
+   "number": "G.S.R. 61/C.A.29/2019/S.67/2026",
+   "date": "2026-10-31",
+   "authority": "Department of Labour, Government of Punjab (Punjab Government Gazette, Extraordinary, 5 November 2026, pp. 993-1042)",
+   "legalBasis": "Code on Wages, 2019, section 67, following the draft of notification Lab0MISC/193/2025-4L/1080 of 29 December 2025. Repeals the Punjab Payment of Wages Rules, 1937 and the Punjab Minimum Wages Rules, 1950. Rule 5 sets the twice-yearly adjustment.",
+   "url": "https://taxbykk.com/news/punjab/2026-10/code-on-wages-punjab-rules-2026/punjab-gsr-61-code-on-wages-rules-2026-10-31.pdf",
+   "listing": "https://taxbykk.com/news/punjab/",
+   "language": "en",
+   "sha256": "d422f420067ca426a5c924a2355c132ae8386206afdc2f43852d6749e30ef766",
+   "sizeKb": 7424,
+   "retrievedOn": "2026-11-29",
+   "via": "Not on pblabour.gov.in, and Punjab has no public e-gazette. This copy was published by TaxByKK, a tax and compliance publisher; it is the Government Press print of the gazette (3876/11-2026/Pb. Govt. Press, S.A.S. Nagar), signed by the Secretary, Department of Labour.",
+   "copy": "https://cdn.vayasyaseva.com/sources/punjab/pb-2026-wage-rules-d422f420.pdf",
+   "copyKb": 4018
   },
   {
    "id": "pb-adjustments-1995-2025",
@@ -391,6 +409,7 @@
   }
  ],
  "verification": [
+  "2026-11-29: the Code on Wages (Punjab) Rules, 2026 are final: notification G.S.R. 61/C.A.29/2019/S.67/2026 of 31 October 2026, Punjab Government Gazette (Extraordinary) of 5 November 2026, pp. 993-1042, signed Manvesh Singh Sidhu, Secretary, Department of Labour. Read from TaxByKK's copy of the Government Press print (50 pages, sha256 d422f420..., the same bytes on two downloads; pages read by OCR at 200 dpi). Rule 5 ('Time Interval for revision of dearness allowance'): the Labour Commissioner, Punjab, reviews and adjusts the basic rate of wages, the cost-of-living allowance and any concession on essential commodities twice a year, before 1 April and before 1 October, on the average consumer price index for all regions of Punjab over the previous six months. Rule 3 derives the day rate (hourly = day / 8, monthly = day x 26); the rules set no rates. The rules commenced on publication, after 1 October 2026, so no adjustment is treated as missed; the next is due on 1 April 2027. pblabour.gov.in on the same day: the home page's only wage notification is still the cited 1 May 2026 notification (with the brick-kiln piece rates), and Acts & Rules still lists the Minimum Wages (Punjab) Rules, 1950, not the new rules. The three files already cited match the sha256 in this file. The monitor missed the rules because neither the department nor a gazette site it watches carries them; TaxByKK's Punjab news is now watched as a lead.",
   "2026-11-19: hand check after the monitor's first listing read (4 November 2026) counted every link as new. pblabour.gov.in home page: its only document matching the monitor's wage pattern is the cited 1 May 2026 notification (8ec9bd9d..._Basic Minimum rates of wages.pdf); of its other 20 documents none is a wage notification, adjustment or final Code on Wages (Punjab) Rules (the brick-kiln piece rates of May 2026 are still linked). The 1995-2025 compilation is no longer linked from the home page; the file still loads. The three cited files match the sha256 in this file. SGCMS's newest Punjab wage post is the May 2026 one. The rules are still a draft, so no revision is treated as overdue.",
   "2026-10-17: pblabour.gov.in home page (the department's notifications block; /Profile/Notification renders its list by script and shows no documents to a plain fetch) links 'Notification on No. Labour-Lab0MIWA/1/2021-4L (260032)/166.-In Dated 1st MAY,2026 Notification Regarding Bye Basic Minimum rates of wages w.e.f 1st May 2026', the brick-kiln piece rates from the same date, and the 1995-2025 compilation. No later wage notification or adjustment was listed.",
   "2026-10-17: 8ec9bd9d..._Basic Minimum rates of wages.pdf, Punjab Government Gazette (Extraordinary), 1 May 2026, 3 pages, Code on Wages s. 8(3), signed Manvesh Singh Sidhu, Secretary, Labour. The rate tables are images; read at 260 dpi. Per month / per day / per hour: unskilled 13486 / 518.69 / 64.83; semi-skilled 14383 / 553.19 / 69.14; skilled 15414 / 592.84 / 74.10; highly skilled 16601 / 638.50 / 79.81. Staff Category A 19431 / 747.34 / 93.41; B 17510 / 673.46 / 84.18; C 15786 / 607.15 / 75.89; D 14406 / 554.07 / 69.25. Attached agricultural labour 90973.28 a year with meals; other agricultural labour 486.588 a day with meals, 540.983 without.",

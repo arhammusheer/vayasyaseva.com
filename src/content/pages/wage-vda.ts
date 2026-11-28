@@ -18,7 +18,7 @@ export const VDA_CYCLE: Record<WageStateSlug, string> = {
   "uttar-pradesh": "1 April and 1 October",
   delhi: "1 April and 1 October",
   haryana: "1 April and 1 October, in draft rules",
-  punjab: "Not yet set by the state",
+  punjab: "1 April and 1 October",
   karnataka: "1 April each year",
   "andhra-pradesh": "1 April and 1 October",
   telangana: "1 April and 1 October",

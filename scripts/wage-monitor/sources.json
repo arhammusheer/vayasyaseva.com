@@ -21,7 +21,8 @@
     "klwb.karnataka.gov.in",
     "hrylabour.gov.in",
     "www.hrylabour.gov.in",
-    "storage.hrylabour.gov.in"
+    "storage.hrylabour.gov.in",
+    "api.apfd.apcfss.in"
   ],
   "states": {
     "uttarakhand": {
@@ -313,6 +314,12 @@
           "url": "https://www.sgcms.com/regulatory-updates/category/minimum-wages/",
           "name": "Lead: SGCMS (a compliance firm) minimum wage posts on Punjab. Firms often post an order before the state does; confirm against the order itself.",
           "match": "punjab",
+          "allowEmpty": true
+        },
+        {
+          "url": "https://taxbykk.com/news/punjab/",
+          "name": "Lead: TaxByKK (a tax and compliance publisher) Punjab news. Punjab has no public e-gazette and the Labour Department's site lags it: the final Code on Wages (Punjab) Rules, 2026 (Gazette Extraordinary, 5 November 2026) first showed here. Confirm against the gazette copy itself.",
+          "match": "wage|dearness|cost.of.living|labour code|code on",
           "allowEmpty": true
         },
         {

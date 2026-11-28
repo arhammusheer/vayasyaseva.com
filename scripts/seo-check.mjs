@@ -12,10 +12,11 @@
 // Published pages flagged noindex (the application form, the brand kit) get
 // the same checks, except that pages may link them and llms.txt may mention
 // them in its instructions (not in its page lists).
-// Also checks the language picker at prompt pages' neutral URLs (one stable
-// snippet per canonical, no shared caching of a visitor's order) and the
-// proxy's redirects: the apex host in one hop, and /select-language/... back
-// to the neutral URL.
+// Also checks that every neutral URL (a sitemap URL without its locale)
+// answers with one permanent redirect to a sitemap URL, never a page of its
+// own (the jobs pages showed a language picker there until 29 Nov 2026),
+// and the proxy's redirects: the apex host in one hop, and
+// /select-language/... straight to the page.
 import http from "node:http";
 import https from "node:https";
 import { checkJobsPhone, isPhoneFree, phoneIn } from "./check-jobs-phone.mjs";
@@ -56,17 +57,7 @@ function rawGet(path, host) {
 const decode = (text) =>
   text.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&#39;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 const TITLE_SUFFIX = " | Vayasya Seva";
-/** Visible in a mobile result: about 55 characters of title, 160 of description. */
-const PICKER_TITLE_MAX = 55;
-const PICKER_DESCRIPTION_MAX = 160;
 const metaDescription = (body) => body.match(/<meta name="description" content="([^"]*)"/)?.[1];
-/** Request headers that change the picker's order (src/lib/language-rank.ts). */
-const VISITORS = [
-  { "x-vercel-ip-country": "IN", "x-vercel-ip-country-region": "UP" },
-  { "x-vercel-ip-country": "IN", "x-vercel-ip-country-region": "KA" },
-  { "x-vercel-ip-country": "US" },
-  { "accept-language": "hi-IN,hi;q=0.9" },
-];
 
 const robots = await get(`${base}/robots.txt`);
 if (robots.status !== 200) fail("/robots.txt", `status ${robots.status}`);
@@ -183,39 +174,26 @@ await Promise.all(
   }),
 );
 
-// The language picker at a prompt page's neutral URL (/jobs). The sitemap
-// lists the locale URLs; the neutral one is each of them without its locale.
-// Its title and description are what the search result shows, so they must
-// fit and must not change with the visitor's language order; and no shared
-// cache may keep one visitor's order.
-const neutralPaths = [...new Set([...sitemapPaths].map((p) => p.replace(/^\/(?:en-in|hi-in|hi-latn-in|pa-in|kn-in)(?=\/|$)/, "") || "/"))];
-let pickers = 0;
+// Neutral URLs: each sitemap URL without its locale. None is a page of its
+// own (no 200 duplicate of a locale page); each 308s, in one hop, to a page
+// in the sitemap, whatever the visitor's language.
+const neutralPaths = [...new Set([...sitemapPaths].map((p) => p.replace(/^\/(?:en-in|hi-in|hi-latn-in|pa-in|kn-in|te-in)(?=\/|$)/, "") || "/"))];
+let neutralRedirects = 0;
 await Promise.all(
   neutralPaths.map(async (path) => {
-    const { status, body, headers } = await get(base + path);
-    if (status !== 200 || !body.includes('class="language-picker"')) return;
-    pickers++;
-    const title = decode(body.match(/<title>([^<]*)<\/title>/)?.[1]?.trim() ?? "").replace(TITLE_SUFFIX, "");
-    if (title.length > PICKER_TITLE_MAX) fail(path, `picker title is ${title.length} characters (max ${PICKER_TITLE_MAX}): ${title}`);
-    const description = decode(metaDescription(body) ?? "");
-    if (!description) fail(path, "picker has no meta description");
-    else if (description.length > PICKER_DESCRIPTION_MAX) {
-      fail(path, `picker description is ${description.length} characters (max ${PICKER_DESCRIPTION_MAX})`);
+    for (const headers of [{}, { "accept-language": "hi-IN,hi;q=0.9", "x-vercel-ip-country": "IN", "x-vercel-ip-country-region": "UK" }]) {
+      const res = await fetch(base + path, { redirect: "manual", headers });
+      await res.body?.cancel();
+      const location = res.headers.get("location");
+      const target = location && trim(new URL(location, base).pathname);
+      if (res.status !== 308 || !target || !sitemapPaths.has(target)) {
+        fail(path, `neutral URL answers ${res.status} ${location ?? ""}, want one 308 to a sitemap URL`);
+        return;
+      }
     }
-    // The picker is never indexed and in no hreflang set (Google indexed it
-    // in place of the language pages, 18 Oct 2026).
-    if (!/<meta name="robots" content="[^"]*noindex/.test(body)) fail(path, "picker is indexable (want noindex, follow)");
-    if (/<link rel="alternate" hrefLang=/i.test(body)) fail(path, "picker carries hreflang alternates");
-    for (const name of ["cdn-cache-control", "cloudflare-cdn-cache-control"]) {
-      if (headers.get(name) !== "no-store") fail(path, `picker response lacks ${name}: no-store (per-visitor order)`);
-    }
-    for (const visitor of VISITORS) {
-      const other = await get(base + path, visitor);
-      if (decode(metaDescription(other.body) ?? "") !== description) fail(path, `picker description changes for ${JSON.stringify(visitor)}`);
-    }
+    neutralRedirects++;
   }),
 );
-if (pickers === 0) fail("/jobs", "no language picker found at any neutral URL");
 
 // Redirects handled by the proxy: each must be one hop.
 const REDIRECTS = [
@@ -228,15 +206,15 @@ const REDIRECTS = [
   // Permanent even though the page has no Hindi version yet: /hi never returns.
   { path: "/hi/about", status: 308, location: "/en-in/about" },
   { path: "/hi/about", host: "vayasyaseva.com", status: 308, location: `${SITE}/en-in/about` },
-  { path: "/jobs", host: "vayasyaseva.com", status: 308, location: `${SITE}/jobs` },
+  { path: "/jobs", host: "vayasyaseva.com", status: 308, location: `${SITE}/en-in/jobs` },
   { path: "/api/contact", host: "vayasyaseva.com", status: 308, location: `${SITE}/api/contact` },
   { path: "/robots.txt", host: "vayasyaseva.com", status: 308, location: `${SITE}/robots.txt` },
   // An estate that moved to another region's hub (MOVED_ESTATES): one hop.
   { path: "/en-in/locations/uttarakhand/selaqui", status: 308, location: "/en-in/locations/dehradun/selaqui" },
-  // The picker's internal route is never a URL of its own.
-  { path: "/select-language/hi-hl-en/jobs", status: 308, location: "/jobs" },
-  { path: "/select-language/jobs", status: 308, location: "/jobs" },
-  { path: "/select-language/hi", status: 308, location: "/hi" },
+  // The picker's internal route is never a URL of its own: straight to the page.
+  { path: "/select-language/hi-hl-en/jobs", status: 308, location: "/en-in/jobs" },
+  { path: "/select-language/jobs", status: 308, location: "/en-in/jobs" },
+  { path: "/select-language/hi", status: 308, location: "/en-in" },
 ];
 for (const { path, host = new URL(base).host, status, location } of REDIRECTS) {
   const res = await rawGet(path, host);
@@ -302,4 +280,4 @@ if (errors.length) {
   console.error(`SEO check failed (${errors.length}):\n- ${errors.sort().join("\n- ")}`);
   process.exit(1);
 }
-console.log(`SEO check passed: ${urls.length} URLs and ${pickers} language pickers on ${base}, ${reviewPages} review pages, ${noindexPages} noindex pages, including the jobs phone check (C7) and link leaks (C11)`);
+console.log(`SEO check passed: ${urls.length} URLs and ${neutralRedirects} neutral URLs on ${base}, ${reviewPages} review pages, ${noindexPages} noindex pages, including the jobs phone check (C7) and link leaks (C11)`);

@@ -18,6 +18,8 @@ export interface JobsFormCopy {
   retryNotice: string;
   submit: string;
   sending: string;
+  /** While Send waits for the browser check to ask for a tap: where to tap. */
+  verifyTap: string;
   sendingFile: (n: number, total: number, percent: number) => string;
   errors: {
     phone: string;
@@ -136,6 +138,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       retryNotice: "Retry this application to confirm receipt. Your reference:",
       submit: "Send",
       sending: "Sending…",
+      verifyTap: "Tick the box below to finish sending.",
       sendingFile: (n, total, percent) => `Sending file ${n} of ${total}… ${percent}%`,
       errors: {
         phone: "Enter a 10-digit mobile number.",
@@ -207,6 +210,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       retryNotice: "फ़ॉर्म हम तक पहुँचा, यह पक्का करने के लिए फिर से भेजें। आपका रेफ़रेंस नंबर:",
       submit: "भेजें",
       sending: "भेज रहे हैं…",
+      verifyTap: "भेजना पूरा करने के लिए नीचे वाले बॉक्स पर टिक करें।",
       sendingFile: (n, total, percent) => `फ़ाइल ${n} / ${total} भेज रहे हैं… ${percent}%`,
       errors: {
         phone: "10 अंकों का मोबाइल नंबर लिखें।",
@@ -278,6 +282,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       retryNotice: "Application pahunchi ya nahi, ye pakka karne ke liye ise phir se bhejein. Aapka reference number:",
       submit: "Bhejein",
       sending: "Bhej rahe hain…",
+      verifyTap: "Bhejna poora karne ke liye neeche wale box par tick karein.",
       sendingFile: (n, total, percent) => `File ${n} / ${total} bhej rahe hain… ${percent}%`,
       errors: {
         phone: "10 digit ka mobile number likhein.",
@@ -349,6 +354,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       retryNotice: "ਪੱਕਾ ਕਰਨ ਲਈ ਕਿ ਅਰਜ਼ੀ ਸਾਨੂੰ ਮਿਲ ਗਈ ਹੈ, ਇਸ ਨੂੰ ਦੁਬਾਰਾ ਭੇਜੋ। ਤੁਹਾਡਾ ਰੈਫ਼ਰੈਂਸ ਨੰਬਰ:",
       submit: "ਭੇਜੋ",
       sending: "ਭੇਜ ਰਹੇ ਹਾਂ…",
+      verifyTap: "ਭੇਜਣਾ ਪੂਰਾ ਕਰਨ ਲਈ ਹੇਠਾਂ ਵਾਲੇ ਬਾਕਸ 'ਤੇ ਟਿੱਕ ਕਰੋ।",
       sendingFile: (n, total, percent) => `ਫ਼ਾਈਲ ${n} / ${total} ਭੇਜ ਰਹੇ ਹਾਂ… ${percent}%`,
       errors: {
         phone: "10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।",
@@ -420,6 +426,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       retryNotice: "ಅರ್ಜಿ ನಮಗೆ ತಲುಪಿದೆ ಎಂದು ಖಚಿತವಾಗಲು ಮತ್ತೆ ಕಳುಹಿಸಿ. ನಿಮ್ಮ ರೆಫರೆನ್ಸ್ ನಂಬರ್:",
       submit: "ಕಳುಹಿಸಿ",
       sending: "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+      verifyTap: "ಕಳುಹಿಸುವುದನ್ನು ಮುಗಿಸಲು ಕೆಳಗಿನ ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡಿ.",
       sendingFile: (n, total, percent) => `ಫೈಲ್ ${n} / ${total} ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ… ${percent}%`,
       errors: {
         phone: "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ.",

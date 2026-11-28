@@ -6,9 +6,9 @@
 // Also run by `pnpm seo:check`, which CI runs after the build.
 //
 // Fails when
-// - a jobs or reference page (/jobs/** in every locale, the language picker
-//   at its neutral URL, the privacy notice and terms that every jobs form and
-//   footer links, and later /minimum-wages, /guides, /locations), or the
+// - a jobs or reference page (/jobs/** in every locale, the privacy notice
+//   and terms that every jobs form and footer links, and later
+//   /minimum-wages, /guides, /locations), or the
 //   jobs 404 (an unknown URL under /jobs, in each jobs language), has a
 //   tel: link, the phone digits in any spacing, or a JSON-LD "telephone";
 // - a script those pages load carries the phone digits;
@@ -34,8 +34,6 @@ const PHONE_FREE = [
 ];
 /** A URL under /jobs that is no page, in every jobs language: each answers the jobs 404. */
 const JOBS_404_PROBES = ["en-in", "hi-in", "hi-latn-in", "pa-in", "kn-in"].map((segment) => `/${segment}/jobs/c7-no-such-role`);
-/** Neutral paths served by the language picker (their neutral URL is a page, not a redirect). */
-const PICKER = /^\/jobs(\/|$)/;
 
 const { businessPhone } = await import("../src/content/business-contact.ts");
 const { WHATSAPP_NUMBER } = await import("../src/content/whatsapp-number.ts");
@@ -103,9 +101,8 @@ export async function checkJobsPhone(base, urls) {
   };
 
   const paths = urls.filter((u) => u.startsWith(SITE)).map((u) => u.slice(SITE.length) || "/");
-  // The language picker serves the neutral URL of each jobs page (/jobs, /jobs/apply…).
-  const neutral = [...new Set(paths.filter(isPhoneFree).map(neutralPath))].filter((path) => PICKER.test(path));
-  const phoneFreePages = [...paths.filter(isPhoneFree), ...neutral];
+  // Neutral URLs are redirects (seo-check checks them) since the jobs pages' language picker went, 29 Nov 2026.
+  const phoneFreePages = paths.filter(isPhoneFree);
   if (!paths.some(isPhoneFree)) fail("/sitemap.xml", "no jobs pages found to check");
 
   const scripts = new Set();

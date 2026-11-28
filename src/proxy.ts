@@ -135,11 +135,16 @@ function routeLocale(request: NextRequest, pathname = request.nextUrl.pathname):
     url.pathname = path;
   }
 
-  // Direct visits to the picker's internal route go to the neutral URL.
+  // Direct visits to the picker's internal route go to the neutral URL, or
+  // straight on to where that URL redirects (no jobs page prompts since 29
+  // Nov 2026), so it is still one hop.
   if (pathname === PICKER_ROUTE || pathname.startsWith(`${PICKER_ROUTE}/`)) {
     const [, rank, ...rest] = pathname.slice(PICKER_ROUTE.length).split("/");
     const segments = isRankSegment(rank) ? rest : [rank, ...rest].filter((s) => s !== undefined);
     url.pathname = `/${segments.join("/")}`.replace(/\/$/, "") || "/";
+    const routed = routeLocale(request, url.pathname);
+    const location = routed.headers.get("location");
+    if (location && (routed.status === 307 || routed.status === 308)) return NextResponse.redirect(location, 308);
     return NextResponse.redirect(url, 308);
   }
 

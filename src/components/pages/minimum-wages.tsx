@@ -37,7 +37,7 @@ import {
   type WageTable,
 } from "@/content/wages";
 import { EDITORIAL_HREF } from "@/content/editorial";
-import { getWageStateCopy, listDates, stateDoors, wageDoors, wageHubCopy, wageUi as x, type WageDoor, type WageStateCopy } from "@/content/pages/minimum-wages";
+import { getWageStateCopy, listDates, stateDoors, stateJobsLink, wageDoors, wageHubCopy, wageUi as x, type WageDoor, type WageStateCopy } from "@/content/pages/minimum-wages";
 import { SKILLS_HI, WAGE_HUB_HI, formatDateHi, wageHubHi } from "@/content/pages/minimum-wages.hi";
 import { localePath, type Locale } from "@/lib/i18n";
 import { duesNote, duesSources, employerDues } from "@/content/statutory";
@@ -614,6 +614,22 @@ export function Doors({ doors }: { doors: WageDoor[] }) {
 }
 
 /**
+ * "Looking for work? Jobs in Haridwar →": one quiet line under the H1 of a
+ * wage page, for the workers among its readers. A link, not a banner; the
+ * doors at the foot say more. Same style as the line above it.
+ */
+function JobsLine({ link }: { link: { href: string; label: string } }) {
+  return (
+    <p className="wage-checked">
+      {x.lookingForWork}{" "}
+      <Link href={link.href}>
+        {link.label} <ArrowRight size={16} aria-hidden="true" />
+      </Link>
+    </p>
+  );
+}
+
+/**
  * Questions, with the first mention of EPF, ESIC, Professional Tax or the
  * Labour Welfare Fund in the answers linked to its page (never the page's
  * own topic: `self` is the page's path).
@@ -845,6 +861,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
   const { year, month } = titleDate(state, today);
   const still = stillApplies(state, today);
   const doors = stateDoors(slug, state.name, t.labourDepartment);
+  const jobs = stateJobsLink(slug);
   return (
     <>
       <JsonLd data={wageStateSchema(state, { name: t.title(year, month), description: t.description, url: localePath(wageStatePath(slug), "en-IN") })} />
@@ -853,7 +870,12 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
         crumbs={<Breadcrumbs path={wageStatePath(slug)} locale="en-IN" name={state.name} />}
         title={x.stateHeading(t.headingPlace ?? state.name, month ?? year)}
         lede={still ? `${t.answer} ${still}` : t.answer}
-        footnote={<CheckedLine state={state} today={today} />}
+        footnote={
+          <>
+            <CheckedLine state={state} today={today} />
+            {jobs && <JobsLine link={jobs} />}
+          </>
+        }
         className={HERO_TIGHT}
       />
       {/* The rates straight under the answer; the hero already says whose they are. */}
@@ -929,7 +951,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
         })}
       />
       <Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />
-      <PageHero title={wageHubCopy.heading(year)} lede={lede} className={HERO_TIGHT} />
+      <PageHero title={wageHubCopy.heading(year)} lede={lede} footnote={<JobsLine link={{ href: "/jobs", label: x.seeJobs }} />} className={HERO_TIGHT} />
       {/* The table right under the answer: no second heading, no gap to scroll past. */}
       <Section id="states" className="pt-6 sm:pt-10 lg:pt-12">
         <div className="wage-table-scroll">

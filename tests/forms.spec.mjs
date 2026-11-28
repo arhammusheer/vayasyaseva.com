@@ -43,7 +43,7 @@ try {
   // Search landing pages keep their URLs, self-canonicals and useful content.
   for(const [path, title, text] of [
     ['/en-in/jobs', 'Factory, Packing and Warehouse Jobs', 'Apply now'],
-    ['/en-in/jobs/packing', 'Packing Jobs', 'Packing products into cartons'],
+    ['/en-in/jobs/packing', 'Packing Job:', 'Packing products into cartons'],
     ['/hi-in/jobs/electrician', 'इलेक्ट्रीशियन', 'वायरमैन'],
     ['/hi-latn-in/jobs/freshers', 'Fresher Job', 'fresher'],
     ['/en-in/jobs/10th-pass', '10th Pass', 'welder, fitter, electrician'],
@@ -57,8 +57,9 @@ try {
     assert.ok(html.includes('rel="canonical" href="https://www.vayasyaseva.com'+path+'"'),path+' self canonical');
     assert.equal(/name="robots" content="[^"]*noindex/.test(html),false);
   }
+  // The unprefixed URL is a permanent redirect to the English page, query kept (no picker since 29 Nov 2026).
   const neutral=await context.request.get(origin+'/jobs/packing?utm_source=check',{maxRedirects:0});
-  assert.equal(neutral.status(),200);assert.ok((await neutral.text()).includes('Choose your language'));
+  assert.equal(neutral.status(),308);assert.equal(new URL(neutral.headers().location,origin).pathname+new URL(neutral.headers().location,origin).search,'/en-in/jobs/packing?utm_source=check');
   await open('/en-in/jobs');
   assert.equal(await page.locator('main a[href="/en-in/jobs/packing"]').count(),1);
   assert.equal(await page.locator('main a[href="/en-in/jobs/freshers"]').count(),1);
@@ -178,8 +179,16 @@ try {
   assert.match(await page.locator('.quick-pay').innerText(),/₹600\+ rozana\s*PF \+ ESI milakar/);
   await page.locator('.quick-pay-how summary').click();
   assert.match(await page.locator('.quick-pay-how').innerText(),/₹519[\s\S]*₹67[\s\S]*₹17[\s\S]*₹603[\s\S]*₹66[\s\S]*₹453/);
-  await open('/hi-latn-in/jobs/uttarakhand');assert.equal(await page.locator('.quick-pay').count(),0);
-  console.log('Given answers show as confirmed lines with change; Kapurthala shows ₹600+ with its breakdown');
+  // Uttarakhand's markets: ₹580+ from the factories table (29 Nov 2026); a market whose state has no single rate shows none.
+  await open('/hi-in/jobs/haridwar');assert.match(await page.locator('.quick-pay').innerText(),/₹580\+ रोज़ाना/);
+  await page.locator('.quick-pay-how summary').click();
+  assert.match(await page.locator('.quick-pay-how').innerText(),/₹13,134[\s\S]*₹505[\s\S]*₹66[\s\S]*₹16[\s\S]*₹587[\s\S]*₹64[\s\S]*₹441/);
+  await open('/hi-latn-in/jobs/bengaluru');assert.equal(await page.locator('.quick-pay').count(),0);
+  // Entry-work role pages list each state's floor, alphabetically; trade pages state none.
+  await open('/en-in/jobs/packing');
+  assert.deepEqual(await page.locator('.role-pay dl > div').evaluateAll((rows)=>rows.map((r)=>r.innerText.replace(/\s+/g,' ').trim())),['Punjab ₹600+ a day','Uttarakhand ₹580+ a day']);
+  await open('/en-in/jobs/electrician');assert.equal(await page.locator('.role-pay').count(),0);
+  console.log('Given answers show as confirmed lines with change; Punjab ₹600+ and Uttarakhand ₹580+ with their breakdowns, and on entry role pages');
   // The cluster jobs hub sends "web", its locale, its cluster and its page path.
   for (const [locale, tag] of [['en-in','en-IN'],['hi-latn-in','hi-Latn-IN']]) {
     await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/haridwar'+complete);

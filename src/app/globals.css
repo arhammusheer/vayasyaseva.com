@@ -1803,6 +1803,11 @@ a:hover > svg {
 .jobs-errors li + li {
   margin-top: 4px;
 }
+/* The agree box's message, under the box's text rather than below the notice line. */
+.jobs-check-error {
+  margin-top: 6px;
+  margin-left: 32px;
+}
 .jobs-done {
   padding-block: 12px 24px;
 }
@@ -2568,6 +2573,38 @@ a:hover > svg {
   line-height: 1.5;
   color: var(--muted-foreground);
 }
+/* The day's pay by state on an entry-work role page: the figures in the
+   display face, one row per state, the basis beneath. No box. */
+.role-pay {
+  max-width: 30rem;
+  margin-top: 16px;
+}
+.role-pay dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 4px;
+}
+.role-pay dt {
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.role-pay dd {
+  font-family: var(--stack-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.role-pay dd:is(:lang(hi), :lang(pa)):not(:lang(hi-Latn)) {
+  line-height: 1.35;
+}
+.role-pay p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
 /* A given answer (?work=packing, a role page): one confirmed line, with
    "change" to reopen the list. The next question is the active step. */
 .quick-answered p {
@@ -2651,6 +2688,12 @@ a:hover > svg {
   .quick-pay-how > summary {
     min-height: 36px;
     font-size: 14px;
+  }
+  .role-pay {
+    margin-top: 10px;
+  }
+  .role-pay dd {
+    font-size: 21px;
   }
   .quick-question {
     font-size: 21px;

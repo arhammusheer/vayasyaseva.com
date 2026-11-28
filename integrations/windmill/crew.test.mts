@@ -444,8 +444,8 @@ test("confirmed, then the reminder; Can't come tells the recruiters at once", as
   await runCrew(s.deps());
   assert.deepEqual(s.sends.map((x) => x.templateId), [201]);
   assert.ok(s.member().confirmationSentAt);
-  // Sent well before the reminder is due (the database's clock is the real one).
-  await s.db.query("UPDATE crew_messages SET sent_at = now() - interval '1 day'");
+  // Sent well before the reminder is due, on the test's clock rather than the database's.
+  await s.db.query("UPDATE crew_messages SET sent_at = $1", [IST("2026-11-23T12:00:00").toISOString()]);
   s.setNow(IST("2026-11-24T18:05:00"));
   await runCrew(s.deps());
   assert.deepEqual(s.sends.map((x) => x.templateId), [201, 301]);

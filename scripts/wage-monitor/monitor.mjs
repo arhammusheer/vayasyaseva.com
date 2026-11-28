@@ -29,6 +29,8 @@ export const TOPICS = {
 /** Topics every published state must have at least one source for, and the national ones. */
 export const STATE_TOPICS = ["wages", "pt", "lwf", "licence"];
 export const NATIONAL_TOPICS = ["epf", "esic", "codes"];
+/** State topics a registry entry may mark notApplicable, with a reason (never wages: every wage page is watched). */
+export const NOT_APPLICABLE_TOPICS = ["pt", "lwf", "licence"];
 export const NATIONAL = { state: "national", stateName: "All states" };
 
 /**
@@ -279,7 +281,9 @@ export function buildTargets(wageStates, registry) {
  * Coverage: every state with a wage page has at least one source for each
  * state topic, the national entry covers EPF, ESIC and the labour codes,
  * and every document the employer dues cite (src/content/statutory.ts) is
- * watched somewhere.
+ * watched somewhere. A state topic the registry marks `notApplicable`, with
+ * its reason, needs no source: the central sphere levies no Professional
+ * Tax or Labour Welfare Fund, which follow the state where the work is done.
  */
 export function coverageProblems(wageStates, registry, citedUrls = []) {
   const problems = [];
@@ -287,6 +291,7 @@ export function coverageProblems(wageStates, registry, citedUrls = []) {
   for (const state of wageStates) {
     const have = topicsOf(registry.states?.[state.state]);
     have.add("wages");
+    for (const topic of Object.keys(registry.states?.[state.state]?.notApplicable ?? {})) have.add(topic);
     for (const topic of STATE_TOPICS) if (!have.has(topic)) problems.push(`${state.state}: no source watched for ${TOPICS[topic]} (add one to scripts/wage-monitor/sources.json)`);
   }
   const national = topicsOf(registry.national);
@@ -335,6 +340,11 @@ export function registryProblems(wageStates, registry) {
       else if (!seen) hashes.set(source.url, source);
     }
     const entry = registry.states?.[state.state];
+    // A topic with no source of its own says why, in words, and only for a topic that could be watched per state.
+    for (const [topic, reason] of Object.entries(entry?.notApplicable ?? {})) {
+      if (!NOT_APPLICABLE_TOPICS.includes(topic)) problems.push(`${state.state}: notApplicable.${topic} is not a state topic that can be left unwatched (${NOT_APPLICABLE_TOPICS.join(", ")})`);
+      if (typeof reason !== "string" || !reason.trim()) problems.push(`${state.state}: notApplicable.${topic} needs its reason`);
+    }
     if (!entry?.listings?.length) {
       problems.push(`${state.state}: no listing pages in the registry`);
       continue;

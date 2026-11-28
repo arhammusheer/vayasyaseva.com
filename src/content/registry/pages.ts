@@ -124,6 +124,7 @@ export const WAGE_STATE_UPDATED: Readonly<Partial<Record<WageStateSlug, string>>
   punjab: "2026-11-29",
   "andhra-pradesh": "2026-11-19",
   telangana: "2026-11-24",
+  central: "2026-11-29",
 };
 /**
  * The day each wage page was first published (its status first set to
@@ -139,6 +140,7 @@ export const WAGE_STATE_PUBLISHED: Readonly<Partial<Record<WageStateSlug, string
   "andhra-pradesh": "2026-10-22",
   karnataka: "2026-11-01",
   telangana: "2026-11-24",
+  central: "2026-11-29",
 };
 /** The hub went up with the first three states; the VDA tracker on 18 October 2026. */
 export const WAGE_HUB_PUBLISHED = "2026-10-16";
@@ -196,6 +198,14 @@ const WAGE_STATE_STATUS: Partial<Record<WageStateSlug, PageStatus>> = {
   // W.P.(PIL) 14 of 2023 (watched daily by the monitor), no VDA declared
   // under the order, a named checker (telangana.json, verification).
   telangana: "published",
+  // Published 29 Nov 2026 (owner asked for it published): the central
+  // sphere's rates, the 2017 basic rates plus the Labour Bureau's VDA from
+  // 1 October 2026 (S.O. 2451(E) moved the VDA to it), every figure read
+  // from the order page images. Still open: a named checker; S.O. 2451(E)'s
+  // supersession wording, stated on the page as written, not interpreted;
+  // places added to Areas A and B for HRA since 2017 (central.json,
+  // verification).
+  central: "published",
 };
 
 /**

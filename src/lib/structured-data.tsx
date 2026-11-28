@@ -5,7 +5,7 @@ import { localizeHref } from "@/lib/i18n";
 import { clusters, linkable } from "@/content/registry";
 import { MARKET_IDS as MARKET_ORDER } from "@/markets/index";
 import { MARKET_PLACES, type SchemaPlace } from "@/markets/schema-org";
-import { formatDate, type WageSource, type WageState } from "@/content/wages";
+import { formatDate, inPhrase, isCentralSphere, type WageSource, type WageState } from "@/content/wages";
 import type { Guide } from "@/content/guides";
 import type { GuideSource } from "@/content/guides/sources";
 import type { StatutorySource } from "@/content/statutory";
@@ -315,7 +315,11 @@ export function serviceLandingSchema(page: {
 }
 
 /** A notification or order, as schema.org Legislation, cited by wage datasets. */
-export function legislationSchema(source: WageSource, jurisdiction: string) {
+/** Where an instrument applies: a state within India, or India itself (the central sphere's notifications). */
+const jurisdictionOf = (name: string | null) => (name ? { "@type": "AdministrativeArea", name, containedInPlace: { "@type": "Country", name: "India" } } : { "@type": "Country", name: "India" });
+
+/** jurisdiction: the state's name, or null for an instrument of the Centre's that applies across India. */
+export function legislationSchema(source: WageSource, jurisdiction: string | null) {
   return {
     "@type": "Legislation",
     "@id": `${source.url}#${source.id}`,
@@ -323,7 +327,7 @@ export function legislationSchema(source: WageSource, jurisdiction: string) {
     legislationIdentifier: source.number,
     legislationDate: source.date,
     legislationType: source.kind === "notification" ? "Notification" : source.kind === "order" ? "Order" : "Corrigendum",
-    legislationJurisdiction: { "@type": "AdministrativeArea", name: jurisdiction, containedInPlace: { "@type": "Country", name: "India" } },
+    legislationJurisdiction: jurisdictionOf(jurisdiction),
     legislationPassedBy: { "@type": "GovernmentOrganization", name: source.authority },
     inLanguage: source.language === "hi" ? "hi-IN" : "en-IN",
     url: source.url,
@@ -345,9 +349,13 @@ export function wageStateSchema(
   const effective = state.tables.map((t) => t.effectiveFrom).sort()[0];
   const cited = [...new Set(state.tables.flatMap((t) => t.sources))].map((id) => state.sources.find((s) => s.id === id)!);
   const reviewed = state.checked.by ? { lastReviewed: state.checked.on, reviewedBy: { "@id": ORG_ID } } : {};
-  const by = [state.tables.length > 1 && "employment", state.tables.some((t) => t.zones.length > 1) && "district category", "skill level"].filter(Boolean) as string[];
+  // The central sphere: areas A, B and C rather than district categories, India rather than a state, and day rates as its orders fix them.
+  const central = isCentralSphere(state);
+  const byDay = state.tables.every((t) => t.basis === "day");
+  const by = [state.tables.length > 1 && "employment", state.tables.some((t) => t.zones.length > 1) && (central ? "area" : "district category"), "skill level"].filter(Boolean) as string[];
   const byClause = by.length > 1 ? `${by.slice(0, -1).join(", ")} and ${by.at(-1)}` : by[0];
   const parts = [...new Set(state.tables.filter((t) => t.rates.some((r) => r.vda > 0)).flatMap((t) => [t.basicLabel, t.vdaLabel]))];
+  const place = inPhrase(state);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -367,12 +375,14 @@ export function wageStateSchema(
       {
         "@type": "Dataset",
         "@id": `${url}#dataset`,
-        name: `Minimum wage rates in ${state.name}`,
-        description: `Monthly and daily minimum wage rates in ${state.name} by ${byClause}, in force from ${formatDate(effective)}. Entered by hand from the state's own notifications and orders; the state's sources were last checked on ${formatDate(state.checked.on)}.`,
+        name: `Minimum wage rates in ${place}`,
+        description: byDay
+          ? `Daily minimum wage rates in ${place} by ${byClause}, with monthly figures worked out as the day rate times 26, in force from ${formatDate(effective)}. Entered by hand from the Centre's notifications and VDA orders; the sources were last checked on ${formatDate(state.checked.on)}.`
+          : `Monthly and daily minimum wage rates in ${state.name} by ${byClause}, in force from ${formatDate(effective)}. Entered by hand from the state's own notifications and orders; the state's sources were last checked on ${formatDate(state.checked.on)}.`,
         url,
         inLanguage: "en-IN",
         license: pageUrl("/terms"),
-        spatialCoverage: { "@type": "AdministrativeArea", name: state.name, containedInPlace: { "@type": "Country", name: "India" } },
+        spatialCoverage: jurisdictionOf(central ? null : state.name),
         temporalCoverage: `${effective}/..`,
         // creator, publisher, isAccessibleForFree, dateModified (checked.on) and the creditText.
         ...citationFields(citation),
@@ -380,8 +390,10 @@ export function wageStateSchema(
           { "@type": "DataDownload", name: `${citation.title} (JSON)`, encodingFormat: "application/json", contentUrl: downloads.json },
           { "@type": "DataDownload", name: `${citation.title} (CSV)`, encodingFormat: "text/csv", contentUrl: downloads.csv },
         ],
-        variableMeasured: [...parts.map((p) => `${p}, per month (INR)`), "Minimum wage per month (INR)", "Minimum wage per day (INR)"],
-        isBasedOn: cited.map((s) => legislationSchema(s, state.name)),
+        variableMeasured: byDay
+          ? [...parts.map((p) => `${p}, per day (INR)`), "Minimum wage per day (INR)", "Minimum wage per month, day rate times 26 (INR)"]
+          : [...parts.map((p) => `${p}, per month (INR)`), "Minimum wage per month (INR)", "Minimum wage per day (INR)"],
+        isBasedOn: cited.map((s) => legislationSchema(s, central ? null : state.name)),
       },
     ],
   };

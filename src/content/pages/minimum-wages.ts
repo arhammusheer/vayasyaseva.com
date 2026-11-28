@@ -14,7 +14,7 @@ import { jobMarkets, marketSurfaces } from "@/context/surfaces";
 import { WAGE_STATE_REGIONS, type WageStateSlug } from "@/content/registry/identifiers";
 import { isStateWide, marketForRegion, marketsForState, standInFor } from "@/markets/index";
 import { businessLabel, jobsLinkLabel, marketName } from "@/markets/labels";
-import { employmentFigure, formatDate, formatMonth, formatRupees, formatShortDate, formatShortMonth, getWageState, type Skill, type WageState } from "@/content/wages";
+import { employmentFigure, formatDate, formatMonth, formatRupees, formatShortDate, formatShortMonth, getWageState, isCentralSphere, type Skill, type WageState } from "@/content/wages";
 
 /** A rate from the dataset, by table, zone and skill. Throws if it is missing, so a typo fails the build. */
 export function rate(state: WageState, table: string, zone: string, skill: Skill) {
@@ -58,18 +58,27 @@ export type WageStateCopy = {
   description: string;
   /** One sentence under the H1: the rate and when it took effect. */
   answer: string;
-  /** Uttarakhand: which of its two tables applies, as a switch above them. */
-  whichTable?: { rule: string; labels: Record<string, string> };
+  /** Uttarakhand: which of its two tables applies, as a switch above them. legend: the question, where "Where do you work?" does not fit (the central sphere's tables are by work). */
+  whichTable?: { rule: string; labels: Record<string, string>; legend?: string };
   /** One line under the tables. */
   note?: { text: string; link: LinkItem };
+  /** A second line under the tables, pointing to another page (Delhi: the central sphere's rates). */
+  also?: { text: string; link: LinkItem };
+  /**
+   * Sections of prose between the rates and the employer dues (the central
+   * sphere: who it covers, what the Code on Wages changed, paying wages).
+   * links: pages the section points to, shown once they are published.
+   */
+  sections?: { id: string; heading: string; paragraphs: string[]; links?: LinkItem[] }[];
   /** Two questions, for the page and its FAQPage schema. */
   faqs: [FaqItem, FaqItem];
   /**
    * The state Labour Department's site, shown as the official source where
    * the state has no jobs hub (the doors come from src/markets: stateDoors
-   * below).
+   * below). heading: the door's heading where "<name> Labour Department."
+   * would be wrong (the central sphere's is the Chief Labour Commissioner).
    */
-  labourDepartment: LinkItem;
+  labourDepartment: LinkItem & { heading?: string };
   /** The H1's place name where the state's name alone is ambiguous (Punjab is also a province of Pakistan). */
   headingPlace?: string;
   /** The opening line of "Every scheduled employment", where the generic one would be untrue (Karnataka: two kinds of VDA). */
@@ -142,6 +151,10 @@ const copy: Record<WageStateSlug, ((s: WageState) => WageStateCopy) | undefined>
       note: {
         text: "One rate covers all of Delhi. Gurugram and Faridabad are in Haryana, and Noida and Ghaziabad are in Uttar Pradesh.",
         link: { href: "/minimum-wages/uttar-pradesh", label: "UP rates" },
+      },
+      also: {
+        text: "Work for a central government establishment, a railway, a bank or a central public sector company follows the Centre's rates.",
+        link: { href: "/minimum-wages/central", label: "Central rates" },
       },
       faqs: [
         {
@@ -297,6 +310,79 @@ const copy: Record<WageStateSlug, ((s: WageState) => WageStateCopy) | undefined>
       labourDepartment: { href: "https://labour.telangana.gov.in/", label: "Labour Department, Telangana" },
     };
   },
+  central: (s) => {
+    const t = "construction";
+    const [a, b, c] = ["a", "b", "c"].map((z) => rate(s, t, z, "unskilled"));
+    const day = (r: { daily: number | null }) => formatRupees(r.daily ?? 0);
+    const from = s.tables.find((x) => x.id === t)!.effectiveFrom;
+    return {
+      title: (year, month) => `Central Minimum Wages${dated(year, month)}: Rates by Area`,
+      description: `Central sphere minimum wage from ${formatShortDate(from)}: ${day(a)} a day unskilled in Area A construction, ${day(b)} in B, ${day(c)} in C, basic plus VDA. ${stamp([s])}.`,
+      answer: `Central minimum wages apply to work for the central government and its undertakings, railways, mines, oil fields, major ports, air transport, telecom, banks and insurers, including contractors' workers there. From ${formatDate(from)}, unskilled construction work pays at least ${day(a)} a day in Area A (${formatRupees(a.monthly)} a month), ${day(b)} in Area B and ${day(c)} in Area C.`,
+      whichTable: {
+        legend: "Which work?",
+        rule: "Stone mines pay piece rates, listed under Every scheduled employment.",
+        labels: {
+          construction: "Construction",
+          agriculture: "Agriculture",
+          "sweeping-cleaning": "Sweeping and cleaning",
+          "watch-and-ward": "Watch and ward",
+          "loading-unloading": "Loading and unloading",
+          "non-coal-mines": "Non-coal mines",
+        },
+      },
+      note: {
+        text: "The VDA changes every 1 April and 1 October.",
+        link: { href: "/minimum-wages/vda", label: "VDA revisions by state" },
+      },
+      scheduleIntro: "The Centre fixes minimum wages for seven scheduled employments. Six have the day rates above; stone mines pay piece rates, shown here as basic plus the VDA from 1 October 2026.",
+      sections: [
+        {
+          id: "who-it-covers",
+          heading: "Central or state rates",
+          paragraphs: [
+            "The Centre is the appropriate government for establishments run by it or under its authority; for railways, mines, oil fields, major ports, air transport services, telecommunication, and banking and insurance companies; for corporations set up by a Central Act; and for central public sector undertakings, their subsidiaries and autonomous bodies the Centre owns or controls. That includes contractors' establishments working for any of them (Code on Wages, 2019, section 2(d)). Every other establishment follows its state's rates.",
+            "Five of the seven central notifications (agriculture, non-coal mines, construction, sweeping and cleaning, and watch and ward) add that where the state's rate for the same employment in that area is higher, the state's rate is the minimum. The stone mines and loading notifications instead keep any higher rate a worker already has under a contract or agreement. Every central rate includes the weekly day of rest and applies to workers engaged through contractors.",
+            "Areas A and B are the places listed under each table, with everything within 15 km of their municipal limits; Area C is everywhere else. A place the Ministry of Finance adds or upgrades for central government house rent allowance counts from that date, so the 2017 list may not be complete.",
+          ],
+        },
+        {
+          id: "code-on-wages",
+          heading: "What changed under the Code on Wages",
+          paragraphs: [
+            "The Code on Wages, 2019 replaced the Minimum Wages Act, 1948 from 21 November 2025. Section 69(2) keeps notifications made under the old Act in force, to the extent they are not contrary to the Code, until they are replaced. The basic rates here are still those of the notifications of 19 January 2017, S.O. 186(E) to 193(E).",
+            "Until April 2026 the Chief Labour Commissioner (Central) revised the VDA. S.O. 2451(E) of 12 May 2026 appointed the Director General, Labour Bureau, under section 7(2) of the Code, to compute the cost of living allowance where the Centre is the appropriate government; it says it is issued in supersession of the 2017 notifications, except for things already done. The Labour Bureau's orders of 30 September 2026 revise the VDA from 1 October 2026 on the basic rates, categories and areas of those notifications.",
+            "The Code on Wages (Central) Rules, 2026 fix minimum wages by the day and make a month the day rate × 26 (rule 3), which is how the monthly figures here are worked out, and have the VDA computed before 1 April and 1 October (rule 4). We found no floor wage notified under section 9 of the Code when we checked.",
+          ],
+        },
+        {
+          id: "paying-wages",
+          heading: "Paying wages",
+          paragraphs: [
+            "Monthly wages are due before the 7th of the next month, weekly wages before the weekly holiday and daily wages at the end of the shift (Code on Wages, section 17). A contractor fixes wage periods of no more than a month and pays contract labour within seven days after each, by bank transfer where practicable (OSH (Central) Rules, 2026, rule 98).",
+            "If the contractor does not pay within seven days, the principal employer pays within 15 days and recovers it from the contractor (rule 98). The Chief Labour Commissioner (Central) can also pay unpaid workers out of the contractor's security deposit (rules 86 and 99). Contract labour doing the same or similar work as the principal employer's own workers get the same holidays, hours and conditions of service (rule 93).",
+            "Professional Tax and the Labour Welfare Fund are state levies, not central ones: what is due follows the law of the state where the work is done.",
+          ],
+          links: [
+            { href: "/professional-tax", label: "Professional Tax by state" },
+            { href: "/labour-welfare-fund", label: "Labour Welfare Fund by state" },
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Do central or state minimum wages apply to a contractor's workers?",
+          answer: "It depends on the establishment they work for. Workers a contractor supplies to a railway, mine, major port, bank, insurer, central public sector company or central government office are in the central sphere and get these rates; the same contractor's workers at a private factory get the state's rates. Where the state's rate for the same work in that area is higher, five of the seven central notifications make the state's rate the minimum.",
+        },
+        {
+          question: "Who sets the central VDA now?",
+          answer: `The Labour Bureau. S.O. 2451(E) of 12 May 2026 appointed its Director General to compute the cost of living allowance where the Centre is the appropriate government, which the Chief Labour Commissioner (Central) did until April 2026. The orders for ${formatDate(from)} came from the Labour Bureau, and the Chief Labour Commissioner's site carries them too. The next revision is due from ${formatDate(s.nextRevision.expected)}.`,
+        },
+      ],
+      labourDepartment: { href: "https://clc.gov.in/?page_id=144", label: "Chief Labour Commissioner (Central)", heading: "Chief Labour Commissioner (Central)." },
+      headingPlace: "the central sphere",
+    };
+  },
 };
 
 export function getWageStateCopy(slug: WageStateSlug): WageStateCopy | undefined {
@@ -306,7 +392,7 @@ export function getWageStateCopy(slug: WageStateSlug): WageStateCopy | undefined
 }
 
 /** "AP" and "UP" in tight lines (hub description); every other state by its name. */
-const SHORT_STATE_NAMES: Partial<Record<WageStateSlug, string>> = { "andhra-pradesh": "AP", "uttar-pradesh": "UP" };
+const SHORT_STATE_NAMES: Partial<Record<WageStateSlug, string>> = { "andhra-pradesh": "AP", "uttar-pradesh": "UP", central: "the central sphere" };
 export const shortStateName = (s: WageState) => SHORT_STATE_NAMES[s.state] ?? s.name;
 
 /** "a, b and c". */
@@ -324,15 +410,17 @@ export const wageHubCopy = {
    * stamp is true for every one.
    */
   description: (states: readonly WageState[]) =>
-    `Minimum wages in ${andList(states.map(shortStateName))} by skill level, from each state's notification. ${stamp(states)}.`,
+    `Minimum wages in ${andList(states.map(shortStateName))} by skill${states.some(isCentralSphere) ? "" : " level"}, from each ${states.some(isCentralSphere) ? "" : "state's "}notification. ${stamp(states)}.`,
   heading: (year: string | null) => (year ? `Minimum wages in ${year}, by state.` : "Minimum wages by state."),
   /**
    * The answer, first: the hero lede carries what the old one-question FAQ
    * and the "no national minimum wage" caption said (owner direction,
    * 17 Oct 2026: no filler on the hub).
    */
-  lede: (lowest: string, highest: string) =>
-    `Each state sets its own; there is no national rate. For unskilled work it runs from ${lowest} to ${highest}.`,
+  lede: (lowest: string, highest: string, central = false) =>
+    central
+      ? `Each state sets its own, and the Centre sets rates for its own establishments and their contractors; there is no national rate. Across the states, unskilled work pays from ${lowest} to ${highest}.`
+      : `Each state sets its own; there is no national rate. For unskilled work it runs from ${lowest} to ${highest}.`,
   /** What changed in the last revision, under the in-force date; none where nothing did. */
   lastChange: {
     uttarakhand: (s: WageState) => `VDA up to ${formatRupees(rate(s, "factories-and-industries", "uttarakhand", "unskilled").vda)}; DA for engineering units of 50+`,
@@ -377,11 +465,11 @@ export const wageDoors = {
    * Oct 2026: a complaint door read to employers as if we might act against
    * them).
    */
-  officialSource: (name: string, department: LinkItem): Door => ({
+  officialSource: (name: string, department: LinkItem & { heading?: string }): Door => ({
     eyebrow: "OFFICIAL SOURCE",
-    heading: `${name} Labour Department.`,
+    heading: department.heading ?? `${name} Labour Department.`,
     text: "Notifications, registrations and forms, from the government itself.",
-    link: department,
+    link: { href: department.href, label: department.label },
     external: true,
   }),
   /**
@@ -426,7 +514,7 @@ export function stateJobsLink(slug: WageStateSlug): LinkItem | null {
  * Punjab), else the first live one in the state (Delhi NCR for UP), else
  * the neutral door.
  */
-export function stateDoors(slug: WageStateSlug, name: string, department: LinkItem): Door[] {
+export function stateDoors(slug: WageStateSlug, name: string, department: LinkItem & { heading?: string }): Door[] {
   const region = WAGE_STATE_REGIONS[slug];
   const surfaces = marketSurfaces();
   const inState = marketsForState(region);
@@ -469,6 +557,8 @@ export const wageUi = {
   checked: (by: string | null, date: string) => (by ? `Checked ${date} by ${by}` : `Updated ${date}`),
   /** After it, when the daily monitor has since read every listing of the state and found nothing added. */
   listingRead: (date: string) => `The state's listing showed nothing new on ${date}.`,
+  /** The same for the central sphere, whose orders are listed by the Labour Bureau and the Chief Labour Commissioner. */
+  listingReadCentral: (date: string) => `The Labour Bureau's and the Chief Labour Commissioner's listings showed nothing new on ${date}.`,
   howWeCheck: "How we check",
   /** The preferred citation: the line at the foot of a state page and the VDA tracker, and the creditText in their JSON-LD (src/lib/wage-citation.ts). */
   cite: {
@@ -491,6 +581,7 @@ export const wageUi = {
     staleStrong: "These rates may have been revised.",
     staleText: "Check the latest notification.",
     staleLink: "Latest notifications from the state",
+    staleLinkCentral: "Latest orders",
     many: (dates: string) => `Revisions due ${dates} not yet notified.`,
     one: (date: string) => `Revision due ${date} not yet notified.`,
   },
@@ -500,6 +591,8 @@ export const wageUi = {
     month: "Per month",
     day: "Per day",
     dayDerived: "Per day (÷ 26)",
+    /** Under "Skill" in a table of day rates (the central sphere): the day as fixed, then the month worked out from it. */
+    unitsByDay: "a day, then a month (× 26)",
     /** Under "Skill" in a zoned table: what the two figures in each cell are. */
     units: "a month, then a day",
     unitsDerived: "a month, then a day (÷ 26)",
@@ -571,8 +664,10 @@ export const wageUi = {
     perMonth: "per month",
     inForce: "In force from",
     byCategory: "by district category",
+    byArea: "by area",
     mayBeRevised: "may have been revised",
     checked: "Updated from each state's own notifications.",
+    checkedWithCentre: "Updated from each state's and the Centre's own notifications.",
     vda: "VDA revisions by state",
   },
 };

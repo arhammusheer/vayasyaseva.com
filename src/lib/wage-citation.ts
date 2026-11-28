@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 import { WAGE_HUB_PUBLISHED, WAGE_STATE_PUBLISHED, WAGE_VDA_PUBLISHED } from "@/content/registry/pages";
 import { WAGE_HUB_PATH, WAGE_VDA_PATH, wageStatePath } from "@/content/registry/identifiers";
 import { wageUi } from "@/content/pages/minimum-wages";
-import { formatDate, headlineTable, sourceById, type Skill, type WageSource, type WageState, type WageTable } from "@/content/wages";
+import { formatDate, headlineTable, inPhrase, sourceById, type Skill, type WageSource, type WageState, type WageTable } from "@/content/wages";
 import { localePath } from "@/lib/i18n";
 
 /**
@@ -52,7 +52,8 @@ export const wageDownloads = (state: WageState) => {
 };
 
 export function wageStateCitation(state: WageState): Citation {
-  const title = wageUi.cite.stateTitle(state.name);
+  // "Minimum wages in the central sphere": the name as it reads in a sentence.
+  const title = wageUi.cite.stateTitle(inPhrase(state));
   const url = absolute(wageStatePath(state.state));
   return {
     title,

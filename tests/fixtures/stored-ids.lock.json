@@ -43,7 +43,8 @@
     "punjab",
     "karnataka",
     "andhra-pradesh",
-    "telangana"
+    "telangana",
+    "central"
   ],
   "identifiers.WAGE_STATE_CODES": [
     "up=uttar-pradesh",
@@ -54,7 +55,8 @@
     "ka=karnataka",
     "ap=andhra-pradesh",
     "ts=telangana",
-    "tg=telangana"
+    "tg=telangana",
+    "in=central"
   ],
   "identifiers.GUIDE_SLUGS": [
     "new-labour-codes",

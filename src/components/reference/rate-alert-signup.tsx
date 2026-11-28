@@ -31,8 +31,10 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const field =
   "mt-2 h-12 rounded-lg border-neutral-300 bg-background px-4 text-base text-foreground shadow-none placeholder:text-neutral-400 focus-visible:border-gold-500 focus-visible:ring-gold-500/25 md:text-base";
 
-export function RateAlertSignup({ state, name }: { state: string; name: string }) {
+/** name: the title ("Delhi rate alerts."); phrase: inside a sentence, where it differs ("the central sphere"). */
+export function RateAlertSignup({ state, name, phrase }: { state: string; name: string; phrase?: string }) {
   const [open, setOpen] = useState(false);
+  const within = phrase ?? name;
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   return (
@@ -42,7 +44,7 @@ export function RateAlertSignup({ state, name }: { state: string; name: string }
           Check your inbox: open the link we sent to <span className="text-foreground">{sentTo}</span> to start the alerts.
         </p>
       ) : (
-        <p className="rate-alert-line">Get an email when {name}&rsquo;s rates change.</p>
+        <p className="rate-alert-line">Get an email when {within}&rsquo;s rates change.</p>
       )}
       <Dialog.Root
         open={open}
@@ -72,7 +74,7 @@ export function RateAlertSignup({ state, name }: { state: string; name: string }
             ) : (
               <>
                 <Dialog.Description id="rate-alert-about" className="callback-note">
-                  One email when a new notification changes {name}&rsquo;s minimum wages. Nothing else.
+                  One email when a new notification changes {within}&rsquo;s minimum wages. Nothing else.
                 </Dialog.Description>
                 <SignupFields state={state} onSent={setSentTo} />
               </>

@@ -10,6 +10,7 @@
  */
 import type { WageStateSlug } from "@/content/registry/identifiers";
 import andhraPradesh from "./andhra-pradesh.json" with { type: "json" };
+import central from "./central.json" with { type: "json" };
 import delhi from "./delhi.json" with { type: "json" };
 import haryana from "./haryana.json" with { type: "json" };
 import karnataka from "./karnataka.json" with { type: "json" };
@@ -33,8 +34,27 @@ export const SKILLS = {
   "staff-b": "Staff B: graduate or supervisor",
   "staff-c": "Staff C: above matric (clerk, storekeeper, timekeeper)",
   "staff-d": "Staff D: Class IV (peon, attendant)",
+  // The central sphere's categories, as its orders name them (2017 notifications, VDA orders).
+  "semi-skilled-supervisory": "Semi-skilled or unskilled supervisory",
+  "skilled-clerical": "Skilled or clerical",
+  "all-workers": "All workers",
+  "watch-ward-unarmed": "Without arms",
+  "watch-ward-armed": "With arms",
 } as const;
 export type Skill = keyof typeof SKILLS;
+
+/**
+ * Categories that sit at one of the four common skill levels under another
+ * name, for views that compare places side by side (the hub's columns). The
+ * central orders' "Semi-Skilled/Unskilled Supervisory" is their semi-skilled
+ * level and "Skilled/Clerical" their skilled level.
+ */
+export const SKILL_LEVEL: Partial<Record<Skill, "unskilled" | "semi-skilled" | "skilled" | "highly-skilled">> = {
+  "semi-skilled-supervisory": "semi-skilled",
+  "skilled-clerical": "skilled",
+};
+/** Whether a rate's category is this level, by its own key or as SKILL_LEVEL places it. */
+export const atLevel = (skill: Skill, level: Skill) => skill === level || SKILL_LEVEL[skill] === level;
 
 export type WageSource = {
   id: string;
@@ -68,8 +88,11 @@ export type WageSource = {
 export type WageRate = {
   zone: string;
   skill: Skill;
+  /** Per month, or per day where the table's `basis` is "day". */
   basic: number;
+  /** Per month, or per day where the table's `basis` is "day". */
   vda: number;
+  /** Per month; derived (daily × 26) where the table's `basis` is "day". */
   monthly: number;
   /** Per day; null where the instrument sets no daily rate. */
   daily: number | null;
@@ -88,6 +111,14 @@ export type WageTable = {
   /** stated: the daily rate is in the instrument; derived: monthly / 26 by the state's rule; none: not set. */
   daily: "stated" | "derived" | "none";
   dailyRule?: string;
+  /**
+   * "day": the instrument fixes day rates only (the central sphere). `basic`
+   * and `vda` are then per day as printed, `daily` is their sum, and
+   * `monthly` is derived as daily × 26 under `monthlyRule`, which names its
+   * legal basis. Absent: rates are per month, as everywhere else.
+   */
+  basis?: "day";
+  monthlyRule?: string;
   basicLabel: string;
   vdaLabel: string;
   vdaNote?: string;
@@ -211,6 +242,8 @@ export type WageState = {
   name: string;
   /** The name as people search it, used in the page title ("UP"). */
   titleName: string;
+  /** The name as it reads inside a sentence, where it differs from `name` ("the central sphere"). */
+  phrase?: string;
   /** expected: the next revision date; missed: earlier revision dates the state has not published. */
   nextRevision: { expected: string; missed?: string[]; basis: string };
   /**
@@ -238,9 +271,23 @@ export type WageState = {
  */
 export type ListingCheck = { on: string; datasetCheckedOn: string };
 
-/** Hub order: home state first, then the NCR neighbours, then the rest. */
-/** Alphabetical by name, so no state's market is listed first (owner direction, 17 Oct 2026). */
-export const wageStates = [andhraPradesh, delhi, haryana, karnataka, punjab, telangana, uttarPradesh, uttarakhand] as unknown as readonly WageState[];
+/**
+ * Alphabetical by name, so no state's market is listed first (owner
+ * direction, 17 Oct 2026). The central sphere is not a state, so it follows
+ * the states rather than sorting among them.
+ */
+export const wageStates = [andhraPradesh, delhi, haryana, karnataka, punjab, telangana, uttarPradesh, uttarakhand, central] as unknown as readonly WageState[];
+
+/** The central sphere's dataset: the Centre's rates for its own establishments and their contractors, not a state's. */
+export const CENTRAL_SPHERE = "central" satisfies WageStateSlug;
+export const isCentralSphere = (state: Pick<WageState, "state">) => state.state === CENTRAL_SPHERE;
+/** The name inside a sentence: "the central sphere", else the state's name. */
+export const inPhrase = (state: Pick<WageState, "name" | "phrase">) => state.phrase ?? state.name;
+
+/** The month a day-basis table divides by: Code on Wages (Central) Rules, 2026, rule 3(2). */
+export const DAYS_A_MONTH = 26;
+/** A table's basic or VDA figure a month: as stored, or × 26 where the table's rates are per day. */
+export const perMonth = (table: Pick<WageTable, "basis">, value: number) => (table.basis === "day" ? value * DAYS_A_MONTH : value);
 
 export function getWageState(slug: string): WageState | undefined {
   return wageStates.find((s) => s.state === slug);
@@ -271,6 +318,8 @@ export function wageRecords(state: WageState) {
       monthly: rate.monthly,
       daily: rate.daily,
       dailyBasis: table.daily,
+      /** "day" where basic and VDA are per day as printed and monthly is derived (the central sphere); absent otherwise. */
+      ...(table.basis === "day" && { ratesPer: "day" as const }),
       basic: rate.basic,
       vda: rate.vda,
       notificationNumber: source.number,

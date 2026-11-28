@@ -1,5 +1,5 @@
 {
-  "$comment": "Primary sources the daily compliance monitor watches (PLAN section 11; owner direction 16 Oct 2026). Per state: the wage pages' cited documents come from src/content/wages/<state>.json automatically; list here the department pages where a new wage notification would first appear (topic wages, the default) and the sources for that state's Professional Tax (pt), Labour Welfare Fund (lwf) and contract labour licence (licence). `national` holds EPF (epf), ESIC (esic) and the labour codes (codes). Listings are compared by the documents they link (`match`, a case-insensitive regex on the link text or path, keeps only relevant links); pages are compared by the lines of text that match `match`; documents by their SHA-256. Every document src/content/statutory.ts cites must be watched here (coverageProblems). See docs/wage-monitor.md. `plainUserAgentHosts` get a browser user agent (they refuse ours); `legacyTlsHosts` need legacy TLS renegotiation, which Node refuses by default. `relayHosts` drop the cluster's connections and are fetched through the relay Worker (relay/worker.mjs) when FETCH_RELAY_URL and FETCH_RELAY_SECRET are set. Location page sources (src/content/locations) are checked for loading only, on the first three days of each month (topic locations).",
+  "$comment": "Primary sources the daily compliance monitor watches (PLAN section 11; owner direction 16 Oct 2026). Per state: the wage pages' cited documents come from src/content/wages/<state>.json automatically; list here the department pages where a new wage notification would first appear (topic wages, the default) and the sources for that state's Professional Tax (pt), Labour Welfare Fund (lwf) and contract labour licence (licence). `national` holds EPF (epf), ESIC (esic) and the labour codes (codes). Listings are compared by the documents they link (`match`, a case-insensitive regex on the link text or path, keeps only relevant links); pages are compared by the lines of text that match `match`; documents by their SHA-256. Every document src/content/statutory.ts cites must be watched here (coverageProblems). See docs/wage-monitor.md. `plainUserAgentHosts` get a browser user agent (they refuse ours); `legacyTlsHosts` need legacy TLS renegotiation, which Node refuses by default. `relayHosts` drop the cluster's connections and are fetched through the relay Worker (relay/worker.mjs) when FETCH_RELAY_URL and FETCH_RELAY_SECRET are set. `notApplicable` on a state names a state topic that has no source of its own, with the reason (the central sphere levies no Professional Tax or Labour Welfare Fund: they follow the state where the work is done); the coverage check accepts it instead of a source. Location page sources (src/content/locations) are checked for loading only, on the first three days of each month (topic locations).",
   "plainUserAgentHosts": [
     "www.labour.gov.in",
     "ascent-hr.com",
@@ -22,7 +22,8 @@
     "hrylabour.gov.in",
     "www.hrylabour.gov.in",
     "storage.hrylabour.gov.in",
-    "api.apfd.apcfss.in"
+    "api.apfd.apcfss.in",
+    "clc.gov.in"
   ],
   "states": {
     "uttarakhand": {
@@ -649,6 +650,56 @@
           "match": "telangana",
           "ignore": "^(?:[^,]{1,40} , )*telangana(?: , [^,]{1,40})*$",
           "allowEmpty": true
+        }
+      ]
+    },
+    "central": {
+      "notApplicable": {
+        "pt": "The Centre levies no Professional Tax: it is a state levy, due under the law of the state where the work is done (the state pages watch it).",
+        "lwf": "The Centre has no Labour Welfare Fund: each state's fund covers work in that state under its own Act (the state pages watch it)."
+      },
+      "listings": [
+        {
+          "url": "https://labourbureau.gov.in/",
+          "name": "Labour Bureau: home page notices. Since S.O. 2451(E) of 12 May 2026 its Director General issues the central sphere's VDA orders; the October 2026 file here was last modified on 30 September 2026, the Chief Labour Commissioner's copy on 8 October",
+          "match": "\\bVDA\\b|variable dearness|dearness allowance|minimum wage"
+        },
+        {
+          "url": "https://labourbureau.gov.in/newscontent/ln",
+          "name": "Labour Bureau: what's new (the full list behind the home page panel)",
+          "match": "\\bVDA\\b|variable dearness|dearness allowance|minimum wage"
+        },
+        {
+          "url": "https://clc.gov.in/?page_id=144",
+          "name": "Chief Labour Commissioner (Central): minimum wages page, every VDA order since 2017 and the 2017 notifications (links compared by URL; the serial numbers in the labels shift as rows are added)"
+        },
+        {
+          "url": "https://www.labour.gov.in/cms/wp-json/document/documents?document_category=gazette-notifications&limit=100&page=1",
+          "name": "Ministry of Labour: gazette notifications (the site's documents API): a new central minimum wage, floor wage or VDA notification. S.O. 2451(E) and the Code on Wages (Central) Rules were not posted here; their eGazette files are watched as cited documents, fetched with GET (the eGazette answers HEAD with 404)",
+          "format": "wp-documents",
+          "publicBase": "https://www.labour.gov.in/documents/",
+          "match": "minimum wage|floor wage|variable dearness|dearness allowance|cost of living|code on wages"
+        }
+      ],
+      "pages": [
+        {
+          "url": "https://www.sgcms.com/regulatory-updates/category/minimum-wages/",
+          "name": "Lead: SGCMS (a compliance firm) minimum wage posts on the central sphere. Firms often post an order before the authority does; confirm against the order itself.",
+          "match": "central sphere|chief labour commissioner|labour bureau|\\bCLC\\b",
+          "allowEmpty": true
+        },
+        {
+          "url": "https://ascent-hr.com/notification/",
+          "name": "Lead: AscentHR (a compliance firm) notifications on the central sphere. Firms often post an order before the authority does; confirm against the order itself.",
+          "match": "central sphere|chief labour commissioner|labour bureau|\\bCLC\\b",
+          "allowEmpty": true
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://egazette.gov.in/WriteReadData/2026/272379.pdf",
+          "name": "OSH (Central) Rules, 2026, G.S.R. 345(E): contractor licences, wages of contract labour and returns (rules 86 to 99)",
+          "topic": "licence"
         }
       ]
     }

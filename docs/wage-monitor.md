@@ -67,6 +67,7 @@ Sources by state today (`scripts/wage-monitor/sources.json`):
 | Punjab | Home page notifications; TaxByKK Punjab news (a lead: Punjab has no public e-gazette, and the final Code on Wages rules showed there first) | Development tax site downloads; the 2018 Act and 2021 amendment rules | Acts and rules (LWF pattern); LWF Act, 1965; Amendment Act, 2014 (PRS copy) | Acts and rules (OSH pattern); contract labour licence page |
 | Andhra Pradesh | Labour Department site, read from its app bundle (`spa-bundle`: VDA notifications, contract labour wages, the wage sheets) | Tax on Professions Act (PRS copy); the 2013 amendment's slabs (LegitQuest copy: the Commercial Taxes Department's own schedule PDF is down) | Same site (LWF pattern); LWF Act, 1987; LWF Rules, 1988; G.O.Ms. 9 of 2020 | Same site (codes and contract labour pattern); OSH (AP) Rules, 2026 (G.O.Rt. 146); the other three final code rules |
 | Telangana | Labour Department minimum wages page (wage sheets, price index notifications; its PDFs are linked through `forceDownload` scripts, which `documentLinks` reads); G.O.Ms. No. 6 of 2026 (copy matching the GOIR file); the state e-Gazette's list of every extraordinary gazette (wage and cost of living pattern); the three High Court cases on G.O. 6 (`tshc-case`, below) | Commercial Taxes Department: PT schedule, Act sections 5 and 7 (pages); its PT G.O.s list (a new date); e-Gazette (PT pattern) | Acts and rules listing (LWF pattern); the LWF Act, 1987 and LWF Rules, 1988 (LegitQuest copy) (pages); e-Gazette (LWF pattern) | Home page notices (draft and final labour code rules); procedures and fees page (Contract Labour Act licence); e-Gazette (codes and contract labour pattern) |
+| Central sphere | Labour Bureau home page and its what's new list (VDA pattern); the Chief Labour Commissioner's minimum wages page (every VDA order); the Ministry's gazette notifications API (minimum wage, floor wage and VDA pattern); SGCMS and AscentHR leads | Not applicable (`notApplicable`, below) | Not applicable | OSH (Central) Rules, 2026 |
 | National | | | | Labour codes handbook |
 
 National EPF, ESIC and codes: EPFO circulars; wage ceiling circular and FAQs;
@@ -93,6 +94,26 @@ keyed these links by full URL; the monitor reads those keys as paths
 (`migrateFirstSeen`), keeping the earlier day. The department publishes
 its per-employment wage tables as Excel sheets, so those sources are watched
 by hash like PDFs and hosted as they are.
+
+**The central sphere** (`states.central`): the Centre's rates for its own
+establishments and their contractors. Since S.O. 2451(E) of 12 May 2026
+the Director General, Labour Bureau computes the VDA, and the October 2026
+orders appeared on labourbureau.gov.in first (file last modified 30
+September 2026) and on the Chief Labour Commissioner's page eight days
+later, so both are wage listings; the Labour Bureau's are filtered to VDA
+and minimum wage links, since its panel also carries CPI releases and
+recruitment notices. Its October 2026 orders are scans with no text layer:
+a change shows as a new hash, size and page count, not changed lines. The
+eGazette files it cites (S.O. 2451(E), the Code on Wages (Central) Rules)
+are fetched as documents with GET, as every target is; the eGazette answers
+HEAD with 404, so never probe it with HEAD. The Centre levies no
+Professional Tax or Labour Welfare Fund: they follow the state where the
+work is done. `notApplicable` on a registry state names such a topic with
+its reason, in place of a source; `coverageProblems` accepts it and
+`registryProblems` allows it only for `pt`, `lwf` or `licence`, with a
+reason. clc.gov.in times out from the cluster (connect timeout from a
+`growth` pod on 29 November 2026, while labourbureau.gov.in, the Ministry's
+API and the eGazette answered), so it goes through the relay.
 
 **Leads** (`pages` with `allowEmpty`): SGCMS's minimum wage posts and
 AscentHR's notifications, one target per state with the state's name as the
@@ -153,7 +174,11 @@ From 20 November 2026 Andhra Pradesh's document server (api.apfd.apcfss.in,
 an nginx 403) refused the cluster while the site's app bundle still loaded,
 so the listing stayed clean and only the cited files failed; on 29 November
 it loaded from a home connection and through the relay from a cluster pod
-with matching hashes. A run of "failed" rows for one host while its listing
+with matching hashes. clc.gov.in (the Chief Labour Commissioner, the central
+sphere's wage listing and three cited files) timed out on connect from a
+`growth` pod on 29 November 2026, twice, while it loaded from a home
+connection; it was added to the relay that day, before any morning run had
+fetched it (the Worker deploy is needed before merge). A run of "failed" rows for one host while its listing
 reads clean is this pattern: check from home, then add the host here.
 EPFO through Cloudflare also refuses the monitor's user agent, so it is in
 `plainUserAgentHosts` too. The monitor fetches those hosts through `vayasya-fetch-relay`, a Cloudflare

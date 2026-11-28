@@ -578,6 +578,23 @@ test('every published state is watched for wages, PT, LWF and the licence; EPF, 
   }
 });
 
+test('a state topic marked notApplicable needs no source, but must say why and be a state topic', () => {
+  // The central sphere levies no Professional Tax or Labour Welfare Fund: they follow the state where the work is done.
+  const licence = { url: 'https://labour.example.gov.in/osh', name: 'OSH rules', topic: 'licence', match: 'OSH' };
+  const entry = { listings: [{ url: LISTING, name: 'Delhi wage orders' }], pages: [licence] };
+  const marked = { states: { delhi: { ...entry, notApplicable: { pt: 'Not levied here: it follows the state of work.', lwf: 'No fund of its own.' } } } };
+  assert.deepEqual(coverageProblems([fakeState], marked).filter((p) => p.startsWith('delhi')), []);
+  assert.deepEqual(registryProblems([fakeState], marked), []);
+  const unmarked = coverageProblems([fakeState], { states: { delhi: entry } });
+  assert.ok(unmarked.some((p) => p.startsWith('delhi: no source watched for Professional Tax')));
+  const bad = registryProblems([fakeState], { states: { delhi: { ...entry, notApplicable: { wages: 'x', pt: ' ' } } } });
+  assert.ok(bad.some((p) => p.includes('notApplicable.wages is not a state topic')));
+  assert.ok(bad.some((p) => p.includes('notApplicable.pt needs its reason')));
+  // The real registry: the central sphere marks exactly PT and LWF, and watches its licence rules.
+  assert.deepEqual(Object.keys(registry.states.central.notApplicable).sort(), ['lwf', 'pt']);
+  assert.ok(registry.states.central.documents.some((d) => d.topic === 'licence'));
+});
+
 test('one page watched for two topics keeps two snapshot entries', () => {
   const page = 'https://labour.example.gov.in/acts/';
   const reg = { states: { delhi: { listings: [{ url: LISTING, name: 'Delhi wage orders' }, { url: page, name: 'Acts (LWF)', topic: 'lwf', match: 'welfare' }, { url: page, name: 'Acts (OSH)', topic: 'licence', match: 'OSH' }] } } };

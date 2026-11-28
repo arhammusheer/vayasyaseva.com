@@ -1,5 +1,5 @@
 import { siteConfig } from "@/content/site";
-import { SKILLS, wageRecords, type WageState } from "@/content/wages";
+import { SKILLS, isCentralSphere, wageRecords, type WageState } from "@/content/wages";
 import { rateRowId, wageDownloads, wageStateCitation } from "@/lib/wage-citation";
 
 /**
@@ -19,6 +19,8 @@ export function wageDownload(state: WageState) {
     skill: SKILLS[r.skill],
     basic: r.basic,
     vda: r.vda,
+    // Day rates (the central sphere): basic and VDA are per day as the orders print them, and monthly is derived (daily × 26).
+    ...(r.ratesPer === "day" && { ratesPer: "day" as const, monthlyBasis: "derived" as const }),
     monthly: r.monthly,
     daily: r.daily,
     /** stated: in the notification; derived: monthly / 26 by the state's rule; none: the notification sets no daily rate. */
@@ -41,14 +43,17 @@ export function wageDownload(state: WageState) {
     publisher: siteConfig.companyName,
     updated: citation.updated,
     currency: "INR",
-    note: "Minimum wages in rupees a month and a day, entered by hand from the state's own notifications. dailyBasis: stated (in the notification), derived (monthly / 26 by the state's rule) or none (daily is null). Each record names the notification and links the original and, where we keep one, our archived copy.",
+    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. dailyBasis: stated (in the notification), derived (monthly / 26 by the state's rule) or none (daily is null). Each record names the notification and links the original and, where we keep one, our archived copy.${state.tables.some((t) => t.basis === "day") ? DAY_NOTE : ""}`,
     csv: wageDownloads(state).csv,
     records,
   };
 }
 
-const csvCell = (v: string | number | null) => {
-  if (v === null) return "";
+/** Added to the note where the rates are per day (the central sphere). */
+const DAY_NOTE = " ratesPer day: the orders fix day rates, so basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under the Code on Wages (Central) Rules, 2026, rule 3(2) (monthlyBasis derived).";
+
+const csvCell = (v: string | number | null | undefined) => {
+  if (v === null || v === undefined) return "";
   const text = String(v);
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };

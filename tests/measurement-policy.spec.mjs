@@ -22,7 +22,7 @@ const { privacyRetentionProblems } = await import("../scripts/check-privacy-rete
 
 const DAY = 864e5;
 const NOW = Date.UTC(2026, 9, 17, 12);
-const PROD = { production: true, gaId: "G-TEST", googleAdsId: "AW-TEST", umamiWebsiteId: "u", metaPixelId: undefined };
+const PROD = { production: true, gaId: "G-TEST", googleAdsId: "AW-TEST", umamiWebsiteId: "u" };
 const state = (over) => ({ blocked: false, choice: null, at: 0, legacyRefused: false, now: NOW, ...over });
 const fresh = { choice: "accepted", at: NOW - DAY };
 
@@ -57,8 +57,6 @@ test("a purpose runs only where the build can run it", () => {
   assert.equal(policy.decide("ga4", s, { ...PROD, gaId: undefined }), false);
   assert.equal(policy.decide("ads-measurement", s, { ...PROD, googleAdsId: undefined }), false);
   assert.equal(policy.decide("replays", s, { ...PROD, umamiWebsiteId: undefined }), false);
-  assert.equal(policy.decide("meta-pixel", s, PROD), false, "Meta Pixel is dormant without an id");
-  assert.equal(policy.decide("meta-pixel", s, { ...PROD, metaPixelId: "1" }), true);
   assert.equal(policy.decide("server-counts", s, { ...PROD, production: false }), false);
 });
 
@@ -103,11 +101,6 @@ test("the registry: unique ids, a version that covers every purpose, a notice fo
   assert.deepEqual(PURPOSES.map((p) => p.id), [...PURPOSE_IDS]);
   assert.ok(CONSENT_VERSION >= Math.max(...PURPOSES.map((p) => p.since)), "CONSENT_VERSION >= max(since)");
   for (const p of PURPOSES) {
-    if (p.id === "meta-pixel") {
-      assert.equal(p.enabled(PROD), false, "meta-pixel is off in this build, so it may have no notice");
-      assert.equal(p.notice, null);
-      continue;
-    }
     assert.ok(p.notice, `${p.id} needs a notice entry`);
     assert.ok(privacyContent.includes(p.notice.lead), `${p.id}: privacy.ts has no paragraph "${p.notice.lead}"`);
   }
@@ -137,18 +130,16 @@ test("noticeRows() is today's §3 table", () => {
 });
 
 test("the catalogue is well formed and agrees with the gateway's route tables", () => {
-  const sinks = new Set(["umami", "ga4", "meta", "google-ads", "umami-server"]);
+  const sinks = new Set(["umami", "ga4", "google-ads", "umami-server"]);
   const classes = new Set(["anonymous", "pseudonymous", "personal"]);
   for (const [id, spec] of Object.entries(catalogue.EVENTS)) {
     assert.ok(PURPOSE_IDS.includes(spec.purpose), `${id}: purpose`);
     assert.ok(spec.sinks.length && spec.sinks.every((s) => sinks.has(s)), `${id}: sinks`);
     assert.ok(Object.values(spec.props).every((c) => classes.has(c)), `${id}: data classes`);
     assert.ok(spec.source, `${id}: source`);
-    assert.equal(spec.meta ?? null, routes.META_EVENTS[id] ?? null, `${id}: Meta mapping`);
     assert.equal(spec.ga4Name ?? null, routes.GA4_NAMES[id] ?? null, `${id}: GA4 name`);
     assert.equal(spec.startsForm ?? null, routes.FORM_STARTS[id] ?? null, `${id}: startsForm`);
     assert.equal(spec.completesForm ?? null, routes.FORM_DONE[id] ?? null, `${id}: completesForm`);
-    if (spec.meta) assert.ok(spec.sinks.includes("meta"), `${id}: mapped to Meta, so meta is a sink`);
   }
   for (const name of catalogue.wireNames()) assert.ok(catalogue.resolveEvent(name), `${name} resolves`);
   assert.equal(catalogue.resolveEvent("no_such_event"), null);

@@ -13,7 +13,6 @@ How the tools around www.vayasyaseva.com fit together, what each one is for, and
 | **Google Search Console** | Organic search queries, indexing, sitemap | Google's crawler, the sitemap, IndexNow | n/a |
 | **Bing Webmaster Tools + IndexNow** | Bing, Yahoo, DuckDuckGo and other engines | Sitemap, IndexNow on every deploy | n/a |
 | **Google Business Profile** | Maps and local search, reviews | Manual | n/a |
-| **Meta Pixel** | Facebook and Instagram ads for job seekers (dormant, see below) | The site, after Allow All | Allow All |
 | **Windmill + Twenty CRM** | The applications and enquiries themselves (the true count) | The forms through the Windmill intake route (`integrations/windmill`) and Twenty | Form consent |
 
 ## What Umami gets (Group Wiki, "Web Tracking Standard")
@@ -22,6 +21,8 @@ How the tools around www.vayasyaseva.com fit together, what each one is for, and
 2. **Land and leave = one page view, zero events.** Every event comes from a click, tap, key press or submit. In Umami 3.4 any event in a visit stops it counting as a bounce; session data (`identify`, with a data object only, never an id) and performance beacons do not. `pnpm measurement:check` loads the home, a jobs page and the contact page without touching them and fails if any event leaves the browser.
 
 Browser events (`src/lib/measurement/catalogue/events.ts`, typed, so a wrong name or property fails `tsc`): `job_form_start`, `job_form_step`, `job_form_error`, `job_form_submit`, `contact_form_start`, `contact_form_step`, `contact_form_error`, `contact_form_submit`, `form_abandon` (only after a form's start event), `contact_click`, `file_download`, `outbound_click`, `market_pick`, `language_select`, `rate_alert_subscribe`, `rate_alert_error` and `consent_choice`; with Allow All, `form_abandon_draft`. Session data: `locale`, `consent`, `holdout` and the visitor context's `ctx_*` (docs/visitor-context.md). Server events (the "Vayasya Seva (server events)" website): `application_received`, `enquiry_received`, `rate_alert`, `ai_fetch`.
+
+Tracking stays on our own domains; the Google tag (GA4 and Google Ads, below) is the only third-party exception.
 
 No Google Tag Manager: tags live in the code (`src/components/measurement/consent-tags.tsx`), each gated by its purpose, and the platforms are configured through their APIs.
 
@@ -33,15 +34,15 @@ After **Allow All**, the site loads one Google tag (gtag.js) with two destinatio
 - Set for every hit: `allow_google_signals: false`, `allow_ad_personalization_signals: false`, `allow_enhanced_conversions: false`.
 - Consent Mode (basic): the tag loads only after Allow All and declares consent (ads and analytics granted, personalisation denied), so Google Ads can model the conversions it can't see.
 
-Before a choice, or with Required Only, no Google or Meta code loads at all. The server's ad-click report for job applications is separate: it needs no tag and runs unless Required Only (below).
+Before a choice, or with Required Only, no Google code loads at all. The server's ad-click report for job applications is separate: it needs no tag and runs unless Required Only (below).
 
 ## Conversions and key events
 
-| Outcome | Site event | GA4 key event | Google Ads | Meta (when on) | Server count (Umami) |
-|---------|-----------|---------------|------------|----------------|----------------------|
-| Job application | `job_form_submit` (quick form, `variant`) | yes | **Job application (server)**, the click import from the server (primary, unless Required Only); the tag's Job Application form Filled (secondary, Allow All) | SubmitApplication | `application_received` |
-| Business enquiry | `contact_form_submit` (GA4 receives it as `generate_lead`) | yes | Business enquiry sent (secondary) | Lead | `enquiry_received` |
-| Phone, email or WhatsApp click | `contact_click` | yes | not tracked | Contact | n/a |
+| Outcome | Site event | GA4 key event | Google Ads | Server count (Umami) |
+|---------|-----------|---------------|------------|----------------------|
+| Job application | `job_form_submit` (quick form, `variant`) | yes | **Job application (server)**, the click import from the server (primary, unless Required Only); the tag's Job Application form Filled (secondary, Allow All) | `application_received` |
+| Business enquiry | `contact_form_submit` (GA4 receives it as `generate_lead`) | yes | Business enquiry sent (secondary) | `enquiry_received` |
+| Phone, email or WhatsApp click | `contact_click` | yes | not tracked | n/a |
 
 Google Ads bids on the server's "Job application (server)" conversion (`src/lib/google-ads-conversions.ts`, through `src/lib/measurement/server.ts`): the browser keeps the ad click id (`gclid`, `gbraid` or `wbraid`) for the tab, the jobs form sends it with the application, and after the server accepts it the click, the time and the application reference go to Google Ads, nothing else. The browser tag's conversion and GA4's imported `job_form_submit` are secondary, so nothing is counted twice.
 
@@ -73,23 +74,13 @@ Google Ads also adds `gclid` (auto-tagging on). Lower case, words joined with `_
 3. **Google Business Profile ↔ Google Ads**: Google Ads → Assets → Location → link the Business Profile, to show your area and reviews on ads.
 4. **Enhanced conversions off**: Google Ads → Goals → Settings → Enhanced conversions for leads (the tag already refuses it).
 
-## Turning on the Meta Pixel
-
-The code is in place (`src/components/measurement/meta-pixel.tsx`, purpose `meta-pixel` in `src/lib/measurement/purposes.ts`) and does nothing until a pixel id is set. In this order:
-
-1. In Meta Events Manager, create a dataset (pixel) for www.vayasyaseva.com. Turn **off** Automatic Advanced Matching and automatic event setup.
-2. Update the privacy notice: Meta as a provider in "Additional site measurement" and Section 5, what it receives (page views and the three outcome events, no form details), Meta's retention, and a link to Meta's privacy policy.
-3. Give `meta-pixel` a notice entry in `src/lib/measurement/purposes.ts`, add Meta to the banner text (`src/lib/measurement/copy.ts`, every locale), raise `CONSENT_VERSION` in `src/lib/measurement/version.ts` (the next version after the latest in `ledger.ts`) so everyone is asked again, and add the ledger entry with the new fingerprint (`pnpm content:unit` prints the mismatch).
-4. Set `NEXT_PUBLIC_META_PIXEL_ID` in Vercel (production), then ship.
-5. In Ads Manager, use `utm_source=meta&utm_medium=paid_social&utm_campaign=…` on every ad link, and optimise for the SubmitApplication event.
-
 ## Where it lives in the code
 
 Everything about consent and measurement is in `src/lib/measurement/`, in layers:
 
 - **Pure** (node tests import these): `purposes.ts`, the purpose registry (each purpose's consent basis: always, unless refused, or opt-in; its vendors, data, storage keys, Consent Mode signals and privacy notice paragraph); `policy.ts`, what each purpose may do in a consent state; `version.ts` and `ledger.ts`, the consent version (8) and its history, with the fingerprint that makes a test fail when the registry or the banner copy changes without a new entry; `copy.ts`, the banner in five languages; `notice.ts`, the §3 table on /privacy; `catalogue/`, every event with its typed properties, data classes, sinks and readers, and the session-data keys; `retention.ts`, how long each store keeps data (checked against the privacy notice by content-check C14).
 - **Store** (`store.ts`, `react.ts`): the choice in the browser (`vayasya-site-measurement-v8`), `allowed()`, `useAllowed()`.
-- **Gateway** (`gateway.ts`): the only way the browser sends measurement (`track`, `trackPage`, `setSession` for session data, `trackConversion`, `trackDraft`, the ad click); `attribution.ts` reads campaign tags and keeps the first touch. Only `vendors/` touches Umami, the Google tag, Meta or Vercel.
+- **Gateway** (`gateway.ts`): the only way the browser sends measurement (`track`, `trackPage`, `setSession` for session data, `trackConversion`, `trackDraft`, the ad click); `attribution.ts` reads campaign tags and keeps the first touch. Only `vendors/` touches Umami, the Google tag or Vercel.
 - **Server** (`server.ts`): `reportServerCount` (typed like `track`), `reportAiFetch`, the first touch from a submission's header and the ad-click report.
 
 ESLint stops code outside the module from importing the vendor libraries or touching their globals or the consent keys. `pnpm measurement:check` pins what each consent state loads, every tracker call of a job application, and that a visit with no interaction sends no event.

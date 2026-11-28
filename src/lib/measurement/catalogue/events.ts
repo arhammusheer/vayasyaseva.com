@@ -26,7 +26,7 @@ import type { AdsConversion } from "../config";
 import type { PurposeId } from "../purposes";
 
 export type DataClass = "anonymous" | "pseudonymous" | "personal";
-export type Sink = "umami" | "ga4" | "meta" | "google-ads" | "umami-server";
+export type Sink = "umami" | "ga4" | "google-ads" | "umami-server";
 /** Who reads an event: an Umami board or funnel, a GA4 key event, bidding, a doc's metric. */
 export type Consumer =
   | "area-intent-board"
@@ -185,8 +185,6 @@ export type EventSpec = {
   /** Every property it may carry ("*" for any key), with its data class. */
   props: Readonly<Record<string, DataClass>>;
   consumers: readonly Consumer[];
-  /** The Meta standard event it maps to (routes.ts META_EVENTS). */
-  meta?: string;
   /** The name GA4 receives instead (routes.ts GA4_NAMES). */
   ga4Name?: string;
   /** The Google Ads conversion sent beside it (gateway trackConversion). */
@@ -228,10 +226,9 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   job_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: { reason: A, checks: A, file_kind: A, challenged: A }, consumers: ["form-funnel", "site-health"], source: `${QUICK}, src/components/jobs/job-files.tsx` },
   job_form_submit: {
     purpose: "form-behaviour",
-    sinks: [...TRACKED, "meta"],
+    sinks: TRACKED,
     props: { work: A, experience: A, questions: A, files: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A },
     consumers: ["form-funnel", "jobs-ads-board", "ga4-key-event", "area-intent-metrics"],
-    meta: "SubmitApplication",
     adsConversion: "jobApplication",
     completesForm: "quick",
     source: QUICK,
@@ -248,10 +245,9 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   contact_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: { form_type: A, reason: A, step: A, checks: A, challenged: A }, consumers: ["form-funnel"], source: CONTACT },
   contact_form_submit: {
     purpose: "form-behaviour",
-    sinks: [...TRACKED, "meta"],
+    sinks: TRACKED,
     props: { form_type: A, cluster: A, headcount_band: A, site_state: A, needs: A, duration_band: A, start_window: A, qualified: A, form_seconds: A, challenged: A },
     consumers: ["form-funnel", "ga4-key-event"],
-    meta: "Lead",
     ga4Name: "generate_lead",
     adsConversion: "businessEnquiry",
     completesForm: "contact",
@@ -265,7 +261,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
     source: TRACKER,
   },
 
-  contact_click: { purpose: "basic-counts", sinks: [...TRACKED, "meta"], props: { method: A, zone: A }, consumers: ["ga4-key-event", "jobs-ads-board"], meta: "Contact", source: TRACKER },
+  contact_click: { purpose: "basic-counts", sinks: TRACKED, props: { method: A, zone: A }, consumers: ["ga4-key-event", "jobs-ads-board"], source: TRACKER },
   file_download: { purpose: "basic-counts", sinks: TRACKED, props: { file: A }, consumers: [], source: TRACKER },
   outbound_click: { purpose: "basic-counts", sinks: TRACKED, props: { domain: P }, consumers: [], source: TRACKER },
 
@@ -294,7 +290,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
     props: { form: A, last_field: A, "*": X },
     consumers: ["form-funnel"],
     exception:
-      "The one personal event: what an unsent form held, by field name. Allow All only, Umami on our own servers only (never GA4 or Meta), deleted after 30 days by the nightly job in vayasya-infra apps/umami, used only to fix the forms (privacy §2 Unfinished forms).",
+      "The one personal event: what an unsent form held, by field name. Allow All only, Umami on our own servers only (never GA4), deleted after 30 days by the nightly job in vayasya-infra apps/umami, used only to fix the forms (privacy §2 Unfinished forms).",
     source: TRACKER,
   },
   conversion: { purpose: "ads-measurement", sinks: ["google-ads"], props: { send_to: A }, consumers: ["ads-bidding"], source: `${QUICK}, ${CONTACT}` },

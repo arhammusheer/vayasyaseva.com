@@ -3,7 +3,7 @@
 //   1. the consent matrix: for each stored consent state, which tags load,
 //      the Consent Mode default, whether the ad click is kept and sent, and
 //      whether the banner shows;
-//   2. the golden payloads: every Umami, Google tag and Meta call a full job
+//   2. the golden payloads: every Umami and Google tag call a full job
 //      application makes, unanswered and with Allow All, timings stripped
 //      (tests/fixtures/measurement-golden.json); Umami's identify calls are
 //      merged into one session-data entry, as Umami merges them;
@@ -15,7 +15,6 @@
 //   NEXT_PUBLIC_UMAMI_WEBSITE_ID=00000000-0000-4000-8000-000000000000 pnpm build && pnpm start
 //   pnpm measurement:check            (MEASUREMENT_TEST_ORIGIN, default http://localhost:3000)
 //   MEASUREMENT_WRITE=1 pnpm measurement:check   rewrites the golden file (an intended change only)
-// The Meta Pixel needs its own build (NEXT_PUBLIC_META_PIXEL_ID); it is dormant, so only "off" is checked.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -59,7 +58,6 @@ async function session(stored, { blockStorage = false } = {}) {
   await context.route("**/_t/recorder.js", (r) => (requested.add("umami-recorder"), r.fulfill({ contentType: "application/javascript", body: "" })));
   await context.route("**/_t/e", (r) => r.fulfill({ status: 200, body: "" }));
   await context.route(/googletagmanager\.com\//, (r) => (requested.add("gtag.js"), r.fulfill({ contentType: "application/javascript", body: "" })));
-  await context.route(/connect\.facebook\.net\//, (r) => (requested.add("meta"), r.fulfill({ contentType: "application/javascript", body: "" })));
   await context.route("**/_vercel/insights/**", (r) => r.fulfill({ status: 200, body: "" }));
   await context.route("**/challenges.cloudflare.com/**", (r) => r.fulfill({ contentType: "application/javascript", body: "" }));
   await context.route("**/api/context", (r) => r.fulfill({ json: { country: "IN", state: "UK", market: "haridwar", level: "city" } }));
@@ -179,7 +177,6 @@ try {
       banner: Boolean(document.querySelector(".consent-banner")),
       consentDefault: Boolean(document.querySelector("#google-consent")),
       adsConfig: Boolean(document.querySelector("#google-ads-config")),
-      metaPixel: Boolean(document.querySelector("#meta-pixel")),
       firstDataLayer: window.dataLayer?.[0] ? Array.from(window.dataLayer[0]) : null,
     }));
     const actual = {
@@ -192,7 +189,6 @@ try {
       adClickSent: Boolean(body?.adClick),
     };
     assert.deepEqual(actual, EXPECTED[name], name);
-    assert.equal(seen.metaPixel || s.requested.has("meta"), false, `${name}: Meta Pixel is dormant`);
     if (actual.consentDefault) {
       // Consent Mode default goes first, ahead of the Google tag's own init.
       assert.deepEqual(seen.firstDataLayer, ["consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "denied" }], name);

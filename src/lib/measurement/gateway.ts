@@ -9,8 +9,6 @@
  *   - GA4: the same event when ga4 is allowed ("Allow All"), under the name
  *     in routes.ts GA4_NAMES where it has one (contact_form_submit is GA4's
  *     generate_lead key event);
- *   - Meta: the three outcome events in routes.ts META_EVENTS, when
- *     meta-pixel is allowed (dormant);
  *   - routes.ts formStep: an event that starts or completes a tracked form
  *     tells AnalyticsTracker, which counts a started, unsent form as
  *     abandoned.
@@ -26,12 +24,11 @@ import type { BrowserEvent, PropsOf, SessionData, Sink } from "./catalogue";
 import type { AdsConversion } from "./config";
 import { CONSENT_VERSION } from "./version";
 import { claimOf, type MeasurementClaim } from "./policy";
-import { FORM_STEP_EVENT, GA4_NAMES, META_EVENTS, formStep } from "./routes";
+import { FORM_STEP_EVENT, GA4_NAMES, formStep } from "./routes";
 import { allowed, readConsent } from "./store";
 import type { AnalyticsParams } from "./types";
 import { ga4Event } from "./vendors/ga4";
 import { adsConversionEvent } from "./vendors/google-ads";
-import { metaTrack } from "./vendors/meta";
 import { umamiIdentify, umamiPageView, umamiTrack } from "./vendors/umami";
 
 export { FORM_STEP_EVENT } from "./routes";
@@ -56,18 +53,15 @@ function check(name: string, props: AnalyticsParams | undefined, sinks: Sink[]) 
   }
 }
 
-/** One event for something the visitor did: Umami for every visitor; GA4 (and Meta, when mapped) with "Allow All". */
+/** One event for something the visitor did: Umami for every visitor; GA4 with "Allow All". */
 export function track<E extends BrowserEvent>(name: E, props: PropsOf<E>) {
   try {
     const params = clean(props);
-    check(name, params, ["umami", "ga4", ...(META_EVENTS[name] ? (["meta"] as const) : [])]);
+    check(name, params, ["umami", "ga4"]);
     umamiTrack(name, params);
     const step = formStep(name, params);
     if (step) window.dispatchEvent(new CustomEvent(FORM_STEP_EVENT, { detail: step }));
-    if (!allowed("ga4")) return;
-    ga4Event(GA4_NAMES[name] ?? name, params);
-    // Meta's standard events for the outcomes only, no parameters.
-    if (META_EVENTS[name] && allowed("meta-pixel")) metaTrack(META_EVENTS[name]);
+    if (allowed("ga4")) ga4Event(GA4_NAMES[name] ?? name, params);
   } catch {
     // Analytics must never interrupt the visitor's task.
   }

@@ -4,13 +4,6 @@
  * agree.
  */
 
-/** Site events that map to Meta's standard events (Meta Pixel, Allow All only, no parameters). */
-export const META_EVENTS: Readonly<Record<string, string>> = {
-  job_form_submit: "SubmitApplication",
-  contact_form_submit: "Lead",
-  contact_click: "Contact",
-};
-
 /** Site events GA4 receives under another name (its key events). */
 export const GA4_NAMES: Readonly<Record<string, string>> = { contact_form_submit: "generate_lead" };
 

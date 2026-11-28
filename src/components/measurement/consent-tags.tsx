@@ -2,8 +2,7 @@
 
 import Script from "next/script";
 import { AnalyticsTracker } from "@/components/analytics-tracker";
-import { MetaPixel } from "@/components/measurement/meta-pixel";
-import { googleAdsId, metaPixelId, umamiWebsiteId } from "@/lib/measurement/config";
+import { googleAdsId, umamiWebsiteId } from "@/lib/measurement/config";
 import { flushUmami } from "@/lib/measurement/gateway";
 import { consentAllows, googleConsentDefault } from "@/lib/measurement/policy";
 import { useAllowed } from "@/lib/measurement/react";
@@ -16,14 +15,13 @@ import { VercelAnalytics, sanitizeBasicEvent } from "@/lib/measurement/vendors/v
  * Every measurement tag, in this order (the order they load in), each gated
  * by its purpose (src/lib/measurement/purposes.ts): Vercel Analytics, the
  * Umami tracker, AnalyticsTracker, Umami recordings, the Consent Mode
- * default, GA4, the Google Ads config, the Meta Pixel. Opt-in tags are off
- * on the server and the first render (useAllowed).
+ * default, GA4, the Google Ads config. Opt-in tags are off on the server
+ * and the first render (useAllowed).
  */
 export function ConsentTags({ gaId }: { gaId: string }) {
   const replays = useAllowed("replays");
   const ga4 = useAllowed("ga4");
   const adsMeasurement = useAllowed("ads-measurement");
-  const metaPixel = useAllowed("meta-pixel");
   return (
     <>
       {/* Cookie-free counts (Vercel) and events (Umami) run for every visitor; "Allow All" adds GA4, Umami recordings and the Google Ads conversion. */}
@@ -74,7 +72,6 @@ export function ConsentTags({ gaId }: { gaId: string }) {
           {adsConfigSnippet(googleAdsId)}
         </Script>
       )}
-      {metaPixel && metaPixelId && <MetaPixel pixelId={metaPixelId} />}
     </>
   );
 }

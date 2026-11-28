@@ -20,7 +20,7 @@
 import type { MeasurementEnv } from "./config";
 
 export type Basis = "always" | "unless-refused" | "opt-in";
-export type Vendor = "vercel" | "umami" | "umami-server" | "ga4" | "google-ads" | "google-ads-server" | "meta";
+export type Vendor = "vercel" | "umami" | "umami-server" | "ga4" | "google-ads" | "google-ads-server";
 export type PurposeSide = "client" | "server" | "both";
 /** Google Consent Mode v2 signals, in the order the default command lists them. */
 export const CONSENT_MODE_SIGNALS = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization"] as const;
@@ -49,7 +49,7 @@ export type Purpose = {
   data: string;
   /** Browser storage and cookies it reads or writes ("where:key"). */
   storage: readonly string[];
-  /** null only for a purpose that is off (meta-pixel). */
+  /** null only for a purpose that is off. */
   notice: PurposeNotice | null;
   /** Consent Mode signals it needs granted. ad_personalization belongs to none, so it stays denied. */
   consentModeSignals: readonly ConsentModeSignal[];
@@ -65,7 +65,6 @@ export const PURPOSE_IDS = [
   "replays",
   "form-drafts",
   "ads-measurement",
-  "meta-pixel",
   "language-preference",
   "visitor-context",
 ] as const;
@@ -235,19 +234,6 @@ export const PURPOSES: readonly Purpose[] = [
       },
     },
     consentModeSignals: ["ad_storage", "ad_user_data"],
-  },
-  {
-    id: "meta-pixel",
-    basis: "opt-in",
-    vendors: ["meta"],
-    side: "client",
-    since: 3,
-    // Dormant: turning it on needs the notice and a consent version bump first (docs/marketing-stack.md).
-    enabled: (env) => tagsMounted(env) && Boolean(env.metaPixelId),
-    data: "Meta Pixel page views and three standard events (SubmitApplication, Lead, Contact) without parameters; automatic configuration and advanced matching off.",
-    storage: ["cookie:_fbp"],
-    notice: null,
-    consentModeSignals: [],
   },
   {
     id: "language-preference",

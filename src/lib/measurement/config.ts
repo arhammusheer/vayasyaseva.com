@@ -21,11 +21,6 @@ export const adsConversions = {
 } as const;
 export type AdsConversion = keyof typeof adsConversions;
 
-// Meta Pixel, after "Allow All" only. Dormant until NEXT_PUBLIC_META_PIXEL_ID is
-// set: the privacy notice and the consent version must be updated first
-// (docs/marketing-stack.md, "Turning on the Meta Pixel").
-export const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || undefined;
-
 // Umami runs on our own infrastructure; the tag is proxied through /_t (next.config.ts).
 export const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
@@ -35,7 +30,6 @@ export type MeasurementEnv = {
   production: boolean;
   gaId?: string;
   googleAdsId?: string;
-  metaPixelId?: string;
   umamiWebsiteId?: string;
 };
 
@@ -44,6 +38,5 @@ export const measurementEnv: MeasurementEnv = {
   production: process.env.NODE_ENV === "production",
   gaId,
   googleAdsId,
-  metaPixelId,
   umamiWebsiteId,
 };

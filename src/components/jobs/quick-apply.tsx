@@ -385,7 +385,6 @@ export function QuickApply({
         cluster: submissionCluster(cluster, answers as QuickAnswers),
         area_source: areaSource,
         band: ctx?.region.band ?? "unknown",
-        // The state the person lives in goes to Umami and GA4 only, never to Meta (Meta gets no parameters).
         home_state: (answers.home?.[0] && homeStateOf(answers.home[0])) ?? "none",
         ...formTiming("quick"),
         challenged,

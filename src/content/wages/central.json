@@ -1,0 +1,1187 @@
+{
+ "state": "central",
+ "name": "Central sphere",
+ "titleName": "Central",
+ "phrase": "the central sphere",
+ "nextRevision": {
+  "expected": "2027-04-01",
+  "basis": "Rule 4 of the Code on Wages (Central) Rules, 2026 has the VDA computed before 1 April and before 1 October each year from the average consumer price index for industrial workers. Since S.O. 2451(E) of 12 May 2026 the Director General, Labour Bureau computes it; the order for 1 October 2026 is dated 30 September 2026. The next is due from 1 April 2027."
+ },
+ "checked": {
+  "on": "2026-11-29"
+ },
+ "sources": [
+  {
+   "id": "cg-vda-2026-10",
+   "kind": "order",
+   "title": "Variable dearness allowance for the central sphere's scheduled employments from 1 October 2026: seven orders (agriculture, non-coal mines, construction, stone mines, sweeping and cleaning, watch and ward, loading and unloading)",
+   "number": "File No. 6/1/2026-VDA",
+   "date": "2026-09-30",
+   "authority": "Labour Bureau, Ministry of Labour and Employment, Chandigarh",
+   "legalBasis": "Issued by the Director General, Labour Bureau, under S.O. 2451(E) of 12 May 2026, and in pursuance of section 69(2) of the Code on Wages, 2019. Average consumer price index for industrial workers 431.42 from 424.80 as on 30 June 2026 (2016 = 100), an increase of 6.62 points. The Chief Labour Commissioner (Central) re-hosts the same 30 pages as a different file (clc.gov.in/wp-content/uploads/2026/10/VDA-Oct-26.pdf, sha256 dd88901c039b0dcbb400370e0cbc5213aa290629cea19b8f3e45b02ad51d0b75).",
+   "url": "https://labourbureau.gov.in/uploads/public/notice/VDA-orders-October-2026-1pdf-f1c4d10c67a017bf34cd65319b294b99.pdf",
+   "listing": "https://labourbureau.gov.in/",
+   "language": "en",
+   "sha256": "e43fd12ea747732a979ca7214368491e24e335df598690782f3be1ea7368f778",
+   "sizeKb": 628,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/central/cg-vda-2026-10-e43fd12e.pdf",
+   "copyKb": 628
+  },
+  {
+   "id": "cg-vda-2026-04",
+   "kind": "order",
+   "title": "Variable dearness allowance for the central sphere's scheduled employments from 1 April 2026: seven orders",
+   "number": "F.No.1/6(1)/2025-LS-II to 1/6(7)/2025-LS-II",
+   "date": "2026-03-30",
+   "authority": "Office of the Chief Labour Commissioner (Central), Ministry of Labour and Employment, New Delhi",
+   "legalBasis": "Under notifications S.O. 186(E) to 192(E) of 19 January 2017 (S.O. 187(E) as amended by S.O. 2413(E) of 28 July 2017), in pursuance of section 69(2) of the Code on Wages, 2019, to remain in force until the corresponding order under section 7(2). Average consumer price index for industrial workers 424.80 from 413.52 as on 31 December 2025, an increase of 11.28 points. The Chief Labour Commissioner's file is named April-2006.pdf; its content is the April 2026 orders.",
+   "url": "https://clc.gov.in/wp-content/uploads/2026/10/April-2006.pdf",
+   "listing": "https://clc.gov.in/?page_id=144",
+   "language": "en",
+   "sha256": "39d6cdfb04b45114516bc4fb8126c254dd48acaee760af8408842a6eae72fc46",
+   "sizeKb": 3385,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/central/cg-vda-2026-04-39d6cdfb.pdf",
+   "copyKb": 3385
+  },
+  {
+   "id": "cg-2017-notifications",
+   "kind": "notification",
+   "title": "Revision of minimum rates of wages in the central sphere: agriculture, non-coal mines, construction, stone mines, sweeping and cleaning, watch and ward, loading and unloading (Gazette of India, Extraordinary, No. 173): the basic rates, categories and areas A, B and C",
+   "number": "S.O. 186(E) to S.O. 193(E)",
+   "date": "2017-01-19",
+   "authority": "Ministry of Labour and Employment",
+   "legalBasis": "Minimum Wages Act, 1948, sections 3(1)(b), 4(1)(i) and 5(2), after consulting the Advisory Board; S.O. 193(E), under section 27, adds airports to loading and unloading. Section 69(2) of the Code on Wages, 2019 keeps notifications under the repealed Act in force to the extent not contrary to the Code. The Chief Labour Commissioner's copy of the Gazette.",
+   "url": "https://clc.gov.in/wp-content/uploads/2026/10/MINIMUM-WAGES-NOTIFICATION-2017-FINAL.pdf",
+   "listing": "https://clc.gov.in/?page_id=144",
+   "language": "en",
+   "sha256": "104b6a6618ad025dd636e75e3dbb64cd45f49870e654a667d076e967f2a7efa4",
+   "sizeKb": 1581,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/central/cg-2017-notifications-104b6a66.pdf",
+   "copyKb": 631
+  },
+  {
+   "id": "cg-so-2413-2017",
+   "kind": "notification",
+   "title": "Amendment of the non-coal mines notification S.O. 187(E): new rates of VDA per index point (Gazette of India, Extraordinary, No. 2117)",
+   "number": "S.O. 2413(E)",
+   "date": "2017-07-28",
+   "authority": "Ministry of Labour and Employment",
+   "legalBasis": "Minimum Wages Act, 1948, sections 3(1)(b), 4(1)(i) and 5(2); substitutes Part II of the Schedule to S.O. 187(E) from 19 January 2017.",
+   "url": "https://clc.gov.in/wp-content/uploads/2026/10/Notification-dated-28-July-2017.pdf",
+   "listing": "https://clc.gov.in/?page_id=144",
+   "language": "en",
+   "sha256": "d0d64ba36dd438323ffc14bf683d2a019474f0570df09968d3e0f84bfdab7cb5",
+   "sizeKb": 1318,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/central/cg-so-2413-2017-d0d64ba3.pdf",
+   "copyKb": 408
+  },
+  {
+   "id": "cg-so-2451-2026",
+   "kind": "notification",
+   "title": "Director General, Labour Bureau appointed to compute the cost of living allowance where the Central Government is the appropriate government (Gazette of India, Extraordinary)",
+   "number": "S.O. 2451(E)",
+   "date": "2026-05-12",
+   "authority": "Ministry of Labour and Employment",
+   "legalBasis": "Code on Wages, 2019, section 7(2). States that it is in supersession of S.O. 186(E) to 192(E) of 19 January 2017, except as respects things done or omitted before. Jurisdiction: the whole of India. F. No. P-11011/02/2026-WC. The Ministry's gazette notifications list did not show it when we checked.",
+   "url": "https://egazette.gov.in/WriteReadData/2026/272560.pdf",
+   "listing": "https://www.labour.gov.in/cms/wp-json/document/documents?document_category=gazette-notifications&limit=100&page=1",
+   "language": "en",
+   "sha256": "51a4b9880bbfb3a9061d05d7e6c250b97a63107a095082b217c001fd4e1705a4",
+   "sizeKb": 579,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/central/cg-so-2451-2026-51a4b988.pdf",
+   "copyKb": 482
+  },
+  {
+   "id": "cg-cow-central-rules-2026",
+   "kind": "notification",
+   "title": "Code on Wages (Central) Rules, 2026: rule 3, day rates and a month as the day rate × 26; rule 4, the VDA computed before 1 April and 1 October",
+   "number": "G.S.R. 343(E)",
+   "date": "2026-05-08",
+   "authority": "Ministry of Labour and Employment",
+   "legalBasis": "Code on Wages, 2019, section 67. Supersedes the Minimum Wages (Central) Rules, 1950, among others.",
+   "url": "https://egazette.gov.in/WriteReadData/2026/272365.pdf",
+   "listing": "https://www.labour.gov.in/cms/wp-json/document/documents?document_category=gazette-notifications&limit=100&page=1",
+   "language": "en",
+   "sha256": "9c46c5af1469344d0f135e5ecee4c9e89fc409472960dbfa4668337f73b53ee0",
+   "sizeKb": 1266,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/central/cg-cow-central-rules-2026-9c46c5af.pdf",
+   "copyKb": 1266
+  }
+ ],
+ "tables": [
+  {
+   "id": "construction",
+   "headline": true,
+   "title": "Construction and maintenance",
+   "appliesTo": "Construction or maintenance of roads or runways and building operations, including laying underground electric, wireless, radio, television, telephone, telegraph and overseas communication cables and similar underground cabling, electric lines, water supply lines and sewerage pipe lines (S.O. 188(E)).",
+   "sources": [
+    "cg-vda-2026-10",
+    "cg-2017-notifications",
+    "cg-so-2451-2026",
+    "cg-cow-central-rules-2026"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "a",
+     "name": "Area A",
+     "areas": "Ahmedabad, Bangaluru, Delhi, Greater Mumbai, Kolkata, Navi Mumbai, Hyderabad, Kanpur, Chennai, Nagpur, Lucknow, Pune, Faridabad complex, Ghaziabad, Noida, Secunderabad and Gurgaon, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "b",
+     "name": "Area B",
+     "areas": "Agra, Ajmer, Aligarh, Allahabad, Amravati, Amritsar, Asansol, Aurangabad, Bareilly, Belgaum, Bhavnagar, Bhiwandi, Bhopal, Bhubaneshwar, Bikaner, Bokaro Steel City, Chandigarh, Coimbatore, Cuttack, Dehradun, Dhanbad, Durgapur, Durg-Bhilai Nagar, Erode, Firozabad, Goa, Gorakhpur, Greater Visakhapatnam, Gulbarga, Guntur, Guwahati, Gwalior, Hubli-Dharwad, Indore, Jabalpur, Jaipur, Jalandhar, Jalandhar Cantonment, Jammu, Jamnagar, Jamshedpur, Jhansi, Jodhpur, Kannur, Kochi, Kolhapur, Kollam, Kota, Kozhikode, Ludhiana, Madurai, Malappuram, Malegaon, Mangalore, Meerut, Moradabad, Mysore, Nanded-Waghala, Nasik, Nellore, Panchkula, Patna, Port Blair, Puducherry, Raipur, Raurkela, Rajkot, Ranchi, Saharanpur, Salem, Sangli, Shillong, Siliguri, Solapur, Srinagar, Surat, Thiruvanantapuram, Thrissur, Tiruchirappalli, Tiruppur, Ujjain, Vadodara, Varanasi, Vasai-Virar City, Vijayawada, Vishakhapatnam and Warangal, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "c",
+     "name": "Area C",
+     "areas": "Every other place."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Central) Rules, 2026, rule 3(2)); the orders fix day rates only.",
+   "basicLabel": "Basic (S.O. 188(E))",
+   "vdaLabel": "VDA from 1 Oct 2026",
+   "vdaNote": "The Labour Bureau's order of 30 September 2026 sets the VDA a day from the average consumer price index for industrial workers, 431.42 points (2016 = 100), up 6.62 points; it is rounded up to the next rupee.",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "unskilled",
+     "basic": 523,
+     "vda": 317,
+     "monthly": 21840,
+     "daily": 840
+    },
+    {
+     "zone": "a",
+     "skill": "semi-skilled-supervisory",
+     "basic": 579,
+     "vda": 354,
+     "monthly": 24258,
+     "daily": 933
+    },
+    {
+     "zone": "a",
+     "skill": "skilled-clerical",
+     "basic": 637,
+     "vda": 387,
+     "monthly": 26624,
+     "daily": 1024
+    },
+    {
+     "zone": "a",
+     "skill": "highly-skilled",
+     "basic": 693,
+     "vda": 418,
+     "monthly": 28886,
+     "daily": 1111
+    },
+    {
+     "zone": "b",
+     "skill": "unskilled",
+     "basic": 437,
+     "vda": 267,
+     "monthly": 18304,
+     "daily": 704
+    },
+    {
+     "zone": "b",
+     "skill": "semi-skilled-supervisory",
+     "basic": 494,
+     "vda": 300,
+     "monthly": 20644,
+     "daily": 794
+    },
+    {
+     "zone": "b",
+     "skill": "skilled-clerical",
+     "basic": 579,
+     "vda": 354,
+     "monthly": 24258,
+     "daily": 933
+    },
+    {
+     "zone": "b",
+     "skill": "highly-skilled",
+     "basic": 637,
+     "vda": 387,
+     "monthly": 26624,
+     "daily": 1024
+    },
+    {
+     "zone": "c",
+     "skill": "unskilled",
+     "basic": 350,
+     "vda": 215,
+     "monthly": 14690,
+     "daily": 565
+    },
+    {
+     "zone": "c",
+     "skill": "semi-skilled-supervisory",
+     "basic": 410,
+     "vda": 251,
+     "monthly": 17186,
+     "daily": 661
+    },
+    {
+     "zone": "c",
+     "skill": "skilled-clerical",
+     "basic": 494,
+     "vda": 300,
+     "monthly": 20644,
+     "daily": 794
+    },
+    {
+     "zone": "c",
+     "skill": "highly-skilled",
+     "basic": 579,
+     "vda": 354,
+     "monthly": 24258,
+     "daily": 933
+    }
+   ]
+  },
+  {
+   "id": "agriculture",
+   "title": "Agriculture",
+   "appliesTo": "Agriculture in the central sphere (S.O. 186(E)).",
+   "sources": [
+    "cg-vda-2026-10",
+    "cg-2017-notifications",
+    "cg-so-2451-2026",
+    "cg-cow-central-rules-2026"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "a",
+     "name": "Area A",
+     "areas": "Ahmedabad, Bangaluru, Delhi, Greater Mumbai, Kolkata, Navi Mumbai, Hyderabad, Kanpur, Chennai, Nagpur, Lucknow, Pune, Faridabad complex, Ghaziabad, Noida, Secunderabad and Gurgaon, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "b",
+     "name": "Area B",
+     "areas": "Agra, Ajmer, Aligarh, Allahabad, Amravati, Amritsar, Asansol, Aurangabad, Bareilly, Belgaum, Bhavnagar, Bhiwandi, Bhopal, Bhubaneshwar, Bikaner, Bokaro Steel City, Chandigarh, Coimbatore, Cuttack, Dehradun, Dhanbad, Durgapur, Durg-Bhilai Nagar, Erode, Firozabad, Goa, Gorakhpur, Greater Visakhapatnam, Gulbarga, Guntur, Guwahati, Gwalior, Hubli-Dharwad, Indore, Jabalpur, Jaipur, Jalandhar, Jalandhar Cantonment, Jammu, Jamnagar, Jamshedpur, Jhansi, Jodhpur, Kannur, Kochi, Kolhapur, Kollam, Kota, Kozhikode, Ludhiana, Madurai, Malappuram, Malegaon, Mangalore, Meerut, Moradabad, Mysore, Nanded-Waghala, Nasik, Nellore, Panchkula, Patna, Port Blair, Puducherry, Raipur, Raurkela, Rajkot, Ranchi, Saharanpur, Salem, Sangli, Shillong, Siliguri, Solapur, Srinagar, Surat, Thiruvanantapuram, Thrissur, Tiruchirappalli, Tiruppur, Ujjain, Vadodara, Varanasi, Vasai-Virar City, Vijayawada, Vishakhapatnam and Warangal, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "c",
+     "name": "Area C",
+     "areas": "Every other place."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Central) Rules, 2026, rule 3(2)); the orders fix day rates only.",
+   "basicLabel": "Basic (S.O. 186(E))",
+   "vdaLabel": "VDA from 1 Oct 2026",
+   "vdaNote": "The Labour Bureau's order of 30 September 2026 sets the VDA a day from the average consumer price index for industrial workers, 431.42 points (2016 = 100), up 6.62 points; it is rounded up to the next rupee.",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "unskilled",
+     "basic": 333,
+     "vda": 204,
+     "monthly": 13962,
+     "daily": 537
+    },
+    {
+     "zone": "a",
+     "skill": "semi-skilled-supervisory",
+     "basic": 364,
+     "vda": 223,
+     "monthly": 15262,
+     "daily": 587
+    },
+    {
+     "zone": "a",
+     "skill": "skilled-clerical",
+     "basic": 395,
+     "vda": 242,
+     "monthly": 16562,
+     "daily": 637
+    },
+    {
+     "zone": "a",
+     "skill": "highly-skilled",
+     "basic": 438,
+     "vda": 267,
+     "monthly": 18330,
+     "daily": 705
+    },
+    {
+     "zone": "b",
+     "skill": "unskilled",
+     "basic": 303,
+     "vda": 188,
+     "monthly": 12766,
+     "daily": 491
+    },
+    {
+     "zone": "b",
+     "skill": "semi-skilled-supervisory",
+     "basic": 335,
+     "vda": 204,
+     "monthly": 14014,
+     "daily": 539
+    },
+    {
+     "zone": "b",
+     "skill": "skilled-clerical",
+     "basic": 364,
+     "vda": 223,
+     "monthly": 15262,
+     "daily": 587
+    },
+    {
+     "zone": "b",
+     "skill": "highly-skilled",
+     "basic": 407,
+     "vda": 248,
+     "monthly": 17030,
+     "daily": 655
+    },
+    {
+     "zone": "c",
+     "skill": "unskilled",
+     "basic": 300,
+     "vda": 186,
+     "monthly": 12636,
+     "daily": 486
+    },
+    {
+     "zone": "c",
+     "skill": "semi-skilled-supervisory",
+     "basic": 307,
+     "vda": 189,
+     "monthly": 12896,
+     "daily": 496
+    },
+    {
+     "zone": "c",
+     "skill": "skilled-clerical",
+     "basic": 334,
+     "vda": 204,
+     "monthly": 13988,
+     "daily": 538
+    },
+    {
+     "zone": "c",
+     "skill": "highly-skilled",
+     "basic": 364,
+     "vda": 223,
+     "monthly": 15262,
+     "daily": 587
+    }
+   ]
+  },
+  {
+   "id": "sweeping-cleaning",
+   "title": "Sweeping and cleaning",
+   "appliesTo": "Sweeping and cleaning, excluding work prohibited under the Employment of Manual Scavengers and Construction of Dry Latrines (Prohibition) Act, 1993 (S.O. 190(E)). One rate for every worker in an area.",
+   "sources": [
+    "cg-vda-2026-10",
+    "cg-2017-notifications",
+    "cg-so-2451-2026",
+    "cg-cow-central-rules-2026"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "a",
+     "name": "Area A",
+     "areas": "Ahmedabad, Bangaluru, Delhi, Greater Mumbai, Kolkata, Navi Mumbai, Hyderabad, Kanpur, Chennai, Nagpur, Lucknow, Pune, Faridabad complex, Ghaziabad, Noida, Secunderabad and Gurgaon, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "b",
+     "name": "Area B",
+     "areas": "Agra, Ajmer, Aligarh, Allahabad, Amravati, Amritsar, Asansol, Aurangabad, Bareilly, Belgaum, Bhavnagar, Bhiwandi, Bhopal, Bhubaneshwar, Bikaner, Bokaro Steel City, Chandigarh, Coimbatore, Cuttack, Dehradun, Dhanbad, Durgapur, Durg-Bhilai Nagar, Erode, Firozabad, Goa, Gorakhpur, Greater Visakhapatnam, Gulbarga, Guntur, Guwahati, Gwalior, Hubli-Dharwad, Indore, Jabalpur, Jaipur, Jalandhar, Jalandhar Cantonment, Jammu, Jamnagar, Jamshedpur, Jhansi, Jodhpur, Kannur, Kochi, Kolhapur, Kollam, Kota, Kozhikode, Ludhiana, Madurai, Malappuram, Malegaon, Mangalore, Meerut, Moradabad, Mysore, Nanded-Waghala, Nasik, Nellore, Panchkula, Patna, Port Blair, Puducherry, Raipur, Raurkela, Rajkot, Ranchi, Saharanpur, Salem, Sangli, Shillong, Siliguri, Solapur, Srinagar, Surat, Thiruvanantapuram, Thrissur, Tiruchirappalli, Tiruppur, Ujjain, Vadodara, Varanasi, Vasai-Virar City, Vijayawada, Vishakhapatnam and Warangal, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "c",
+     "name": "Area C",
+     "areas": "Every other place."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Central) Rules, 2026, rule 3(2)); the orders fix day rates only.",
+   "basicLabel": "Basic (S.O. 190(E))",
+   "vdaLabel": "VDA from 1 Oct 2026",
+   "vdaNote": "The Labour Bureau's order of 30 September 2026 sets the VDA a day from the average consumer price index for industrial workers, 431.42 points (2016 = 100), up 6.62 points; it is rounded up to the next rupee.",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "all-workers",
+     "basic": 523,
+     "vda": 317,
+     "monthly": 21840,
+     "daily": 840
+    },
+    {
+     "zone": "b",
+     "skill": "all-workers",
+     "basic": 437,
+     "vda": 267,
+     "monthly": 18304,
+     "daily": 704
+    },
+    {
+     "zone": "c",
+     "skill": "all-workers",
+     "basic": 350,
+     "vda": 215,
+     "monthly": 14690,
+     "daily": 565
+    }
+   ]
+  },
+  {
+   "id": "watch-and-ward",
+   "title": "Watch and ward",
+   "appliesTo": "Watch and ward, without arms and with arms (S.O. 191(E)).",
+   "sources": [
+    "cg-vda-2026-10",
+    "cg-2017-notifications",
+    "cg-so-2451-2026",
+    "cg-cow-central-rules-2026"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "a",
+     "name": "Area A",
+     "areas": "Ahmedabad, Bangaluru, Delhi, Greater Mumbai, Kolkata, Navi Mumbai, Hyderabad, Kanpur, Chennai, Nagpur, Lucknow, Pune, Faridabad complex, Ghaziabad, Noida, Secunderabad and Gurgaon, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "b",
+     "name": "Area B",
+     "areas": "Agra, Ajmer, Aligarh, Allahabad, Amravati, Amritsar, Asansol, Aurangabad, Bareilly, Belgaum, Bhavnagar, Bhiwandi, Bhopal, Bhubaneshwar, Bikaner, Bokaro Steel City, Chandigarh, Coimbatore, Cuttack, Dehradun, Dhanbad, Durgapur, Durg-Bhilai Nagar, Erode, Firozabad, Goa, Gorakhpur, Greater Visakhapatnam, Gulbarga, Guntur, Guwahati, Gwalior, Hubli-Dharwad, Indore, Jabalpur, Jaipur, Jalandhar, Jalandhar Cantonment, Jammu, Jamnagar, Jamshedpur, Jhansi, Jodhpur, Kannur, Kochi, Kolhapur, Kollam, Kota, Kozhikode, Ludhiana, Madurai, Malappuram, Malegaon, Mangalore, Meerut, Moradabad, Mysore, Nanded-Waghala, Nasik, Nellore, Panchkula, Patna, Port Blair, Puducherry, Raipur, Raurkela, Rajkot, Ranchi, Saharanpur, Salem, Sangli, Shillong, Siliguri, Solapur, Srinagar, Surat, Thiruvanantapuram, Thrissur, Tiruchirappalli, Tiruppur, Ujjain, Vadodara, Varanasi, Vasai-Virar City, Vijayawada, Vishakhapatnam and Warangal, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "c",
+     "name": "Area C",
+     "areas": "Every other place."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Central) Rules, 2026, rule 3(2)); the orders fix day rates only.",
+   "basicLabel": "Basic (S.O. 191(E))",
+   "vdaLabel": "VDA from 1 Oct 2026",
+   "vdaNote": "The Labour Bureau's order of 30 September 2026 sets the VDA a day from the average consumer price index for industrial workers, 431.42 points (2016 = 100), up 6.62 points; it is rounded up to the next rupee.",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "watch-ward-unarmed",
+     "basic": 637,
+     "vda": 387,
+     "monthly": 26624,
+     "daily": 1024
+    },
+    {
+     "zone": "a",
+     "skill": "watch-ward-armed",
+     "basic": 693,
+     "vda": 418,
+     "monthly": 28886,
+     "daily": 1111
+    },
+    {
+     "zone": "b",
+     "skill": "watch-ward-unarmed",
+     "basic": 579,
+     "vda": 354,
+     "monthly": 24258,
+     "daily": 933
+    },
+    {
+     "zone": "b",
+     "skill": "watch-ward-armed",
+     "basic": 637,
+     "vda": 387,
+     "monthly": 26624,
+     "daily": 1024
+    },
+    {
+     "zone": "c",
+     "skill": "watch-ward-unarmed",
+     "basic": 494,
+     "vda": 300,
+     "monthly": 20644,
+     "daily": 794
+    },
+    {
+     "zone": "c",
+     "skill": "watch-ward-armed",
+     "basic": 579,
+     "vda": 354,
+     "monthly": 24258,
+     "daily": 933
+    }
+   ]
+  },
+  {
+   "id": "loading-unloading",
+   "title": "Loading and unloading",
+   "appliesTo": "Loading and unloading in railway goods sheds and parcel offices, other goods sheds, godowns and warehouses, docks and ports, and passengers' goods and cargo at airports (S.O. 192(E), with airports added by S.O. 193(E)). One rate for every worker in an area.",
+   "sources": [
+    "cg-vda-2026-10",
+    "cg-2017-notifications",
+    "cg-so-2451-2026",
+    "cg-cow-central-rules-2026"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "a",
+     "name": "Area A",
+     "areas": "Ahmedabad, Bangaluru, Delhi, Greater Mumbai, Kolkata, Navi Mumbai, Hyderabad, Kanpur, Chennai, Nagpur, Lucknow, Pune, Faridabad complex, Ghaziabad, Noida, Secunderabad and Gurgaon, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "b",
+     "name": "Area B",
+     "areas": "Agra, Ajmer, Aligarh, Allahabad, Amravati, Amritsar, Asansol, Aurangabad, Bareilly, Belgaum, Bhavnagar, Bhiwandi, Bhopal, Bhubaneshwar, Bikaner, Bokaro Steel City, Chandigarh, Coimbatore, Cuttack, Dehradun, Dhanbad, Durgapur, Durg-Bhilai Nagar, Erode, Firozabad, Goa, Gorakhpur, Greater Visakhapatnam, Gulbarga, Guntur, Guwahati, Gwalior, Hubli-Dharwad, Indore, Jabalpur, Jaipur, Jalandhar, Jalandhar Cantonment, Jammu, Jamnagar, Jamshedpur, Jhansi, Jodhpur, Kannur, Kochi, Kolhapur, Kollam, Kota, Kozhikode, Ludhiana, Madurai, Malappuram, Malegaon, Mangalore, Meerut, Moradabad, Mysore, Nanded-Waghala, Nasik, Nellore, Panchkula, Patna, Port Blair, Puducherry, Raipur, Raurkela, Rajkot, Ranchi, Saharanpur, Salem, Sangli, Shillong, Siliguri, Solapur, Srinagar, Surat, Thiruvanantapuram, Thrissur, Tiruchirappalli, Tiruppur, Ujjain, Vadodara, Varanasi, Vasai-Virar City, Vijayawada, Vishakhapatnam and Warangal, with every place within 15 km of their municipal limits."
+    },
+    {
+     "id": "c",
+     "name": "Area C",
+     "areas": "Every other place."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Central) Rules, 2026, rule 3(2)); the orders fix day rates only.",
+   "basicLabel": "Basic (S.O. 192(E))",
+   "vdaLabel": "VDA from 1 Oct 2026",
+   "vdaNote": "The Labour Bureau's order of 30 September 2026 sets the VDA a day from the average consumer price index for industrial workers, 431.42 points (2016 = 100), up 6.62 points; it is rounded up to the next rupee.",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "all-workers",
+     "basic": 523,
+     "vda": 317,
+     "monthly": 21840,
+     "daily": 840
+    },
+    {
+     "zone": "b",
+     "skill": "all-workers",
+     "basic": 437,
+     "vda": 267,
+     "monthly": 18304,
+     "daily": 704
+    },
+    {
+     "zone": "c",
+     "skill": "all-workers",
+     "basic": 350,
+     "vda": 215,
+     "monthly": 14690,
+     "daily": 565
+    }
+   ]
+  },
+  {
+   "id": "non-coal-mines",
+   "title": "Non-coal mines",
+   "appliesTo": "The 36 kinds of mine the order lists, from gypsum, bauxite and iron ore to granite, marble, mica and slate (S.O. 187(E), as amended by S.O. 2413(E)). One rate in every area, above or below ground.",
+   "sources": [
+    "cg-vda-2026-10",
+    "cg-2017-notifications",
+    "cg-so-2413-2017",
+    "cg-so-2451-2026",
+    "cg-cow-central-rules-2026"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "above-ground",
+     "name": "Above ground",
+     "areas": "Work above ground, in any area."
+    },
+    {
+     "id": "below-ground",
+     "name": "Below ground",
+     "areas": "Work below ground, in any area."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Central) Rules, 2026, rule 3(2)); the orders fix day rates only.",
+   "basicLabel": "Basic (S.O. 187(E))",
+   "vdaLabel": "VDA from 1 Oct 2026",
+   "vdaNote": "The Labour Bureau's order of 30 September 2026 sets the VDA a day from the average consumer price index for industrial workers, 431.42 points (2016 = 100), up 6.62 points; it is rounded up to the next rupee.",
+   "rates": [
+    {
+     "zone": "above-ground",
+     "skill": "unskilled",
+     "basic": 350,
+     "vda": 215,
+     "monthly": 14690,
+     "daily": 565
+    },
+    {
+     "zone": "above-ground",
+     "skill": "semi-skilled-supervisory",
+     "basic": 437,
+     "vda": 267,
+     "monthly": 18304,
+     "daily": 704
+    },
+    {
+     "zone": "above-ground",
+     "skill": "skilled-clerical",
+     "basic": 523,
+     "vda": 317,
+     "monthly": 21840,
+     "daily": 840
+    },
+    {
+     "zone": "above-ground",
+     "skill": "highly-skilled",
+     "basic": 610,
+     "vda": 369,
+     "monthly": 25454,
+     "daily": 979
+    },
+    {
+     "zone": "below-ground",
+     "skill": "unskilled",
+     "basic": 437,
+     "vda": 267,
+     "monthly": 18304,
+     "daily": 704
+    },
+    {
+     "zone": "below-ground",
+     "skill": "semi-skilled-supervisory",
+     "basic": 523,
+     "vda": 317,
+     "monthly": 21840,
+     "daily": 840
+    },
+    {
+     "zone": "below-ground",
+     "skill": "skilled-clerical",
+     "basic": 610,
+     "vda": 369,
+     "monthly": 25454,
+     "daily": 979
+    },
+    {
+     "zone": "below-ground",
+     "skill": "highly-skilled",
+     "basic": 683,
+     "vda": 412,
+     "monthly": 28470,
+     "daily": 1095
+    }
+   ]
+  }
+ ],
+ "employments": {
+  "groups": [
+   {
+    "id": "construction",
+    "number": "S.O. 188(E)",
+    "date": "2017-01-19",
+    "table": "construction",
+    "employments": [
+     "Construction or maintenance of roads or runways",
+     "Building operations",
+     "Laying underground electric, wireless, radio, television, telephone, telegraph and overseas communication cables, and similar underground cabling",
+     "Electric lines, water supply lines and sewerage pipe lines"
+    ]
+   },
+   {
+    "id": "agriculture",
+    "number": "S.O. 186(E)",
+    "date": "2017-01-19",
+    "table": "agriculture",
+    "employments": [
+     "Agriculture"
+    ]
+   },
+   {
+    "id": "sweeping-cleaning",
+    "number": "S.O. 190(E)",
+    "date": "2017-01-19",
+    "table": "sweeping-cleaning",
+    "employments": [
+     "Sweeping and cleaning, excluding work prohibited under the Manual Scavengers Act, 1993"
+    ]
+   },
+   {
+    "id": "watch-and-ward",
+    "number": "S.O. 191(E)",
+    "date": "2017-01-19",
+    "table": "watch-and-ward",
+    "employments": [
+     "Watch and ward, without arms or with arms"
+    ]
+   },
+   {
+    "id": "loading-unloading",
+    "number": "S.O. 192(E)",
+    "date": "2017-01-19",
+    "table": "loading-unloading",
+    "employments": [
+     "Loading and unloading in railway goods sheds and parcel offices",
+     "Loading and unloading in other goods sheds, godowns, warehouses and similar employments",
+     "Loading and unloading in docks and ports",
+     "Loading and unloading of passengers' goods and cargo at airports, international and domestic"
+    ]
+   },
+   {
+    "id": "non-coal-mines",
+    "title": "Non-coal mines: 36 kinds",
+    "number": "S.O. 187(E)",
+    "date": "2017-01-19",
+    "table": "non-coal-mines",
+    "employments": [
+     "Gypsum mines",
+     "Barytes mines",
+     "Bauxite mines",
+     "Manganese mines",
+     "China clay mines",
+     "Kyanite mines",
+     "Copper mines",
+     "Clay mines",
+     "Magnesite mines",
+     "White clay mines",
+     "Stone mines",
+     "Steatite mines, including soapstone and talc",
+     "Ochre mines",
+     "Asbestos mines",
+     "Fire clay mines",
+     "Chromite mines",
+     "Quartzite mines",
+     "Quartz mines",
+     "Silica mines",
+     "Graphite mines",
+     "Felspar mines",
+     "Laterite mines",
+     "Dolomite mines",
+     "Red oxide mines",
+     "Wolfram mines",
+     "Iron ore mines",
+     "Granite mines",
+     "Rock phosphate mines",
+     "Hematite mines",
+     "Marble and calcite mines",
+     "Uranium mines",
+     "Mica mines",
+     "Lignite mines",
+     "Gravel mines",
+     "Slate mines",
+     "Magnetite mines"
+    ]
+   },
+   {
+    "id": "stone-mines",
+    "title": "Stone mines: piece-rated work",
+    "number": "S.O. 189(E)",
+    "date": "2017-01-19",
+    "source": "cg-vda-2026-10",
+    "employments": [
+     "Stone mines: excavation, removal of overburden, stacking of rejected stones, stone breaking and crushing (piece rates)"
+    ],
+    "unit": "Per 2.831 cubic metres (100 cubic feet)",
+    "rows": [
+     {
+      "label": "Removal and stacking of rejected stones, 50 m lead and 1.5 m lift",
+      "values": [
+       457
+      ]
+     },
+     {
+      "label": "Soft soil",
+      "group": "Excavation and removal of overburden, 50 m lead and 1.5 m lift",
+      "values": [
+       569
+      ]
+     },
+     {
+      "label": "Soft soil with rock",
+      "group": "Excavation and removal of overburden, 50 m lead and 1.5 m lift",
+      "values": [
+       854
+      ]
+     },
+     {
+      "label": "Rock",
+      "group": "Excavation and removal of overburden, 50 m lead and 1.5 m lift",
+      "values": [
+       1131
+      ]
+     },
+     {
+      "label": "1.0 to 1.5 inches",
+      "group": "Stone breaking or crushing, by size of stone",
+      "values": [
+       3468
+      ],
+      "unit": "Per truck load of 5.662 cubic metres (200 cubic feet)"
+     },
+     {
+      "label": "Above 1.5 to 3.0 inches",
+      "group": "Stone breaking or crushing, by size of stone",
+      "values": [
+       2966
+      ],
+      "unit": "Per truck load of 5.662 cubic metres (200 cubic feet)"
+     },
+     {
+      "label": "Above 3.0 to 5.0 inches",
+      "group": "Stone breaking or crushing, by size of stone",
+      "values": [
+       1742
+      ],
+      "unit": "Per truck load of 5.662 cubic metres (200 cubic feet)"
+     },
+     {
+      "label": "Above 5.0 inches",
+      "group": "Stone breaking or crushing, by size of stone",
+      "values": [
+       1432
+      ],
+      "unit": "Per truck load of 5.662 cubic metres (200 cubic feet)"
+     }
+    ],
+    "note": "Piece rates: the 2017 basic rate plus the VDA from 1 October 2026, as the Labour Bureau's order states them. Workers paid a daily time rate instead of piece rates get the unskilled above-ground time rate for stone mines, plus any special allowance."
+   }
+  ]
+ },
+ "history": [
+  {
+   "table": "construction",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "cg-vda-2026-04",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "unskilled",
+     "monthly": 21502,
+     "daily": 827
+    },
+    {
+     "zone": "a",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 23868,
+     "daily": 918
+    },
+    {
+     "zone": "a",
+     "skill": "skilled-clerical",
+     "monthly": 26208,
+     "daily": 1008
+    },
+    {
+     "zone": "a",
+     "skill": "highly-skilled",
+     "monthly": 28444,
+     "daily": 1094
+    },
+    {
+     "zone": "b",
+     "skill": "unskilled",
+     "monthly": 18018,
+     "daily": 693
+    },
+    {
+     "zone": "b",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 20306,
+     "daily": 781
+    },
+    {
+     "zone": "b",
+     "skill": "skilled-clerical",
+     "monthly": 23868,
+     "daily": 918
+    },
+    {
+     "zone": "b",
+     "skill": "highly-skilled",
+     "monthly": 26208,
+     "daily": 1008
+    },
+    {
+     "zone": "c",
+     "skill": "unskilled",
+     "monthly": 14456,
+     "daily": 556
+    },
+    {
+     "zone": "c",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 16900,
+     "daily": 650
+    },
+    {
+     "zone": "c",
+     "skill": "skilled-clerical",
+     "monthly": 20306,
+     "daily": 781
+    },
+    {
+     "zone": "c",
+     "skill": "highly-skilled",
+     "monthly": 23868,
+     "daily": 918
+    }
+   ]
+  },
+  {
+   "table": "agriculture",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "cg-vda-2026-04",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "unskilled",
+     "monthly": 13728,
+     "daily": 528
+    },
+    {
+     "zone": "a",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 15028,
+     "daily": 578
+    },
+    {
+     "zone": "a",
+     "skill": "skilled-clerical",
+     "monthly": 16302,
+     "daily": 627
+    },
+    {
+     "zone": "a",
+     "skill": "highly-skilled",
+     "monthly": 18044,
+     "daily": 694
+    },
+    {
+     "zone": "b",
+     "skill": "unskilled",
+     "monthly": 12558,
+     "daily": 483
+    },
+    {
+     "zone": "b",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 13780,
+     "daily": 530
+    },
+    {
+     "zone": "b",
+     "skill": "skilled-clerical",
+     "monthly": 15028,
+     "daily": 578
+    },
+    {
+     "zone": "b",
+     "skill": "highly-skilled",
+     "monthly": 16770,
+     "daily": 645
+    },
+    {
+     "zone": "c",
+     "skill": "unskilled",
+     "monthly": 12428,
+     "daily": 478
+    },
+    {
+     "zone": "c",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 12688,
+     "daily": 488
+    },
+    {
+     "zone": "c",
+     "skill": "skilled-clerical",
+     "monthly": 13754,
+     "daily": 529
+    },
+    {
+     "zone": "c",
+     "skill": "highly-skilled",
+     "monthly": 15028,
+     "daily": 578
+    }
+   ]
+  },
+  {
+   "table": "sweeping-cleaning",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "cg-vda-2026-04",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "all-workers",
+     "monthly": 21502,
+     "daily": 827
+    },
+    {
+     "zone": "b",
+     "skill": "all-workers",
+     "monthly": 18018,
+     "daily": 693
+    },
+    {
+     "zone": "c",
+     "skill": "all-workers",
+     "monthly": 14456,
+     "daily": 556
+    }
+   ]
+  },
+  {
+   "table": "watch-and-ward",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "cg-vda-2026-04",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "watch-ward-unarmed",
+     "monthly": 26208,
+     "daily": 1008
+    },
+    {
+     "zone": "a",
+     "skill": "watch-ward-armed",
+     "monthly": 28444,
+     "daily": 1094
+    },
+    {
+     "zone": "b",
+     "skill": "watch-ward-unarmed",
+     "monthly": 23868,
+     "daily": 918
+    },
+    {
+     "zone": "b",
+     "skill": "watch-ward-armed",
+     "monthly": 26208,
+     "daily": 1008
+    },
+    {
+     "zone": "c",
+     "skill": "watch-ward-unarmed",
+     "monthly": 20306,
+     "daily": 781
+    },
+    {
+     "zone": "c",
+     "skill": "watch-ward-armed",
+     "monthly": 23868,
+     "daily": 918
+    }
+   ]
+  },
+  {
+   "table": "loading-unloading",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "cg-vda-2026-04",
+   "rates": [
+    {
+     "zone": "a",
+     "skill": "all-workers",
+     "monthly": 21502,
+     "daily": 827
+    },
+    {
+     "zone": "b",
+     "skill": "all-workers",
+     "monthly": 18018,
+     "daily": 693
+    },
+    {
+     "zone": "c",
+     "skill": "all-workers",
+     "monthly": 14456,
+     "daily": 556
+    }
+   ]
+  },
+  {
+   "table": "non-coal-mines",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "cg-vda-2026-04",
+   "rates": [
+    {
+     "zone": "above-ground",
+     "skill": "unskilled",
+     "monthly": 14456,
+     "daily": 556
+    },
+    {
+     "zone": "above-ground",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 18018,
+     "daily": 693
+    },
+    {
+     "zone": "above-ground",
+     "skill": "skilled-clerical",
+     "monthly": 21502,
+     "daily": 827
+    },
+    {
+     "zone": "above-ground",
+     "skill": "highly-skilled",
+     "monthly": 25064,
+     "daily": 964
+    },
+    {
+     "zone": "below-ground",
+     "skill": "unskilled",
+     "monthly": 18018,
+     "daily": 693
+    },
+    {
+     "zone": "below-ground",
+     "skill": "semi-skilled-supervisory",
+     "monthly": 21502,
+     "daily": 827
+    },
+    {
+     "zone": "below-ground",
+     "skill": "skilled-clerical",
+     "monthly": 25064,
+     "daily": 964
+    },
+    {
+     "zone": "below-ground",
+     "skill": "highly-skilled",
+     "monthly": 28028,
+     "daily": 1078
+    }
+   ]
+  }
+ ],
+ "verification": [
+  "2026-11-29: Published (owner, 29 November 2026: build and publish the central sphere page). Basis: every figure on the page read from the order page images, below; the 1 October 2026 orders are in force and were issued by the authority S.O. 2451(E) appoints. Still open: a named checker; S.O. 2451(E) says it supersedes S.O. 186(E) to 192(E) while the Labour Bureau's orders still apply their basic rates and categories, and the page states what each instrument says without reading one against the other; places added to Areas A and B for central government house rent allowance since 2017 are not compiled; no floor wage under section 9 of the Code was found.",
+  "2026-11-29: Labour Bureau, VDA-orders-October-2026-1pdf-f1c4d10c67a017bf34cd65319b294b99.pdf (643,015 bytes, 30 pages, sha256 e43fd12e…f778): a scan with no text layer except the Hindi annexure on page 30, so every figure was read from page images (90 dpi). Seven orders, each headed File No. 6/1/2026-VDA, dated 30 September 2026, signed Shyam Singh Negi, Director General, Labour Bureau, 'in exercise of the powers conferred by Central Government vide Notification No. S.O. 2451(E) dated 12th May, 2026', and 'issued in pursuance of sub-section (2) of Section 69 of the Code on Wages, 2019'. CPI-IW 431.42 from 424.80 as on 30.06.2026 (2016=100), +6.62 points; VDA rounded up to the next rupee. Per day, basic + VDA = total, every row read: agriculture (p.1) A 333+204=537, 364+223=587, 395+242=637, 438+267=705; B 303+188=491, 335+204=539, 364+223=587, 407+248=655; C 300+186=486, 307+189=496, 334+204=538, 364+223=587. Non-coal mines (p.3) above ground 350+215=565, 437+267=704, 523+317=840, 610+369=979; below ground 437+267=704, 523+317=840, 610+369=979, 683+412=1095. Construction (p.5) A 523+317=840, 579+354=933, 637+387=1024, 693+418=1111; B 437+267=704, 494+300=794, 579+354=933, 637+387=1024; C 350+215=565, 410+251=661, 494+300=794, 579+354=933. Stone mines piece rates (pp.7-8) 351+218=569, 531+323=854, 703+428=1131, 283+174=457 per 2.831 cu m (100 cu ft); 2171+1297=3468, 1857+1109=2966, 1088+654=1742, 893+539=1432 per truck load of 5.662 cu m (200 cu ft). Sweeping and cleaning (p.9) and loading and unloading (p.13) A 523+317=840, B 437+267=704, C 350+215=565. Watch and ward (pp.11-12) without arms A 637+387=1024, B 579+354=933, C 494+300=794; with arms A 693+418=1111, B 637+387=1024, C 579+354=933. The English annexure (p.15) lists Areas A and B as entered in the zones.",
+  "2026-11-29: Chief Labour Commissioner (Central), April-2006.pdf (3,466,255 bytes, 29 pages, sha256 39d6cdfb…fc46): the April 2026 orders, F.No.1/6(1) to 1/6(7)/2025-LS-II, dated 30/03/2026, signed Sonal Mishra, Chief Labour Commissioner (C). Scans with an OCR layer that misreads digits ('37t' for 371), so every row was read from the page images (80 dpi): CPI-IW 424.80 from 413.52 as on 31.12.2025, +11.28. Agriculture (p.1) A 528, 578, 627, 694; B 483, 530, 578, 645; C 478, 488, 529, 578. Non-coal mines (p.3) above ground 556, 693, 827, 964; below ground 693, 827, 964, 1078. Construction (p.5) A 827, 918, 1008, 1094; B 693, 781, 918, 1008; C 556, 650, 781, 918. Loading and unloading (p.7) and sweeping and cleaning (p.9) A 827, B 693, C 556. Watch and ward (p.11) without arms A 1008, B 918, C 781; with arms VDA 401, 371, 339 on the same basic rates as October (1094, 1008, 918). Stone mines (p.14) 560, 841, 1113, 450, 3414, 2920, 1715, 1410. The stone mines order adds that it 'shall remain in force till the corresponding order is issued in pursuance of sub-section (2) of section 7'. Basic rates are the same as in October 2026 in every row.",
+  "2026-11-29: MINIMUM-WAGES-NOTIFICATION-2017-FINAL.pdf (1,618,712 bytes, 52 pages, sha256 104b6a66…a7efa4), Gazette text layer. S.O. 188(E): basic rates per day Area A 523, 579, 637, 693; B 437, 494, 579, 637; C 350, 410, 494, 579; VDA adjusted by the Chief Labour Commissioner (Central) every 1 April and 1 October; explanation (a) Areas A and B include all places within 15 km of the periphery of the municipal corporation, municipality, cantonment board or notified area committee, Area C all other places; (b) places the Ministry of Finance adds or upgrades for central government HRA are added from that date; (g) where the state's rate for the same employment in an area is higher, the state rate is deemed the rate; (h) the rates include the weekly day of rest; (i) they apply to employees engaged by contractors. The higher-state-rate clause is in S.O. 186(E), 187(E), 188(E), 190(E) and 191(E), not in 189(E) or 192(E), which protect higher existing rates under contract or agreement instead. S.O. 190(E) and 192(E) fix one rate per area with no categories.",
+  "2026-11-29: so-2451E-2026-272560.pdf (592,472 bytes, 2 pages, sha256 51a4b988…05a4), text layer, Hindi and English. S.O. 2451(E) of 12 May 2026, under section 7(2) of the Code on Wages, 'in supersession of' S.O. 186(E) to 192(E) of 19/1/2017 'except as respect things done or omitted to be done before such supersession', appoints the Director General, Labour Bureau, jurisdiction the whole of India, as the authority to compute the cost of living allowance and the cash value of concessions where the Central Government is the appropriate government. Signed Tejaswi S. Naik, Joint Secretary, F. No. P-11011/02/2026-WC. The 1 October 2026 orders still apply the 2017 basic rates, categories and areas.",
+  "2026-11-29: cow-central-rules-2026-272365.pdf (G.S.R. 343(E), 8 May 2026, sha256 9c46c5af…ee0): rule 3(1) fixes minimum wages by the day; rule 3(2) divides a day rate by eight for the hour and multiplies it by twenty-six for the month; rule 4 has the VDA computed once before 1 April and again before 1 October from the CPI-IW. The monthly figures on the page are day × 26 on that rule; no order prints a monthly figure.",
+  "2026-11-29: Notification-dated-28-July-2017.pdf (S.O. 2413(E), sha256 d0d64ba3…7cb5), text layer: substitutes Part II (VDA per point) of S.O. 187(E). Not needed for any figure; cited because the mines orders cite it.",
+  "2026-11-29: listings. Labour Bureau home page (labourbureau.gov.in) and its 'what's new' list (labourbureau.gov.in/newscontent/ln) link the October 2026 orders as 'VDA Order October 2026'; the Chief Labour Commissioner's minimum wages page (clc.gov.in/?page_id=144) lists 20 VDA orders, newest 'VDA Order October 2026' (VDA-Oct-26.pdf, 30/09/2026) and 'VDA Order April 2026' (April-2006.pdf, 01/04/2026). The Ministry's gazette notifications list did not show S.O. 2451(E) or G.S.R. 343(E)."
+ ]
+}

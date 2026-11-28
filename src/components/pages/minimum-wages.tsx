@@ -11,6 +11,7 @@ import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_VDA_PATH, wageStatePath, type WageStateSlug } from "@/content/registry/identifiers";
 import {
   SKILLS,
+  atLevel,
   checkedByLine,
   currentIndex,
   employmentFigure,
@@ -21,6 +22,8 @@ import {
   formatShortDate,
   formatSize,
   headlineRate,
+  inPhrase,
+  isCentralSphere,
   lastCheck,
   listingCheckOn,
   ratesYear,
@@ -137,12 +140,12 @@ function CheckedLine({ state, today }: { state: WageState; today: string }) {
   return (
     <p className={status.stale ? "wage-checked is-stale" : "wage-checked"} role={status.stale ? "status" : undefined}>
       {x.checked(checkedByLine(state), formatDate(state.checked.on))}.{" "}
-      {listingRead && <>{x.listingRead(formatDate(listingRead))} </>}
+      {listingRead && <>{isCentralSphere(state) ? x.listingReadCentral(formatDate(listingRead)) : x.listingRead(formatDate(listingRead))} </>}
       {status.stale ? (
         <>
           <strong>{x.notice.staleStrong}</strong> {x.notice.staleText}{" "}
           <a href={state.sources[0].listing} className="wage-inline-link">
-            {x.notice.staleLink}
+            {isCentralSphere(state) ? x.notice.staleLinkCentral : x.notice.staleLink}
           </a>
           .{" "}
         </>
@@ -159,10 +162,12 @@ function CheckedLine({ state, today }: { state: WageState; today: string }) {
 /** "In force from 1 April 2026. Notification No. 289." The document itself is linked once, at the foot. */
 function sourceLine(state: WageState, table: WageTable) {
   const s = sourceById(state, table.sources[0]);
-  // Delhi's numbers carry their own "F.No." prefix.
-  const number = /^F\.?\s?No\./i.test(s.number) ? s.number : `No. ${s.number}`;
+  // Delhi's numbers carry their own "F.No." prefix, the Labour Bureau's "File No.".
+  const number = /^(?:F\.?|File)\s?No\./i.test(s.number) ? s.number : `No. ${s.number}`;
   // The sentence adds its own full stop ("2/25/26-2 Lab." would end "Lab..").
-  return x.table.source(formatDate(table.effectiveFrom), x.sourceKind(s.kind), number.replace(/\.$/, ""));
+  const line = x.table.source(formatDate(table.effectiveFrom), x.sourceKind(s.kind), number.replace(/\.$/, ""));
+  // Day rates (the central sphere): how the month was worked out, beside the order.
+  return table.monthlyRule ? `${line} ${table.monthlyRule}` : line;
 }
 
 /**
@@ -178,7 +183,9 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
   const skills = [...new Set(table.rates.map((r) => r.skill))];
   const rateOf = (zone: string, skill: Skill) => table.rates.find((r) => r.zone === zone && r.skill === skill)!;
   const derived = table.daily === "derived";
-  const caption = <caption className="sr-only">{x.table.caption(table.title, state.name, formatDate(table.effectiveFrom))}</caption>;
+  // Day rates as fixed (the central sphere): the day first, then the month worked out from it.
+  const byDay = table.basis === "day";
+  const caption = <caption className="sr-only">{x.table.caption(table.title, inPhrase(state), formatDate(table.effectiveFrom))}</caption>;
   const day = (v: number | null) => (v === null ? <span className="wage-none">{x.table.notSet}</span> : formatRupees(v));
   // A notification with no daily rate at all (Andhra Pradesh) gets no
   // "Per day" column: a column of "Not set" is noise.
@@ -194,7 +201,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
               <tr>
                 <th scope="col">
                   {x.table.skill}
-                  <span className="wage-th-unit">{!hasDay ? x.table.unitsMonth : derived ? x.table.unitsDerived : x.table.units}</span>
+                  <span className="wage-th-unit">{byDay ? x.table.unitsByDay : !hasDay ? x.table.unitsMonth : derived ? x.table.unitsDerived : x.table.units}</span>
                 </th>
                 {table.zones.map((z) => (
                   <th scope="col" key={z.id}>
@@ -209,7 +216,12 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
                   <th scope="row">{SKILLS[skill]}</th>
                   {table.zones.map((z) => {
                     const r = rateOf(z.id, skill);
-                    return (
+                    return byDay ? (
+                      <td key={z.id}>
+                        <strong>{day(r.daily)}</strong>
+                        <span className="wage-day">{formatRupees(r.monthly)}</span>
+                      </td>
+                    ) : (
                       <td key={z.id}>
                         <strong>{formatRupees(r.monthly)}</strong>
                         {hasDay && <span className="wage-day">{day(r.daily)}</span>}
@@ -273,7 +285,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
         <details className={zoned ? "wage-more" : "wage-more is-phone-only"}>
           <summary>{x.table.breakdown}</summary>
           <table className="wage-table is-compact">
-            <caption className="sr-only">{`${table.title}: ${table.basicLabel} and ${table.vdaLabel}, per month, in rupees`}</caption>
+            <caption className="sr-only">{`${table.title}: ${table.basicLabel} and ${table.vdaLabel}, per ${byDay ? "day" : "month"}, in rupees`}</caption>
             <thead>
               <tr>
                 <th scope="col">{x.table.skill}</th>
@@ -471,10 +483,10 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
                             <table className="wage-table is-compact">
                               <caption className="sr-only">
                                 {g.linkedTo && cpi
-                                  ? s.captionIndex(g.title ?? names, state.name, formatDate(cpi.effectiveFrom))
+                                  ? s.captionIndex(g.title ?? names, inPhrase(state), formatDate(cpi.effectiveFrom))
                                   : addsVda(g) && vda
-                                    ? s.caption(g.title ?? names, state.name, vda)
-                                    : s.captionStated(g.title ?? names, state.name, g.unit ?? s.perMonth)}
+                                    ? s.caption(g.title ?? names, inPhrase(state), vda)
+                                    : s.captionStated(g.title ?? names, inPhrase(state), g.unit ?? s.perMonth)}
                               </caption>
                               <thead>
                                 <tr>
@@ -844,7 +856,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
 function TableChooser({ state, which }: { state: WageState; which: NonNullable<WageStateCopy["whichTable"]> }) {
   return (
     <fieldset className="wage-pick">
-      <legend>{x.table.which}</legend>
+      <legend>{which.legend ?? x.table.which}</legend>
       <div>
         {state.tables.map((table, i) => (
           <label key={table.id}>
@@ -858,6 +870,45 @@ function TableChooser({ state, which }: { state: WageState; which: NonNullable<W
   );
 }
 
+
+/**
+ * Prose sections between the rates and the employer dues, where a page needs
+ * more than its two questions (the central sphere: who it covers, what the
+ * Code on Wages changed, paying wages). Links show once their page is live.
+ */
+function CopySections({ sections }: { sections: NonNullable<WageStateCopy["sections"]> }) {
+  return (
+    <>
+      {sections.map((section) => {
+        const links = (section.links ?? []).filter((l) => linkable(l.href, "en-IN"));
+        return (
+          <Section key={section.id} id={section.id} className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+            <div className="wage-split">
+              <h2 className="wage-h2">{section.heading}</h2>
+              <div className="wage-prose">
+                {section.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {links.length > 0 && (
+                  <p>
+                    {links.map((l, i) => (
+                      <Fragment key={l.href}>
+                        {i > 0 && " "}
+                        <Link href={l.href} className="wage-inline-link">
+                          {l.label} <ArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                      </Fragment>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </div>
+          </Section>
+        );
+      })}
+    </>
+  );
+}
 
 // ── State page ──────────────────────────────────────────────────────────────
 
@@ -888,7 +939,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
       />
       {/* The rates straight under the answer; the hero already says whose they are. */}
       <Section id="rates" className="pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
-        <h2 className="sr-only">{x.sections.rates(state.name)}</h2>
+        <h2 className="sr-only">{x.sections.rates(inPhrase(state))}</h2>
         <div className="wage-picker">
           {t.whichTable && <TableChooser state={state} which={t.whichTable} />}
           <div className="wage-tables">
@@ -905,12 +956,21 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
             </Link>
           </p>
         )}
+        {t.also && linkable(t.also.link.href, "en-IN") && (
+          <p className="wage-note">
+            {t.also.text}{" "}
+            <Link href={t.also.link.href} className="wage-inline-link">
+              {t.also.link.label} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </p>
+        )}
         {/* The one thing the page asks of its readers: an email when these rates change. */}
-        <RateAlertSignup state={slug} name={state.name} />
+        <RateAlertSignup state={slug} name={state.name} phrase={state.phrase} />
       </Section>
       <EmploymentSchedule state={state} intro={t.scheduleIntro} />
       {t.standing && <Standing state={state} standing={t.standing} />}
-      <Dues slug={slug} name={state.name} />
+      {t.sections && <CopySections sections={t.sections} />}
+      <Dues slug={slug} name={inPhrase(state)} />
       <Faqs faqs={t.faqs}>
         <Documents state={state} slug={slug} citation={citation} />
       </Faqs>
@@ -923,7 +983,8 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
 
 /** "₹12,356" or "₹12,356–₹13,690" for one skill across the headline table's zones; a phone breaks it after the dash. */
 function skillRange(table: WageTable, skill: Skill) {
-  const monthly = table.rates.filter((r) => r.skill === skill).map((r) => r.monthly);
+  // By level: the central sphere's "Skilled/Clerical" is its skilled column (SKILL_LEVEL).
+  const monthly = table.rates.filter((r) => atLevel(r.skill, skill)).map((r) => r.monthly);
   if (!monthly.length) return "–";
   const [low, high] = [Math.min(...monthly), Math.max(...monthly)];
   if (low === high) return formatRupees(low);
@@ -942,9 +1003,11 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
   const states = listedStates(all);
   const year = hubYear(states, today);
   const headlines = states.map((s) => ({ state: s, ...headlineRate(s) }));
-  const lowest = [...headlines].sort((a, b) => a.low.monthly - b.low.monthly)[0];
-  const highest = [...headlines].sort((a, b) => b.high.monthly - a.high.monthly)[0];
-  const lede = wageHubCopy.lede(`${formatRupees(lowest.low.monthly)} a month in ${lowest.state.name}`, `${formatRupees(highest.high.monthly)} in ${highest.state.name}`);
+  // The range is across the states: the central sphere's rates are for its own establishments, not a state's floor.
+  const inStates = headlines.filter((h) => !isCentralSphere(h.state));
+  const lowest = [...inStates].sort((a, b) => a.low.monthly - b.low.monthly)[0];
+  const highest = [...inStates].sort((a, b) => b.high.monthly - a.high.monthly)[0];
+  const lede = wageHubCopy.lede(`${formatRupees(lowest.low.monthly)} a month in ${lowest.state.name}`, `${formatRupees(highest.high.monthly)} in ${highest.state.name}`, states.some(isCentralSphere));
   const lastChecked = states.map((s) => s.checked.on).sort()[0];
   return (
     <>
@@ -955,7 +1018,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           url: localePath(WAGE_HUB_PATH, "en-IN"),
           dateModified: lastChecked,
           reviewed: states.every((s) => s.checked.by),
-          states: states.map((s) => ({ name: `Minimum wages in ${s.name}`, url: wageStatePath(s.state) })),
+          states: states.map((s) => ({ name: `Minimum wages in ${inPhrase(s)}`, url: wageStatePath(s.state) })),
           citation: wageHubCitation(states),
         })}
       />
@@ -982,7 +1045,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
                 const stale = wageStatus(state, today).stale;
                 const change = wageHubCopy.lastChange[state.state]?.(state);
                 // Only what changes the reading of the row: UP's categories, or a stale rate.
-                const note = [table.zones.length > 1 && x.hub.byCategory, stale && x.hub.mayBeRevised].filter(Boolean).join(" · ");
+                const note = [table.zones.length > 1 && (isCentralSphere(state) ? x.hub.byArea : x.hub.byCategory), stale && x.hub.mayBeRevised].filter(Boolean).join(" · ");
                 return (
                   <tr key={state.state} className="wage-row">
                     <th scope="row">
@@ -1007,7 +1070,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           </table>
         </div>
         <p className="wage-note">
-          {x.hub.checked}{" "}
+          {states.some(isCentralSphere) ? x.hub.checkedWithCentre : x.hub.checked}{" "}
           {linkable(WAGE_VDA_PATH, "en-IN") && (
             <>
               <Link href={WAGE_VDA_PATH} className="wage-inline-link">

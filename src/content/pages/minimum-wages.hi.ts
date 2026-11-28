@@ -35,6 +35,9 @@ export const SKILLS_HI: Partial<Record<Skill, string>> = {
   "semi-skilled": "अर्ध-कुशल (सेमी-स्किल्ड)",
   skilled: "कुशल (स्किल्ड)",
   "highly-skilled": "अति-कुशल (हाईली स्किल्ड)",
+  // The central sphere's categories (needs the native Hindi review, like the rest of this hub).
+  "semi-skilled-supervisory": "अर्ध-कुशल या अकुशल पर्यवेक्षी (सेमी-स्किल्ड)",
+  "skilled-clerical": "कुशल या लिपिक (स्किल्ड, क्लर्क)",
 };
 
 export type WageHubStateHi = {
@@ -131,6 +134,19 @@ export const WAGE_HUB_HI: Partial<Record<WageStateSlug, WageHubStateHi>> = {
       "30 मई 2026 के आदेश में 76 कामों की एक ही दर: फ़ैक्टरी, फ़ार्मा, इंजीनियरिंग, कंस्ट्रक्शन, दुकानें, होटल, सिक्योरिटी और दूसरे। महीने की बेसिक दर; VDA अभी घोषित नहीं हुआ है। ज़ोन I: नगर निगम, जैसे हैदराबाद। ज़ोन II: नगरपालिकाएँ। ज़ोन III: गाँव और बाकी इलाके। गारमेंट, स्पिनिंग, पावरलूम, हैंडलूम, ईंट भट्टे और बीड़ी की दरें एक अलग समिति तय करेगी।",
     department: { href: "https://labour.telangana.gov.in/", label: "श्रम विभाग, तेलंगाना" },
   },
+  central: {
+    name: "केंद्रीय क्षेत्र",
+    table: "construction",
+    zones: [
+      { id: "a", name: "एरिया A" },
+      { id: "b", name: "एरिया B" },
+      { id: "c", name: "एरिया C" },
+    ],
+    skills: ["unskilled", "semi-skilled-supervisory", "skilled-clerical", "highly-skilled"],
+    key: () =>
+      "केंद्र सरकार के दफ़्तरों, रेलवे, खदानों, बड़े बंदरगाहों, बैंकों, बीमा कंपनियों और केंद्रीय सरकारी कंपनियों में काम की दर, ठेकेदार के कामगारों के लिए भी। यह कंस्ट्रक्शन के काम की दर है; आदेश में रोज़ की दर है, महीने की दर उसका 26 गुना है। एरिया A: बड़े शहर, जैसे दिल्ली, मुंबई, बेंगलुरु, गुड़गाँव, नोएडा, गाज़ियाबाद और फ़रीदाबाद। एरिया B: देहरादून, मेरठ, चंडीगढ़ जैसे शहर। एरिया C: बाकी जगह।",
+    department: { href: "https://clc.gov.in/?page_id=144", label: "मुख्य श्रम आयुक्त (केंद्रीय)" },
+  },
 };
 
 /**
@@ -147,6 +163,7 @@ export const HUB_HI_SOURCE_HASH: Partial<Record<WageStateSlug, string>> = {
   "andhra-pradesh": "c13c14de10cf",
   karnataka: "1373b905d51d",
   telangana: "a87140c72edd",
+  central: "d14a0f7e766b",
 };
 
 /** "a, b और c". */

@@ -8,7 +8,7 @@ import { EDITORIAL_HREF } from "@/content/editorial";
 import { WAGE_HUB_PATH, WAGE_VDA_PATH, wageStatePath } from "@/content/registry/identifiers";
 import { stamp, wageDoors } from "@/content/pages/minimum-wages";
 import { VDA_CYCLE, allowanceNow, cycleStart, statusText, vdaStatus, wageVdaCopy as v } from "@/content/pages/wage-vda";
-import { formatRupees, formatShortDate, headlineTable, todayIso, type WageState } from "@/content/wages";
+import { formatRupees, formatShortDate, headlineTable, inPhrase, todayIso, type WageState } from "@/content/wages";
 import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { checkedWageStates } from "@/lib/wage-listing-checks";
 import { localePath } from "@/lib/i18n";
@@ -81,11 +81,12 @@ export async function WageVdaPage() {
   const cycle = cycleStart(today);
   const states = listedStates(await checkedWageStates());
   const rows = states.map((state) => ({ state, allowance: allowanceNow(state), status: vdaStatus(state, today) }));
-  const revised = rows.filter((r) => r.status.kind === "revised" && r.allowance).map((r) => r.state.name);
-  const due = rows.filter((r) => r.status.kind === "due").map((r) => r.state.name);
-  const withVda = rows.filter((r) => r.allowance && !r.allowance.isDa).map((r) => r.state.name);
-  const withDa = rows.filter((r) => r.allowance?.isDa).map((r) => r.state.name);
-  const allInclusive = rows.filter((r) => !r.allowance).map((r) => r.state.name);
+  // Names inside sentences: "the central sphere", every state by its name.
+  const revised = rows.filter((r) => r.status.kind === "revised" && r.allowance).map((r) => inPhrase(r.state));
+  const due = rows.filter((r) => r.status.kind === "due").map((r) => inPhrase(r.state));
+  const withVda = rows.filter((r) => r.allowance && !r.allowance.isDa).map((r) => inPhrase(r.state));
+  const withDa = rows.filter((r) => r.allowance?.isDa).map((r) => inPhrase(r.state));
+  const allInclusive = rows.filter((r) => !r.allowance).map((r) => inPhrase(r.state));
   const faqs = v.faqs(states, today);
   const title = v.title(hubYear(states, today));
   const citation = wageVdaCitation(states);

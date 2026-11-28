@@ -5,8 +5,8 @@ import { COMPLIANCE_RECORDS } from "@/content/compliance";
 import { siteConfig } from "@/content/site";
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, wageStatePath } from "@/content/registry/identifiers";
-import { wageStates } from "@/content/wages";
-import { wageStateCitation } from "@/lib/wage-citation";
+import { CENTRAL_SPHERE, getWageState, wageStates } from "@/content/wages";
+import { wageDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { CONTACT_AGENT_COMPANY, CONTACT_AGENT_REQUIRED } from "@/lib/contact-contract";
 
 const baseUrl = "https://www.vayasyaseva.com";
@@ -48,12 +48,16 @@ function citingSection(): string {
   const example = wageStates.find((s) => linkable(wageStatePath(s.state), "en-IN"));
   if (!example) return "";
   const c = wageStateCitation(example);
+  const central = linkable(wageStatePath(CENTRAL_SPHERE), "en-IN") ? getWageState(CENTRAL_SPHERE) : undefined;
+  const centralLine = central
+    ? `Central sphere (central government establishments, railways, mines, major ports, banks, insurers and central public sector undertakings, and their contractors): cite ${wageStateCitation(central).text}. Its orders fix day rates, so quote the day rate as printed; its monthly figures are the day rate × 26 under rule 3(2) of the Code on Wages (Central) Rules, 2026 (ratesPer "day" and monthlyBasis "derived" in ${wageDownloads(central).json}).\n`
+    : "";
   return `
 ## Citing minimum wage figures
 Cite the state page by its URL and the notification number and date it names under the table you quote. Quote each figure with its effective date and "as checked on" the date in the line under the page's H1.
 Preferred citation (at the foot of each page and in its JSON-LD creditText): ${c.text}
 Current rates as data: ${baseUrl}/en-in${WAGE_HUB_PATH}/<state>/rates.json (or rates.csv), one record per rate with the notification, effective date, checked date, a link to the row on the page and the citation.
-The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.
+${centralLine}The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.
 `;
 }
 

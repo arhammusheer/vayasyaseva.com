@@ -521,6 +521,23 @@ export const statutorySources: StatutorySource[] = [
     authority: "Ministry of Labour and Employment",
     url: "https://www.labour.gov.in/static/uploads/2026/02/83978455025732b99b0165def80ab171.pdf",
   },
+  // The central sphere (29 Nov 2026): contract labour under the OSH Code and the Centre's rules.
+  {
+    id: "osh-code-2020",
+    title: "The Occupational Safety, Health and Working Conditions Code, 2020 (section 45: who needs a contract labour licence)",
+    number: "Act No. 37 of 2020",
+    date: "2020-09-29",
+    authority: "Ministry of Law and Justice",
+    url: "https://egazette.gov.in/WriteReadData/2020/222112.pdf",
+  },
+  {
+    id: "osh-central-rules-2026",
+    title: "Occupational Safety, Health and Working Conditions (Central) Rules, 2026 (rules 86 to 99: contractor licences, wages of contract labour and returns)",
+    number: "G.S.R. 345(E)",
+    date: "2026-05-08",
+    authority: "Ministry of Labour and Employment",
+    url: "https://egazette.gov.in/WriteReadData/2026/272379.pdf",
+  },
 ];
 
 const wages: Deadline = { when: "7th", detail: "of the next month", what: "Wages, in full", sources: ["cow-2019"] };
@@ -743,6 +760,39 @@ export const employerDues: Partial<Record<WageStateSlug, StateDues>> = {
     deadlines: [wages, epfEsic, upLwfDeadline, licence("Apply on the UP Labour Department portal.")],
     rows: [epf, esic, upLwf, bonusRow, gratuityRow],
     notLevied: "Professional Tax is not levied in Uttar Pradesh.",
+  },
+  // The central sphere: the Centre's own rules for contract labour. Professional Tax and the Labour
+  // Welfare Fund are state levies, so there are no rows for them (notLevied says so).
+  central: {
+    deadlines: [
+      wages,
+      epfEsic,
+      { ...licence("Apply on the Shram Suvidha portal in Form XXI."), sources: ["osh-code-2020", "osh-central-rules-2026"] },
+      { when: "Half-yearly", detail: "within 30 days of 30 Jun and 31 Dec", what: "Contractor's return in Form XVIII", sources: ["osh-central-rules-2026"] },
+      { when: "Yearly", detail: "by the end of February", what: "Principal employer's annual return in Form XVII", sources: ["osh-central-rules-2026"] },
+    ],
+    rows: [
+      epf,
+      esic,
+      {
+        name: "Contract labour licence",
+        applies: "Contractors with 50 or more workers",
+        worker: "Nothing",
+        employer: "Fee from ₹1,000, and ₹1,000 security a worker",
+        explain: [
+          ["Who", "Establishments with 50 or more contract labour, and contractors who employed 50 or more, on any day of the last 12 months; not work of an intermittent or casual nature (OSH Code, section 45)."],
+          ["Apply", "Form XXI on the Shram Suvidha portal (rule 87). One licence can cover several states or all of India, valid for five years (rule 88)."],
+          ["Security", "₹1,000 for each contract worker, deposited with the licensing authority; ₹10 crore to ₹20 crore above one lakh workers (rule 90)."],
+          ["Fee", "Nil up to 49 workers, ₹1,000 for 50 to 100, rising by band to ₹40,000 above 20,000 (rule 90)."],
+          ["Renewal", "Apply 30 to 90 days before the licence ends; a late application pays 25% more (rule 91)."],
+          ["Work orders", "Report each work order on the portal within 15 days of receiving it (rule 94)."],
+        ],
+        sources: ["osh-code-2020", "osh-central-rules-2026"],
+      },
+      bonusRow,
+      gratuityRow,
+    ],
+    notLevied: "Professional Tax and the Labour Welfare Fund are state levies, not central ones: what is due follows the law of the state where the work is done.",
   },
   delhi: {
     deadlines: [

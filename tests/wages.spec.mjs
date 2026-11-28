@@ -275,7 +275,8 @@ test('the citation, head tags and data downloads come from the dataset', async (
   for (const state of wageStates) {
     const url = `https://www.vayasyaseva.com/en-in/minimum-wages/${state.state}`;
     const c = wageStateCitation(state);
-    assert.equal(c.text, `Vayasya Seva, Minimum wages in ${state.name}, updated ${formatDate(state.checked.on)}, ${url}`);
+    // The name as it reads in a sentence: "the central sphere", else the state's name.
+    assert.equal(c.text, `Vayasya Seva, Minimum wages in ${state.phrase ?? state.name}, updated ${formatDate(state.checked.on)}, ${url}`);
     if (statusOf(`/minimum-wages/${state.state}`, 'en-IN') === 'published') {
       assert.ok(WAGE_STATE_PUBLISHED[state.state], `${state.state}: set WAGE_STATE_PUBLISHED in src/content/registry/pages.ts`);
       assert.ok(WAGE_STATE_PUBLISHED[state.state] <= WAGE_STATE_UPDATED[state.state], `${state.state}: published after its last update`);
@@ -329,7 +330,12 @@ test('state page doors come from the markets: a jobs hub where the state has one
     karnataka: ['/jobs/bengaluru', '/locations/bengaluru'],
     'andhra-pradesh': ['/jobs/andhra-pradesh', '/locations/visakhapatnam'],
     telangana: ['/jobs/telangana', '/locations/hyderabad'],
+    // No region, so no market: the official source (the Chief Labour Commissioner) and the neutral crew door.
+    central: [dept.href, '/contact'],
   });
+  const [official] = stateDoors('central', 'Central sphere', { ...dept, heading: 'Chief Labour Commissioner (Central).' });
+  assert.equal(official.heading, 'Chief Labour Commissioner (Central).');
+  assert.deepEqual(official.link, { href: dept.href, label: dept.label });
   const [jobs, crew] = stateDoors('uttarakhand', 'Uttarakhand', dept);
   assert.match(jobs.text, /^Dehradun, Haridwar and the rest of the state\. /);
   assert.equal(crew.text, 'We supply crews in Dehradun, Haridwar and the rest of Uttarakhand.');
@@ -350,4 +356,66 @@ test('Telangana: the table is G.O.Ms. No. 6 as printed, basic only until a VDA i
   const all = tg.employments.groups.find((g) => g.id === 'schedules').employments;
   assert.equal(all.length, 76);
   assert.equal(new Set(all).size, 76);
+});
+
+test('central sphere: day rates as the 1 October 2026 orders print them, months derived as day × 26', () => {
+  const cs = wageStates.find((s) => s.state === 'central');
+  // basic + VDA = total per day, read from the Labour Bureau's orders of 30 September 2026 (page images).
+  const printed = {
+    construction: { a: [[523, 317], [579, 354], [637, 387], [693, 418]], b: [[437, 267], [494, 300], [579, 354], [637, 387]], c: [[350, 215], [410, 251], [494, 300], [579, 354]] },
+    agriculture: { a: [[333, 204], [364, 223], [395, 242], [438, 267]], b: [[303, 188], [335, 204], [364, 223], [407, 248]], c: [[300, 186], [307, 189], [334, 204], [364, 223]] },
+    'non-coal-mines': { 'above-ground': [[350, 215], [437, 267], [523, 317], [610, 369]], 'below-ground': [[437, 267], [523, 317], [610, 369], [683, 412]] },
+    'sweeping-cleaning': { a: [[523, 317]], b: [[437, 267]], c: [[350, 215]] },
+    'loading-unloading': { a: [[523, 317]], b: [[437, 267]], c: [[350, 215]] },
+    'watch-and-ward': { a: [[637, 387], [693, 418]], b: [[579, 354], [637, 387]], c: [[494, 300], [579, 354]] },
+  };
+  const skills = { 'sweeping-cleaning': ['all-workers'], 'loading-unloading': ['all-workers'], 'watch-and-ward': ['watch-ward-unarmed', 'watch-ward-armed'] };
+  for (const [id, zones] of Object.entries(printed)) {
+    const table = cs.tables.find((t) => t.id === id);
+    assert.equal(table.basis, 'day', id);
+    assert.equal(table.effectiveFrom, '2026-10-01', id);
+    for (const [zone, rows] of Object.entries(zones)) {
+      rows.forEach(([basic, vda], i) => {
+        const skill = (skills[id] ?? ['unskilled', 'semi-skilled-supervisory', 'skilled-clerical', 'highly-skilled'])[i];
+        const r = table.rates.find((x) => x.zone === zone && x.skill === skill);
+        assert.deepEqual([r.basic, r.vda, r.daily, r.monthly], [basic, vda, basic + vda, (basic + vda) * 26], `${id} ${zone} ${skill}`);
+      });
+    }
+  }
+  assert.equal(headlineRange(cs), '₹14,690 to ₹21,840');
+  assert.equal(cs.nextRevision.expected, '2027-04-01');
+  // Stone mines: piece rates in full (basic + VDA as the order states them), no VDA added on the page.
+  const stone = cs.employments.groups.find((g) => g.id === 'stone-mines');
+  assert.deepEqual(stone.rows.map((r) => employmentFigure(cs.employments, stone, r, 0)), [457, 569, 854, 1131, 3468, 2966, 1742, 1432]);
+});
+
+test('integrity: a table of day rates adds up by the day and derives its month under a stated rule', () => {
+  const cs = wageStates.find((s) => s.state === 'central');
+  const table = cs.tables.find((t) => t.id === 'construction');
+  const swap = (t) => ({ ...cs, tables: cs.tables.map((x) => (x.id === 'construction' ? t : x)) });
+  const [first, ...rest] = table.rates;
+  assert.ok(wageIntegrityProblems(swap({ ...table, rates: [{ ...first, monthly: first.monthly + 1 }, ...rest] })).some((p) => p.includes('× 26')));
+  assert.ok(wageIntegrityProblems(swap({ ...table, rates: [{ ...first, vda: first.vda + 1 }, ...rest] })).some((p) => p.includes('a day is not')));
+  assert.ok(wageIntegrityProblems(swap({ ...table, monthlyRule: undefined })).some((p) => p.includes('monthlyRule')));
+  assert.ok(wageIntegrityProblems(swap({ ...table, daily: 'derived', dailyRule: 'x' })).some((p) => p.includes('daily: "stated"')));
+  // A month-rate table may not carry a monthly rule.
+  const uk = wageStates.find((s) => s.state === 'uttarakhand');
+  const ukTable = uk.tables[0];
+  assert.ok(wageIntegrityProblems({ ...uk, tables: [{ ...ukTable, monthlyRule: 'x' }, ...uk.tables.slice(1)] }).some((p) => p.includes('only for a table of day rates')));
+  // History of a day-rate table: the day as printed, the month derived.
+  const hist = cs.history.find((h) => h.table === 'construction');
+  const badHist = { ...cs, history: [{ ...hist, rates: [{ ...hist.rates[0], monthly: hist.rates[0].monthly - 26 }, ...hist.rates.slice(1)] }, ...cs.history.filter((h) => h !== hist)] };
+  assert.ok(wageIntegrityProblems(badHist).some((p) => p.includes("day-rate table's history")));
+});
+
+test('day rates reach the data downloads and the VDA tracker per their unit', async () => {
+  const cs = wageStates.find((s) => s.state === 'central');
+  const { wageDownload } = await importTs('src/lib/wage-download.ts');
+  const { allowanceNow } = await importTs('src/content/pages/wage-vda.ts');
+  const r = wageDownload(cs).records.find((x) => x.link.endsWith('#construction-unskilled') && x.zone === 'Area A');
+  assert.deepEqual([r.basic, r.vda, r.daily, r.monthly, r.ratesPer, r.monthlyBasis], [523, 317, 840, 21840, 'day', 'derived']);
+  // Every other state's records keep their shape: no day fields.
+  for (const s of wageStates.filter((x) => x.state !== 'central')) assert.ok(wageDownload(s).records.every((x) => !('ratesPer' in x)), s.state);
+  // The tracker's column is a month: the day VDA × 26.
+  assert.equal(allowanceNow(cs).text, '₹5,590 to ₹8,242');
 });

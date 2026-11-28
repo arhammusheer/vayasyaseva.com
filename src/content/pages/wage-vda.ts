@@ -10,7 +10,7 @@
  * a state outside our markets.
  */
 import type { WageStateSlug } from "@/content/registry/identifiers";
-import { formatDate, formatMonth, formatRupees, headlineTable, unpublishedRevisions, type WageState } from "@/content/wages";
+import { formatDate, formatMonth, formatRupees, headlineTable, perMonth, unpublishedRevisions, type WageState } from "@/content/wages";
 
 /** When each state's notification changes the allowance, in a few words (from `nextRevision.basis`). */
 export const VDA_CYCLE: Record<WageStateSlug, string> = {
@@ -22,6 +22,7 @@ export const VDA_CYCLE: Record<WageStateSlug, string> = {
   karnataka: "1 April each year",
   "andhra-pradesh": "1 April and 1 October",
   telangana: "1 April and 1 October",
+  central: "1 April and 1 October",
 };
 
 /** The start of the half-year we are in: 1 April or 1 October. */
@@ -38,7 +39,8 @@ export const listNames = (names: string[]) => (names.length > 1 ? `${names.slice
 /** The allowance in the headline table's unskilled rates: a range across zones, or null when none is notified. */
 export function allowanceNow(state: WageState) {
   const table = headlineTable(state);
-  const vdas = table.rates.filter((r) => r.skill === "unskilled").map((r) => r.vda).sort((a, b) => a - b);
+  // A month, like every row here: day rates (the central sphere) × 26.
+  const vdas = table.rates.filter((r) => r.skill === "unskilled").map((r) => perMonth(table, r.vda)).sort((a, b) => a - b);
   if (vdas.at(-1) === 0) return null;
   const [low, high] = [vdas[0], vdas.at(-1)!];
   return { table, text: low === high ? formatRupees(low) : `${formatRupees(low)} to ${formatRupees(high)}`, isDa: !/VDA/.test(table.vdaLabel) };
@@ -76,15 +78,20 @@ export const wageVdaCopy = {
   /** Before " | Vayasya Seva": at most 55 characters. */
   title: (year: string | null) => `Variable Dearness Allowance (VDA)${year ? ` ${year}` : ""}: State Tracker`,
   /** `stamp` is "Checked Oct 2026" once every state is signed off, else "Updated Oct 2026", as on the hub. */
-  description: (names: string[], stamp: string) =>
-    `VDA and DA revisions in ${listNames(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP" } as Record<string, string>)[n] ?? n))}: the allowance in force and what is due. ${stamp}.`,
+  description: (names: string[], stamp: string) => {
+    const list = listNames(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP", "Central sphere": "the central sphere" } as Record<string, string>)[n] ?? n));
+    // With the central sphere the list runs long: a shorter frame keeps it within 160 characters.
+    return names.includes("Central sphere") ? `VDA and DA in ${list}: what is in force and what is due. ${stamp}.` : `VDA and DA revisions in ${list}: the allowance in force and what is due. ${stamp}.`;
+  },
   breadcrumb: "VDA",
   heading: (cycle: string) => `VDA revisions by state, ${formatMonth(cycle)}.`,
   /** The answer first: who has published this half-year's revision and who has not. */
   lede: (cycle: string, revised: string[], due: string[]) => {
+    // Names as they read in a sentence ("the central sphere"), so the first letter is set here.
+    const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     const parts = [
-      revised.length ? `${listNames(revised)} ${revised.length > 1 ? "have" : "has"} published new rates from ${formatDate(cycle)}.` : `No state here has published new rates from ${formatDate(cycle)} yet.`,
-      due.length ? `${listNames(due)} ${due.length > 1 ? "have" : "has"} a revision due that is not yet published.` : "",
+      revised.length ? `${cap(listNames(revised))} ${revised.length > 1 ? "have" : "has"} published new rates from ${formatDate(cycle)}.` : `No state here has published new rates from ${formatDate(cycle)} yet.`,
+      due.length ? `${cap(listNames(due))} ${due.length > 1 ? "have" : "has"} a revision due that is not yet published.` : "",
     ];
     return parts.filter(Boolean).join(" ");
   },

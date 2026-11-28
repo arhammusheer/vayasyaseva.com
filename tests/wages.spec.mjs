@@ -146,7 +146,7 @@ test('rupee formatting: whole rupees plain, paise with two digits', () => {
 test('every record carries the fields PLAN §5.5 asks for', () => {
   for (const state of wageStates) {
     for (const record of wageRecords(state)) {
-      for (const key of ['zone', 'skill', 'monthly', 'basic', 'vda', 'notificationNumber', 'notificationDate', 'authority', 'sourceUrl', 'effectiveFrom', 'nextRevisionExpected', 'checkedOn']) {
+      for (const key of ['employment', 'zone', 'skill', 'monthly', 'basic', 'vda', 'notificationNumber', 'notificationDate', 'authority', 'sourceUrl', 'effectiveFrom', 'nextRevisionExpected', 'checkedOn']) {
         assert.ok(record[key] !== undefined && record[key] !== '', `${state.state} ${record.skill}: ${key}`);
       }
       // null where the table sets no daily rate, never missing.
@@ -264,6 +264,35 @@ test('the registry sitemap dates match the wage datasets', async () => {
   for (const state of wageStates) {
     const expected = [state.checked.on, ...state.tables.map((t) => t.effectiveFrom)].sort().at(-1);
     assert.equal(WAGE_STATE_UPDATED[state.state], expected, `${state.state}: set WAGE_STATE_UPDATED to ${expected} in src/content/registry/pages.ts`);
+  }
+});
+
+test('the citation, head tags and data downloads come from the dataset', async () => {
+  const { WAGE_STATE_PUBLISHED, WAGE_STATE_UPDATED } = await importTs('src/content/registry/pages.ts');
+  const { wageStateCitation, citationMeta } = await importTs('src/lib/wage-citation.ts');
+  const { wageDownload, wageCsv } = await importTs('src/lib/wage-download.ts');
+  const { formatDate } = await importTs('src/content/wages/index.ts');
+  for (const state of wageStates) {
+    const url = `https://www.vayasyaseva.com/en-in/minimum-wages/${state.state}`;
+    const c = wageStateCitation(state);
+    assert.equal(c.text, `Vayasya Seva, Minimum wages in ${state.name}, updated ${formatDate(state.checked.on)}, ${url}`);
+    if (statusOf(`/minimum-wages/${state.state}`, 'en-IN') === 'published') {
+      assert.ok(WAGE_STATE_PUBLISHED[state.state], `${state.state}: set WAGE_STATE_PUBLISHED in src/content/registry/pages.ts`);
+      assert.ok(WAGE_STATE_PUBLISHED[state.state] <= WAGE_STATE_UPDATED[state.state], `${state.state}: published after its last update`);
+    }
+    const meta = citationMeta(c);
+    assert.equal(meta['DC.date'], state.checked.on);
+    assert.equal(meta['DC.identifier'], url);
+    assert.ok(meta['DC.source'].length >= 1);
+    const download = wageDownload(state);
+    assert.equal(download.records.length, state.tables.reduce((n, t) => n + t.rates.length, 0));
+    for (const r of download.records) {
+      assert.equal(r.cite, c.text);
+      assert.match(r.link, new RegExp(`^${url}#[a-z0-9-]+$`));
+      assert.notEqual(r.archiveUrl, undefined);
+    }
+    const lines = wageCsv(state).trimEnd().split('\r\n');
+    assert.equal(lines.length, download.records.length + 1, `${state.state}: one CSV row per record`);
   }
 });
 

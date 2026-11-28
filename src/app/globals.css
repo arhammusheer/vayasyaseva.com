@@ -3910,6 +3910,18 @@ a:hover > svg {
   padding-top: 0;
   border-top: 0;
 }
+/* The preferred citation (src/components/reference/citation.tsx): one quiet line at the foot. */
+.faq-prose .wage-cite {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.wage-cite a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
 .wage-th-unit {
   display: block;
   font-weight: 400;

@@ -9,6 +9,7 @@ import { formatDate, type WageSource, type WageState } from "@/content/wages";
 import type { Guide } from "@/content/guides";
 import type { GuideSource } from "@/content/guides/sources";
 import type { StatutorySource } from "@/content/statutory";
+import type { Citation } from "@/lib/wage-citation";
 
 const BASE_URL = "https://www.vayasyaseva.com";
 const ORG_ID = `${BASE_URL}/#organization`;
@@ -259,6 +260,8 @@ export function webPageSchema(page: {
   type?: "WebPage" | "AboutPage" | "ContactPage" | "FAQPage" | "CollectionPage";
   /** BCP 47 tag; defaults to en-IN. */
   inLanguage?: string;
+  /** How the page asks to be cited (the wage pages). */
+  citation?: Citation;
 }) {
   return {
     "@context": "https://schema.org",
@@ -271,6 +274,24 @@ export function webPageSchema(page: {
     about: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     inLanguage: page.inLanguage ?? "en-IN",
+    ...(page.citation && citationFields(page.citation)),
+  };
+}
+
+/**
+ * The preferred citation as schema.org (src/lib/wage-citation.ts): the
+ * creditText, the canonical URL as a stable identifier, first published and
+ * last updated, free to read, made and published by the organisation.
+ */
+function citationFields(c: Citation) {
+  return {
+    creditText: c.text,
+    identifier: c.url,
+    ...(c.published && { datePublished: c.published }),
+    dateModified: c.updated,
+    isAccessibleForFree: true,
+    creator: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -314,7 +335,12 @@ export function legislationSchema(source: WageSource, jurisdiction: string) {
  * the Legislation it is based on. Only what the page shows: lastReviewed and
  * reviewedBy appear only once a person has signed the figures off.
  */
-export function wageStateSchema(state: WageState, page: { name: string; description: string; url: string; inLanguage?: string }) {
+export function wageStateSchema(
+  state: WageState,
+  page: { name: string; description: string; url: string; inLanguage?: string },
+  citation: Citation,
+  downloads: { json: string; csv: string },
+) {
   const url = pageUrl(page.url);
   const effective = state.tables.map((t) => t.effectiveFrom).sort()[0];
   const cited = [...new Set(state.tables.flatMap((t) => t.sources))].map((id) => state.sources.find((s) => s.id === id)!);
@@ -332,9 +358,9 @@ export function wageStateSchema(state: WageState, page: { name: string; descript
         description: page.description,
         url,
         isPartOf: { "@id": SITE_ID },
-        publisher: { "@id": ORG_ID },
         inLanguage: page.inLanguage ?? "en-IN",
-        dateModified: state.checked.on,
+        // dateModified (checked.on), publisher and the creditText.
+        ...citationFields(citation),
         ...reviewed,
         mainEntity: { "@id": `${url}#dataset` },
       },
@@ -344,14 +370,16 @@ export function wageStateSchema(state: WageState, page: { name: string; descript
         name: `Minimum wage rates in ${state.name}`,
         description: `Monthly and daily minimum wage rates in ${state.name} by ${byClause}, in force from ${formatDate(effective)}. Entered by hand from the state's own notifications and orders; the state's sources were last checked on ${formatDate(state.checked.on)}.`,
         url,
-        creator: { "@id": ORG_ID },
-        publisher: { "@id": ORG_ID },
         inLanguage: "en-IN",
-        isAccessibleForFree: true,
         license: pageUrl("/terms"),
         spatialCoverage: { "@type": "AdministrativeArea", name: state.name, containedInPlace: { "@type": "Country", name: "India" } },
         temporalCoverage: `${effective}/..`,
-        dateModified: state.checked.on,
+        // creator, publisher, isAccessibleForFree, dateModified (checked.on) and the creditText.
+        ...citationFields(citation),
+        distribution: [
+          { "@type": "DataDownload", name: `${citation.title} (JSON)`, encodingFormat: "application/json", contentUrl: downloads.json },
+          { "@type": "DataDownload", name: `${citation.title} (CSV)`, encodingFormat: "text/csv", contentUrl: downloads.csv },
+        ],
         variableMeasured: [...parts.map((p) => `${p}, per month (INR)`), "Minimum wage per month (INR)", "Minimum wage per day (INR)"],
         isBasedOn: cited.map((s) => legislationSchema(s, state.name)),
       },
@@ -360,7 +388,7 @@ export function wageStateSchema(state: WageState, page: { name: string; descript
 }
 
 /** The wage hub: a CollectionPage listing the state pages. */
-export function wageHubSchema(page: { name: string; description: string; url: string; dateModified: string; reviewed: boolean; states: { name: string; url: string }[]; inLanguage?: string }) {
+export function wageHubSchema(page: { name: string; description: string; url: string; dateModified: string; reviewed: boolean; states: { name: string; url: string }[]; inLanguage?: string; citation: Citation }) {
   const url = pageUrl(page.url);
   return {
     "@context": "https://schema.org",
@@ -370,8 +398,8 @@ export function wageHubSchema(page: { name: string; description: string; url: st
     description: page.description,
     url,
     isPartOf: { "@id": SITE_ID },
-    publisher: { "@id": ORG_ID },
     inLanguage: page.inLanguage ?? "en-IN",
+    ...citationFields(page.citation),
     dateModified: page.dateModified,
     ...(page.reviewed ? { lastReviewed: page.dateModified, reviewedBy: { "@id": ORG_ID } } : {}),
     mainEntity: {

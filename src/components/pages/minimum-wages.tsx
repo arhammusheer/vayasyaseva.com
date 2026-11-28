@@ -45,6 +45,9 @@ import { referenceHref, topicParts } from "@/content/reference-links";
 import { COMPLIANCE_HELP } from "@/content/compliance";
 import { EmploymentFinder } from "@/components/pages/employment-finder";
 import { checkedWageStates } from "@/lib/wage-listing-checks";
+import type { Citation } from "@/lib/wage-citation";
+import { citationMeta, rateRowId, wageDownloads, wageHubCitation, wageStateCitation } from "@/lib/wage-citation";
+import { CitationLinks, CiteLine } from "@/components/reference/citation";
 
 /**
  * The minimum wage pages: lean English answer pages (the hub and one page
@@ -97,11 +100,13 @@ function stateOrThrow(slug: WageStateSlug, states: readonly WageState[]) {
 export async function wageStateMetadata(slug: WageStateSlug) {
   const { state, t } = stateOrThrow(slug, await checkedWageStates());
   const { year, month } = titleDate(state, todayIso());
+  const downloads = wageDownloads(state);
   return pageMetadata({
     title: t.title(year, month),
     description: t.description,
-    alternates: { canonical: localePath(wageStatePath(slug), "en-IN") },
+    alternates: { canonical: localePath(wageStatePath(slug), "en-IN"), types: { "application/json": downloads.json, "text/csv": downloads.csv } },
     locale: "en-IN",
+    other: citationMeta(wageStateCitation(state)),
   });
 }
 
@@ -200,7 +205,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
             </thead>
             <tbody>
               {skills.map((skill) => (
-                <tr key={skill} className={skill === "unskilled" ? "is-headline" : undefined}>
+                <tr key={skill} id={rateRowId(table, skill)} className={skill === "unskilled" ? "is-headline" : undefined}>
                   <th scope="row">{SKILLS[skill]}</th>
                   {table.zones.map((z) => {
                     const r = rateOf(z.id, skill);
@@ -235,7 +240,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
               {skills.map((skill) => {
                 const r = rateOf(table.zones[0].id, skill);
                 return (
-                  <tr key={skill} className={skill === "unskilled" ? "is-headline" : undefined}>
+                  <tr key={skill} id={rateRowId(table, skill)} className={skill === "unskilled" ? "is-headline" : undefined}>
                     <th scope="row">{SKILLS[skill]}</th>
                     <td>
                       <strong>{formatRupees(r.monthly)}</strong>
@@ -310,7 +315,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
  * sources. Title, number and date each. It closes the questions rather than
  * standing as a section of its own (one collapsed line did not earn a band).
  */
-function Documents({ state, slug }: { state: WageState; slug: WageStateSlug }) {
+function Documents({ state, slug, citation }: { state: WageState; slug: WageStateSlug; citation: Citation }) {
   const groups = [
     {
       label: x.sections.wageDocs,
@@ -354,6 +359,7 @@ function Documents({ state, slug }: { state: WageState; slug: WageStateSlug }) {
           </div>
         ))}
       </details>
+      <CiteLine citation={citation} />
     </div>
   );
 }
@@ -862,9 +868,11 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
   const still = stillApplies(state, today);
   const doors = stateDoors(slug, state.name, t.labourDepartment);
   const jobs = stateJobsLink(slug);
+  const citation = wageStateCitation(state);
   return (
     <>
-      <JsonLd data={wageStateSchema(state, { name: t.title(year, month), description: t.description, url: localePath(wageStatePath(slug), "en-IN") })} />
+      <CitationLinks url={citation.url} />
+      <JsonLd data={wageStateSchema(state, { name: t.title(year, month), description: t.description, url: localePath(wageStatePath(slug), "en-IN") }, citation, wageDownloads(state))} />
       <JsonLd data={faqSchema(t.faqs)} />
       <PageHero
         crumbs={<Breadcrumbs path={wageStatePath(slug)} locale="en-IN" name={state.name} />}
@@ -904,7 +912,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
       {t.standing && <Standing state={state} standing={t.standing} />}
       <Dues slug={slug} name={state.name} />
       <Faqs faqs={t.faqs}>
-        <Documents state={state} slug={slug} />
+        <Documents state={state} slug={slug} citation={citation} />
       </Faqs>
       <Doors doors={doors} />
     </>
@@ -948,6 +956,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           dateModified: lastChecked,
           reviewed: states.every((s) => s.checked.by),
           states: states.map((s) => ({ name: `Minimum wages in ${s.name}`, url: wageStatePath(s.state) })),
+          citation: wageHubCitation(states),
         })}
       />
       <Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />

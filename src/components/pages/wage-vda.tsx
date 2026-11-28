@@ -13,6 +13,8 @@ import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { checkedWageStates } from "@/lib/wage-listing-checks";
 import { localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { citationMeta, wageVdaCitation } from "@/lib/wage-citation";
+import { CitationLinks, CiteLine } from "@/components/reference/citation";
 
 /**
  * /minimum-wages/vda: the VDA and DA revisions of the published wage states,
@@ -32,6 +34,7 @@ export async function wageVdaMetadata() {
     ),
     alternates: { canonical: localePath(WAGE_VDA_PATH, "en-IN") },
     locale: "en-IN",
+    other: citationMeta(wageVdaCitation(states)),
   });
 }
 
@@ -85,9 +88,11 @@ export async function WageVdaPage() {
   const allInclusive = rows.filter((r) => !r.allowance).map((r) => r.state.name);
   const faqs = v.faqs(states, today);
   const title = v.title(hubYear(states, today));
+  const citation = wageVdaCitation(states);
   return (
     <>
-      <JsonLd data={webPageSchema({ name: title, description: v.description(states.map((s) => s.name), stamp(states)), url: localePath(WAGE_VDA_PATH, "en-IN") })} />
+      <CitationLinks url={citation.url} />
+      <JsonLd data={webPageSchema({ name: title, description: v.description(states.map((s) => s.name), stamp(states)), url: localePath(WAGE_VDA_PATH, "en-IN"), citation })} />
       <JsonLd data={faqSchema(faqs)} />
       <PageHero
         crumbs={<Breadcrumbs path={WAGE_VDA_PATH} locale="en-IN" name={v.breadcrumb} />}
@@ -112,7 +117,7 @@ export async function WageVdaPage() {
             </thead>
             <tbody>
               {rows.map(({ state, allowance, status }) => (
-                <tr key={state.state} className="wage-row">
+                <tr key={state.state} id={state.state} className="wage-row">
                   <th scope="row">
                     <Link href={wageStatePath(state.state)} className="wage-row-link">
                       {state.name} <ArrowRight size={18} aria-hidden="true" />
@@ -207,6 +212,7 @@ export async function WageVdaPage() {
             {v.links.states} <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </p>
+        <CiteLine citation={citation} />
       </Faqs>
       <Doors doors={[wageDoors.jobsAll, wageDoors.business]} />
     </>

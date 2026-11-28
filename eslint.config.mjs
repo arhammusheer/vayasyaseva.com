@@ -46,7 +46,6 @@ const measurementOnly = {
 const CONSENT_KEYS = "The consent keys belong to src/lib/measurement/store.ts. Use allowed() or useAllowed().";
 const measurementSyntax = [
   { selector: "MemberExpression[object.name='window'][property.name='umami']", message: `${MEASUREMENT} Umami is vendors/umami.ts.` },
-  { selector: "MemberExpression[object.name='window'][property.name='fbq']", message: `${MEASUREMENT} Meta is vendors/meta.ts.` },
   { selector: "Identifier[name='dataLayer']", message: `${MEASUREMENT} The Google tag is vendors/ga4.ts and vendors/google-ads.ts.` },
   { selector: "Literal[value=/^vayasya-site-measurement/]", message: CONSENT_KEYS },
   { selector: "TemplateElement[value.raw=/^vayasya-site-measurement/]", message: CONSENT_KEYS },

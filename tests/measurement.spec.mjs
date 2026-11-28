@@ -3,15 +3,18 @@
 //   1. the consent matrix: for each stored consent state, which tags load,
 //      the Consent Mode default, whether the ad click is kept and sent, and
 //      whether the banner shows;
-//   2. the golden payloads: every Umami, Google tag and Meta call a full job
+//   2. the golden payloads: every Umami and Google tag call a full job
 //      application makes, unanswered and with Allow All, timings stripped
-//      (tests/fixtures/measurement-golden.json).
+//      (tests/fixtures/measurement-golden.json); Umami's identify calls are
+//      merged into one session-data entry, as Umami merges them;
+//   3. land and leave: key pages loaded with no interaction send one page
+//      view and session data only, never an event (Group Wiki, "Web
+//      Tracking Standard": any event stops a visit counting as a bounce).
 // Runs against a production build with a Umami website id set, all
 // third-party scripts stubbed and the APIs mocked; nothing leaves the machine:
 //   NEXT_PUBLIC_UMAMI_WEBSITE_ID=00000000-0000-4000-8000-000000000000 pnpm build && pnpm start
 //   pnpm measurement:check            (MEASUREMENT_TEST_ORIGIN, default http://localhost:3000)
 //   MEASUREMENT_WRITE=1 pnpm measurement:check   rewrites the golden file (an intended change only)
-// The Meta Pixel needs its own build (NEXT_PUBLIC_META_PIXEL_ID); it is dormant, so only "off" is checked.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -49,13 +52,12 @@ async function session(stored, { blockStorage = false } = {}) {
   await context.route("**/_t/s.js", (r) =>
     r.fulfill({
       contentType: "application/javascript",
-      body: `window.umami={track(a,b){window.__calls.push(typeof a==="function"?["umami.pageview",a({}).url]:["umami.track",a,b??null])},identify(d){window.__calls.push(["umami.identify",d])}};`,
+      body: `window.umami={track(a,b){window.__calls.push(typeof a==="function"?["umami.pageview",a({}).url]:["umami.track",a,b??null])},identify(...a){window.__calls.push(["umami.identify",...a])}};`,
     }),
   );
   await context.route("**/_t/recorder.js", (r) => (requested.add("umami-recorder"), r.fulfill({ contentType: "application/javascript", body: "" })));
   await context.route("**/_t/e", (r) => r.fulfill({ status: 200, body: "" }));
   await context.route(/googletagmanager\.com\//, (r) => (requested.add("gtag.js"), r.fulfill({ contentType: "application/javascript", body: "" })));
-  await context.route(/connect\.facebook\.net\//, (r) => (requested.add("meta"), r.fulfill({ contentType: "application/javascript", body: "" })));
   await context.route("**/_vercel/insights/**", (r) => r.fulfill({ status: 200, body: "" }));
   await context.route("**/challenges.cloudflare.com/**", (r) => r.fulfill({ contentType: "application/javascript", body: "" }));
   await context.route("**/api/context", (r) => r.fulfill({ json: { country: "IN", state: "UK", market: "haridwar", level: "city" } }));
@@ -64,7 +66,7 @@ async function session(stored, { blockStorage = false } = {}) {
     Math.random = () => 0.5;
   });
   await context.route("**/api/jobs/start", (r) => r.fulfill({ json: { ref: "VS-J-TEST01", ticket: "ticket-1", uploads: [] } }));
-  await context.route("**/api/jobs/submit", (r) => (calls.push(["submit", r.request().postDataJSON()]), r.fulfill({ status: 202, json: { ref: "VS-J-TEST01" } })));
+  await context.route("**/api/jobs/submit", (r) => (calls.push(["submit", r.request().postDataJSON(), r.request().headers()["x-first-touch"] ?? null]), r.fulfill({ status: 202, json: { ref: "VS-J-TEST01" } })));
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -111,7 +113,10 @@ async function apply(s, extra = "") {
   await s.page.locator("[data-analytics-form=quick] button[type=submit]").click();
   await s.page.locator(".jobs-done h2").waitFor({ timeout: 10000 });
   await s.page.waitForTimeout(300);
-  return s.calls.find(([k]) => k === "submit")?.[1];
+  const [, body, firstTouch] = s.calls.find(([k]) => k === "submit") ?? [];
+  // The visit's first page (and campaign, when tagged) goes with the submission for the server's count.
+  assert.equal(firstTouch, "l=%2Fen-in%2Fjobs%2Fapply", "first touch header");
+  return body;
 }
 
 /** Numbers that vary run to run (timings, positions), as a placeholder. */
@@ -133,6 +138,36 @@ async function trackerCalls(page) {
   ]);
 }
 
+/** The calls with every identify merged into one session-data entry (Umami keeps the latest value per key). */
+function withSession(calls) {
+  const identify = calls.filter(([kind]) => kind === "umami.identify");
+  const rest = calls.filter(([kind]) => kind !== "umami.identify");
+  return identify.length ? [...rest, ["umami.session", Object.assign({}, ...identify.map(([, data]) => data))]] : rest;
+}
+
+/** Land and leave: these pages, untouched for 3 s, send page views and session data only. */
+const QUIET_PAGES = ["/en-in", "/en-in/jobs/haridwar", "/en-in/contact"];
+async function landAndLeave(name, stored) {
+  for (const path of QUIET_PAGES) {
+    const s = await session(stored);
+    await s.page.goto(`${origin}${path}`);
+    await s.page.waitForTimeout(3000);
+    const calls = await trackerCalls(s.page);
+    const events = calls.filter(([kind]) => kind === "umami.track");
+    assert.deepEqual(events, [], `${name} ${path}: no Umami event without an interaction`);
+    assert.equal(calls.filter(([kind]) => kind === "umami.pageview").length, 1, `${name} ${path}: one page view`);
+    for (const call of calls.filter(([kind]) => kind === "umami.identify")) {
+      assert.ok(call.length === 2 && call[1] && typeof call[1] === "object", `${name} ${path}: identify(data) only, never an id (it splits the visit)`);
+      assert.ok(!Object.keys(call[1]).some((k) => k.startsWith("utm_") || k === "page"), `${name} ${path}: session data repeats what Umami records`);
+    }
+    const gaEvents = calls.filter(([kind, entry]) => kind === "dataLayer" && entry[0] === "event");
+    assert.deepEqual(gaEvents, [], `${name} ${path}: no GA4 event without an interaction`);
+    assert.deepEqual(s.errors, [], `${name} ${path}: no script errors`);
+    await s.context.close();
+  }
+  console.log(`land and leave: ${name} ✓ (${QUIET_PAGES.join(", ")})`);
+}
+
 const golden = {};
 try {
   for (const [name, [stored, opts]] of Object.entries(STATES)) {
@@ -142,7 +177,6 @@ try {
       banner: Boolean(document.querySelector(".consent-banner")),
       consentDefault: Boolean(document.querySelector("#google-consent")),
       adsConfig: Boolean(document.querySelector("#google-ads-config")),
-      metaPixel: Boolean(document.querySelector("#meta-pixel")),
       firstDataLayer: window.dataLayer?.[0] ? Array.from(window.dataLayer[0]) : null,
     }));
     const actual = {
@@ -155,7 +189,6 @@ try {
       adClickSent: Boolean(body?.adClick),
     };
     assert.deepEqual(actual, EXPECTED[name], name);
-    assert.equal(seen.metaPixel || s.requested.has("meta"), false, `${name}: Meta Pixel is dormant`);
     if (actual.consentDefault) {
       // Consent Mode default goes first, ahead of the Google tag's own init.
       assert.deepEqual(seen.firstDataLayer, ["consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "denied" }], name);
@@ -163,11 +196,14 @@ try {
     if (actual.adClickSent) assert.deepEqual(body.adClick, { type: "gclid", id: GCLID }, name);
     assert.deepEqual(s.errors, [], `${name}: no script errors`);
     if (name === "unanswered" || name === "allow all") {
-      golden[name] = (await trackerCalls(s.page)).map((c) => stable(c)).map((c) => JSON.stringify(c)).sort();
+      golden[name] = withSession(await trackerCalls(s.page)).map((c) => stable(c)).map((c) => JSON.stringify(c)).sort();
     }
     await s.context.close();
     console.log(`consent: ${name} ✓`);
   }
+
+  await landAndLeave("unanswered", {});
+  await landAndLeave("allow all", fresh());
 
   if (process.env.MEASUREMENT_WRITE) {
     writeFileSync(GOLDEN, `${JSON.stringify(golden, null, 2)}\n`);

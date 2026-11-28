@@ -9,11 +9,13 @@ import { useSessionDraft } from "@/lib/use-session-draft";
 import { FormDraftNotice } from "@/components/form-draft-notice";
 import { revealFormTarget } from "@/lib/form-navigation";
 import { cn } from "@/lib/utils";
-import { currentAdClick, formPage, measurementClaim, track, trackConversion, type AnalyticsParams } from "@/lib/measurement/gateway";
+import { currentAdClick, measurementClaim, track, trackConversion } from "@/lib/measurement/gateway";
+import type { PropsOf } from "@/lib/measurement/catalogue";
+import { formTiming } from "@/lib/form-analytics";
 import { jobsCopy } from "@/content/pages/jobs";
 import { STEP_DEFS, areaOptions, quickApplyCopy, roleFor, type Answers, type AreaSource, type StepDef } from "@/content/pages/quick-apply";
 import { CONTEXT_VERSION } from "@/context/weights";
-import { reportChoice } from "@/context/report";
+import { pickOutcome } from "@/context/report";
 import { readPrefill } from "@/lib/prefill";
 import { localePath, splitLocalePath, type Locale, jobsLocale } from "@/lib/i18n";
 import { clusterById } from "@/content/registry/clusters";
@@ -23,7 +25,7 @@ import { isMarketId } from "@/markets/index";
 import { AREA_CLUSTERS, submissionCluster, type QuickAnswers, MAX_APPLICANT_NAME_LENGTH, WEB_SOURCE, cleanQuickAnswers, isJobRole, isJobHub, isPagePath, normaliseIndianMobile, type IntakeCluster, type JobHub, type JobRole } from "@/lib/talent-intake/rules";
 import { JobSubmissionFailure, useJobSubmission } from "@/lib/use-job-submission";
 import { TURNSTILE_SCRIPT_URL } from "@/lib/turnstile";
-import { JobFilePicker, declareFiles, uploadAll, useJobFiles } from "@/components/jobs/job-files";
+import { JobFilePicker, UploadFailed, declareFiles, uploadAll, useJobFiles } from "@/components/jobs/job-files";
 import { Pills } from "@/components/jobs/quick-pills";
 import { HomeStep, type HomePick } from "@/components/jobs/home-step";
 import { homeStateOf } from "@/markets/india";
@@ -108,7 +110,7 @@ export function QuickApply({
   const [agreed, setAgreed] = useState(false);
   const [failedChecks, setFailedChecks] = useState<string[] | null>(null);
   const [phase, setPhase] = useState<Phase>({ name: "form" });
-  const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, reset: resetTurnstile } = useTurnstile("jobs_start", "quick", locale === "hi-IN" ? "hi" : "en");
+  const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, reset: resetTurnstile, challenged } = useTurnstile("jobs_start", "quick", locale === "hi-IN" ? "hi" : "en");
   const started = useRef(false);
   const linkAnswers = useRef<Answers>({});
   const [hub, setHub] = useState<JobHub | null>(null);
@@ -152,8 +154,7 @@ export function QuickApply({
     started.current = true;
     // Starting the jobs form says who the visitor is (src/context).
     noteAudience("jobs");
-    track("job_form_start", { locale, variant: "quick", page: formPage() });
-    track("quick_apply_start", { locale, entry: entry.current });
+    track("job_form_start", { entry: entry.current, variant: "quick" });
   };
   const filePicker = useJobFiles(locale, markStarted);
   const { files } = filePicker;
@@ -270,11 +271,8 @@ export function QuickApply({
       if (step.id === "area" && Object.hasOwn(AREA_CLUSTERS, value)) {
         const c = AREA_CLUSTERS[value as keyof typeof AREA_CLUSTERS];
         if (isMarketId(c)) notePick("answer", c);
-        // Measures the context only where it chose the options (or the form asked).
-        // "Somewhere else" names no market: chosen as "other" (after a decision, a correction).
-        if (areaSource === "decision" || areaSource === "ask") reportChoice(c ?? "other", areaSource === "decision" && areaMarket ? [areaMarket] : [], "jobs-form", ctx?.region.band);
       }
-      const params: AnalyticsParams = { locale, step: step.id, answer: value };
+      const params: PropsOf<"job_form_step"> = { step: step.id, answer: value };
       if (before && before !== value) params.changed = "yes";
       // A reopened answer closes again on the pick, changed or not.
       if (reopened.includes(step.id)) {
@@ -283,14 +281,20 @@ export function QuickApply({
       }
       if (step.id === "area") {
         Object.assign(params, { area_source: areaSource, decided: areaMarket ?? "none", band: ctx?.region.band ?? "unknown", v: CONTEXT_VERSION });
+        // The pick's outcome, only where the context chose the options (or the form asked).
+        // "Somewhere else" names no market: "other" (after a decision, a correction).
+        if (areaSource === "decision" || areaSource === "ask") {
+          const market = (Object.hasOwn(AREA_CLUSTERS, value) && AREA_CLUSTERS[value as keyof typeof AREA_CLUSTERS]) || "other";
+          Object.assign(params, { market, outcome: pickOutcome(market, areaSource === "decision" && areaMarket ? [areaMarket] : []) });
+        }
         // How the answer was found, and the state (never the town) of the place picked.
         if (where) Object.assign(params, { pick: where.pick, position: where.position, guesses: where.guesses, home_state: (where.home && homeStateOf(where.home)) ?? "none" });
       }
-      track("quick_step", params);
+      track("job_form_step", params);
       return;
     }
     // A reopened answer reports once, on Next (confirm), not per tap.
-    if (confirmed.includes(step.id) && !reopened.includes(step.id)) track("quick_step", { locale, step: step.id, answer: value, changed: "yes" });
+    if (confirmed.includes(step.id) && !reopened.includes(step.id)) track("job_form_step", { step: step.id, answer: value, changed: "yes" });
     setAnswers((a) => {
       const current = a[step.id] ?? [];
       let next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
@@ -304,13 +308,13 @@ export function QuickApply({
     pendingStep.current = step.id;
     setConfirmed((c) => [...c.filter((id) => id !== step.id), step.id]);
     const answer = answers[step.id] ?? [];
-    const params: AnalyticsParams = { locale, step: step.id, answer: answer.join(",").slice(0, 200) };
+    const params: PropsOf<"job_form_step"> = { step: step.id, answer: answer.join(",").slice(0, 200) };
     if (reopened.includes(step.id)) {
       const before = reopenedFrom.current[step.id] ?? [];
       params.changed = before.length === answer.length && before.every((v) => answer.includes(v)) ? "no" : "yes";
       setReopened((r) => r.filter((id) => id !== step.id));
     }
-    track("quick_step", params);
+    track("job_form_step", params);
   }
 
   /** "change" on a given answer: its full list again, with the question focused. */
@@ -339,7 +343,7 @@ export function QuickApply({
     if (!failed.length && !turnstileToken && !submission.attempt) failed.push("verification");
     setFailedChecks(failed);
     if (failed.length) {
-      track("job_form_error", { locale, variant: "quick", page: formPage(), reason: "validation", checks: failed.join(",") });
+      track("job_form_error", { reason: "validation", checks: failed.join(","), challenged });
       return;
     }
 
@@ -352,22 +356,27 @@ export function QuickApply({
     const path = splitLocalePath(window.location.pathname).path;
     const pagePath = isPagePath(path) ? path : null;
     setPhase({ name: "sending", message: form.sending });
+    let uploadFailed = null as string | null;
     try {
       const ref = await submission.send({
         start: { source: WEB_SOURCE, locale: jobsLocale(locale), pageCluster: cluster, pagePath, role, hub, turnstileToken: turnstileToken ?? "", files: declared },
         payload: { phone, adult: true, consent: true, text: null, form: "quick", name: name.trim().slice(0, MAX_APPLICANT_NAME_LENGTH), answers: sent, adClick: currentAdClick(), measurement: measurementClaim() },
         resetVerification: resetTurnstile,
         upload: async (uploads) => {
-          await uploadAll(uploads, files.map((f) => f.file), declared.map((d) => d.kind), locale, (n, total, percent) => setPhase({ name: "sending", message: form.sendingFile(n, total, percent) }));
+          try {
+            await uploadAll(uploads, files.map((f) => f.file), declared.map((d) => d.kind), (n, total, percent) => setPhase({ name: "sending", message: form.sendingFile(n, total, percent) }));
+          } catch (error) {
+            // The hook reports any failure as "network"; keep which upload failed for the error event.
+            if (error instanceof UploadFailed) uploadFailed = error.kind;
+            throw error;
+          }
           setPhase({ name: "sending", message: form.sending });
         },
       });
       if (!ref) return;
       draft.clear();
       setPhase({ name: "done", ref });
-      const summary = {
-        locale,
-        variant: "quick",
+      track("job_form_submit", {
         work: (answers.work ?? []).join(",") || "none",
         experience: answers.experience?.[0] ?? "none",
         questions: active.length,
@@ -376,17 +385,17 @@ export function QuickApply({
         cluster: submissionCluster(cluster, answers as QuickAnswers),
         area_source: areaSource,
         band: ctx?.region.band ?? "unknown",
-        holdout: ctx?.holdout ? "yes" : "no",
-      };
-      track("job_form_submit", { ...summary, page: formPage() });
-      // The state the person lives in goes to Umami and GA4 only, never to Meta.
-      track("quick_apply_submit", { ...summary, home_state: (answers.home?.[0] && homeStateOf(answers.home[0])) ?? "none" });
+        home_state: (answers.home?.[0] && homeStateOf(answers.home[0])) ?? "none",
+        ...formTiming("quick"),
+        challenged,
+      });
       trackConversion("jobApplication");
     } catch (error) {
       const key = error instanceof JobSubmissionFailure ? error.reason : "network";
       setFailedChecks([key]);
       setPhase({ name: "form" });
-      track("job_form_error", { locale, variant: "quick", page: formPage(), reason: key });
+      if (uploadFailed) track("job_form_error", { reason: "upload_failed", file_kind: uploadFailed, challenged });
+      else track("job_form_error", { reason: key, challenged });
     }
   }
 

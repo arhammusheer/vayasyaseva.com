@@ -1,10 +1,10 @@
 import type { AnalyticsParams } from "@/lib/measurement/types";
 
 /**
- * Reading tracked forms for analytics (src/components/analytics-tracker.tsx).
- * Forms opt in with data-analytics-form="<name>". statusOf reports field
- * names and flags only; draftOf reads typed values and is sent with
- * "Allow All" only (the gateway's trackDraft).
+ * Reading tracked forms for analytics (src/components/analytics-tracker.tsx
+ * and the forms' own events). Forms opt in with data-analytics-form="<name>".
+ * statusOf reports field names and flags only; draftOf reads typed values
+ * and is sent with "Allow All" only (the gateway's trackDraft).
  */
 
 /** Forms opt in with data-analytics-form="<name>"; fields report by name, never value. */
@@ -38,35 +38,22 @@ function formFields(form: string) {
 
 /**
  * Where an unfinished form stood, for every visitor: which fields had
- * something in them and how many characters, which were empty, where the
- * cursor was, and which checks failed if Send was pressed. Field names,
- * flags and lengths only, never what was typed. The form marks files and failed checks in data-*
- * attributes (data-draft-*, data-form-errors).
+ * something in them, which were empty, and which checks failed if Send was
+ * pressed. Field names and flags only, never what was typed. The form marks
+ * files and failed checks in data-* attributes (data-draft-*, data-form-errors).
  */
-export function statusOf(form: string): AnalyticsParams {
+export function statusOf(form: string) {
   const found = formFields(form);
-  if (!found) return {};
+  if (!found) return null;
   const { el, fields } = found;
   const filled = fields.filter((f) => f.value).map((f) => f.field);
   const empty = fields.filter((f) => !f.value).map((f) => f.field);
   if (el.dataset.draftFiles) filled.push("files");
-  const focused = fields.find((f) => f.input === document.activeElement)?.field;
-  // How many digits each phone field holds, never the number itself.
-  const digits = fields
-    .filter((f) => f.input instanceof HTMLInputElement && f.input.type === "tel")
-    .map((f) => `${f.field}:${f.value.replace(/\D/g, "").length}`);
-  // How much was typed in each text field (phone fields count digits above).
-  const chars = fields
-    .filter((f) => f.value && !(f.input instanceof HTMLInputElement && ["tel", "checkbox", "radio"].includes(f.input.type)) && !(f.input instanceof HTMLSelectElement))
-    .map((f) => `${f.field}:${f.value.length}`);
   return {
-    ...(digits.length && { phone_digits: digits.join(",") }),
-    ...(chars.length && { chars: chars.join(",").slice(0, DRAFT_MAX) }),
-    focused_field: focused ?? "none",
-    filled: filled.join(",") || "none",
-    empty: empty.join(",") || "none",
+    filled: filled.join(",").slice(0, DRAFT_MAX) || "none",
+    empty: empty.join(",").slice(0, DRAFT_MAX) || "none",
     errors: el.dataset.formErrors || "none",
-    tried_send: el.dataset.formErrors !== undefined ? "yes" : "no",
+    tried_send: el.dataset.formErrors !== undefined ? ("yes" as const) : ("no" as const),
   };
 }
 
@@ -91,88 +78,46 @@ export function draftOf(form: string): AnalyticsParams | null {
 const perField = (counts: Map<string, number>) =>
   [...counts].map(([field, n]) => `${field}:${n}`).join(",").slice(0, DRAFT_MAX) || "none";
 
-/**
- * Behaviour inside tracked forms, per page view: seconds spent in each field,
- * corrections (deletions) and pastes per field, and time since the first
- * field was used. Counts only, never content.
- */
-export function createFormWatch() {
-  type State = { start: number; seconds: Map<string, number>; corrections: Map<string, number>; pastes: Map<string, number>; focus?: { field: string; at: number } };
-  const forms = new Map<string, State>();
-  const state = (form: string, now: number) => {
-    let s = forms.get(form);
-    if (!s) forms.set(form, (s = { start: now, seconds: new Map(), corrections: new Map(), pastes: new Map() }));
-    return s;
-  };
-  const bump = (counts: Map<string, number>, field: string, by = 1) => counts.set(field, (counts.get(field) ?? 0) + by);
-  const settle = (s: State, now: number) => {
-    if (!s.focus) return;
-    bump(s.seconds, s.focus.field, (now - s.focus.at) / 1000);
-    s.focus = undefined;
-  };
+type Watch = { start: number; corrections: Map<string, number>; pastes: Map<string, number> };
 
+/**
+ * Behaviour inside tracked forms, per form: when its first field was used,
+ * and corrections (deletions) and pastes per field. Counts only, never
+ * content. AnalyticsTracker feeds it; formTiming reads it for the submit
+ * and abandon events.
+ */
+const watched = new Map<string, Watch>();
+
+function watchOf(form: string) {
+  let w = watched.get(form);
+  if (!w) watched.set(form, (w = { start: Date.now(), corrections: new Map(), pastes: new Map() }));
+  return w;
+}
+const bump = (counts: Map<string, number>, field: string) => counts.set(field, (counts.get(field) ?? 0) + 1);
+
+export const formWatch = {
+  focus: (form: string) => void watchOf(form),
+  correction: (form: string, field: string) => bump(watchOf(form).corrections, field),
+  paste: (form: string, field: string) => bump(watchOf(form).pastes, field),
+  /** A form sent: the next attempt starts afresh. */
+  reset: (form: string) => void watched.delete(form),
+};
+
+/**
+ * Seconds since the form's first field was used (or since `startedAt`, for
+ * a form that is not tracked), with its corrections and pastes per field.
+ */
+export function formTiming(form: string, startedAt?: number) {
+  const w = watched.get(form);
+  const start = w?.start ?? startedAt ?? Date.now();
   return {
-    focus(form: string, field: string, now = Date.now()) {
-      const s = state(form, now);
-      settle(s, now);
-      s.focus = { field, at: now };
-    },
-    blur(form: string, now = Date.now()) {
-      const s = forms.get(form);
-      if (s) settle(s, now);
-    },
-    correction(form: string, field: string) {
-      bump(state(form, Date.now()).corrections, field);
-    },
-    paste(form: string, field: string) {
-      bump(state(form, Date.now()).pastes, field);
-    },
-    /** Timing for the abandonment or completion event; ends the field in focus. */
-    stats(form: string, now = Date.now()): AnalyticsParams {
-      const s = forms.get(form);
-      if (!s) return {};
-      settle(s, now);
-      const seconds = new Map([...s.seconds].map(([f, n]) => [f, Math.round(n)]));
-      return {
-        form_seconds: Math.round((now - s.start) / 1000),
-        field_seconds: perField(seconds),
-        corrections: perField(s.corrections),
-        pastes: perField(s.pastes),
-      };
-    },
-    reset(form: string) {
-      forms.delete(form);
-    },
+    form_seconds: Math.max(0, Math.round((Date.now() - start) / 1000)),
+    corrections: w ? perField(w.corrections) : "none",
+    pastes: w ? perField(w.pastes) : "none",
   };
 }
 
-const INTERACTIVE =
-  "a[href], button, input, select, textarea, label, summary, details, video, audio, [role=button], [role=link], [role=tab], [role=checkbox], [role=switch], [tabindex]:not([tabindex='-1']), [contenteditable=true]";
-
-/** A short, stable name for a clicked element: never its text. */
-export function describeTarget(el: Element) {
-  const named = el.closest<HTMLElement>("[data-analytics], [id]");
-  const label = named?.dataset.analytics || named?.id;
-  const tag = el.tagName.toLowerCase();
-  const cls = typeof el.className === "string" ? el.className.trim().split(/\s+/)[0] : "";
-  return (label ? `${label}>${tag}` : cls ? `${tag}.${cls}` : tag).slice(0, 60);
-}
-
-/** A click on something that looks clickable (pointer cursor) but isn't. */
-export function isDeadClick(el: Element) {
-  if (el.closest(INTERACTIVE)) return false;
-  return getComputedStyle(el).cursor === "pointer";
-}
-
-/**
- * Rage clicks: three or more clicks within a second, close together. Returns
- * true on the click that crosses the threshold.
- */
-export function createRageDetector() {
-  let clicks: { x: number; y: number; t: number }[] = [];
-  return (x: number, y: number, t = Date.now()) => {
-    clicks = clicks.filter((c) => t - c.t < 1000 && Math.hypot(c.x - x, c.y - y) < 30);
-    clicks.push({ x, y, t });
-    return clicks.length === 3;
-  };
+/** Why a form's send was refused, from the HTTP status (the contact, callback and rate alert forms). */
+export function failureOfStatus(status: number): "rate_limit" | "verification" | "server" {
+  return status === 429 ? "rate_limit" : status === 403 ? "verification" : "server";
 }

@@ -248,27 +248,43 @@ test("css: one rule set per market; rules only hide, order or mark", () => {
   for (const d of declarations) assert.match(d, /^(display:none|order:-?\d+|font-weight:600;text-decoration-color:var\(--gold-700\))$/, d);
 });
 
-test("report: decisions are sent once per context session, not once per tab", async () => {
-  const store = {};
+test("report: the decision is session data, never an event; a tap is one market_pick", async () => {
   const sent = [];
   globalThis.window = {
-    sessionStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = v) },
-    umami: { track: (name) => sent.push(name) },
+    umami: { track: (name, data) => sent.push(["track", name, data]), identify: (...args) => sent.push(["identify", ...args]) },
     dispatchEvent: () => true,
   };
   try {
-    const { reportContext } = await importTs("src/context/report.ts");
+    const { reportContext, reportMarketPick } = await importTs("src/context/report.ts");
     const signals = base({ geo: { country: "IN", state: "UK", market: "haridwar", level: "city" } });
     const ctx = resolveContext(signals, T);
-    const decisions = () => sent.filter((n) => n === "area_intent").length;
-    reportContext(ctx, signals);
-    reportContext(ctx, signals);
-    assert.equal(decisions(), 1);
-    // The same tab, a new session after idle time with the same decision: reported again.
-    const later = { ...signals, sessionStart: NOW + HOUR };
-    reportContext(resolveContext(later, T), later);
-    assert.equal(decisions(), 2);
-    assert.equal(sent.filter((n) => n === "market_shown_haridwar").length, 2);
+    reportContext(ctx);
+    reportContext(ctx);
+    // One identify, with a data object only (an id would split the Umami visit), and no event.
+    assert.deepEqual(sent.map(([kind]) => kind), ["identify"]);
+    assert.equal(sent[0].length, 2, "identify(data), never identify(id, data)");
+    assert.deepEqual(sent[0][1], {
+      ctx_v: CONTEXT_VERSION,
+      ctx_basis: ctx.region.basis,
+      ctx_band: ctx.region.band,
+      ctx_aud: ctx.audience.value,
+      ctx_intent: ctx.region.markets.join("+") || "none",
+      ctx_jobs: ctx.sides.jobs.join("+") || "none",
+      ctx_business: ctx.sides.business.join("+") || "none",
+      ctx_lang: ctx.language.top.join("+"),
+      holdout: "no",
+    });
+    // A pick changes the decision: identify again, with the new one.
+    const picked = { ...signals, picks: [{ kind: "link", market: "bengaluru", at: NOW }] };
+    reportContext(resolveContext(picked, T));
+    assert.deepEqual(sent.map(([kind]) => kind), ["identify", "identify"]);
+    assert.equal(sent[1][1].ctx_band, "stated");
+    assert.equal(sent[1][1].ctx_intent, "bengaluru");
+    // The tap itself: one event, judged against what the visitor saw.
+    reportMarketPick(ctx, "bengaluru", { surface: "jobs-row", side: "jobs", position: 2, explicit: true });
+    const taps = sent.filter(([kind]) => kind === "track");
+    assert.deepEqual(taps.map(([, name]) => name), ["market_pick"]);
+    assert.deepEqual(taps[0][2], { market: "bengaluru", surface: "jobs-row", outcome: "corrected", decided: ctx.sides.jobs.join("+"), band: ctx.region.band, position: 2, explicit: "yes", v: CONTEXT_VERSION });
   } finally {
     delete globalThis.window;
   }

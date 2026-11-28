@@ -162,7 +162,7 @@ export function pageView(pathname: string, search: string) {
   // Reported with the IP region when it has to be fetched; the page's own decision otherwise.
   void askGeo().then(() => {
     const now = state && state.pathname === viewed.pathname ? state : viewed;
-    reportContext(now.ctx, now.signals);
+    reportContext(now.ctx);
   });
 }
 
@@ -193,7 +193,7 @@ function refresh() {
     return;
   }
   apply(state);
-  reportContext(state.ctx, state.signals);
+  reportContext(state.ctx);
 }
 
 export function subscribe(listener: () => void) {

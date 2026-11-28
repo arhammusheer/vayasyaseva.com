@@ -105,8 +105,8 @@ const RESTRUCTURE = "2026-10-16";
 /** The jobs pages rebuilt in the restructure, and the new applicant notice. */
 const JOBS_RESTRUCTURE = "2026-10-16";
 const TERMS_PHONE_FREE = PHONE_FREE_JOBS;
-/** The privacy notice gained the minimum wage alerts paragraph (before: recordings kept one year, 17 Oct 2026). */
-const RATE_ALERTS_NOTICE = "2026-11-10";
+/** The privacy notice's usage events now come only from what a visitor does, and counts say how a visit began (before: the minimum wage alerts paragraph, 10 Nov 2026). */
+const TRACKING_NOTICE = "2026-11-28";
 
 /**
  * The sitemap date of each state's wage page: the later of its check date and
@@ -420,7 +420,7 @@ export const pageEntries: readonly PageEntry[] = [
   { path: "/alerts", kind: "static", audience: "mixed", locales: EN, parent: WAGE_HUB_PATH, noindex: true, updated: "2026-11-10", changeFrequency: "yearly", priority: 0.1 },
   // For press and printers: linked from About and the footer, kept out of search.
   { path: "/brand", kind: "static", audience: "business", locales: EN, parent: "/about", noindex: true, updated: RESTRUCTURE, changeFrequency: "yearly", priority: 0.3 },
-  { path: "/privacy", kind: "legal", audience: "mixed", locales: EN, parent: "/", updated: RATE_ALERTS_NOTICE, changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", kind: "legal", audience: "mixed", locales: EN, parent: "/", updated: TRACKING_NOTICE, changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", kind: "legal", audience: "mixed", locales: EN, parent: "/", updated: TERMS_PHONE_FREE, changeFrequency: "yearly", priority: 0.3 },
 ];
 

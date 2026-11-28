@@ -20,7 +20,7 @@
 import type { MeasurementEnv } from "./config";
 
 export type Basis = "always" | "unless-refused" | "opt-in";
-export type Vendor = "vercel" | "umami" | "umami-server" | "ga4" | "google-ads" | "google-ads-server" | "meta";
+export type Vendor = "vercel" | "umami" | "umami-server" | "ga4" | "google-ads" | "google-ads-server";
 export type PurposeSide = "client" | "server" | "both";
 /** Google Consent Mode v2 signals, in the order the default command lists them. */
 export const CONSENT_MODE_SIGNALS = ["ad_storage", "analytics_storage", "ad_user_data", "ad_personalization"] as const;
@@ -49,7 +49,7 @@ export type Purpose = {
   data: string;
   /** Browser storage and cookies it reads or writes ("where:key"). */
   storage: readonly string[];
-  /** null only for a purpose that is off (meta-pixel). */
+  /** null only for a purpose that is off. */
   notice: PurposeNotice | null;
   /** Consent Mode signals it needs granted. ad_personalization belongs to none, so it stays denied. */
   consentModeSignals: readonly ConsentModeSignal[];
@@ -65,7 +65,6 @@ export const PURPOSE_IDS = [
   "replays",
   "form-drafts",
   "ads-measurement",
-  "meta-pixel",
   "language-preference",
   "visitor-context",
 ] as const;
@@ -116,8 +115,12 @@ export const PURPOSES: readonly Purpose[] = [
     side: "client",
     since: 1,
     enabled: umamiLoads,
-    // area_intent is also sent to GA4 when ga4 is allowed, like every
-    // tracked event (the catalogue lists its sinks); the board events are Umami only.
+    // Since 28 Nov 2026 the decision is Umami session data (ctx_*) and a pick
+    // is one market_pick event (also GA4 with Allow All); no per-decision
+    // events, points, IP country or state, and vs-ctx-reported-v1 is no
+    // longer written. `data` and `storage` still say what ran before: they
+    // are part of the consent fingerprint, so trimming them is a ledger
+    // entry for the owner (docs/marketing-stack.md).
     data: "How the visitor context decided the visitor's audience, market and language order (band, basis, each signal family's points, markets, confidence, country and Indian state from the IP, the holdout) and which market links and form areas were picked (docs/visitor-context.md).",
     storage: ["sessionStorage:vs-ctx-reported-v1"],
     notice: { section: "2", lead: COUNTS_LEAD },
@@ -231,19 +234,6 @@ export const PURPOSES: readonly Purpose[] = [
       },
     },
     consentModeSignals: ["ad_storage", "ad_user_data"],
-  },
-  {
-    id: "meta-pixel",
-    basis: "opt-in",
-    vendors: ["meta"],
-    side: "client",
-    since: 3,
-    // Dormant: turning it on needs the notice and a consent version bump first (docs/marketing-stack.md).
-    enabled: (env) => tagsMounted(env) && Boolean(env.metaPixelId),
-    data: "Meta Pixel page views and three standard events (SubmitApplication, Lead, Contact) without parameters; automatic configuration and advanced matching off.",
-    storage: ["cookie:_fbp"],
-    notice: null,
-    consentModeSignals: [],
   },
   {
     id: "language-preference",

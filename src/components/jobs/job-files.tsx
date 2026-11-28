@@ -68,21 +68,25 @@ async function upload(url: string, headers: Record<string, string>, body: Blob, 
   }
 }
 
+/** An upload that failed after its retries, with the kind of file (for job_form_error). */
+export class UploadFailed extends Error {
+  constructor(public kind: string) {
+    super("upload_failed");
+  }
+}
+
 /** Uploads each body to its URL from /api/jobs/start, one after another. */
 export async function uploadAll(
   uploads: JobsStartResponse["uploads"],
   bodies: Blob[],
   kinds: string[],
-  locale: Locale,
   onProgress: (n: number, total: number, percent: number) => void,
 ) {
   for (const [i, target] of uploads.entries()) {
     try {
       await upload(target.url, target.headers, bodies[i], (percent) => onProgress(i + 1, uploads.length, percent));
-    } catch (error) {
-      const reason = error instanceof Error ? error.message.replace(/\s+/g, "_").slice(0, 20) : "unknown";
-      track("upload_error", { locale, kind: kinds[i] ?? "unknown", size_mb: Math.ceil(bodies[i].size / 1048576), reason });
-      throw error;
+    } catch {
+      throw new UploadFailed(kinds[i] ?? "unknown");
     }
   }
 }
@@ -102,8 +106,7 @@ export function useJobFiles(locale: Locale, onAdd?: () => void) {
     for (const file of Array.from(list)) {
       const picked = classify(file);
       const reject = !picked ? "wrong_type" : file.size > INTAKE_LIMITS.maxBytes[picked.kind] ? "too_large" : next.length >= MAX_FILES ? "too_many" : null;
-      if (reject) track("file_rejected", { locale, reason: reject });
-      else track("file_added", { locale, kind: picked!.kind });
+      if (reject) track("job_form_error", { reason: "file_rejected", checks: reject, file_kind: picked?.kind ?? "unknown" });
       if (!picked) problems.push(`${file.name} ${t.files.wrongType}`);
       else if (file.size > INTAKE_LIMITS.maxBytes[picked.kind]) problems.push(`${file.name} ${t.files.tooLarge}`);
       else if (next.length >= MAX_FILES) problems.push(t.files.tooMany);

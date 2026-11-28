@@ -6,23 +6,26 @@
 //
 // A session is rebuilt from what Umami already holds, so tuning needs no new
 // collection: its pageviews (path and query) go through collectSignals as
-// the browser would see them, the IP region comes from the area_intent
-// events' geo props, the browser language from Umami's session, and picks
-// and audience from the events the site sends when they happen
-// (market_chosen_*, quick_step area answers, area_nav_click, form starts,
-// language_choice). Signals are computed once; only resolveContext reruns
-// per candidate. The rebuild is checked against the decisions the site
-// logged (area_intent) before any score is trusted.
+// the browser would see them, the IP region from Umami's own session geo
+// (country, region, city, read the way the proxy reads Vercel's headers),
+// the browser language from Umami's session, and picks and audience from
+// the events the site sends when they happen (market_pick, job_form_step
+// area answers, form starts, language_select on the picker). Signals are
+// computed once; only resolveContext reruns per candidate. The rebuild is
+// checked against the session's last decision, which the site keeps as
+// session data (ctx_*), before any score is trusted.
 //
 // Not rebuilt: tabs (each tab keeps its own session, Umami can't tell them
 // apart), picks made in an earlier Umami session (another device or month),
 // the crew form's site place (contact_form_step carries no place), the
 // browser's second and later languages, and header doors that send no event
 // ("Apply", "Request a crew"). The fidelity check counts what that costs.
+// Umami keeps only the last value of each session-data key, so the check
+// compares one decision per session: the last.
 import { importTs } from "./register-ts.mjs";
 
-/** Session dump format; bump when its shape changes. */
-export const DUMP_VERSION = 1;
+/** Session dump format; bump when its shape changes (2: session data and geo, 28 Nov 2026). */
+export const DUMP_VERSION = 2;
 
 /** The site's targets for the first four weeks of model 4 (plan §9). */
 export const TARGETS = {
@@ -42,7 +45,8 @@ export async function loadEngine() {
   const { contextTables, collectData } = await importTs("src/context/tables.ts");
   const { CONTEXT_VERSION } = await importTs("src/context/weights.ts");
   const { AREA_CLUSTERS } = await importTs("src/lib/talent-intake/rules.ts");
-  return { resolveContext, collectSignals, picksCookie, tables: contextTables(), data: collectData(), version: CONTEXT_VERSION, areaClusters: AREA_CLUSTERS };
+  const { requestGeo } = await importTs("src/context/geo.ts");
+  return { resolveContext, collectSignals, picksCookie, requestGeo, tables: contextTables(), data: collectData(), version: CONTEXT_VERSION, areaClusters: AREA_CLUSTERS };
 }
 
 /** The base tables with a candidate's overrides: { jobs, business, audience, bands, days }. */
@@ -76,28 +80,25 @@ export function checkCandidate(base, over) {
 
 const at = (iso) => Date.parse(iso);
 
-/** The IP region the site used near time t: the nearest area_intent's geo props. */
-function geoAt(events, t) {
-  let best;
-  for (const e of events) {
-    if (e.name !== "area_intent" || !e.data?.country) continue;
-    if (!best || Math.abs(e.at - t) < Math.abs(best.at - t)) best = e;
-  }
-  if (!best || best.data.country === "none") return undefined;
-  const d = best.data;
-  return { country: d.country, state: d.region !== "none" ? d.region : "", market: d.geo !== "none" ? d.geo : "" };
+/** The vs_geo cookie the proxy would have set, from Umami's session geo (its region is "IN-UT" or "UT"). */
+function geoOf(raw, e) {
+  const g = raw.geo;
+  if (!g?.country) return undefined;
+  const headers = new Headers({ "x-vercel-ip-country": g.country });
+  if (g.region) headers.set("x-vercel-ip-country-region", g.region);
+  if (g.city) headers.set("x-vercel-ip-city", encodeURIComponent(g.city));
+  return e.requestGeo(headers);
 }
 
 /**
  * Rebuilds a session's decision points: every pageview and every recompute
  * after a pick or an audience note, with the signals the browser had then,
  * and the truth events (what the visitor picked or started) with the
- * signals from just before them. `level` is the vs_geo cookie's city/state
- * flag, which no event records: the caller tries both (prepareSession).
- * `raw` is a dump session: { id, language, holdout, events: [{ at, type
- * ("view" or "event"), path, query, name, data }] }, oldest first.
+ * signals from just before them. `raw` is a dump session: { id, language,
+ * holdout, ctx (session data), geo: { country, region, city }, events:
+ * [{ at, type ("view" or "event"), path, query, name, data }] }, oldest first.
  */
-function rebuild(raw, e, level) {
+function rebuild(raw, e) {
   const events = raw.events;
   const points = [];
   const truths = [];
@@ -107,19 +108,19 @@ function rebuild(raw, e, level) {
   let audiencePick;
   let languagePick;
   const isMarket = (m) => e.tables.markets.includes(m);
+  const geo = geoOf(raw, e);
 
-  const cookie = (t) => {
+  const cookie = () => {
     const parts = [];
     const ctx = e.picksCookie(picks, audiencePick);
     if (ctx) parts.push(`vs_ctx=${encodeURIComponent(ctx)}`);
-    const geo = geoAt(events, t);
-    if (geo) parts.push(`vs_geo=${[geo.country, geo.state, geo.market, level].join(".")}`);
+    if (geo) parts.push(`vs_geo=${[geo.country, geo.state ?? "", geo.market ?? "", geo.level === "city" ? "c" : "s"].join(".")}`);
     if (languagePick) parts.push(`${e.data.languageCookie}=${languagePick}`);
     return parts.join("; ");
   };
   const collect = (t, view, prior) =>
     e.collectSignals(
-      { now: t, pathname: view.path, search: view.query ? `?${view.query}` : "", cookie: cookie(t), session: prior, languages: raw.language ? [raw.language] : [], random: raw.holdout ? 0 : 0.99 },
+      { now: t, pathname: view.path, search: view.query ? `?${view.query}` : "", cookie: cookie(), session: prior, languages: raw.language ? [raw.language] : [], random: raw.holdout ? 0 : 0.99 },
       e.data,
     );
   const point = (t, kind) => {
@@ -152,69 +153,61 @@ function rebuild(raw, e, level) {
       const audience = ev.name === "job_form_start" ? "jobs" : "business";
       truths.push({ at: ev.at, kind: "audience", truth: audience, signals: before() });
       noteAudience(audience);
-    } else if (ev.name === "quick_step" && d.step === "area") {
+    } else if (ev.name === "job_form_step" && d.step === "area") {
       const market = Object.hasOwn(e.areaClusters, d.answer) ? e.areaClusters[d.answer] : null;
       // The form asked from the context's decision or asked outright; a page or link preset is not a test of it.
       if (d.area_source === "decision" || d.area_source === "ask") truths.push({ at: ev.at, kind: "answer", side: "jobs", truth: isMarket(market) ? market : "other", signals: before() });
       if (isMarket(market)) notePick("answer", market);
-    } else if (ev.name?.startsWith("market_chosen_") && d.surface !== "jobs-form" && isMarket(d.market)) {
+    } else if (ev.name === "market_pick" && isMarket(d.market)) {
       const side = d.surface === "business" || d.surface === "locations-index" ? "business" : "jobs";
-      truths.push({ at: ev.at, kind: "link", side, truth: d.market, surface: d.surface, signals: before() });
-      notePick("link", d.market);
-    } else if (ev.name === "area_nav_click") {
-      if (d.surface && d.surface !== "business") noteAudience("jobs");
-    } else if (ev.name === "language_choice" && d.locale) {
-      languagePick = d.locale;
+      // Only a link that names the market is a pick; a door that leads there is not.
+      if (d.explicit === "yes") {
+        truths.push({ at: ev.at, kind: "link", side, truth: d.market, surface: d.surface, signals: before() });
+        notePick("link", d.market);
+      }
+      if (side === "jobs") noteAudience("jobs");
+      else if (d.surface === "locations-index") noteAudience("business");
+    } else if (ev.name === "language_select" && d.surface === "picker" && d.to) {
+      languagePick = d.to;
     }
   }
   return { points, truths };
 }
 
-const FIDELITY_KEYS = ["band", "intent", "second", "aud", "basis"];
+const FIDELITY_KEYS = ["band", "intent", "aud", "basis"];
 
-/** What a context says in area_intent's terms, for comparing with the logged event. */
+/** What a context says in session data's terms (src/context/report.ts), for comparing with what the site kept. */
 export const asLogged = (ctx) => ({
   band: ctx.region.band,
-  intent: ctx.region.markets[0] ?? "none",
-  second: ctx.region.markets[1] ?? "none",
+  intent: ctx.region.markets.join("+") || "none",
   aud: ctx.audience.value,
   basis: ctx.region.basis,
 });
 
-/** Each logged area_intent beside the replay's decision at that moment (same path, latest recompute up to 3 s after). */
+/** The session's last decision (session data ctx_*) beside the replay's last one; none when the site kept none for this model. */
 function fidelity(raw, points, e, tables, version) {
-  const out = [];
-  for (const ev of raw.events) {
-    if (ev.name !== "area_intent" || Number(ev.data?.v) !== version) continue;
-    const same = points.filter((p) => p.path === ev.path && p.at <= ev.at + 3000);
-    const p = same[same.length - 1];
-    if (!p) continue;
-    const replayed = asLogged(e.resolveContext(p.signals, tables));
-    const logged = Object.fromEntries(FIDELITY_KEYS.map((k) => [k, String(ev.data[k] ?? "none")]));
-    out.push({ logged, replayed, match: FIDELITY_KEYS.every((k) => logged[k] === replayed[k]) });
-  }
-  return out;
+  const ctx = raw.ctx;
+  const p = points[points.length - 1];
+  if (!ctx || Number(ctx.ctx_v) !== version || !p) return [];
+  const replayed = asLogged(e.resolveContext(p.signals, tables));
+  const logged = Object.fromEntries(FIDELITY_KEYS.map((k) => [k, String(ctx[`ctx_${k}`] ?? "none")]));
+  return [{ logged, replayed, match: FIDELITY_KEYS.every((k) => logged[k] === replayed[k]) }];
 }
 
-/** A session's signals, with the vs_geo city/state flag that best reproduces its logged decisions. */
+/** A session's signals, rebuilt once, and its check against the site's own last decision. */
 export function prepareSession(raw, e) {
-  let best;
-  for (const level of ["c", "s"]) {
-    const built = rebuild(raw, e, level);
-    const checks = fidelity(raw, built.points, e, e.tables, e.version);
-    const hits = checks.filter((c) => c.match).length;
-    if (!best || hits > best.hits) best = { ...built, checks, hits };
-  }
-  const geo = geoAt(raw.events, raw.events[0]?.at ?? 0);
-  const firstJobsView = best.points.find((p) => p.kind === "view");
+  const built = rebuild(raw, e);
+  const checks = fidelity(raw, built.points, e, e.tables, e.version);
+  const geo = geoOf(raw, e);
+  const firstJobsView = built.points.find((p) => p.kind === "view");
   return {
     id: raw.id,
     holdout: Boolean(raw.holdout),
     indianJobSeeker: geo?.country === "IN" && firstJobsView?.signals.page.audience === "jobs",
     firstView: firstJobsView,
-    points: best.points,
-    truths: best.truths,
-    checks: best.checks,
+    points: built.points,
+    truths: built.truths,
+    checks,
   };
 }
 
@@ -338,18 +331,30 @@ export function wilson({ hit, n }) {
   return [Math.max(0, c - h), Math.min(1, c + h)];
 }
 
-/** Turns Umami's activity and event-data rows into the dump's session shape. */
-export function toDumpSession(session, activity, eventData) {
+/**
+ * Turns Umami's session row, its activity, event-data rows and session data
+ * (properties) into the dump's session shape.
+ */
+export function toDumpSession(session, activity, eventData, properties = []) {
   const events = [];
   for (const a of [...activity].sort((x, y) => at(x.createdAt) - at(y.createdAt))) {
     const base = { at: at(a.createdAt), path: a.urlPath, query: a.urlQuery || "" };
     if (a.eventType === 1) events.push({ ...base, type: "view" });
     else if (a.eventName) events.push({ ...base, type: "event", name: a.eventName, data: eventData[a.eventId] ?? {} });
   }
-  return { id: session.id, language: session.language ?? "", holdout: session.holdout === "yes", events };
+  const data = eventProps(properties);
+  const ctx = Object.fromEntries(Object.entries(data).filter(([k]) => k.startsWith("ctx_")));
+  return {
+    id: session.id,
+    language: session.language ?? "",
+    holdout: data.holdout === "yes",
+    ctx: Object.keys(ctx).length ? ctx : null,
+    geo: session.country ? { country: session.country, region: session.region ?? "", city: session.city ?? "" } : null,
+    events,
+  };
 }
 
-/** Event-data rows as one props object (strings, and numbers as numbers). */
+/** Event-data and session-data rows as one props object (strings, and numbers as numbers). */
 export function eventProps(rows) {
   const out = {};
   for (const r of rows ?? []) out[r.dataKey] = r.dataType === 2 ? Number(r.numberValue) : r.stringValue;
@@ -357,5 +362,4 @@ export function eventProps(rows) {
 }
 
 /** Which events the replay reads props from; the rest are skipped when fetching. */
-export const NEEDS_DATA = (name) =>
-  name === "area_intent" || name === "quick_step" || name === "area_nav_click" || name === "language_choice" || (typeof name === "string" && name.startsWith("market_chosen_"));
+export const NEEDS_DATA = (name) => name === "job_form_step" || name === "market_pick" || name === "language_select";

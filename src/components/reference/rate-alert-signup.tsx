@@ -11,6 +11,7 @@ import { useTurnstile } from "@/lib/use-turnstile";
 import { cn } from "@/lib/utils";
 import { localePath } from "@/lib/i18n";
 import { track } from "@/lib/measurement/gateway";
+import { failureOfStatus } from "@/lib/form-analytics";
 import { TURNSTILE_SCRIPT_URL } from "@/lib/turnstile";
 
 /**
@@ -45,10 +46,7 @@ export function RateAlertSignup({ state, name }: { state: string; name: string }
       )}
       <Dialog.Root
         open={open}
-        onOpenChange={(next) => {
-          setOpen(next);
-          if (next) track("rate_alert_open", { state });
-        }}
+        onOpenChange={setOpen}
       >
         {!sentTo && (
           <Dialog.Trigger asChild>
@@ -135,7 +133,7 @@ function SignupFields({ state, onSent }: { state: string; onSent: (email: string
       reset(); // tokens are single-use
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        track("rate_alert_error", { state, reason: response.status === 429 ? "rate_limit" : response.status === 403 ? "verification" : "server" });
+        track("rate_alert_error", { state, reason: failureOfStatus(response.status) });
         setError(typeof result.error === "string" ? result.error : "That did not go through. Please try again.");
         return;
       }

@@ -81,7 +81,7 @@ export function subscribeConsent(callback: () => void) {
 
 /**
  * Store a banner choice. `current` is what the banner showed. The choice
- * events go out first (so they follow the old choice), then the keys are
+ * event goes out first (so it follows the old choice), then the keys are
  * written; going from "Allow All" to "Required Only" reloads the page to
  * stop scripts already running. "failed" when storage is blocked: nothing
  * changes, and the banner stays open.
@@ -89,8 +89,6 @@ export function subscribeConsent(callback: () => void) {
 export function setChoice(next: "accepted" | "rejected", current: BannerState): "saved" | "reloading" | "failed" {
   const from = current === "accepted" ? "allow_all" : current === "rejected" ? "required_only" : "none";
   track("consent_choice", { choice: next, from });
-  // One event per choice too: Umami funnel steps match event names, not properties.
-  track(next === "accepted" ? "consent_allow_all" : "consent_required_only", { from });
   try {
     localStorage.setItem(CONSENT_KEY, next);
     if (next === "accepted") {

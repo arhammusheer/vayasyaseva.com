@@ -45,7 +45,7 @@ export function LanguageChoices({ choices, more, orderKey }: { choices: Language
   const target = (c: LanguageChoice) => `${c.href}${suffix}`;
   const choose = (c: LanguageChoice, position: number | "more") => {
     rememberChoice(c.locale);
-    track("language_choice", { locale: c.locale, page: c.href, position, order_key: orderKey });
+    track("language_select", { to: c.locale, surface: "picker", position, order_key: orderKey });
   };
   return (
     <>

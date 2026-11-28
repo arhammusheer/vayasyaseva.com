@@ -59,4 +59,4 @@ The November 2026 language audit answered the loanword question: keep them (ਪ�
 
 ## Language order
 
-The picker (`src/lib/language-rank.ts`) puts ਪੰਜਾਬੀ first for a visitor in Punjab (IP region), or for a request that names the Jalandhar region (`?cluster=jalandhar`, or Punjab place words or `jobs_punjab` in its UTM tags), then Hinglish · English · हिंदी. A language the browser asks for still comes first. The header's quick switch on the Jalandhar hub is ਪੰਜਾਬੀ · Hinglish · English. The picker's `language_choice` events (choice, position, order key) show whether the order is right.
+The picker (`src/lib/language-rank.ts`) puts ਪੰਜਾਬੀ first for a visitor in Punjab (IP region), or for a request that names the Jalandhar region (`?cluster=jalandhar`, or Punjab place words or `jobs_punjab` in its UTM tags), then Hinglish · English · हिंदी. A language the browser asks for still comes first. The header's quick switch on the Jalandhar hub is ਪੰਜਾਬੀ · Hinglish · English. The picker's `language_select` events (`surface=picker`) (choice, position, order key) show whether the order is right.

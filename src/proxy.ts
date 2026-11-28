@@ -242,7 +242,6 @@ function countAiFetch(request: NextRequest, event: NextFetchEvent) {
   event.waitUntil(
     reportAiFetch(path, {
       ...ai,
-      path,
       signed: request.headers.has("signature-agent") ? "yes" : "no",
       country: request.headers.get("x-vercel-ip-country") ?? "unknown",
     }),

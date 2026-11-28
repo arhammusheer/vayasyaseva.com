@@ -17,6 +17,8 @@ import { revealFormTarget } from "@/lib/form-navigation";
 import { cn } from "@/lib/utils";
 import { localePath } from "@/lib/i18n";
 import { track, trackConversion } from "@/lib/measurement/gateway";
+import { firstTouchHeaders } from "@/lib/measurement/attribution";
+import { failureOfStatus, formTiming } from "@/lib/form-analytics";
 import { readEnquiryPrefill } from "@/lib/prefill";
 import { TURNSTILE_SCRIPT_URL } from "@/lib/turnstile";
 import {
@@ -330,8 +332,12 @@ export function ContactForm() {
   const [formStartedAt] = useState(() => Date.now());
   const [error, setError] = useState<string | null>(null);
   const [sourcePath, setSourcePath] = useState<string | null>(null);
-  const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, reset: resetTurnstile } = useTurnstile("contact", "contact");
+  const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, reset: resetTurnstile, challenged } = useTurnstile("contact", "contact");
   const trackedStart = useRef(false);
+  // A link or assistant filled fields in (#roles=…), reported on the start event.
+  const prefilled = useRef(false);
+  // The site suggestion picked, if the field still holds it (contact_form_step site_pick_rank).
+  const sitePick = useRef<{ rank: number; name: string } | null>(null);
   const stepHeading = useRef<HTMLHeadingElement>(null);
   const doneHeading = useRef<HTMLHeadingElement>(null);
   const errorSummary = useRef<HTMLParagraphElement>(null);
@@ -342,7 +348,7 @@ export function ContactForm() {
     trackedStart.current = true;
     // Starting the crew form says who the visitor is (src/context).
     noteAudience("business");
-    track("contact_form_start", { form_type: formType });
+    track("contact_form_start", { form_type: formType, prefilled: prefilled.current ? "yes" : "no" });
   }, [formType]);
 
   // Prefilled link (#roles=packing&headcount=50-99&location=haridwar&…), e.g.
@@ -353,6 +359,7 @@ export function ContactForm() {
     setSourcePath(referringPath());
     const prefill = readEnquiryPrefill();
     if (!prefill) return;
+    prefilled.current = true;
     const { fields: mapped, extraLines } = crewPrefill(prefill);
     setValues((current) => {
       const next = { ...current, ...mapped } as Values;
@@ -361,7 +368,6 @@ export function ContactForm() {
       return next;
     });
     /* eslint-enable react-hooks/set-state-in-effect */
-    track("form_prefilled", { form: "contact", fields: Object.keys(prefill).length });
   }, []);
 
   const hasDraft = values.roles.length > 0 || values.needs.length > 0 || TEXT_FIELDS.some((key) => key !== "pageCluster" && values[key]);
@@ -402,7 +408,13 @@ export function ContactForm() {
       ...(next === 2 &&
         (isCompliance
           ? { headcount_band: values.headcountBand || "none", needs: values.needs.length }
-          : { headcount_band: values.headcountBand, start_window: values.startWindow || "none", duration_band: values.durationBand || "none", roles: values.roles.length })),
+          : {
+              headcount_band: values.headcountBand,
+              start_window: values.startWindow || "none",
+              duration_band: values.durationBand || "none",
+              roles: values.roles.length,
+              site_pick_rank: sitePick.current && sitePick.current.name === values.siteCity ? sitePick.current.rank : 0,
+            })),
     });
   }
 
@@ -437,7 +449,7 @@ export function ContactForm() {
     }
     if (!turnstileToken) {
       setSendFailure("verification");
-      track("contact_form_error", { form_type: formType, reason: "verification" });
+      track("contact_form_error", { form_type: formType, reason: "verification", challenged });
       setError("Please wait a moment while we check this browser, then send again.");
       return;
     }
@@ -448,6 +460,7 @@ export function ContactForm() {
         "Content-Type": "application/json",
         "x-contact-form-started-at": String(formStartedAt),
         "x-turnstile-token": turnstileToken,
+        ...firstTouchHeaders(),
       };
       if (honeypot.trim().length > 0) headers["x-contact-form-honeypot"] = honeypot;
       // The same key for the same enquiry: a retry after a lost answer gets the first case ID back.
@@ -456,9 +469,9 @@ export function ContactForm() {
       resetTurnstile(); // tokens are single-use
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        const reason = response.status === 429 ? "rate_limit" : response.status === 403 ? "verification" : "server";
+        const reason = failureOfStatus(response.status);
         setSendFailure(reason);
-        track("contact_form_error", { form_type: formType, reason });
+        track("contact_form_error", { form_type: formType, reason, challenged });
         setError(result.error ?? "Submission failed. Please try again.");
         return;
       }
@@ -468,32 +481,34 @@ export function ContactForm() {
       setSubmitted(true);
       trackConversion("businessEnquiry");
       const { qualified } = assessCrewRequest(body);
+      const sent = { form_seconds: formTiming("contact").form_seconds, challenged };
       track(
-        "generate_lead",
+        "contact_form_submit",
         isCompliance
           ? {
               form_type: formType,
-              form: "compliance",
               cluster: values.pageCluster || "none",
               headcount_band: values.headcountBand || "none",
               site_state: values.siteState,
               needs: values.needs.join(","),
+              qualified: qualified ? "yes" : "no",
+              ...sent,
             }
           : {
               form_type: formType,
-              form: "crew",
               cluster: values.pageCluster || "none",
               headcount_band: values.headcountBand,
               duration_band: values.durationBand || "none",
               start_window: values.startWindow || "none",
               qualified: qualified ? "yes" : "no",
+              ...sent,
             }
       );
     } catch {
       // The server may have used the token before the connection dropped.
       resetTurnstile();
       setSendFailure("network");
-      track("contact_form_error", { form_type: formType, reason: "network" });
+      track("contact_form_error", { form_type: formType, reason: "network", challenged });
       setError(`${isCompliance ? "Your request" : "The requirement"} could not be sent. Please try again, or call us.`);
     } finally {
       setSubmitting(false);
@@ -691,6 +706,7 @@ export function ContactForm() {
                   className={cn(field, errors.siteCity && "border-destructive")}
                   onChange={(value) => set("siteCity", value)}
                   onPickState={(code) => set("siteState", code)}
+                  onPickSuggestion={(rank, name) => (sitePick.current = { rank, name })}
                 />
                 <FieldError id="siteCity" error={errors.siteCity} />
               </div>
@@ -760,7 +776,6 @@ export function ContactForm() {
               onClick={() => {
                 markStarted();
                 setMoreAsked(true);
-                track("contact_form_more", { form_type: formType });
               }}
             >
               <Plus size={18} aria-hidden="true" />

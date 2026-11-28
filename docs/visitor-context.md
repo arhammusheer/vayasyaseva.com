@@ -259,20 +259,34 @@ Locale URLs never switch. Detection happens only on the picker.
 
 ## Measurement
 
+The decision describes the visit; it is not something the visitor did, so
+it is Umami session data, never an event (Group Wiki, "Web Tracking
+Standard": a visit that lands and leaves sends one page view and no event).
+`src/context/report.ts` sets it on each page view and again when a pick or
+an audience note changes it; Umami keeps the latest value of each key.
+Umami's own session geo (country, region, city) stands in for the IP
+props the old `area_intent` event carried.
+
+- Session data `ctx_v`: the model (`CONTEXT_VERSION`).
+- Session data `ctx_basis`: stated, arrival, browsing, ambient or none.
+- Session data `ctx_band`: stated, confident, leaning or unknown.
+- Session data `ctx_aud`: jobs, business or unknown.
+- Session data `ctx_intent`: the decided markets, joined with `+` (`none`).
+- Session data `ctx_jobs`, `ctx_business`: what each side puts first.
+- Session data `ctx_lang`: the language order.
+- Session data `holdout`: yes for the 10% comparison group.
+
 Events (Umami for every visitor; Google Analytics only with Allow All, about
 7% of visitors, so use Umami and the talent database):
 
-- `area_intent`, once per context session (not per tab) per distinct decision. Properties:
-  - The decision: `v` (4), `mode`, `band`, `intent`, `second`, `basis`, `arrival`, `confidence`.
-  - The audience: `aud`, `aud_stated`.
-  - The IP: `geo`, `country`, `region`.
-  - The sides: `business`, `jobs`, `nearby`.
-  - The leader's points per family, for replay: `pts_stated`, `pts_arrival`, `pts_browsing`, `pts_ambient`.
-  - The language: `lang`, `lang_basis`.
-  - The holdout: `holdout`.
-- `area_nav_click`: `cluster`, `surface` (business, jobs, jobs-door, jobs-index, locations-index, jobs-row), `mode`, `band`, `decided`, `is_decided`, `position`, `explicit`, `v`.
-- `quick_step` with `step=area`: `answer`, `area_source` (page, link, decision, ask), `decided`, `band`, `v`.
-- `job_form_submit` / `quick_apply_submit`: also `cluster`, `area_source`, `band`, `holdout`.
+- `market_pick`, one per tap on a market link, a market list or the "Jobs
+  in" row: `market`, `surface` (business, jobs, jobs-door, jobs-index,
+  locations-index, jobs-row), `outcome` (confirmed, corrected, self_chosen),
+  `decided`, `band`, `position`, `explicit`, `v`.
+- `job_form_step` with `step=area`: `answer`, `area_source` (page, link,
+  decision, ask), `decided`, `band`, `v`, and, where the context chose the
+  options or the form asked, `market` and `outcome`.
+- `job_form_submit`: also `cluster`, `area_source`, `band`.
 - Server `application_received`: also `page_cluster` and `area`.
 
 Compare a metric within one model version (`v`, `CONTEXT_VERSION` in
@@ -282,15 +296,16 @@ tab's later sessions sent no decision events.
 
 Metrics (from these, one `v` at a time):
 
-- **Decision accuracy** by band: of `area_nav_click` with `explicit=yes`
-  and `decided≠none`, the share with `is_decided=yes`. Targets: 85% or more
-  when confident, 70% or more when leaning.
-- **Form correction rate**: `quick_step` area answers with
-  `area_source=decision` whose answer is another market's. Target: 10% or less.
-- **Lift**: applications and enquiries per session, `holdout=no` against
-  `holdout=yes` (`quick_apply_submit` and `generate_lead` by session). This
-  is market personalisation's lift only (see Holdout).
-- **Basis mix**: `area_intent` by `basis` and `band`. Weights are tuned
+- **Decision accuracy** by band: of `market_pick` with `explicit=yes`
+  and `decided≠none`, the share with `outcome=confirmed`. Targets: 85% or
+  more when confident, 70% or more when leaning.
+- **Form correction rate**: `job_form_step` area answers with
+  `area_source=decision` and `outcome=corrected`. Target: 10% or less.
+- **Lift**: applications and enquiries per session, session data
+  `holdout=no` against `holdout=yes` (`job_form_submit` and
+  `contact_form_submit` by session). This is market personalisation's
+  lift only (see Holdout).
+- **Basis mix**: sessions by `ctx_basis` and `ctx_band`. Weights are tuned
   where a basis's decisions are often corrected.
 - **Demand per market**: `application_received` by `cluster`.
 
@@ -316,17 +331,19 @@ A candidate file names only what it changes (`{ "name": "…", "jobs": {
 `business`, `audience`, `bands` and `days`, and an unknown name is an error.
 
 It needs no new collection. Pageviews (path and query) go through
-`collectSignals` in order. The IP region comes from `area_intent`'s geo
-props, the browser language from Umami's session, and picks and audience
-from the events sent when they happen: `market_chosen_*`, `quick_step` area
-answers, `area_nav_click`, `job_form_start`, `contact_form_start` and
-`language_choice`. Only sessions with decisions from the current
-`CONTEXT_VERSION` are replayed.
+`collectSignals` in order. The IP region comes from Umami's session geo
+(country, region, city, read as the proxy reads Vercel's headers), the
+browser language from Umami's session, and picks and audience from the
+events sent when they happen: `market_pick`, `job_form_step` area answers,
+`job_form_start`, `contact_form_start` and `language_select` on the picker.
+Only sessions whose session data says the current `CONTEXT_VERSION` are
+replayed.
 
-**Check the rebuild first.** The report starts with the share of logged
-`area_intent` decisions the rebuild reproduces with today's weights, and
-the commonest misses. Below 90%, read the misses before trusting the
-scores. Known gaps:
+**Check the rebuild first.** The report starts with the share of sessions
+whose last decision (session data `ctx_*`) the rebuild reproduces with
+today's weights, and the commonest misses. Umami keeps only the latest
+value of each session-data key, so there is one check per session. Below
+90%, read the misses before trusting the scores. Known gaps:
 
 - Each tab has its own session, but Umami can't see tabs. A page opened in
   a new tab starts afresh on the site and not in the rebuild.
@@ -341,25 +358,24 @@ after a pick in the same session is counted as "already picked", not as a
 test of the guess. Review after about 500 decided sessions per audience,
 then monthly.
 
-The dump holds pseudonymous Umami session ids, paths, queries and event
-props. Keep it outside the repo and delete it when tuning is done.
+The dump holds pseudonymous Umami session ids, paths, queries, event
+props, session data and coarse geo. Keep it outside the repo and delete it
+when tuning is done.
 
 ## The Umami board "Area intent"
 
-Umami's board tiles count events by name and can't filter on properties,
-so `src/context/report.ts` also sends one plainly named event per outcome
-(Umami only, never GA4 or Meta):
+Until 28 Nov 2026 `src/context/report.ts` sent one plainly named event per
+outcome for this board (`intent_by_*`, `market_shown_*`, `market_chosen_*`,
+`intent_confirmed` and the rest), most of them on page load, which stopped
+almost every visit counting as a bounce. The board is rebuilt on session
+data and one event:
 
-| Board section | Events |
+| Board section | Source |
 |---|---|
-| How the site decided (once per decision) | `intent_by_pick` (stated), `intent_by_arrival` (an ad or tagged link: `?cluster=`, UTM, landing page), `intent_by_page` (browsing), `intent_by_location` (IP, phone language), `intent_none` |
-| What it put first (once per session per market) | `market_shown_<market>` (one per market id, hyphens as underscores: andhra_pradesh, bengaluru, dehradun, delhi_ncr, haridwar, hyderabad, jalandhar, kapurthala, punjab, telangana, uttarakhand, visakhapatnam) |
-| What visitors picked | `market_chosen_<market>`, plus `market_chosen_other` for "Somewhere else" |
-| Was the decision right? | `intent_confirmed` (picked a market the site had put first), `intent_corrected` (picked another), `intent_self_chosen` (nothing had been decided) |
-
-Model 4 replaces model 3's `intent_by_link` and `intent_by_ad` with
-`intent_by_arrival`. The board needs that tile. The decision events carry
-`band` and `holdout`, the choice events `band`.
+| How the site decided | Sessions by `ctx_basis` (and `ctx_band`, `holdout`) |
+| What it put first | Sessions by `ctx_jobs` and `ctx_business` |
+| What visitors picked | `market_pick` by `market`; `job_form_step` (step area) by `market` |
+| Was the decision right? | `market_pick` and `job_form_step` by `outcome` (confirmed, corrected, self_chosen) |
 
 ## Storage and privacy
 
@@ -369,7 +385,9 @@ Model 4 replaces model 3's `intent_by_link` and `intent_by_ad` with
 | Cookie | `vs_geo` | IP country, state, market, level | Browser session |
 | sessionStorage | `vs-ctx-session-v1` | This session: arrival, views, wage views, pages by audience, holdout | The tab |
 | sessionStorage | `vs-ctx-geo-v1` | The `/api/context` fallback | The tab |
-| sessionStorage | `vs-ctx-reported-v1` | Which events this tab has sent | The tab |
+
+`vs-ctx-reported-v1` (which events a tab had sent) is no longer written
+since the decision became session data.
 
 Model 3's keys (`vs-area-*`) are migrated once (the localStorage pick
 becomes a `vs_ctx` link pick) and removed.

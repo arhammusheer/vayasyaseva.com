@@ -5,6 +5,7 @@ import { jobsSubmitRequestSchema, type JobsStartRequest, type JobsStartResponse,
 import { REF_PATTERN } from "./talent-intake/rules";
 import { readSessionValue, writeSessionValue } from "./use-session-draft";
 import { forgetIdempotencyKey, idempotencyKeyFor } from "./idempotency-key";
+import { firstTouchHeaders } from "./measurement/attribution";
 
 type Attempt = { started: JobsStartResponse; payload: JobsSubmitRequest; uploaded: boolean; submitted: boolean; idempotencyKey: string };
 type Failure = "verification" | "server" | "network" | "expired";
@@ -97,7 +98,8 @@ export function useJobSubmission(key: string) {
       writeSessionValue(key, { ref: current.started.ref, payload: current.payload, idempotencyKey: current.idempotencyKey });
       const response = await fetch("/api/jobs/submit", {
         method: "POST",
-        headers: { "content-type": "application/json", "idempotency-key": current.idempotencyKey },
+        // The visit's first campaign and page, for the server's count only (application_received).
+        headers: { "content-type": "application/json", "idempotency-key": current.idempotencyKey, ...firstTouchHeaders() },
         body: JSON.stringify(current.payload),
       });
       if (!response.ok) await fail(response);

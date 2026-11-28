@@ -125,6 +125,24 @@ export const WAGE_STATE_UPDATED: Readonly<Partial<Record<WageStateSlug, string>>
   "andhra-pradesh": "2026-11-19",
   telangana: "2026-11-24",
 };
+/**
+ * The day each wage page was first published (its status first set to
+ * published in this file, from git): the citation date in the page's head
+ * tags and JSON-LD (src/lib/wage-citation.ts). Never moves after that.
+ */
+export const WAGE_STATE_PUBLISHED: Readonly<Partial<Record<WageStateSlug, string>>> = {
+  uttarakhand: "2026-10-16",
+  "uttar-pradesh": "2026-10-16",
+  delhi: "2026-10-16",
+  haryana: "2026-10-17",
+  punjab: "2026-10-17",
+  "andhra-pradesh": "2026-10-22",
+  karnataka: "2026-11-01",
+  telangana: "2026-11-24",
+};
+/** The hub went up with the first three states; the VDA tracker on 18 October 2026. */
+export const WAGE_HUB_PUBLISHED = "2026-10-16";
+export const WAGE_VDA_PUBLISHED = "2026-10-18";
 const wageUpdated = (state: WageStateSlug) => {
   const updated = WAGE_STATE_UPDATED[state];
   if (!updated) throw new Error(`No WAGE_STATE_UPDATED date for ${state}`);

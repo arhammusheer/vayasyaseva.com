@@ -255,7 +255,9 @@ export function sourceById(state: WageState, id: string): WageSource {
 /**
  * One flat record per rate with everything PLAN §5.5 asks of it: zone,
  * skill, monthly and daily, basic and VDA, notification number, date,
- * authority, source URL, effective date, next expected revision, checked on.
+ * authority, source URL (and our archived copy), effective date, next
+ * expected revision, checked on. The data downloads are built from these
+ * (src/lib/wage-download.ts).
  */
 export function wageRecords(state: WageState) {
   return state.tables.flatMap((table) => {
@@ -263,16 +265,19 @@ export function wageRecords(state: WageState) {
     return table.rates.map((rate) => ({
       state: state.state,
       table: table.id,
+      employment: table.title,
       zone: table.zones.find((z) => z.id === rate.zone)?.name ?? rate.zone,
       skill: rate.skill,
       monthly: rate.monthly,
       daily: rate.daily,
+      dailyBasis: table.daily,
       basic: rate.basic,
       vda: rate.vda,
       notificationNumber: source.number,
       notificationDate: source.date,
       authority: source.authority,
       sourceUrl: source.url,
+      archiveUrl: source.copy ?? null,
       effectiveFrom: table.effectiveFrom,
       nextRevisionExpected: state.nextRevision.expected,
       checkedOn: state.checked.on,

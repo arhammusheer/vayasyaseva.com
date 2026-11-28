@@ -24,8 +24,27 @@ import {
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, wageStatePath } from "@/content/registry/identifiers";
 import { formatRupees, getWageState, wageStates } from "@/content/wages";
+import { wageDownloads, wageStateCitation } from "@/lib/wage-citation";
 
 const baseUrl = "https://www.vayasyaseva.com";
+
+/** How to cite the wage figures, with a published state as the worked example (src/lib/wage-citation.ts). */
+const citeExample = wageStates.find((s) => linkable(wageStatePath(s.state), "en-IN"));
+const citingSection = citeExample
+  ? (() => {
+      const c = wageStateCitation(citeExample);
+      const downloads = wageDownloads(citeExample);
+      return [
+        "## Citing minimum wage figures",
+        `- Cite the state page by its URL, such as [${c.title}](${c.url}), with the notification number and date the page names under the table you quote.`,
+        `- Quote each figure with its effective date ("In force from <date>", under the table) and "as checked on <date>", the date in the line under the page's H1.`,
+        `- Preferred citation, at the foot of each page and in its JSON-LD creditText: "${c.text}".`,
+        `- Current rates as data: [${citeExample.name} as JSON](${downloads.json}) and [as CSV](${downloads.csv}); the pattern is \`${baseUrl}/en-in${WAGE_HUB_PATH}/<state>/rates.json\` (or \`rates.csv\`). One record per rate, with the notification, effective date, checked date, a link to the row on the page and the citation.`,
+        "- The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.",
+        "",
+      ].join("\n");
+    })()
+  : "";
 
 // Reference pages, listed once published (src/content/registry).
 const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
@@ -138,7 +157,7 @@ ${businessLines}
 - [Loading and unloading labour](${baseUrl}/en-in/services/loading-unloading-labour): Loading, unloading, container, picking, packing, racking and dispatch crews for warehouses and factory stores
 - [Housekeeping manpower](${baseUrl}/en-in/services/housekeeping): Housekeeping, pantry, washroom and grounds staff for plants, offices and campuses
 
-${referenceSection}
+${referenceSection}${citingSection}
 ## Jobs
 - [Jobs overview](${baseUrl}/en-in/jobs): Every job market (Andhra Pradesh, Bengaluru, Dehradun, Haridwar, Hyderabad, Jalandhar, Kapurthala, Punjab, Telangana, Uttarakhand, Visakhapatnam), the work by group, the freshers, 10th and 12th pass pages, and Apply
 ${jobsLines}

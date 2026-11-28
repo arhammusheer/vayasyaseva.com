@@ -470,6 +470,14 @@ export const wageUi = {
   /** After it, when the daily monitor has since read every listing of the state and found nothing added. */
   listingRead: (date: string) => `The state's listing showed nothing new on ${date}.`,
   howWeCheck: "How we check",
+  /** The preferred citation: the line at the foot of a state page and the VDA tracker, and the creditText in their JSON-LD (src/lib/wage-citation.ts). */
+  cite: {
+    lead: "Cite:",
+    stateTitle: (name: string) => `Minimum wages in ${name}`,
+    hubTitle: "Minimum wages by state",
+    vdaTitle: "VDA revisions by state",
+    updated: (date: string) => `updated ${date}`,
+  },
   dues: {
     heading: (name: string) => `What employers owe in ${name}`,
     caption: (name: string) => `Who pays what for EPF, ESIC and the Labour Welfare Fund in ${name}`,

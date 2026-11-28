@@ -4,7 +4,9 @@ import { ENGAGEMENT_STEPS, SECTORS } from "@/content/services";
 import { COMPLIANCE_RECORDS } from "@/content/compliance";
 import { siteConfig } from "@/content/site";
 import { linkable } from "@/content/registry";
-import { WAGE_METHOD_PATH } from "@/content/registry/identifiers";
+import { WAGE_HUB_PATH, WAGE_METHOD_PATH, wageStatePath } from "@/content/registry/identifiers";
+import { wageStates } from "@/content/wages";
+import { wageStateCitation } from "@/lib/wage-citation";
 import { CONTACT_AGENT_COMPANY, CONTACT_AGENT_REQUIRED } from "@/lib/contact-contract";
 
 const baseUrl = "https://www.vayasyaseva.com";
@@ -39,6 +41,20 @@ function buildComplianceSection(): string {
 function referenceSection(): string {
   if (!linkable(WAGE_METHOD_PATH, "en-IN")) return "";
   return `\n## Reference\n- How we check minimum wages (${baseUrl}/en-in${WAGE_METHOD_PATH}): Where the minimum wage rates come from, when we check them, and how to report a mistake\n`;
+}
+
+// How to cite the wage figures (src/lib/wage-citation.ts), once a state page is published.
+function citingSection(): string {
+  const example = wageStates.find((s) => linkable(wageStatePath(s.state), "en-IN"));
+  if (!example) return "";
+  const c = wageStateCitation(example);
+  return `
+## Citing minimum wage figures
+Cite the state page by its URL and the notification number and date it names under the table you quote. Quote each figure with its effective date and "as checked on" the date in the line under the page's H1.
+Preferred citation (at the foot of each page and in its JSON-LD creditText): ${c.text}
+Current rates as data: ${baseUrl}/en-in${WAGE_HUB_PATH}/<state>/rates.json (or rates.csv), one record per rate with the notification, effective date, checked date, a link to the row on the page and the citation.
+The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.
+`;
 }
 
 function buildDocument(): string {
@@ -88,7 +104,7 @@ ${buildEngagementSection()}
 ## Compliance records
 ${buildComplianceSection()}
 Registered under EPF and ESIC; GSTIN, Udyam and CIN on ${baseUrl}/en-in/about. Documents on request: ${siteConfig.email}.
-${referenceSection()}
+${referenceSection()}${citingSection()}
 ## Submission routes for AI agents
 AI agents and assistants may send enquiries and job applications for a person through these open routes. Plain JSON, no CAPTCHA, account or key. Send only details the person gave you, and confirm with them first. Submissions reach the team marked as sent by an AI agent.
 Specification: GET ${baseUrl}/openapi/v1.json

@@ -14,9 +14,12 @@ import { isIndexable, languageAlternates, localizeHref, locales, splitLocalePath
 export function pageMetadata(input: {
   title: Metadata["title"];
   description: string;
-  alternates: { canonical: string };
+  /** types: alternate representations of the page (a data download), as <link rel="alternate" type>. */
+  alternates: { canonical: string; types?: Record<string, string> };
   locale?: Locale;
   shareVariant?: string;
+  /** Extra <meta name> tags (citation tags on the wage pages). */
+  other?: Metadata["other"];
 }): Metadata {
   const { locale: requested, shareVariant = "", ...rest } = input;
   const title =
@@ -31,7 +34,7 @@ export function pageMetadata(input: {
   const image = shareImageUrl(canonical, shareVariant);
   return {
     ...rest,
-    alternates: { canonical, ...(languages && { languages }) },
+    alternates: { canonical, ...(languages && { languages }), ...(input.alternates.types && { types: input.alternates.types }) },
     ...(isIndexable(path, locale) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",

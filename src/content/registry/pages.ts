@@ -121,7 +121,7 @@ export const WAGE_STATE_UPDATED: Readonly<Partial<Record<WageStateSlug, string>>
   delhi: "2026-11-19",
   karnataka: "2026-11-19",
   haryana: "2026-11-19",
-  punjab: "2026-11-19",
+  punjab: "2026-11-29",
   "andhra-pradesh": "2026-11-19",
   telangana: "2026-11-24",
 };

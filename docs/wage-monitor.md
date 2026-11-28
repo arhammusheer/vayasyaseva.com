@@ -64,7 +64,7 @@ Sources by state today (`scripts/wage-monitor/sources.json`):
 | Uttar Pradesh | Home page notices; Minimum Wages Act orders | Home page (PT pattern) | Home page (LWF pattern); UP LWF Rules, 1972 | Home page (OSH pattern) |
 | Delhi | Current minimum wage rates | Notifications (PT pattern) | Delhi Labour Welfare Board circulars and orders; LWF contribution notification (page) | Notifications (OSH pattern) |
 | Haryana | News and notifications (wage pattern) | News and notifications (PT pattern) | Same listing (LWF pattern); the LWF Act as amended by Haryana; the Board's 2026 ceiling notice (SGCMS copy) | Same listing (OSH pattern); draft OSH rules, 2026 |
-| Punjab | Home page notifications | Development tax site downloads; the 2018 Act and 2021 amendment rules | Acts and rules (LWF pattern); LWF Act, 1965; Amendment Act, 2014 (PRS copy) | Acts and rules (OSH pattern); contract labour licence page |
+| Punjab | Home page notifications; TaxByKK Punjab news (a lead: Punjab has no public e-gazette, and the final Code on Wages rules showed there first) | Development tax site downloads; the 2018 Act and 2021 amendment rules | Acts and rules (LWF pattern); LWF Act, 1965; Amendment Act, 2014 (PRS copy) | Acts and rules (OSH pattern); contract labour licence page |
 | Andhra Pradesh | Labour Department site, read from its app bundle (`spa-bundle`: VDA notifications, contract labour wages, the wage sheets) | Tax on Professions Act (PRS copy); the 2013 amendment's slabs (LegitQuest copy: the Commercial Taxes Department's own schedule PDF is down) | Same site (LWF pattern); LWF Act, 1987; LWF Rules, 1988; G.O.Ms. 9 of 2020 | Same site (codes and contract labour pattern); OSH (AP) Rules, 2026 (G.O.Rt. 146); the other three final code rules |
 | Telangana | Labour Department minimum wages page (wage sheets, price index notifications; its PDFs are linked through `forceDownload` scripts, which `documentLinks` reads); G.O.Ms. No. 6 of 2026 (copy matching the GOIR file); the state e-Gazette's list of every extraordinary gazette (wage and cost of living pattern); the three High Court cases on G.O. 6 (`tshc-case`, below) | Commercial Taxes Department: PT schedule, Act sections 5 and 7 (pages); its PT G.O.s list (a new date); e-Gazette (PT pattern) | Acts and rules listing (LWF pattern); the LWF Act, 1987 and LWF Rules, 1988 (LegitQuest copy) (pages); e-Gazette (LWF pattern) | Home page notices (draft and final labour code rules); procedures and fees page (Contract Labour Act licence); e-Gazette (codes and contract labour pattern) |
 | National | | | | Labour codes handbook |
@@ -149,6 +149,12 @@ labour sites (timeouts) did the same; each loaded from a home connection and
 through a test copy of the relay called from the cluster (26 October). ESIC
 takes about 20 seconds a request from anywhere, and Haryana's file host
 sometimes returns 522 through the relay, which the monitor's retry covers.
+From 20 November 2026 Andhra Pradesh's document server (api.apfd.apcfss.in,
+an nginx 403) refused the cluster while the site's app bundle still loaded,
+so the listing stayed clean and only the cited files failed; on 29 November
+it loaded from a home connection and through the relay from a cluster pod
+with matching hashes. A run of "failed" rows for one host while its listing
+reads clean is this pattern: check from home, then add the host here.
 EPFO through Cloudflare also refuses the monitor's user agent, so it is in
 `plainUserAgentHosts` too. The monitor fetches those hosts through `vayasya-fetch-relay`, a Cloudflare
 Worker in `scripts/wage-monitor/relay/`: `GET /?url=<source>` with the

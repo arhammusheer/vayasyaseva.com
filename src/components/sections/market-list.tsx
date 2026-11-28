@@ -1,10 +1,8 @@
 "use client";
 import NextLink from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { track } from "@/lib/measurement/gateway";
 import { currentContext, noteAudience, notePick } from "@/context/runtime";
-import { contextMode, reportChoice } from "@/context/report";
-import { CONTEXT_VERSION } from "@/context/weights";
+import { reportMarketPick } from "@/context/report";
 
 /** One market in a list: its cluster id and its page, with the href already resolved for the page's language. */
 export type MarketItem = { cluster: string; href: string; title: string; text?: string };
@@ -15,7 +13,7 @@ export type MarketItem = { cluster: string; href: string; title: string; text?: 
  * signal see the same list; the visitor context's CSS (src/context/css.ts)
  * puts the decided market(s) first before paint, then nearby markets for
  * job seekers. A tap is an explicit pick, remembered and reported like the
- * header's area links (area_nav_click), so the lists measure which market
+ * header's area links (market_pick), so the lists measure which market
  * people want as well as showing it.
  */
 export function MarketList({
@@ -40,25 +38,13 @@ export function MarketList({
             onClick={() => {
               const ctx = currentContext();
               const decided = ctx?.sides[side] ?? [];
-              const band = ctx?.region.band ?? "unknown";
               // Where the visitor saw it: decided markets first, then nearby (jobs), then the rest.
               const shown = [...decided, ...(side === "jobs" ? (ctx?.region.nearby ?? []) : [])];
               const rest = items.map((i) => i.cluster).filter((id) => !shown.includes(id));
               const position = [...shown.filter((id) => items.some((i) => i.cluster === id)), ...rest].indexOf(item.cluster) + 1;
+              reportMarketPick(ctx, item.cluster, { surface, side, position, explicit: true });
               notePick("link", item.cluster);
               noteAudience(side);
-              reportChoice(item.cluster, decided, surface, band);
-              track("area_nav_click", {
-                cluster: item.cluster,
-                surface,
-                mode: ctx ? contextMode(ctx) : "default",
-                band,
-                decided: decided.join("+") || "none",
-                is_decided: decided.includes(item.cluster) ? "yes" : "no",
-                position,
-                explicit: "yes",
-                v: CONTEXT_VERSION,
-              });
             }}
           >
             <strong>

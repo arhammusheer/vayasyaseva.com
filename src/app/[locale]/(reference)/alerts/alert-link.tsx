@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { Button } from "@/components/ui/button";
-import { track } from "@/lib/measurement/gateway";
 import { WAGE_HUB_PATH } from "@/content/registry/identifiers";
 
 /**
@@ -38,8 +37,8 @@ async function post(action: "confirm" | "unsubscribe", token: string): Promise<S
   try {
     const response = await fetch(`/api/alerts/${action}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
     const result = await response.json().catch(() => ({}));
+    // No browser event: opening the link is not a choice on this page, and the server counts it (rate_alert).
     if (response.ok) {
-      track(action === "confirm" ? "rate_alert_confirm" : "rate_alert_unsubscribe", { states: Array.isArray(result.states) ? result.states.length : 0 });
       return { step: action === "confirm" ? "confirmed" : "stopped", states: Array.isArray(result.states) ? result.states.filter((s: unknown) => typeof s === "string") : [] };
     }
     return { step: response.status === 404 || response.status === 400 ? "invalid" : "failed" };

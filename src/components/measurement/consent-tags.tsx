@@ -33,6 +33,9 @@ export function ConsentTags({ gaId }: { gaId: string }) {
           src="/_t/s.js"
           data-host-url="/_t"
           data-website-id={umamiWebsiteId}
+          // Production hosts only (the apex redirects to www): preview and
+          // local builds with a website id set send nothing.
+          data-domains="www.vayasyaseva.com,vayasyaseva.com"
           // AnalyticsTracker sends page views itself, with a sanitised URL, so
           // Umami's own page views stay off. Its tracker starts only to measure
           // page speed (Performance report); query strings and the hash, which

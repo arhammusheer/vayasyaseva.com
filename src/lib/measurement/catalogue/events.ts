@@ -1,20 +1,27 @@
 /**
- * Every event the site sends today, read from its call sites (1C): wire
- * names and properties exactly as sent. Layer 1 (pure). The gateway does not
- * route by this table; in development and test it checks each call against
- * it (catalogue/index.ts observe), and tests check it against the docs.
+ * Every event the site sends, with its properties typed: the gateway's
+ * track() and the server's reportServerCount() take a name from here and
+ * the props its interface lists, so a misspelt name or property fails tsc.
+ * Layer 1 (pure). The group's rules (Group Wiki, "Web Tracking Standard"):
+ *   - nothing Umami records itself (page URL and title, referrer, UTM and
+ *     click ids, device, geo, browser language, visit duration, entry and
+ *     exit, web vitals, heatmaps and replays) is sent again, so no `page`
+ *     property and no timers, scroll or impression events;
+ *   - every browser event comes from something the visitor did (a click, a
+ *     tap, a key press, a submit): a visit that lands and leaves sends one
+ *     page view and no event, so Umami's bounce rate stays true.
+ * Visitor context and consent state go in session data (SESSION_PROPS), which
+ * does not count as an interaction.
  *
  * Data classes:
  *   - anonymous: fixed labels, known paths, counts and model output;
  *   - pseudonymous: says something about the visit that could narrow down a
- *     person with other data (coarse IP location, referring host, campaign
- *     tags, which carry whatever the link's author put in them);
+ *     person with other data (referring host, campaign tags, which carry
+ *     whatever the link's author put in them);
  *   - personal: what a person typed or an identifier of them.
  * No personal property goes to an analytics sink, with one documented
  * exception: form_abandon_draft (see its `exception`).
  */
-import { MARKET_IDS, eventKey } from "@/markets/index";
-import { CLUSTER_IDS } from "@/content/registry/identifiers";
 import type { AdsConversion } from "../config";
 import type { PurposeId } from "../purposes";
 
@@ -31,19 +38,161 @@ export type Consumer =
   | "ads-bidding"
   | "site-health";
 
+type YesNo = "yes" | "no";
+/** Where a link sits on the page (AnalyticsTracker zoneOf). */
+export type Zone = "picker" | "mobile_menu" | "header" | "footer" | "privacy_banner" | "main";
+/** The enquiry forms: the crew form (contact, or site_assessment from ?type=assessment), the compliance form and the callback form. */
+export type FormType = "contact" | "site_assessment" | "compliance_help" | "callback";
+/** Why a send failed on the way or at the server (failureOfStatus, src/lib/form-analytics.ts). */
+export type SendFailure = "verification" | "network" | "rate_limit" | "server";
+/** A market pick against what the context had put first on that side. */
+export type PickOutcome = "confirmed" | "corrected" | "self_chosen";
+
+/** Campaign facts of the visit's first page, sent with a submission (src/lib/measurement/attribution.ts). */
+export type FirstTouch = { first_utm_source?: string; first_utm_campaign?: string; landing?: string };
+
+/** The browser's events (gateway track): Umami for every visitor, GA4 with Allow All. */
+export interface BrowserEventProps {
+  // The job application (src/components/jobs/quick-apply.tsx).
+  /** The first answer, tap or file in the jobs form. */
+  job_form_start: { entry: "fresh" | "preset" | "restored"; variant: "quick" };
+  /** One question answered; the area question also says how the answer was found. */
+  job_form_step: {
+    step: string;
+    answer: string;
+    changed?: YesNo;
+    area_source?: string;
+    decided?: string;
+    band?: string;
+    pick?: string;
+    position?: number;
+    guesses?: number;
+    home_state?: string;
+    v?: number;
+    /** The area's market ("other" for Somewhere else) and the pick's outcome, when the context chose the options or the form asked. */
+    market?: string;
+    outcome?: PickOutcome;
+  };
+  /** Send pressed and refused, a send that failed, or a file turned away. */
+  job_form_error: {
+    reason: "validation" | SendFailure | "expired" | "file_rejected" | "upload_failed";
+    checks?: string;
+    file_kind?: string;
+    challenged?: YesNo;
+  };
+  /** One per application the server accepted. */
+  job_form_submit: {
+    work: string;
+    experience: string;
+    questions: number;
+    files: number;
+    cluster: string;
+    area_source: string;
+    band: string;
+    home_state: string;
+    form_seconds: number;
+    corrections: string;
+    pastes: string;
+    challenged: YesNo;
+  };
+
+  // The business enquiry: the crew and compliance form, and the callback form (contact/).
+  /** The first change in the form. */
+  contact_form_start: { form_type: FormType; prefilled: YesNo };
+  /** Continue to the contact step. */
+  contact_form_step: {
+    form_type: FormType;
+    step: "requirement" | "contact";
+    headcount_band?: string;
+    needs?: number;
+    start_window?: string;
+    duration_band?: string;
+    roles?: number;
+    /** The site suggestion picked (1 = first), 0 when the place was typed (src/markets/site-suggest.ts). */
+    site_pick_rank?: number;
+  };
+  contact_form_error: { form_type: FormType; reason: "validation" | SendFailure; step?: "requirement" | "contact"; checks?: string; challenged?: YesNo };
+  /** One per enquiry the server accepted. GA4 receives it as generate_lead. */
+  contact_form_submit: {
+    form_type: FormType;
+    cluster: string;
+    headcount_band: string;
+    site_state?: string;
+    needs?: string;
+    duration_band?: string;
+    start_window?: string;
+    qualified: YesNo;
+    form_seconds: number;
+    challenged: YesNo;
+  };
+  /** A started tracked form left unsent: field names and counts, never values. */
+  form_abandon: { form: string; last_field: string; filled: string; empty: string; errors: string; tried_send: YesNo; form_seconds: number };
+
+  // Links (AnalyticsTracker's one click listener).
+  contact_click: { method: "phone" | "email" | "whatsapp"; zone: Zone };
+  file_download: { file: string };
+  outbound_click: { domain: string };
+
+  // Choices with no URL of their own.
+  /** A market link or the "Jobs in" row (src/context/report.ts reportMarketPick). */
+  market_pick: { market: string; surface: string; outcome: PickOutcome; decided: string; band: string; position: number; explicit: YesNo; v: number };
+  /** A language picked in the header or on the language picker. */
+  language_select: { to: string; surface: "header" | "picker"; position?: number | "more"; order_key?: string };
+  /** The consent banner's buttons (store.ts setChoice). */
+  consent_choice: { choice: "accepted" | "rejected"; from: "allow_all" | "required_only" | "none" };
+
+  // Minimum wage rate alerts (docs/rate-alerts.md): the state, never the address.
+  rate_alert_subscribe: { state: string };
+  rate_alert_error: { state: string; reason: "validation" | SendFailure };
+}
+
+/** Server counts (src/lib/measurement/server.ts): the separate "Vayasya Seva (server events)" website. */
+export interface ServerEventProps {
+  application_received: {
+    channel: string;
+    form: string;
+    role: string;
+    hub: string;
+    source: string;
+    locale: string;
+    cluster: string;
+    page_cluster: string;
+    area: string;
+    files: number;
+  } & FirstTouch;
+  /** request_type is left out by the agent route. */
+  enquiry_received: { channel: string; cluster: string; qualified: YesNo; request_type?: string } & FirstTouch;
+  rate_alert: { action: string; states: number; result: string };
+  /** A crawler or assistant, never a person; the event URL is the path it read. */
+  ai_fetch: { bot: string; operator: string; kind: string; signed: YesNo; country: string };
+}
+
+export interface EventProps extends BrowserEventProps, ServerEventProps {
+  /** Allow All only, Umami only (gateway trackDraft): what an unsent form held, by field name. */
+  form_abandon_draft: { form: string; last_field: string; [field: string]: string | number };
+  /** The Google tag's Ads conversion (gateway trackConversion), Allow All only. */
+  conversion: { send_to: AdsConversion };
+}
+
+export type BrowserEvent = keyof BrowserEventProps;
+export type ServerEvent = keyof ServerEventProps;
+export type EventId = keyof EventProps;
+export type PropsOf<E extends EventId> = EventProps[E];
+
 export type EventSpec = {
   purpose: PurposeId;
   sinks: readonly Sink[];
   /** Every property it may carry ("*" for any key), with its data class. */
   props: Readonly<Record<string, DataClass>>;
   consumers: readonly Consumer[];
-  /** For a family of wire names (market_shown_<market>): the pattern and its values. */
-  wireName?: { pattern: string; values: readonly string[] };
   /** The Meta standard event it maps to (routes.ts META_EVENTS). */
   meta?: string;
+  /** The name GA4 receives instead (routes.ts GA4_NAMES). */
+  ga4Name?: string;
   /** The Google Ads conversion sent beside it (gateway trackConversion). */
   adsConversion?: AdsConversion;
-  /** The tracked form it completes (routes.ts FORM_DONE). */
+  /** The tracked form (data-analytics-form) it starts or completes (routes.ts FORM_STARTS, FORM_DONE). */
+  startsForm?: string;
   completesForm?: string;
   /** Why a personal property is allowed to this sink. */
   exception?: string;
@@ -51,221 +200,153 @@ export type EventSpec = {
   source: string;
 };
 
+/** A spec whose `props` names exactly the properties the event's type has. */
+type Spec<P> = Omit<EventSpec, "props"> & { props: { readonly [K in keyof Required<P>]: DataClass } };
+
 const A = "anonymous" as const;
 const P = "pseudonymous" as const;
 const X = "personal" as const;
-/** "a b c" → { a: anonymous, b: anonymous, c: anonymous }. */
-const anon = (names: string): Record<string, DataClass> => Object.fromEntries(names.split(" ").map((n) => [n, A]));
 
 const TRACKED: readonly Sink[] = ["umami", "ga4"];
 const UMAMI: readonly Sink[] = ["umami"];
+const SERVER: readonly Sink[] = ["umami-server"];
 const TRACKER = "src/components/analytics-tracker.tsx";
 const QUICK = "src/components/jobs/quick-apply.tsx";
-const CONTACT = "src/app/[locale]/(marketing)/contact/contact-form.tsx";
-const REPORT = "src/context/report.ts";
+const CONTACT = "src/app/[locale]/(marketing)/contact/contact-form.tsx, callback-form.tsx";
 const ALERT = "src/components/reference/rate-alert-signup.tsx";
-const ALERT_LINK = "src/app/[locale]/(reference)/alerts/alert-link.tsx";
-const CONSENT = "src/components/measurement/consent-banner.tsx";
+const FIRST_TOUCH = { first_utm_source: P, first_utm_campaign: P, landing: A } as const;
 
-const FORM_TIMING = anon("form_seconds field_seconds corrections pastes");
-const JOB_SUMMARY = anon("locale variant work experience questions files cluster area_source band holdout");
-const BOARD_CHOICE = anon("market decided surface band v");
+export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
+  job_form_start: { purpose: "form-behaviour", sinks: TRACKED, props: { entry: A, variant: A }, consumers: ["form-funnel", "jobs-ads-board"], startsForm: "quick", source: QUICK },
+  job_form_step: {
+    purpose: "form-behaviour",
+    sinks: TRACKED,
+    props: { step: A, answer: A, changed: A, area_source: A, decided: A, band: A, pick: A, position: A, guesses: A, home_state: P, v: A, market: A, outcome: A },
+    consumers: ["form-funnel", "area-intent-metrics", "area-intent-board"],
+    source: QUICK,
+  },
+  job_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: { reason: A, checks: A, file_kind: A, challenged: A }, consumers: ["form-funnel", "site-health"], source: `${QUICK}, src/components/jobs/job-files.tsx` },
+  job_form_submit: {
+    purpose: "form-behaviour",
+    sinks: [...TRACKED, "meta"],
+    props: { work: A, experience: A, questions: A, files: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A },
+    consumers: ["form-funnel", "jobs-ads-board", "ga4-key-event", "area-intent-metrics"],
+    meta: "SubmitApplication",
+    adsConversion: "jobApplication",
+    completesForm: "quick",
+    source: QUICK,
+  },
 
-export const EVENTS = {
-  // Links, clicks, reading (AnalyticsTracker): every visitor, GA4 with Allow All.
-  contact_click: { purpose: "basic-counts", sinks: [...TRACKED, "meta"], props: anon("contact_method zone page"), consumers: ["ga4-key-event", "jobs-ads-board"], meta: "Contact", source: TRACKER },
-  outbound_click: { purpose: "basic-counts", sinks: TRACKED, props: { domain: P, zone: A, page: A }, consumers: [], source: TRACKER },
-  file_download: { purpose: "basic-counts", sinks: TRACKED, props: anon("file zone page"), consumers: [], source: TRACKER },
-  language_switch: { purpose: "basic-counts", sinks: TRACKED, props: anon("to page"), consumers: [], source: TRACKER },
-  contact_intent: { purpose: "basic-counts", sinks: TRACKED, props: anon("intent_type zone page"), consumers: [], source: TRACKER },
-  jobs_intent: { purpose: "basic-counts", sinks: TRACKED, props: anon("target zone page"), consumers: ["jobs-ads-board"], source: TRACKER },
-  anchor_click: { purpose: "basic-counts", sinks: TRACKED, props: anon("anchor zone page"), consumers: [], source: TRACKER },
-  nav_click: { purpose: "basic-counts", sinks: TRACKED, props: anon("target zone page"), consumers: [], source: TRACKER },
-  button_click: { purpose: "basic-counts", sinks: TRACKED, props: anon("button page"), consumers: [], source: TRACKER },
-  rage_click: { purpose: "basic-counts", sinks: TRACKED, props: anon("target zone page"), consumers: ["site-health"], source: TRACKER },
-  dead_click: { purpose: "basic-counts", sinks: TRACKED, props: anon("target zone page"), consumers: ["site-health"], source: TRACKER },
-  scroll_depth: { purpose: "basic-counts", sinks: TRACKED, props: anon("percent page"), consumers: [], source: TRACKER },
-  engaged_time: { purpose: "basic-counts", sinks: TRACKED, props: anon("seconds page"), consumers: [], source: TRACKER },
-  faq_open: { purpose: "basic-counts", sinks: TRACKED, props: anon("question page"), consumers: [], source: TRACKER },
-  text_copy: { purpose: "basic-counts", sinks: TRACKED, props: anon("zone page"), consumers: [], source: TRACKER },
-  js_error: { purpose: "basic-counts", sinks: TRACKED, props: anon("kind name page"), consumers: ["site-health"], source: TRACKER },
-  not_found: { purpose: "basic-counts", sinks: TRACKED, props: { path: A, from: A, source: P }, consumers: ["site-health"], source: "src/components/not-found-event.tsx" },
-  language_choice: { purpose: "basic-counts", sinks: TRACKED, props: anon("locale page position order_key"), consumers: [], source: "src/app/(picker)/select-language/[rank]/[[...path]]/language-choices.tsx" },
-
-  // The consent prompt and choices (sent before the choice is stored).
-  consent_prompt: { purpose: "basic-counts", sinks: TRACKED, props: anon("page"), consumers: ["consent-funnel"], source: CONSENT },
-  consent_choice: { purpose: "basic-counts", sinks: TRACKED, props: anon("choice from"), consumers: ["consent-funnel"], source: CONSENT },
-  consent_allow_all: { purpose: "basic-counts", sinks: TRACKED, props: anon("from"), consumers: ["consent-funnel"], source: CONSENT },
-  consent_required_only: { purpose: "basic-counts", sinks: TRACKED, props: anon("from"), consumers: ["consent-funnel"], source: CONSENT },
-  privacy_choices_open: { purpose: "basic-counts", sinks: TRACKED, props: anon("page"), consumers: ["consent-funnel"], source: "src/components/measurement/preferences-button.tsx" },
-
-  // Tracked forms (data-analytics-form): names, flags and counts, never values.
-  form_field: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form field page"), consumers: ["form-funnel"], source: TRACKER },
-  form_complete: { purpose: "form-behaviour", sinks: TRACKED, props: { ...anon("form page"), ...FORM_TIMING }, consumers: ["form-funnel"], source: TRACKER },
+  contact_form_start: { purpose: "form-behaviour", sinks: TRACKED, props: { form_type: A, prefilled: A }, consumers: ["form-funnel"], startsForm: "contact", source: CONTACT },
+  contact_form_step: {
+    purpose: "form-behaviour",
+    sinks: TRACKED,
+    props: { form_type: A, step: A, headcount_band: A, needs: A, start_window: A, duration_band: A, roles: A, site_pick_rank: A },
+    consumers: ["form-funnel"],
+    source: CONTACT,
+  },
+  contact_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: { form_type: A, reason: A, step: A, checks: A, challenged: A }, consumers: ["form-funnel"], source: CONTACT },
+  contact_form_submit: {
+    purpose: "form-behaviour",
+    sinks: [...TRACKED, "meta"],
+    props: { form_type: A, cluster: A, headcount_band: A, site_state: A, needs: A, duration_band: A, start_window: A, qualified: A, form_seconds: A, challenged: A },
+    consumers: ["form-funnel", "ga4-key-event"],
+    meta: "Lead",
+    ga4Name: "generate_lead",
+    adsConversion: "businessEnquiry",
+    completesForm: "contact",
+    source: CONTACT,
+  },
   form_abandon: {
     purpose: "form-behaviour",
     sinks: TRACKED,
-    props: { ...anon("form last_field page phone_digits chars focused_field filled empty errors tried_send"), ...FORM_TIMING },
+    props: { form: A, last_field: A, filled: A, empty: A, errors: A, tried_send: A, form_seconds: A },
     consumers: ["form-funnel"],
     source: TRACKER,
   },
+
+  contact_click: { purpose: "basic-counts", sinks: [...TRACKED, "meta"], props: { method: A, zone: A }, consumers: ["ga4-key-event", "jobs-ads-board"], meta: "Contact", source: TRACKER },
+  file_download: { purpose: "basic-counts", sinks: TRACKED, props: { file: A }, consumers: [], source: TRACKER },
+  outbound_click: { purpose: "basic-counts", sinks: TRACKED, props: { domain: P }, consumers: [], source: TRACKER },
+
+  market_pick: {
+    purpose: "area-intent",
+    sinks: TRACKED,
+    props: { market: A, surface: A, outcome: A, decided: A, band: A, position: A, explicit: A, v: A },
+    consumers: ["area-intent-board", "area-intent-metrics"],
+    source: "src/context/report.ts (header, market lists, the Jobs in row)",
+  },
+  language_select: {
+    purpose: "basic-counts",
+    sinks: TRACKED,
+    props: { to: A, surface: A, position: A, order_key: A },
+    consumers: [],
+    source: "src/components/layout/header.tsx, src/app/(picker)/select-language/[rank]/[[...path]]/language-choices.tsx",
+  },
+  consent_choice: { purpose: "basic-counts", sinks: TRACKED, props: { choice: A, from: A }, consumers: ["consent-funnel"], source: "src/lib/measurement/store.ts" },
+
+  rate_alert_subscribe: { purpose: "form-behaviour", sinks: TRACKED, props: { state: A }, consumers: ["form-funnel"], source: ALERT },
+  rate_alert_error: { purpose: "form-behaviour", sinks: TRACKED, props: { state: A, reason: A }, consumers: ["form-funnel"], source: ALERT },
+
   form_abandon_draft: {
     purpose: "form-drafts",
     sinks: UMAMI,
-    props: { ...anon("form last_field page"), "*": X },
+    props: { form: A, last_field: A, "*": X },
     consumers: ["form-funnel"],
     exception:
       "The one personal event: what an unsent form held, by field name. Allow All only, Umami on our own servers only (never GA4 or Meta), deleted after 30 days by the nightly job in vayasya-infra apps/umami, used only to fix the forms (privacy §2 Unfinished forms).",
     source: TRACKER,
   },
-  form_prefilled: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form fields"), consumers: [], source: CONTACT },
-  verification_shown: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form page"), consumers: ["form-funnel"], source: "src/lib/use-turnstile.ts" },
-  upload_error: { purpose: "form-behaviour", sinks: TRACKED, props: anon("locale kind size_mb reason"), consumers: ["site-health"], source: "src/components/jobs/job-files.tsx" },
-  file_rejected: { purpose: "form-behaviour", sinks: TRACKED, props: anon("locale reason"), consumers: [], source: "src/components/jobs/job-files.tsx" },
-  file_added: { purpose: "form-behaviour", sinks: TRACKED, props: anon("locale kind"), consumers: [], source: "src/components/jobs/job-files.tsx" },
+  conversion: { purpose: "ads-measurement", sinks: ["google-ads"], props: { send_to: A }, consumers: ["ads-bidding"], source: `${QUICK}, ${CONTACT}` },
 
-  // The job application (quick form).
-  job_form_start: { purpose: "form-behaviour", sinks: TRACKED, props: anon("locale variant page"), consumers: ["form-funnel", "jobs-ads-board"], source: QUICK },
-  quick_apply_start: { purpose: "form-behaviour", sinks: TRACKED, props: anon("locale entry"), consumers: ["form-funnel"], source: QUICK },
-  quick_step: { purpose: "form-behaviour", sinks: TRACKED, props: { ...anon("locale step answer changed area_source decided band v pick position guesses"), home_state: P }, consumers: ["form-funnel", "area-intent-metrics"], source: QUICK },
-  job_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: anon("locale variant page reason checks"), consumers: ["form-funnel"], source: QUICK },
-  job_form_submit: {
-    purpose: "form-behaviour",
-    sinks: [...TRACKED, "meta"],
-    props: { ...JOB_SUMMARY, page: A },
-    consumers: ["form-funnel", "jobs-ads-board", "ga4-key-event", "area-intent-metrics"],
-    meta: "SubmitApplication",
-    adsConversion: "jobApplication",
-    completesForm: "jobs",
-    source: QUICK,
-  },
-  quick_apply_submit: { purpose: "form-behaviour", sinks: TRACKED, props: { ...JOB_SUMMARY, home_state: P }, consumers: ["form-funnel", "area-intent-metrics"], completesForm: "quick", source: QUICK },
-
-  // The business enquiry.
-  contact_form_start: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form_type"), consumers: ["form-funnel"], source: CONTACT },
-  contact_form_step: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form_type step headcount_band needs start_window duration_band roles"), consumers: ["form-funnel"], source: CONTACT },
-  contact_form_more: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form_type"), consumers: ["form-funnel"], source: CONTACT },
-  // A suggestion picked for the site (src/markets/site-suggest.ts): its rank and kind tune the ranking.
-  site_suggestion_pick: { purpose: "form-behaviour", sinks: TRACKED, props: anon("rank kind typed state_chosen"), consumers: ["form-funnel"], source: CONTACT },
-  contact_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: anon("form_type reason step checks"), consumers: ["form-funnel"], source: CONTACT },
-  generate_lead: {
-    purpose: "form-behaviour",
-    sinks: [...TRACKED, "meta"],
-    props: anon("form_type form cluster headcount_band site_state needs duration_band start_window qualified"),
-    consumers: ["form-funnel", "ga4-key-event"],
-    meta: "Lead",
-    adsConversion: "businessEnquiry",
-    completesForm: "contact",
-    source: CONTACT,
-  },
-
-  // Minimum wage rate alerts (docs/rate-alerts.md): the state and fixed labels, never the address.
-  rate_alert_open: { purpose: "form-behaviour", sinks: TRACKED, props: anon("state"), consumers: ["form-funnel"], source: ALERT },
-  rate_alert_subscribe: { purpose: "form-behaviour", sinks: TRACKED, props: anon("state"), consumers: ["form-funnel"], source: ALERT },
-  rate_alert_error: { purpose: "form-behaviour", sinks: TRACKED, props: anon("state reason"), consumers: ["form-funnel"], source: ALERT },
-  rate_alert_confirm: { purpose: "form-behaviour", sinks: TRACKED, props: anon("states"), consumers: ["form-funnel"], source: ALERT_LINK },
-  rate_alert_unsubscribe: { purpose: "form-behaviour", sinks: TRACKED, props: anon("states"), consumers: ["form-funnel"], source: ALERT_LINK },
-
-  // Visitor context (docs/visitor-context.md): the detailed events, also to GA4 with Allow All.
-  area_intent: {
-    purpose: "area-intent",
-    sinks: TRACKED,
-    props: {
-      ...anon("v mode band aud aud_stated intent second geo basis arrival business jobs nearby confidence pts_stated pts_arrival pts_browsing pts_ambient lang lang_basis holdout"),
-      country: P,
-      region: P,
-    },
-    consumers: ["area-intent-metrics"],
-    source: REPORT,
-  },
-  area_nav_click: {
-    purpose: "area-intent",
-    sinks: TRACKED,
-    props: anon("cluster surface mode band decided is_decided position explicit v"),
-    consumers: ["area-intent-metrics"],
-    source: "src/components/layout/header.tsx, src/components/sections/market-list.tsx, src/components/jobs/jobs-in-row.tsx",
-  },
-
-  // The "Area intent" board's outcome events: Umami only.
-  intent_by: {
-    purpose: "area-intent",
-    sinks: UMAMI,
-    props: anon("markets mode band holdout v"),
-    consumers: ["area-intent-board"],
-    wireName: { pattern: "intent_by_<basis>", values: ["pick", "arrival", "page", "location"] },
-    source: REPORT,
-  },
-  intent_none: { purpose: "area-intent", sinks: UMAMI, props: anon("markets mode band holdout v"), consumers: ["area-intent-board"], source: REPORT },
-  market_shown: {
-    purpose: "area-intent",
-    sinks: UMAMI,
-    props: anon("mode v"),
-    consumers: ["area-intent-board"],
-    wireName: { pattern: "market_shown_<market>", values: MARKET_IDS.map(eventKey) },
-    source: REPORT,
-  },
-  market_chosen: {
-    purpose: "area-intent",
-    sinks: UMAMI,
-    props: BOARD_CHOICE,
-    consumers: ["area-intent-board"],
-    // Any cluster a market link or area answer can name, "other" ("Somewhere else") included.
-    wireName: { pattern: "market_chosen_<market>", values: [...new Set([...MARKET_IDS, ...CLUSTER_IDS].map(eventKey))] },
-    source: `${REPORT} (reportChoice)`,
-  },
-  intent_confirmed: { purpose: "area-intent", sinks: UMAMI, props: BOARD_CHOICE, consumers: ["area-intent-board"], source: REPORT },
-  intent_corrected: { purpose: "area-intent", sinks: UMAMI, props: BOARD_CHOICE, consumers: ["area-intent-board"], source: REPORT },
-  intent_self_chosen: { purpose: "area-intent", sinks: UMAMI, props: BOARD_CHOICE, consumers: ["area-intent-board"], source: REPORT },
-
-  // The Google tag's Ads conversion (gateway trackConversion), Allow All only.
-  conversion: { purpose: "ads-measurement", sinks: ["google-ads"], props: anon("send_to"), consumers: ["ads-bidding"], source: `${QUICK}, ${CONTACT}` },
-
-  // Server counts (src/lib/measurement/server.ts), whatever the visitor chose.
   application_received: {
     purpose: "server-counts",
-    sinks: ["umami-server"],
-    props: anon("channel form role hub source locale cluster page_cluster area files"),
+    sinks: SERVER,
+    props: { channel: A, form: A, role: A, hub: A, source: A, locale: A, cluster: A, page_cluster: A, area: A, files: A, ...FIRST_TOUCH },
     consumers: ["jobs-ads-board", "area-intent-metrics"],
     source: "src/lib/talent-intake/submit.ts",
   },
   enquiry_received: {
     purpose: "server-counts",
-    sinks: ["umami-server"],
-    props: anon("channel cluster qualified request_type"),
+    sinks: SERVER,
+    props: { channel: A, cluster: A, qualified: A, request_type: A, ...FIRST_TOUCH },
     consumers: [],
-    source: "src/app/api/contact/route.ts, src/app/api/agent/contact/route.ts",
+    source: "src/server/submissions/types/business-enquiry.ts",
   },
-  rate_alert: {
-    purpose: "server-counts",
-    sinks: ["umami-server"],
-    props: anon("action states result"),
-    consumers: [],
-    source: "src/server/submissions/types/rate-alert.ts",
-  },
-  // A crawler or assistant, never a person: which AI read which page (src/lib/ai-fetch.ts).
-  ai_fetch: {
-    purpose: "server-counts",
-    sinks: ["umami-server"],
-    props: anon("bot operator kind path signed country"),
-    consumers: ["site-health"],
-    source: "src/proxy.ts",
-  },
-} as const satisfies Record<string, EventSpec>;
-
-export type EventId = keyof typeof EVENTS;
-
-/** Umami session properties (gateway setSession), not events. */
-export const SESSION_PROPS: Readonly<Record<string, DataClass>> = {
-  locale: A,
-  consent: A,
-  utm_source: P,
-  utm_medium: P,
-  utm_campaign: P,
-  utm_content: P,
-  utm_term: P,
-  cluster: A,
-  holdout: A,
+  rate_alert: { purpose: "server-counts", sinks: SERVER, props: { action: A, states: A, result: A }, consumers: [], source: "src/server/submissions/types/rate-alert.ts" },
+  ai_fetch: { purpose: "server-counts", sinks: SERVER, props: { bot: A, operator: A, kind: A, signed: A, country: A }, consumers: ["site-health"], source: "src/proxy.ts" },
 };
 
-/** Umami page views (gateway trackPage): a known path plus campaign tags and ?cluster=. */
+/** Umami session data (gateway setSession), not events: identify with data only, never an id. */
+export interface SessionData {
+  locale: string;
+  consent: "accepted" | "rejected" | "none";
+  /** The visitor context's 10% comparison group (src/context). */
+  holdout: YesNo;
+  // The visitor context's latest decision (src/context/report.ts), re-sent when it changes.
+  ctx_v: number;
+  ctx_basis: string;
+  ctx_band: string;
+  ctx_aud: string;
+  ctx_intent: string;
+  ctx_jobs: string;
+  ctx_business: string;
+  ctx_lang: string;
+}
+
+export const SESSION_PROPS: { readonly [K in keyof SessionData]: DataClass } = {
+  locale: A,
+  consent: A,
+  holdout: A,
+  ctx_v: A,
+  ctx_basis: A,
+  ctx_band: A,
+  ctx_aud: A,
+  ctx_intent: A,
+  ctx_jobs: A,
+  ctx_business: A,
+  ctx_lang: A,
+};
+
+/** Umami page views (gateway trackPage): a known path plus campaign tags and ?cluster=, or /_404/<path>. */
 export const PAGE_VIEW_PROPS: Readonly<Record<string, DataClass>> = { url: P };

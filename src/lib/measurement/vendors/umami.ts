@@ -11,6 +11,7 @@ type Umami = {
     (name: string, data?: AnalyticsParams): void;
     (props: (base: UmamiPayload) => UmamiPayload): void;
   };
+  /** Session data only: identify(data). Never identify(id, ...): an id changes Umami's session hash and splits the visit. */
   identify?: (data: AnalyticsParams) => void;
 };
 
@@ -47,4 +48,5 @@ export const umamiTrack = (name: string, parameters?: AnalyticsParams) => withUm
 /** A page view with the URL given (AnalyticsTracker sanitises it). */
 export const umamiPageView = (url: string) => withUmami((umami) => umami.track((base) => ({ ...base, url })));
 
+/** Session data: always the data object alone, never a distinct id. */
 export const umamiIdentify = (data: AnalyticsParams) => withUmami((umami) => umami.identify?.(data));

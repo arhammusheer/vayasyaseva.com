@@ -29,7 +29,7 @@
  *
  * Punjabi: a visitor in Punjab, or one whose request names the Jalandhar
  * region, gets ਪੰਜਾਬੀ first wherever a page has it. The picker's
- * language_choice events (choice, position, order key) show whether that
+ * language_select events (surface picker: choice, position, order key) show whether that
  * order is right.
  *
  * The large choices always include English and the phone's first language

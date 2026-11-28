@@ -13,7 +13,7 @@
  * keeps the same case ID, which Windmill files once.
  */
 import { NextResponse } from "next/server";
-import { reportServerCount } from "@/lib/measurement/server";
+import { firstTouchOfRequest, reportServerCount } from "@/lib/measurement/server";
 import { contactContract, parseContactRequest, type ContactFormData } from "@/lib/contact-contract";
 import { BUSINESS_NOTICE_VERSION, assessCrewRequest } from "@/lib/crew-request";
 import { createContactCaseId } from "@/lib/contact-email";
@@ -140,6 +140,7 @@ export const contactFormRoute: SubmissionRoute<ContactFormData> = {
       cluster: data.pageCluster ?? "none",
       qualified: assessment.qualified ? "yes" : "no",
       request_type: data.requestType ?? "crew",
+      ...firstTouchOfRequest(ctx.request.headers),
     });
     return NextResponse.json({
       success: true,

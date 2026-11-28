@@ -12,7 +12,8 @@
 //
 // Umami goes through ~/.config/umami/api.sh (port-forward and Keychain key;
 // UMAMI_API overrides the path). The dump holds pseudonymous Umami session
-// ids, paths, queries and event props: keep it out of the repo, and delete it
+// ids, paths, queries, event props, session data and coarse geo (country,
+// region, city): keep it out of the repo, and delete it
 // when tuning is done (the 30-day purge of form drafts doesn't reach copies).
 import { execFile } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -94,17 +95,18 @@ async function fetchSessions(startAt, endAt, concurrency) {
     listed.push(...(r.data ?? []));
     if (!r.data?.length || listed.length >= r.count) break;
   }
-  process.stderr.write(`${listed.length} Umami sessions; reading their activity…\n`);
+  process.stderr.write(`${listed.length} Umami sessions; reading their session data and activity…\n`);
   let done = 0;
   const sessions = await pool(listed, concurrency, async (s) => {
-    const activity = await api(`/api/websites/${WEBSITE}/sessions/${s.id}/activity?${q}`);
     if (++done % 50 === 0) process.stderr.write(`  ${done}/${listed.length}\n`);
-    if (!Array.isArray(activity) || !activity.some((a) => a.eventName === "area_intent")) return null;
+    // Only sessions the visitor context decided carry ctx_* session data (src/context/report.ts).
+    const props = await api(`/api/websites/${WEBSITE}/sessions/${s.id}/properties`);
+    if (!Array.isArray(props) || !props.some((p) => p.dataKey === "ctx_v")) return null;
+    const activity = await api(`/api/websites/${WEBSITE}/sessions/${s.id}/activity?${q}`);
+    if (!Array.isArray(activity)) return null;
     const data = {};
     for (const a of activity) if (a.hasData && NEEDS_DATA(a.eventName)) data[a.eventId] = eventProps(await api(`/api/websites/${WEBSITE}/event-data/${a.eventId}`));
-    const props = await api(`/api/websites/${WEBSITE}/sessions/${s.id}/properties`);
-    const holdout = Array.isArray(props) ? props.find((p) => p.dataKey === "holdout")?.stringValue : undefined;
-    return toDumpSession({ ...s, holdout }, activity, data);
+    return toDumpSession(s, activity, data, props);
   });
   return sessions.filter(Boolean);
 }
@@ -176,9 +178,9 @@ if (args.from) {
   }
 }
 
-// Only sessions the current model decided: earlier models' events mean something else.
+// Only sessions the current model decided: earlier models' decisions mean something else.
 const prepared = dump.sessions
-  .filter((s) => s.events.some((e) => e.name === "area_intent" && Number(e.data?.v) === engine.version))
+  .filter((s) => Number(s.ctx?.ctx_v) === engine.version)
   .map((s) => prepareSession(s, engine));
 const fid = fidelitySummary(prepared);
 const base = score(prepared, engine, engine.tables);
@@ -206,7 +208,7 @@ if (args.json) {
 const truths = prepared.reduce((n, s) => n + s.truths.length, 0);
 console.log(`Context replay, model ${engine.version} · ${dump.since.slice(0, 10)} to ${dump.until.slice(0, 10)}`);
 console.log(`${prepared.length} sessions with v${engine.version} decisions (${prepared.filter((s) => s.holdout).length} in the holdout), ${truths} picks and form starts to score against.\n`);
-console.log(`Rebuild check: ${pct(fid)} of ${fid.n} logged decisions reproduced with the current weights.`);
+console.log(`Rebuild check: ${pct(fid)} of ${fid.n} sessions' last decisions (session data) reproduced with the current weights.`);
 if (fid.n && fid.rate < 0.9) console.log("  Below 90%: read the misses before trusting the scores below.");
 for (const [what, n] of fid.misses.slice(0, 5)) console.log(`  ${n}× ${what}`);
 console.log("");

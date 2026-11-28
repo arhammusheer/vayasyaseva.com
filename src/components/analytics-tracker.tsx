@@ -2,53 +2,34 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { FORM_DONE_EVENT, rememberAdClick, track, trackDraft, trackPage, type AnalyticsParams } from "@/lib/measurement/gateway";
+import { FORM_STEP_EVENT, rememberAdClick, track, trackDraft, trackPage } from "@/lib/measurement/gateway";
+import { campaignOf, rememberFirstTouch } from "@/lib/measurement/attribution";
+import type { Zone } from "@/lib/measurement/catalogue/events";
 import { safeAnalyticsPath } from "@/lib/analytics-pages";
-import { createFormWatch, createRageDetector, describeTarget, draftOf, fieldOf, isDeadClick, statusOf } from "@/lib/form-analytics";
+import { draftOf, fieldOf, formTiming, formWatch, statusOf } from "@/lib/form-analytics";
 import { FALLBACK_LOCALE, splitLocalePath } from "@/lib/i18n";
 
 /**
- * Automatic interaction events, sent through the measurement gateway: Umami for
- * every visitor, plus Google Analytics with "Allow All". Page speed
- * comes from Umami's own performance tracking (data-performance on the tracker). Every
- * value is a fixed label, a known page path or a number. No link text and no
- * full external URLs. The one exception is draftOf: with "Allow All", what an
- * unfinished form held goes to Umami only (trackDraft).
+ * The page view, and the few events that need no code at the call site:
+ * phone, email and WhatsApp taps, file downloads and outbound links (one
+ * click listener), and a started form left unsent. Everything else Umami
+ * records itself (the page, referrer, campaign tags, time on page, web
+ * vitals; heatmaps and replays with Allow All), so nothing here fires
+ * without the visitor doing something. Every value is a fixed label, a file
+ * name, a host name or a count. The one exception is draftOf: with "Allow
+ * All", what an unfinished form held goes to Umami only (trackDraft).
  */
 
-// Half-way and the end: enough to see whether the lower page is read.
-const SCROLL_MARKS = [50, 90];
-const TIME_MARKS = [10, 30, 60, 180];
-const MAX_ERRORS = 3;
-const MAX_CLICK_SIGNALS = 5; // rage and dead clicks, each, per page view
-/** Campaign tags kept on page views, and ?cluster= (the market a link names), for the area-intent funnel. */
-const CAMPAIGN_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "cluster"];
-
-export function pageType(path: string) {
-  if (path === "/") return "home";
-  if (path === "/jobs") return "jobs";
-  if (path.startsWith("/jobs/")) return "job_role";
-  if (path === "/services") return "services";
-  if (path.startsWith("/services/")) return "service";
-  if (path === "/locations" || path.startsWith("/locations/")) return "local";
-  if (path === "/contact") return "contact";
-  if (path === "/privacy" || path === "/terms") return "legal";
-  return safeAnalyticsPath(path) === "/other" ? "other" : "company";
-}
-
-/** The page path for analytics, keeping only campaign tags (utm_*) and ?cluster=. */
+/** The page path for analytics, keeping only campaign tags (utm_*) and ?cluster=; a 404 as /_404/<path>. */
 function pageViewUrl(pathname: string) {
-  const params = new URLSearchParams(window.location.search);
-  const kept = new URLSearchParams();
-  for (const key of CAMPAIGN_PARAMS) {
-    const value = params.get(key);
-    if (value) kept.set(key, value.slice(0, 100));
-  }
-  const query = kept.toString();
-  return `${safeAnalyticsPath(pathname)}${query ? `?${query}` : ""}`;
+  const query = new URLSearchParams(campaignOf(window.location.search)).toString();
+  // A not-found page marks itself (NotFoundMark): its own path, so broken links show by URL.
+  const notFound = document.querySelector("[data-not-found]");
+  const path = notFound ? `/_404${/^[a-z0-9/._-]{1,80}$/i.test(pathname) ? pathname : "/other"}` : safeAnalyticsPath(pathname);
+  return `${path}${query ? `?${query}` : ""}`;
 }
 
-function zoneOf(el: Element) {
+function zoneOf(el: Element): Zone {
   if (el.closest(".language-choices")) return "picker";
   if (el.closest("[role=dialog]")) return "mobile_menu";
   if (el.closest("header")) return "header";
@@ -57,185 +38,115 @@ function zoneOf(el: Element) {
   return "main";
 }
 
-function linkEvent(link: HTMLAnchorElement, page: string): [string, AnalyticsParams] | null {
+/** A contact tap, a file (on this site or the CDN) or another site; internal links send nothing (the next page view says it). */
+function trackLink(link: HTMLAnchorElement) {
   const href = link.getAttribute("href") ?? "";
-  const zone = zoneOf(link);
-  if (href.startsWith("tel:")) return ["contact_click", { contact_method: "phone", zone, page }];
-  if (href.startsWith("mailto:")) return ["contact_click", { contact_method: "email", zone, page }];
+  if (href.startsWith("tel:")) return track("contact_click", { method: "phone", zone: zoneOf(link) });
+  if (href.startsWith("mailto:")) return track("contact_click", { method: "email", zone: zoneOf(link) });
   let url: URL;
   try {
     url = new URL(link.href);
   } catch {
-    return null;
+    return;
   }
-  if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(url.hostname)) return ["contact_click", { contact_method: "whatsapp", zone, page }];
-  if (url.origin !== window.location.origin) return ["outbound_click", { domain: url.hostname, zone, page }];
-  const file = /\/([^/]+\.[a-z0-9]+)$/i.exec(url.pathname)?.[1];
-  if (file) return ["file_download", { file: file.slice(0, 80), zone, page }];
-  if (link.closest(".header-lang")) return ["language_switch", { to: link.getAttribute("hreflang") ?? "unknown", page }];
-  const { path } = splitLocalePath(url.pathname);
-  if (path === "/contact") {
-    return ["contact_intent", { intent_type: url.searchParams.get("type") === "assessment" ? "assessment" : "general", zone, page }];
-  }
-  if (path === "/jobs" || path.startsWith("/jobs/")) return ["jobs_intent", { target: safeAnalyticsPath(path), zone, page }];
-  if (link.hash && url.pathname === window.location.pathname) return ["anchor_click", { anchor: link.hash.slice(1, 40), zone, page }];
-  return ["nav_click", { target: safeAnalyticsPath(path), zone, page }];
+  if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(url.hostname)) return track("contact_click", { method: "whatsapp", zone: zoneOf(link) });
+  // A file before the origin check, so files on cdn.vayasyaseva.com count as downloads.
+  const file = /\/([^/]+\.(pdf|docx?|xlsx?|pptx?|odt|ods|rtf|csv|zip|png|jpe?g|webp|svg|txt|json|mp3|mp4))$/i.exec(url.pathname)?.[1];
+  if (file) return track("file_download", { file: file.slice(0, 80) });
+  if (url.origin !== window.location.origin) track("outbound_click", { domain: url.hostname });
 }
 
 export function AnalyticsTracker() {
   const pathname = usePathname();
 
-  // Everything below is per page view: thresholds and counters reset on navigation.
+  // Everything below is per page view: counters reset on navigation.
   useEffect(() => {
-    const page = pageType(splitLocalePath(pathname).path);
     trackPage(pageViewUrl(pathname));
     rememberAdClick();
+    rememberFirstTouch(safeAnalyticsPath(pathname), window.location.search);
 
+    // Each key once per page view.
     const fired = new Set<string>();
-    const once = (key: string, name: string, params: AnalyticsParams) => {
-      if (fired.has(key)) return;
-      fired.add(key);
-      track(name, params);
-    };
+    const once = (key: string) => !fired.has(key) && Boolean(fired.add(key));
 
-    // Clicks: links by kind and page area; rage clicks (three quick clicks in
-    // one spot) and dead clicks (on something that looks clickable but isn't).
-    const rage = createRageDetector();
-    let rageClicks = 0;
-    let deadClicks = 0;
+    // Forms: which tracked forms were started (their *_start event) and
+    // which field was used last, to report one left unsent when the page
+    // is left (not when the tab is hidden: people switch apps mid-form and
+    // come back). Corrections and pastes: counts only (form-analytics).
+    const started = new Set<string>();
+    const lastField = new Map<string, string>();
+    // Where each form stood after the last thing done in it: on a client
+    // navigation the form has left the DOM by the time this view ends.
+    const seen = new Map<string, NonNullable<ReturnType<typeof statusOf>>>();
+    const note = (form: string) =>
+      setTimeout(() => {
+        const status = statusOf(form);
+        if (status) seen.set(form, status);
+      }, 0);
+
     const onClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
-      const zone = zoneOf(event.target);
-      if (rage(event.clientX, event.clientY) && rageClicks++ < MAX_CLICK_SIGNALS) {
-        track("rage_click", { target: describeTarget(event.target), zone, page });
-      }
-      if (isDeadClick(event.target) && deadClicks++ < MAX_CLICK_SIGNALS) {
-        track("dead_click", { target: describeTarget(event.target), zone, page });
-      }
+      const form = event.target.closest<HTMLElement>("[data-analytics-form]")?.dataset.analyticsForm;
+      if (form) note(form);
       const link = event.target.closest<HTMLAnchorElement>("a[href]");
-      if (link) {
-        const tracked = linkEvent(link, page);
-        if (tracked) track(...tracked);
-        return;
-      }
-      const button = event.target.closest<HTMLButtonElement>("button[data-analytics]");
-      if (button?.dataset.analytics) track("button_click", { button: button.dataset.analytics, page });
+      if (link) trackLink(link);
     };
-
-    // Scroll depth.
-    let frame = 0;
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const doc = document.documentElement;
-        const depth = ((window.scrollY + window.innerHeight) / Math.max(doc.scrollHeight, 1)) * 100;
-        for (const mark of SCROLL_MARKS) {
-          if (depth >= mark) once(`scroll:${mark}`, "scroll_depth", { percent: mark, page });
-        }
-      });
-    };
-
-    // Visible time on the page.
-    let visible = 0;
-    const timer = setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      visible += 1;
-      for (const mark of TIME_MARKS) {
-        if (visible === mark) once(`time:${mark}`, "engaged_time", { seconds: mark, page });
-      }
-    }, 1000);
-
-    // FAQ answers opened (<details> in FaqSection).
-    const onToggle = (event: Event) => {
-      const details = event.target;
-      if (!(details instanceof HTMLDetailsElement) || !details.open) return;
-      const question = details.querySelector("summary")?.textContent?.trim().slice(0, 100);
-      if (question) once(`faq:${question}`, "faq_open", { question, page });
-    };
-
-    // Form steps: first focus per field, and abandonment when the page is left
-    // (not when the tab is hidden: people switch apps mid-form and come back).
-    // Time in each field, corrections and pastes: counts only (form-analytics).
-    const touched = new Map<string, string>();
-    const watch = createFormWatch();
     const onFocus = (event: FocusEvent) => {
       const target = fieldOf(event.target);
       if (!target) return;
-      touched.set(target.form, target.field);
-      watch.focus(target.form, target.field);
-      once(`field:${target.form}:${target.field}`, "form_field", { ...target, page });
-    };
-    const onBlur = (event: FocusEvent) => {
-      const target = fieldOf(event.target);
-      if (target) watch.blur(target.form);
+      lastField.set(target.form, target.field);
+      formWatch.focus(target.form);
+      note(target.form);
     };
     const onInput = (event: Event) => {
       const target = fieldOf(event.target);
-      if (target && event instanceof InputEvent && event.inputType.startsWith("delete")) watch.correction(target.form, target.field);
+      if (!target) return;
+      note(target.form);
+      if (event instanceof InputEvent && event.inputType.startsWith("delete")) formWatch.correction(target.form, target.field);
     };
     const onPaste = (event: ClipboardEvent) => {
       const target = fieldOf(event.target);
-      if (target) watch.paste(target.form, target.field);
+      if (target) formWatch.paste(target.form, target.field);
     };
-    const onDone = (event: Event) => {
-      const form = (event as CustomEvent<string>).detail;
-      // The same timing for forms that were sent, to compare with abandoned ones.
-      track("form_complete", { form, page, ...watch.stats(form) });
-      watch.reset(form);
-      touched.delete(form);
+    const onFormStep = (event: Event) => {
+      const { form, at } = (event as CustomEvent<{ form: string; at: "start" | "done" }>).detail;
+      if (at === "start") {
+        started.add(form);
+        formWatch.focus(form);
+        note(form);
+        return;
+      }
+      started.delete(form);
+      lastField.delete(form);
+      formWatch.reset(form);
     };
     const onLeave = () => {
-      for (const [form, last_field] of touched) {
-        if (fired.has(`abandon:${form}`)) continue;
-        once(`abandon:${form}`, "form_abandon", { form, last_field, page, ...statusOf(form), ...watch.stats(form) });
+      for (const form of started) {
+        if (!once(`abandon:${form}`)) continue;
+        const status = statusOf(form) ?? seen.get(form);
+        if (!status) continue;
+        const last_field = lastField.get(form) ?? "none";
+        track("form_abandon", { form, last_field, ...status, form_seconds: formTiming(form).form_seconds });
         const draft = draftOf(form);
-        if (draft && Object.keys(draft).length) trackDraft({ form, last_field, page, ...draft });
+        if (draft && Object.keys(draft).length) trackDraft({ ...draft, form, last_field });
       }
     };
 
-    // Copying text (what was copied is not sent).
-    const onCopy = (event: ClipboardEvent) => {
-      if (event.target instanceof Element) once(`copy:${zoneOf(event.target)}`, "text_copy", { zone: zoneOf(event.target), page });
-    };
-
-    // Script errors, by kind only.
-    let errors = 0;
-    const onError = (kind: string, name: string) => {
-      if (errors++ < MAX_ERRORS) track("js_error", { kind, name: name.slice(0, 40), page });
-    };
-    const onWindowError = (event: ErrorEvent) => onError("error", event.error?.name ?? "Error");
-    const onRejection = (event: PromiseRejectionEvent) => onError("rejection", event.reason?.name ?? "Rejection");
-
     document.addEventListener("click", onClick, true);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("toggle", onToggle, true);
     document.addEventListener("focusin", onFocus);
-    document.addEventListener("focusout", onBlur);
     document.addEventListener("input", onInput, true);
     document.addEventListener("paste", onPaste, true);
-    window.addEventListener(FORM_DONE_EVENT, onDone);
+    window.addEventListener(FORM_STEP_EVENT, onFormStep);
     window.addEventListener("pagehide", onLeave);
-    document.addEventListener("copy", onCopy);
-    window.addEventListener("error", onWindowError);
-    window.addEventListener("unhandledrejection", onRejection);
-    onScroll();
     return () => {
       onLeave();
-      clearInterval(timer);
-      cancelAnimationFrame(frame);
+      for (const form of new Set([...started, ...lastField.keys()])) formWatch.reset(form);
       document.removeEventListener("click", onClick, true);
-      window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("toggle", onToggle, true);
       document.removeEventListener("focusin", onFocus);
-      document.removeEventListener("focusout", onBlur);
       document.removeEventListener("input", onInput, true);
       document.removeEventListener("paste", onPaste, true);
-      window.removeEventListener(FORM_DONE_EVENT, onDone);
+      window.removeEventListener(FORM_STEP_EVENT, onFormStep);
       window.removeEventListener("pagehide", onLeave);
-      document.removeEventListener("copy", onCopy);
-      window.removeEventListener("error", onWindowError);
-      window.removeEventListener("unhandledrejection", onRejection);
     };
   }, [pathname]);
 

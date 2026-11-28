@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { NotFoundEvent } from "@/components/not-found-event";
+import { NotFoundMark } from "@/components/not-found-mark";
 import { jobsNotFoundCopy } from "@/content/pages/jobs-not-found";
 import { allLocales, jobsLocale, locales, localeOfParams, nearestLocalePath } from "@/lib/i18n";
 
@@ -34,7 +34,7 @@ export default async function JobsGone({ params }: Props) {
   const t = jobsNotFoundCopy[jobsLocale(locale)];
   return (
     <section className="site-shell py-24 sm:py-32">
-      <NotFoundEvent />
+      <NotFoundMark />
       <p className="eyebrow text-gold-700">404</p>
       <h1 className="mt-5 text-5xl font-medium leading-[1.04] tracking-[-0.03em] sm:text-6xl">{t.heading}</h1>
       <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{t.body}</p>

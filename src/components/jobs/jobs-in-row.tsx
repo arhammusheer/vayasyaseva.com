@@ -1,13 +1,11 @@
 "use client";
 import NextLink from "next/link";
-import { track } from "@/lib/measurement/gateway";
 import { nearestLocalePath, type Locale } from "@/lib/i18n";
 import { jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
 import { marketName } from "@/markets/labels";
 import { currentContext, noteAudience, notePick } from "@/context/runtime";
-import { contextMode, reportChoice } from "@/context/report";
+import { reportMarketPick } from "@/context/report";
 import { JOBS_AREA_LABEL, jobMarkets } from "@/context/surfaces";
-import { CONTEXT_VERSION } from "@/context/weights";
 
 /** Drafts for native review (docs/hindi-glossary.md, docs/punjabi-glossary.md). */
 const COPY: Record<Locale, { label: string; more: string; all: string }> = {
@@ -36,22 +34,10 @@ export function JobsInRow({ locale }: { locale: Locale }) {
   const markets = jobMarkets();
   const choose = (id: string) => {
     const ctx = currentContext();
-    const decided = ctx?.sides.jobs ?? [];
-    const band = ctx?.region.band ?? "unknown";
+    const position = Math.max(1, [...(ctx?.sides.jobs ?? []), ...(ctx?.region.nearby ?? [])].indexOf(id) + 1);
+    reportMarketPick(ctx, id, { surface: "jobs-row", side: "jobs", position, explicit: true });
     notePick("link", id);
     noteAudience("jobs");
-    reportChoice(id, decided, "jobs-row", band);
-    track("area_nav_click", {
-      cluster: id,
-      surface: "jobs-row",
-      mode: ctx ? contextMode(ctx) : "default",
-      band,
-      decided: decided.join("+") || "none",
-      is_decided: decided.includes(id) ? "yes" : "no",
-      position: Math.max(1, [...decided, ...(ctx?.region.nearby ?? [])].indexOf(id) + 1),
-      explicit: "yes",
-      v: CONTEXT_VERSION,
-    });
   };
   return (
     <div className="jobs-in" lang={locale}>

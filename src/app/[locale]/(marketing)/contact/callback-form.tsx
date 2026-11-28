@@ -14,6 +14,8 @@ import { revealFormTarget } from "@/lib/form-navigation";
 import { cn } from "@/lib/utils";
 import { localePath } from "@/lib/i18n";
 import { track, trackConversion } from "@/lib/measurement/gateway";
+import { firstTouchHeaders } from "@/lib/measurement/attribution";
+import { failureOfStatus, formTiming } from "@/lib/form-analytics";
 import { readEnquiryPrefill } from "@/lib/prefill";
 import { TURNSTILE_SCRIPT_URL } from "@/lib/turnstile";
 import { contactFieldSchema, HEADCOUNT_BAND_OPTIONS, type ContactFormData } from "@/lib/contact-contract";
@@ -151,8 +153,9 @@ function CallbackFields({ origin, prefilled, onSent }: { origin: Origin; prefill
   const [error, setError] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [formStartedAt] = useState(() => Date.now());
-  const { token, box, onReady, reset } = useTurnstile("contact", "callback");
+  const { token, box, onReady, reset, challenged } = useTurnstile("contact", "callback");
   const started = useRef(false);
+  const startedAt = useRef<number | undefined>(undefined);
   const problem = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -162,8 +165,9 @@ function CallbackFields({ origin, prefilled, onSent }: { origin: Origin; prefill
   function markStarted() {
     if (started.current) return;
     started.current = true;
+    startedAt.current = Date.now();
     noteAudience("business");
-    track("contact_form_start", { form_type: FORM_TYPE });
+    track("contact_form_start", { form_type: FORM_TYPE, prefilled: Object.values(prefilled).some(Boolean) ? "yes" : "no" });
   }
 
   function set(key: Field, value: string) {
@@ -187,7 +191,7 @@ function CallbackFields({ origin, prefilled, onSent }: { origin: Origin; prefill
       return;
     }
     if (!token) {
-      track("contact_form_error", { form_type: FORM_TYPE, reason: "verification" });
+      track("contact_form_error", { form_type: FORM_TYPE, reason: "verification", challenged });
       setError("Please wait a moment while we check this browser, then send again.");
       return;
     }
@@ -207,30 +211,33 @@ function CallbackFields({ origin, prefilled, onSent }: { origin: Origin; prefill
         "x-turnstile-token": token,
         // The same key for the same request: a retry after a lost answer gets the first case ID back.
         "idempotency-key": await idempotencyKeyFor(IDEMPOTENCY, body),
+        ...firstTouchHeaders(),
       };
       if (honeypot.trim().length > 0) headers["x-contact-form-honeypot"] = honeypot;
       const response = await fetch("/api/contact", { method: "POST", headers, body: JSON.stringify(body) });
       reset(); // tokens are single-use
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        track("contact_form_error", { form_type: FORM_TYPE, reason: response.status === 429 ? "rate_limit" : response.status === 403 ? "verification" : "server" });
+        track("contact_form_error", { form_type: FORM_TYPE, reason: failureOfStatus(response.status), challenged });
         setError(result.error ?? "That could not be sent. Please try again.");
         return;
       }
       forgetIdempotencyKey(IDEMPOTENCY);
       trackConversion("businessEnquiry");
-      track("generate_lead", {
+      track("contact_form_submit", {
         form_type: FORM_TYPE,
-        form: "callback",
         cluster: origin.pageCluster ?? "none",
         headcount_band: values.headcountBand,
         // No duration yet, so not judged (src/lib/crew-request.ts).
         qualified: "no",
+        // Not a tracked form (no abandon or draft records): timed from the first change.
+        form_seconds: formTiming("callback", startedAt.current).form_seconds,
+        challenged,
       });
       onSent(typeof result.caseId === "string" && /^[A-Z]{3}-[0-9A-Z-]{6,40}$/.test(result.caseId) ? result.caseId : null);
     } catch {
       reset(); // the server may have used the token before the connection dropped
-      track("contact_form_error", { form_type: FORM_TYPE, reason: "network" });
+      track("contact_form_error", { form_type: FORM_TYPE, reason: "network", challenged });
       setError("That could not be sent. Please try again, or call us.");
     } finally {
       setSubmitting(false);

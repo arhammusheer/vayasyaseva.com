@@ -4,8 +4,6 @@
 export const SESSION_KEY = "vs-ctx-session-v1";
 /** sessionStorage: the IP region from /api/context when the vs_geo cookie is missing. */
 export const GEO_FALLBACK_KEY = "vs-ctx-geo-v1";
-/** sessionStorage: which context events this tab has sent. */
-export const REPORTED_KEY = "vs-ctx-reported-v1";
 /** Cookie: the visitor's picks (collect.ts), 90 days. */
 export const PICKS_COOKIE = "vs_ctx";
 export const PICKS_COOKIE_MAX_AGE = 60 * 60 * 24 * 90;

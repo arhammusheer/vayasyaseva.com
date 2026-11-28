@@ -1,28 +1,32 @@
 "use client";
 /**
  * The one way the browser sends measurement. Layer 3: call sites name an
- * event and its properties; the gateway routes it.
+ * event from the catalogue (catalogue/events.ts) with the props its type
+ * lists; the gateway routes it.
  *
- * Route table (as before 1C):
+ * Route table:
  *   - Umami: every event, every visitor (cookie-free, our own servers);
- *   - GA4: the same event when ga4 is allowed ("Allow All"), unless the
- *     call is Umami-only (the area-intent board's outcome events);
+ *   - GA4: the same event when ga4 is allowed ("Allow All"), under the name
+ *     in routes.ts GA4_NAMES where it has one (contact_form_submit is GA4's
+ *     generate_lead key event);
  *   - Meta: the three outcome events in routes.ts META_EVENTS, when
  *     meta-pixel is allowed (dormant);
- *   - FORM_DONE: an event that completes a tracked form tells
- *     AnalyticsTracker, which sends form_complete.
+ *   - routes.ts formStep: an event that starts or completes a tracked form
+ *     tells AnalyticsTracker, which counts a started, unsent form as
+ *     abandoned.
+ * Every event must come from something the visitor did. Session data
+ * (setSession) is the place for what the site knows without an interaction.
  * In development and test each call is checked against the event catalogue
  * (observe mode: logs or throws, never changes the call). The check loads
  * the catalogue with a dynamic import behind a NODE_ENV test, so production
  * bundles carry neither the check nor the catalogue.
  */
 import type { AdClick } from "@/lib/talent-intake/contract";
-import { safeAnalyticsPath } from "@/lib/analytics-pages";
-import type { Sink } from "./catalogue";
+import type { BrowserEvent, PropsOf, SessionData, Sink } from "./catalogue";
 import type { AdsConversion } from "./config";
 import { CONSENT_VERSION } from "./version";
 import { claimOf, type MeasurementClaim } from "./policy";
-import { FORM_DONE, FORM_DONE_EVENT, META_EVENTS } from "./routes";
+import { FORM_STEP_EVENT, GA4_NAMES, META_EVENTS, formStep } from "./routes";
 import { allowed, readConsent } from "./store";
 import type { AnalyticsParams } from "./types";
 import { ga4Event } from "./vendors/ga4";
@@ -30,9 +34,18 @@ import { adsConversionEvent } from "./vendors/google-ads";
 import { metaTrack } from "./vendors/meta";
 import { umamiIdentify, umamiPageView, umamiTrack } from "./vendors/umami";
 
-export { FORM_DONE_EVENT } from "./routes";
+export { FORM_STEP_EVENT } from "./routes";
 export { flushUmami } from "./vendors/umami";
 export type { AnalyticsParams } from "./types";
+
+type Loose = Readonly<Record<string, string | number | undefined>>;
+
+/** The props as sent: optional props left unset are dropped, not sent as undefined. */
+function clean(props: object): AnalyticsParams {
+  const out: AnalyticsParams = {};
+  for (const [k, v] of Object.entries(props as Loose)) if (v !== undefined) out[k] = v;
+  return out;
+}
 
 /** Development and test: check a call against the catalogue (catalogue/index.ts observe). */
 function check(name: string, props: AnalyticsParams | undefined, sinks: Sink[]) {
@@ -43,26 +56,16 @@ function check(name: string, props: AnalyticsParams | undefined, sinks: Sink[]) 
   }
 }
 
-export type TrackOptions = {
-  /** Umami only: no GA4, no Meta (the area-intent board's outcome events). */
-  umamiOnly?: boolean;
-};
-
-/** Where the gateway will send a call, for the development check. */
-function sinksOf(name: string, opts?: TrackOptions): Sink[] {
-  if (opts?.umamiOnly) return ["umami"];
-  return ["umami", "ga4", ...(META_EVENTS[name] ? (["meta"] as const) : [])];
-}
-
-/** One interaction event: Umami for every visitor; GA4 (and Meta, when mapped) with "Allow All". */
-export function track(name: string, props?: AnalyticsParams, opts?: TrackOptions) {
-  check(name, props, sinksOf(name, opts));
+/** One event for something the visitor did: Umami for every visitor; GA4 (and Meta, when mapped) with "Allow All". */
+export function track<E extends BrowserEvent>(name: E, props: PropsOf<E>) {
   try {
-    umamiTrack(name, props);
-    if (opts?.umamiOnly) return;
-    if (FORM_DONE[name]) window.dispatchEvent(new CustomEvent(FORM_DONE_EVENT, { detail: FORM_DONE[name] }));
+    const params = clean(props);
+    check(name, params, ["umami", "ga4", ...(META_EVENTS[name] ? (["meta"] as const) : [])]);
+    umamiTrack(name, params);
+    const step = formStep(name, params);
+    if (step) window.dispatchEvent(new CustomEvent(FORM_STEP_EVENT, { detail: step }));
     if (!allowed("ga4")) return;
-    ga4Event(name, props);
+    ga4Event(GA4_NAMES[name] ?? name, params);
     // Meta's standard events for the outcomes only, no parameters.
     if (META_EVENTS[name] && allowed("meta-pixel")) metaTrack(META_EVENTS[name]);
   } catch {
@@ -79,10 +82,23 @@ export function trackPage(url: string) {
   }
 }
 
-/** Session properties in Umami (no identifier): language, consent state, campaign tags. */
-export function setSession(data: AnalyticsParams) {
+// Session data so far: each call merges into it and sends the whole set, and
+// only when something changed. Identify with data only, never an id.
+let session: Partial<SessionData> = {};
+let sentSession = "";
+
+/**
+ * Umami session data (identify, no identifier): language, consent state,
+ * holdout and the visitor context's latest decision. Not an event, so it
+ * never stops a visit counting as a bounce.
+ */
+export function setSession(data: Partial<SessionData>) {
   try {
-    umamiIdentify(data);
+    session = { ...session, ...data };
+    const key = JSON.stringify(session);
+    if (key === sentSession) return;
+    sentSession = key;
+    umamiIdentify(clean(session));
   } catch {
     // Analytics must never interrupt the visitor's task.
   }
@@ -110,22 +126,14 @@ export function trackConversion(conversion: AdsConversion) {
  * Used only to see why forms are left; it never reaches the enquiry or
  * applicant records. The catalogue's one personal event (its exception).
  */
-export function trackDraft(props: AnalyticsParams) {
+export function trackDraft(props: PropsOf<"form_abandon_draft">) {
   try {
     if (!allowed("form-drafts")) return;
-    check("form_abandon_draft", props, ["umami"]);
-    umamiTrack("form_abandon_draft", props);
+    const params = clean(props);
+    check("form_abandon_draft", params, ["umami"]);
+    umamiTrack("form_abandon_draft", params);
   } catch {
     // Analytics must never interrupt the visitor's task.
-  }
-}
-
-/** The page a form event happened on, as a known path (e.g. /hi-latn-in/jobs/packing). */
-export function formPage() {
-  try {
-    return safeAnalyticsPath(window.location.pathname);
-  } catch {
-    return "/other";
   }
 }
 

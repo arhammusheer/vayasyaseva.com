@@ -3,7 +3,6 @@
 import { useId, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { track } from "@/lib/measurement/gateway";
 import { STATE_OPTIONS } from "@/lib/contact-contract";
 import { useVisitorContext } from "@/context/use-context";
 import { suggestSites, suggestionDetail, type SitePlace, type SuggestSignals } from "@/markets/site-suggest";
@@ -25,6 +24,8 @@ type Props = {
   onChange: (value: string) => void;
   /** A suggestion from another state was picked with no state chosen. */
   onPickState: (state: string) => void;
+  /** A suggestion was picked: its rank (1 = first) and name, for the form's step event (contact_form_step site_pick_rank). */
+  onPickSuggestion?: (rank: number, name: string) => void;
 };
 
 /**
@@ -34,7 +35,7 @@ type Props = {
  * saved address is the visitor's, not the site's. ARIA combobox: arrow
  * keys move, Enter picks, Escape closes.
  */
-export function SiteCityInput({ value, state, roles, headcountBand, originMarket, invalid, describedBy, className, onChange, onPickState }: Props) {
+export function SiteCityInput({ value, state, roles, headcountBand, originMarket, invalid, describedBy, className, onChange, onPickState, onPickSuggestion }: Props) {
   const id = useId();
   const listId = `${id}-list`;
   const ctx = useVisitorContext();
@@ -68,7 +69,7 @@ export function SiteCityInput({ value, state, roles, headcountBand, originMarket
     onChange(p.name);
     if (!state) onPickState(p.state);
     setOpen(false);
-    track("site_suggestion_pick", { rank: index + 1, kind: p.kind, typed: value.trim().length > 0 ? "yes" : "no", state_chosen: state ? "yes" : "no" });
+    onPickSuggestion?.(index + 1, p.name);
   }
 
   return (

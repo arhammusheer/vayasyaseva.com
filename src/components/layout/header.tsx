@@ -31,8 +31,7 @@ import { LOCATIONS_PATH, jobsHubPath, type ClusterId } from "@/content/registry/
 import { track } from "@/lib/measurement/gateway";
 import { useVisitorContext } from "@/context/use-context";
 import { currentContext, noteAudience, notePick } from "@/context/runtime";
-import { contextMode, reportChoice } from "@/context/report";
-import { CONTEXT_VERSION } from "@/context/weights";
+import { reportMarketPick } from "@/context/report";
 import { LOCALE_CODES } from "@/context/tables";
 import { JOBS_AREA_LABEL, businessLabel, businessMarkets, jobMarkets, jobsAreaHref, orderedJobMarkets } from "@/context/surfaces";
 import { marketName } from "@/markets/labels";
@@ -350,30 +349,15 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   };
   // One link in the bar or the menu: external, neutral (href already
   // localized, so no locale added), or an in-site link through the i18n Link.
-  // An area link remembers the pick and reports it (area_nav_click), beside
-  // what the context had decided at that moment.
+  // An area link reports the tap (market_pick), beside what the context had
+  // decided at that moment, and remembers it when the link names the market.
   const picked = (item: AreaLink, then?: () => void) => () => {
     if (item.audience) noteAudience(item.audience);
     if (item.cluster) {
-      const now = currentContext();
-      const decided = (item.surface === "business" ? now?.sides.business : now?.sides.jobs) ?? [];
-      const band = now?.region.band ?? "unknown";
-      if (item.surface !== "business") noteAudience("jobs");
-      if (item.pick) {
-        notePick("link", item.cluster);
-        reportChoice(item.cluster, decided, item.surface ?? "business", band);
-      }
-      track("area_nav_click", {
-        cluster: item.cluster,
-        surface: item.surface ?? "business",
-        mode: now ? contextMode(now) : "default",
-        band,
-        decided: decided.join("+") || "none",
-        is_decided: decided.includes(item.cluster) ? "yes" : "no",
-        position: item.position ?? 0,
-        explicit: item.pick ? "yes" : "no",
-        v: CONTEXT_VERSION,
-      });
+      const side = item.surface === "business" ? "business" : "jobs";
+      reportMarketPick(currentContext(), item.cluster, { surface: item.surface ?? "business", side, position: item.position ?? 0, explicit: Boolean(item.pick) });
+      if (side === "jobs") noteAudience("jobs");
+      if (item.pick) notePick("link", item.cluster);
     }
     then?.();
   };
@@ -465,7 +449,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
           {languages.length > 0 && (
             <nav aria-label={isJobs ? t.language : "Language"} className={`header-lang ctx-lang-bar lang-k${quickCount}`}>
               {languages.map((l) => (
-                <Link key={l.href} href={l.href} lang={l.lang} hrefLang={l.lang} title={l.hint} data-l={LOCALE_CODES[l.lang]} data-fixed={l.more ? "m" : "q"}>
+                <Link key={l.href} href={l.href} lang={l.lang} hrefLang={l.lang} title={l.hint} data-l={LOCALE_CODES[l.lang]} data-fixed={l.more ? "m" : "q"} onClick={() => track("language_select", { to: l.lang, surface: "header" })}>
                   {l.label}
                 </Link>
               ))}
@@ -474,7 +458,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
                   <summary lang={isJobs ? pageLocale : "en-IN"}>{MORE_LABEL[isJobs ? pageLocale : "en-IN"]}</summary>
                   <div>
                     {languages.map((l) => (
-                      <Link key={l.href} href={l.href} lang={l.lang} hrefLang={l.lang} title={l.hint} data-l={LOCALE_CODES[l.lang]} data-fixed={l.more ? "m" : "q"}>
+                      <Link key={l.href} href={l.href} lang={l.lang} hrefLang={l.lang} title={l.hint} data-l={LOCALE_CODES[l.lang]} data-fixed={l.more ? "m" : "q"} onClick={() => track("language_select", { to: l.lang, surface: "header" })}>
                         {l.label}
                       </Link>
                     ))}

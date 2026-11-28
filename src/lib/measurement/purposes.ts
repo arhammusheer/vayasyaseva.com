@@ -116,8 +116,12 @@ export const PURPOSES: readonly Purpose[] = [
     side: "client",
     since: 1,
     enabled: umamiLoads,
-    // area_intent is also sent to GA4 when ga4 is allowed, like every
-    // tracked event (the catalogue lists its sinks); the board events are Umami only.
+    // Since 28 Nov 2026 the decision is Umami session data (ctx_*) and a pick
+    // is one market_pick event (also GA4 with Allow All); no per-decision
+    // events, points, IP country or state, and vs-ctx-reported-v1 is no
+    // longer written. `data` and `storage` still say what ran before: they
+    // are part of the consent fingerprint, so trimming them is a ledger
+    // entry for the owner (docs/marketing-stack.md).
     data: "How the visitor context decided the visitor's audience, market and language order (band, basis, each signal family's points, markets, confidence, country and Indian state from the IP, the holdout) and which market links and form areas were picked (docs/visitor-context.md).",
     storage: ["sessionStorage:vs-ctx-reported-v1"],
     notice: { section: "2", lead: COUNTS_LEAD },

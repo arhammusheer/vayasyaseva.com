@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import { talentIntakeSchema, type JobsSubmitResponse } from "./contract";
 import { reportServerCount } from "@/lib/measurement/server";
+import type { FirstTouch } from "@/lib/measurement/catalogue/events";
 import { areaSet } from "@/markets/index";
 import { transport } from "@/server/submissions/transport";
 import {
@@ -28,8 +29,12 @@ import {
 } from "./server";
 
 type Draft = Omit<Ticket, "exp" | "files"> & { files: Ticket["files"] };
-/** What the quick form adds: which form, the typed name and the answers. */
-export type FormExtras = { form?: IntakeForm; applicantName?: string | null; answers?: QuickAnswers | null };
+/**
+ * What the quick form adds: which form, the typed name and the answers; and
+ * the visit's first campaign and page, for the server count only (never
+ * forwarded with the application).
+ */
+export type FormExtras = { form?: IntakeForm; applicantName?: string | null; answers?: QuickAnswers | null; firstTouch?: FirstTouch };
 
 /** The legacy page source for each locale: what n8n accepted before "web". */
 const LOCALE_LEGACY_SOURCES = Object.fromEntries(
@@ -102,6 +107,7 @@ export async function forwardSubmission(
     page_cluster: payload.data.pageCluster ?? "none",
     area: areaSet(payload.data.answers?.area?.[0]),
     files: payload.data.attachments.length,
+    ...extras.firstTouch,
   });
   const body: JobsSubmitResponse = { ref: draft.ref };
   return NextResponse.json(body, { status: 202, headers: { "cache-control": "no-store" } });

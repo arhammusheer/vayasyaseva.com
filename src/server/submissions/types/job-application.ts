@@ -22,7 +22,7 @@ import {
 import { AGENT_LANGUAGE_SOURCES, normaliseIndianMobile, type JobRole } from "@/lib/talent-intake/rules";
 import { attachmentKey, issueTicket, newRef, presignUpload, type Ticket } from "@/lib/talent-intake/server";
 import { forwardSubmission, submitWithTicket, unavailable } from "@/lib/talent-intake/submit";
-import { adClickToReport, reportAdClickConversion } from "@/lib/measurement/server";
+import { adClickToReport, firstTouchOfRequest, reportAdClickConversion } from "@/lib/measurement/server";
 import type { SubmissionContext, SubmissionRoute } from "../pipeline";
 import { agentJobsLimits, takeAll, type RateLimiter } from "../policies/rate-limit";
 import { checkTurnstile } from "../policies/turnstile";
@@ -120,7 +120,7 @@ export const jobsSubmitRoute: SubmissionRoute<JobsSubmit> = {
   async handle(value, ctx) {
     const { ticket, phone, text, form, name, answers } = value;
     const click = adClickToReport(value);
-    const response = await submitWithTicket(ticket, phone, text, "web", { form, applicantName: name, answers }, meta(ctx));
+    const response = await submitWithTicket(ticket, phone, text, "web", { form, applicantName: name, answers, firstTouch: firstTouchOfRequest(ctx.request.headers) }, meta(ctx));
     // From an ad: tell Google Ads which click led to this application.
     if (response.ok && click) {
       const { ref } = (await response.clone().json()) as JobsSubmitResponse;

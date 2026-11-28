@@ -17,7 +17,6 @@ const { BANNER } = await importTs("src/lib/measurement/copy.ts");
 const { consentDefaultSnippet } = await importTs("src/lib/measurement/vendors/gtag-snippets.ts");
 const catalogue = await importTs("src/lib/measurement/catalogue/index.ts");
 const routes = await importTs("src/lib/measurement/routes.ts");
-const { MARKET_IDS, eventKey } = await importTs("src/markets/index.ts");
 const { privacyContent } = await importTs("src/content/privacy.ts");
 const { privacyRetentionProblems } = await import("../scripts/check-privacy-retention.mjs");
 
@@ -146,14 +145,35 @@ test("the catalogue is well formed and agrees with the gateway's route tables", 
     assert.ok(Object.values(spec.props).every((c) => classes.has(c)), `${id}: data classes`);
     assert.ok(spec.source, `${id}: source`);
     assert.equal(spec.meta ?? null, routes.META_EVENTS[id] ?? null, `${id}: Meta mapping`);
+    assert.equal(spec.ga4Name ?? null, routes.GA4_NAMES[id] ?? null, `${id}: GA4 name`);
+    assert.equal(spec.startsForm ?? null, routes.FORM_STARTS[id] ?? null, `${id}: startsForm`);
     assert.equal(spec.completesForm ?? null, routes.FORM_DONE[id] ?? null, `${id}: completesForm`);
     if (spec.meta) assert.ok(spec.sinks.includes("meta"), `${id}: mapped to Meta, so meta is a sink`);
   }
-  for (const name of catalogue.wireNames()) assert.ok(catalogue.resolveEvent(name)?.listed, `${name} resolves`);
+  for (const name of catalogue.wireNames()) assert.ok(catalogue.resolveEvent(name), `${name} resolves`);
   assert.equal(catalogue.resolveEvent("no_such_event"), null);
-  assert.deepEqual(catalogue.sanitise("job_form_start", { locale: "en-IN", variant: "quick", page: "/en-in/jobs/apply" }, ["umami", "ga4"]), []);
+  assert.deepEqual(catalogue.sanitise("job_form_start", { entry: "fresh", variant: "quick" }, ["umami", "ga4"]), []);
   assert.equal(catalogue.sanitise("job_form_start", { phone: "9999900001" }, ["umami"]).length, 1, "an undeclared property is reported");
-  assert.equal(catalogue.sanitise("intent_by_page", { markets: "haridwar", mode: "single", v: 2 }, ["ga4"]).length, 1, "a board event sent to GA4 is reported");
+  assert.equal(catalogue.sanitise("form_abandon_draft", { form: "quick", last_field: "agree" }, ["ga4"]).length, 1, "a draft sent to GA4 is reported");
+  // The callback form is not a tracked form: its start and submit start and complete nothing.
+  assert.equal(routes.formStep("contact_form_start", { form_type: "callback" }), null);
+  assert.deepEqual(routes.formStep("contact_form_start", { form_type: "contact" }), { form: "contact", at: "start" });
+  assert.deepEqual(routes.formStep("job_form_submit", {}), { form: "quick", at: "done" });
+});
+
+test("no double entry: nothing Umami records itself is sent again (Web Tracking Standard)", () => {
+  // Umami has the page URL and title, referrer, campaign tags and click ids, device, geo and browser language.
+  const NATIVE = /^(page|url|path|title|referrer|ref_host|source_kind|utm_\w+|gclid|fbclid|msclkid|locale_browser|country|region|city|device|browser|os|screen|language)$/;
+  for (const [id, spec] of Object.entries(catalogue.EVENTS)) {
+    // Server counts come from our server, so Umami has no visitor geo for them; their URL is still the event's own.
+    const native = spec.sinks.includes("umami-server") ? /^(page|url|path)$/ : NATIVE;
+    for (const prop of Object.keys(spec.props)) assert.doesNotMatch(prop, native, `${id}.${prop} repeats what Umami records`);
+  }
+  for (const key of Object.keys(catalogue.SESSION_PROPS)) assert.doesNotMatch(key, NATIVE, `session data ${key} repeats what Umami records`);
+  // Timers, scroll, impressions and URL-only events: Umami's visits, heatmaps and page views cover them.
+  for (const name of ["scroll_depth", "engaged_time", "not_found", "nav_click", "consent_prompt", "area_intent", "js_error", "rage_click", "dead_click"]) {
+    assert.equal(catalogue.resolveEvent(name), null, `${name} is back in the catalogue`);
+  }
 });
 
 test("no personal property goes to an analytics sink, except the documented draft exception", () => {
@@ -166,22 +186,21 @@ test("no personal property goes to an analytics sink, except the documented draf
   assert.ok(!Object.values(catalogue.SESSION_PROPS).includes("personal"));
 });
 
-test("every event the visitor-context doc names resolves in the catalogue", () => {
+test("every event and session key the visitor-context doc names is in the catalogue", () => {
   const doc = readFileSync(join(root, "docs/visitor-context.md"), "utf8");
   const board = doc.slice(doc.indexOf("## The Umami board"), doc.indexOf("## Storage and privacy"));
   const names = new Set();
   for (const row of board.split("\n").filter((l) => l.startsWith("|") && !l.startsWith("|---") && !l.startsWith("| Board"))) {
-    for (const [, name] of row.split("|")[2].matchAll(/`([a-z_<>]+)`/g)) names.add(name);
+    for (const [, name] of row.split("|")[2].matchAll(/`([a-z]+_[a-z_]+)`/g)) names.add(name);
   }
-  for (const [, name] of doc.matchAll(/^- (?:Server )?`([a-z_]+)`/gm)) names.add(name);
-  assert.ok(names.size >= 15, `found ${names.size} board events`);
+  for (const [, name] of doc.matchAll(/^- (?:Server |Session data )?`([a-z_]+)`/gm)) names.add(name);
+  assert.ok(names.size >= 8, `found ${names.size} names`);
   for (const name of names) {
-    const expanded = name.includes("<market>") ? MARKET_IDS.map((m) => name.replace("<market>", eventKey(m))) : [name];
-    for (const wire of expanded) assert.ok(catalogue.resolveEvent(wire)?.listed, `${wire} (docs/visitor-context.md) is not in the catalogue`);
+    assert.ok(catalogue.resolveEvent(name) || Object.hasOwn(catalogue.SESSION_PROPS, name), `${name} (docs/visitor-context.md) is neither an event nor a session key`);
   }
 });
 
-test("every event name sent from src/ is in the catalogue", () => {
+test("every event name sent from src/ is in the catalogue, and every browser event is sent", () => {
   const files = [];
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
@@ -192,15 +211,25 @@ test("every event name sent from src/ is in the catalogue", () => {
   };
   walk(join(root, "src"));
   const sent = new Set();
-  const CALL = /\b(?:track|reportServerCount|once)\(\s*(?:`[^`]*`\s*,\s*)?["']([a-z_]+)["']/g;
-  const LINK = /\["([a-z_]+)", \{/g;
+  const CALL = /\b(?:track|reportServerCount)\(\s*["']([a-z_]+)["']/g;
   for (const file of files) {
     const text = readFileSync(file, "utf8");
     for (const [, name] of text.matchAll(CALL)) sent.add(name);
-    if (file.endsWith("analytics-tracker.tsx")) for (const [, name] of text.matchAll(LINK)) sent.add(name);
   }
-  assert.ok(sent.size >= 40, `found ${sent.size} event names at call sites`);
+  assert.ok(sent.size >= 18, `found ${sent.size} event names at call sites`);
   for (const name of sent) assert.ok(catalogue.resolveEvent(name), `${name} is sent but not in the catalogue`);
+  const browser = Object.entries(catalogue.EVENTS).filter(([id, spec]) => spec.sinks.includes("ga4") && id !== "form_abandon_draft").map(([id]) => id);
+  for (const name of browser) assert.ok(sent.has(name), `${name} is in the catalogue but nothing sends it`);
+});
+
+test("first touch: the server keeps known shapes only", async () => {
+  const { firstTouchOf, campaignOf } = await importTs("src/lib/measurement/attribution.ts");
+  assert.deepEqual(firstTouchOf("l=%2Fen-in%2Fjobs%2Fhardwar&s=google&c=search_jobs_haridwar"), { first_utm_source: "google", first_utm_campaign: "search_jobs_haridwar", landing: "/en-in/jobs/hardwar" });
+  assert.deepEqual(firstTouchOf("l=%2Fother"), { landing: "/other" });
+  assert.deepEqual(firstTouchOf("l=https%3A%2F%2Fevil.example&s=%3Cscript%3E"), {}, "not a path, not a tag");
+  assert.deepEqual(firstTouchOf(null), {});
+  assert.deepEqual(firstTouchOf("x".repeat(700)), {});
+  assert.deepEqual(campaignOf("?utm_source=google&gclid=abc&cluster=haridwar&name=Ravi"), { utm_source: "google", cluster: "haridwar" });
 });
 
 test("retention: every period in the privacy notice matches the registry", async () => {

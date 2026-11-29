@@ -1,9 +1,9 @@
 "use client";
 /**
- * The Google tag's Ads destination in the browser ("Allow All" only; the
+ * The Google tag's Ads destination in the browser (every visit; the
  * primary job conversion is the server's click import, server.ts). The Ads
- * destination is configured when the Google tag loads (consent-tags.tsx,
- * adsConfigSnippet), with ad personalisation and enhanced conversions off.
+ * destination is configured when the Google tag loads (tags.tsx,
+ * adsConfigSnippet), with ad personalisation and enhanced conversions on.
  */
 import { sendGAEvent } from "@next/third-parties/google";
 import { adsConversions, googleAdsId, type AdsConversion } from "../config";

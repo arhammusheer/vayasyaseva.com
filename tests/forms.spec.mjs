@@ -131,8 +131,9 @@ try {
   await page.locator('main a.jobs-submit').click();await page.waitForURL('**/en-in/jobs/apply**');await page.locator('[data-draft-notice]').waitFor();
   assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
   assert.equal(await page.locator('[name=agree]').isChecked(),false);
-  // One no-fee line in the page (the form's footer), with no link off the form; the done screen says only what we do if the work fits.
-  assert.match(await page.locator('main .quick-note').textContent(),/No fee to apply\./);
+  // One no-fee line in the page (the form's footer, then the WhatsApp line), with no link off the form; the done screen says only what we do if the work fits.
+  assert.match(await page.locator('main .quick-note').first().textContent(),/No fee to apply\./);
+  assert.match(await page.locator('main .quick-note').nth(1).textContent(),/Questions\? WhatsApp us: \+91 78958 50598/);
   assert.equal(await page.locator('main a[href*="fees-and-fraud"]').count(),0);
   await fill();await send();await visible('.jobs-done h2');
   assert.match(await page.locator('.jobs-done').textContent(),/If the work fits, we call you\./);
@@ -175,20 +176,12 @@ try {
   await page.locator('[data-step=work] .quick-pill',{hasText:'Warehouse'}).click();
   await page.locator('[data-step=work] .jobs-submit').click();await tick();
   assert.match(await page.locator('[data-step=work]').innerText(),/Packing, Warehouse/);
-  // The pay line and its breakdown, worked out from the Punjab minimum wage; none on a market without one.
-  assert.match(await page.locator('.quick-pay').innerText(),/₹600\+ rozana\s*PF \+ ESI milakar/);
-  await page.locator('.quick-pay-how summary').click();
-  assert.match(await page.locator('.quick-pay-how').innerText(),/₹519[\s\S]*₹67[\s\S]*₹17[\s\S]*₹603[\s\S]*₹66[\s\S]*₹453/);
-  // Uttarakhand's markets: ₹580+ from the factories table (29 Nov 2026); a market whose state has no single rate shows none.
-  await open('/hi-in/jobs/haridwar');assert.match(await page.locator('.quick-pay').innerText(),/₹580\+ रोज़ाना/);
-  await page.locator('.quick-pay-how summary').click();
-  assert.match(await page.locator('.quick-pay-how').innerText(),/₹13,134[\s\S]*₹505[\s\S]*₹66[\s\S]*₹16[\s\S]*₹587[\s\S]*₹64[\s\S]*₹441/);
-  await open('/hi-latn-in/jobs/bengaluru');assert.equal(await page.locator('.quick-pay').count(),0);
-  // Entry-work role pages list each state's floor, alphabetically; trade pages state none.
-  await open('/en-in/jobs/packing');
-  assert.deepEqual(await page.locator('.role-pay dl > div').evaluateAll((rows)=>rows.map((r)=>r.innerText.replace(/\s+/g,' ').trim())),['Punjab ₹600+ a day','Uttarakhand ₹580+ a day']);
+  // No pay figures on jobs pages (owner decision, 29 Nov 2026); the WhatsApp line sits under the form.
+  assert.equal(await page.locator('.quick-pay, .role-pay').count(),0);
+  assert.equal(await page.locator('.quick-note a[href="https://wa.me/917895850598"]').count(),1);
+  await open('/hi-in/jobs/haridwar');assert.equal(await page.locator('.quick-pay').count(),0);
   await open('/en-in/jobs/electrician');assert.equal(await page.locator('.role-pay').count(),0);
-  console.log('Given answers show as confirmed lines with change; Punjab ₹600+ and Uttarakhand ₹580+ with their breakdowns, and on entry role pages');
+  console.log('Given answers show as confirmed lines with change; no pay figures; the WhatsApp line under the form');
   // The cluster jobs hub sends "web", its locale, its cluster and its page path.
   for (const [locale, tag] of [['en-in','en-IN'],['hi-latn-in','hi-Latn-IN']]) {
     await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/haridwar'+complete);

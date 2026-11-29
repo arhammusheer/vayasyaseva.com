@@ -276,8 +276,8 @@ props the old `area_intent` event carried.
 - Session data `ctx_lang`: the language order.
 - Session data `holdout`: yes for the 10% comparison group.
 
-Events (Umami for every visitor; Google Analytics only with Allow All, about
-7% of visitors, so use Umami and the talent database):
+Events (Umami and Google Analytics for every visitor; until 29 Nov 2026
+Google Analytics had only the ~7% who chose Allow All):
 
 - `market_pick`, one per tap on a market link, a market list or the "Jobs
   in" row: `market`, `surface` (business, jobs, jobs-door, jobs-index,
@@ -392,7 +392,7 @@ since the decision became session data.
 Model 3's keys (`vs-area-*`) are migrated once (the localStorage pick
 becomes a `vs_ctx` link pick) and removed.
 - The privacy notice describes all of this in §2, "Where you want to work or
-  hire" (consent version 9, ledger.ts).
+  hire".
 - The server reads the cookies only to order the language picker.
 
 ## Adding a market

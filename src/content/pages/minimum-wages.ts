@@ -6,7 +6,8 @@
  * lives once, on /minimum-wages/how-we-check (src/content/editorial.ts).
  *
  * Reference pages are read by buyers and workers alike: short sentences,
- * no phone, contractor vocabulary, and no agency words. A state page names
+ * contractor vocabulary and no agency words; the layout's header carries
+ * the business phone. A state page names
  * only the markets whose pages are live in that state (src/markets), so it
  * never implies we supply crews anywhere else.
  */
@@ -506,7 +507,7 @@ export const wageHubCopy = {
 
 type Door = { eyebrow: string; heading: string; text: string; link: LinkItem; external?: boolean };
 
-/** The doors band at the foot of each wage page (PLAN §5.5): no phone. */
+/** The doors band at the foot of each wage page (PLAN §5.5). */
 export const wageDoors = {
   /**
    * A state's own jobs market (src/markets): "across" for the state-wide

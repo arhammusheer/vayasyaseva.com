@@ -1,20 +1,23 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { JsonLd, phoneFreeGraphSchema } from "@/lib/structured-data";
+import { businessPhone, businessPhoneHref } from "@/content/business-contact";
+import { businessGraphSchema } from "@/lib/business-graph";
+import { JsonLd } from "@/lib/structured-data";
+
+/** The business phone: employers and compliance staff read these pages (owner decision, 29 Nov 2026). */
+const phone = { display: businessPhone.display, href: businessPhoneHref };
 
 /**
- * Reference pages, read by buyers and workers alike: the privacy notice and
- * terms (every jobs form links the privacy notice), and later the minimum
- * wage pages and guides. The reference header (Minimum wages and both
- * doors; privacy and terms get the business header without the phone) and
- * no phone. Like the jobs layout, it cannot import the phone
- * (eslint.config.mjs).
+ * Reference pages: minimum wages, the statutory topics and guides. Most
+ * readers are employers, HR and compliance staff, so they get the business
+ * phone in the header and the site graph with telephone. The reference
+ * header keeps Minimum wages and both doors.
  */
 export default function ReferenceLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
-      <JsonLd data={phoneFreeGraphSchema("reference")} />
-      <Header door="reference" />
+      <JsonLd data={businessGraphSchema()} />
+      <Header door="reference" phone={phone} />
       <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
       <Footer door="reference" />
     </div>

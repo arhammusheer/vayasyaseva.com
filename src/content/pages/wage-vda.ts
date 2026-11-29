@@ -6,7 +6,7 @@
  * restating `nextRevision.basis`; the full basis shows under each state.
  *
  * Reference voice (PLAN §5.5): short sentences, read by buyers and workers
- * alike, no phone, no agency words, nothing that implies we supply crews in
+ * alike, no agency words, nothing that implies we supply crews in
  * a state outside our markets.
  */
 import type { WageStateSlug } from "@/content/registry/identifiers";

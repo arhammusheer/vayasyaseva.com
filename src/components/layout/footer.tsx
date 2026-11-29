@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "@/components/i18n/link";
 import { siteConfig } from "@/content/site";
 import { linkable } from "@/content/registry";
-import { AnalyticsPreferencesButton } from "@/components/analytics";
 import { JobsLink } from "@/components/i18n/jobs-link";
 import { FALLBACK_LOCALE, nearestLocalePath, type Locale } from "@/lib/i18n";
 import type { HeaderDoor } from "@/components/layout/header";
@@ -156,7 +155,6 @@ export function Footer({
             <Link href="/terms" lang={isJobs ? locale : "en-IN"}>
               {isJobs ? `${t.terms}${t.english}` : "Terms"}
             </Link>
-            <AnalyticsPreferencesButton />
           </div>
         </div>
       </div>

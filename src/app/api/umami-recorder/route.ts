@@ -3,9 +3,9 @@
  * change: Umami 3.4 masks every form input at every mask level. Here mask
  * level "moderate" (Umami dashboard, website replay settings; the API allows
  * only "strict" or "moderate") records inputs and text as shown, and
- * "strict" masks everything as upstream does. The recorder only loads
- * after "Allow All" (src/components/analytics.tsx), and the privacy notice
- * says recordings include what is typed.
+ * "strict" masks everything as upstream does. The recorder loads on every
+ * visit (src/components/measurement/tags.tsx), and the privacy notice says
+ * recordings include what is typed.
  *
  * If an Umami upgrade changes the code this patches, the original script is
  * served unchanged, so inputs stay masked rather than the recorder breaking.

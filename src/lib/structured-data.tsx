@@ -167,10 +167,10 @@ export const websiteNode = {
 };
 
 /**
- * Site graph for jobs pages (/jobs/**) and reference pages (wages, guides):
+ * Site graph for jobs pages (/jobs/**) and the legal pages (privacy, terms):
  * the same Organization @id as business pages, with no telephone. Jobs pages
- * carry no sales contact and no enquiry action; reference pages, read by
- * buyers and workers alike, point businesses to /contact (never the phone).
+ * carry no sales contact and no enquiry action; the legal pages point
+ * businesses to /contact.
  */
 export function phoneFreeGraphSchema(door: GraphDoor) {
   const org = organizationNode();

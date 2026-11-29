@@ -12,7 +12,7 @@ export type { BrowserEvent, Consumer, DataClass, EventId, EventSpec, PropsOf, Se
 
 const SPECS: Readonly<Record<string, EventSpec>> = EVENTS;
 /** Sinks that are analytics (everything the site sends events to). */
-export const ANALYTICS_SINKS: readonly Sink[] = ["umami", "ga4", "google-ads", "umami-server"];
+export const ANALYTICS_SINKS: readonly Sink[] = ["umami", "ga4", "meta", "google-ads", "umami-server"];
 
 /** Every event name the catalogue lists. */
 export function wireNames(): string[] {

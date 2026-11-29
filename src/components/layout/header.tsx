@@ -74,23 +74,23 @@ const CREW_LABEL: Record<Locale, string> = {
 /** The quick switch's "More" (languages outside the page's regional set). */
 const MORE_LABEL: Record<Locale, string> = { "en-IN": "More", "hi-IN": "और भाषाएँ", "hi-Latn-IN": "Aur bhashayein", "pa-IN": "ਹੋਰ ਭਾਸ਼ਾਵਾਂ", "kn-IN": "ಇನ್ನಷ್ಟು ಭಾಷೆಗಳು", "te-IN": "మరిన్ని భాషలు" };
 
-/** Legal pages sit in the reference layout (no phone) but take the business header. */
+/** Legal pages sit in the (legal) layout (no phone) but take the business header. */
 const LEGAL = new Set(["/privacy", "/terms"]);
 
 /**
  * Which section the page belongs to; each has its own header. Business:
  * four pages, the Jobs door (in the phone bar too on Hindi and Hinglish
  * pages), the phone (wide screens) and Request a crew.
- * Reference (wages, guides): Minimum wages and the two doors, no phone and
+ * Reference (wages, guides): Minimum wages, the two doors and the phone,
  * no button. Jobs: languages, the "For businesses" door and Apply, and
- * never a phone.
+ * never the business phone.
  */
 export type HeaderDoor = "business" | "jobs" | "reference";
 
 /**
- * The business line, passed in by the business layout only. This component
- * must not import it (eslint.config.mjs): a jobs or reference layout cannot
- * hand it a phone, so it cannot show one there.
+ * The business line, passed in by the business, location and reference
+ * layouts. This component must not import it (eslint.config.mjs): the jobs
+ * and legal layouts cannot hand it a phone, so it cannot show one there.
  */
 export type HeaderPhone = { display: string; href: string };
 
@@ -217,10 +217,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const isHome = path === "/";
   const view: HeaderDoor = door === "reference" && LEGAL.has(path) ? "business" : door;
   const isJobs = view === "jobs";
-  // The number is the business line, and only the business layout passes it.
+  // The number is the business line, passed only by the layouts that may show it.
   // The contact page has its own phone and form: no phone and no Request a crew in its header.
   const onContact = path === "/contact";
-  const showPhone = view === "business" && phone && !onContact;
+  const showPhone = !isJobs && phone && !onContact;
   const pageLang = pageLocale === "en-IN" ? undefined : pageLocale;
   const t = JOBS_NAV[pageLocale];
   // Doors to the other sections. A jobs door opens the decided market's

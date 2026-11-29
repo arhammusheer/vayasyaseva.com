@@ -45,14 +45,14 @@ Before approving, the brand owner must confirm each item:
 - [ ] Every claim is categorized per `docs/claim-policy.md` (Directional / Measured / Contractual).
 - [ ] Category B (measured) claims have a documented evidence source and reference period.
 - [ ] Category C (contractual) claims match active contract language or SLA documentation.
-- [ ] No prohibited words are present ("best", "world-class", "seamless", "revolutionary", etc.).
+- [ ] Every word in `docs/claim-policy.md` section 2 has the backing its row names.
 - [ ] No unqualified guarantees or universal absolutes.
 
 ### Brand Consistency
 
 - [ ] Tone matches brand rules: precise, factual, respectful, reliable.
-- [ ] Workforce members are referred to with appropriate terms (associates, team members, deployed personnel -- never "resources" or "labour supply").
-- [ ] Company is positioned as an operations partner, not a staffing agency.
+- [ ] Workers are called workers, the workforce or the team, never "resources" or "headcount" (`docs/brand-rules.md`). "Labour supply", "contract labour" and "manpower supply" describe the service.
+- [ ] The company is a labour contractor and manpower supplier, not a staffing agency (`docs/brand-rules.md`).
 
 ### Legal Accuracy
 
@@ -63,7 +63,7 @@ Before approving, the brand owner must confirm each item:
 
 ### Technical Review
 
-- [ ] Meta descriptions are under 160 characters and contain no prohibited words.
+- [ ] Meta descriptions are about 140 to 160 characters (a guide: search engines set no limit).
 - [ ] Open Graph and Twitter Card content matches approved copy.
 - [ ] Alt text on images is descriptive and claim-free.
 

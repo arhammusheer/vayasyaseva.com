@@ -49,7 +49,7 @@ Primary nav items in order: **Home, Services, Industries, How We Operate, Compli
 
 1. **Compliance-first messaging.** Every claim about statutory compliance, workforce welfare, or audit readiness must be factual and defensible. No aspirational language presented as fact.
 2. **Mobile-first.** All layouts designed for 360px baseline, progressively enhanced to desktop.
-3. **No unqualified claims.** Words like "best", "world-class", "seamless", or "revolutionary" are prohibited. See `docs/claim-policy.md`.
+3. **No unbacked claims.** Every claim must be true and supportable; words like "best" or "guaranteed" need the backing `docs/claim-policy.md` names (since 29 Nov 2026 no word is banned outright).
 4. **Performance budget.** Largest Contentful Paint under 2.5s on 4G. Total blocking time under 200ms.
 5. **Accessibility.** WCAG 2.1 AA minimum. Semantic HTML, sufficient contrast, keyboard navigable.
 6. **Legal accuracy.** GSTIN, MSME number, and any registration details must be verified before publishing.

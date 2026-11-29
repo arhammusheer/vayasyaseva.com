@@ -378,8 +378,8 @@ export const pageEntries: readonly PageEntry[] = [
   // (owner direction, 17 Oct 2026); each language keeps its own on the hop.
   { path: "/haridwar-sidcul", kind: "cluster-hub", audience: "business", locales: RETIRED_ALL, parent: LOCATIONS_PATH, retiredTo: locationPath("haridwar"), updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
   // Location pages: the index, a hub per region, a page per industrial area.
-  // Mixed audience: buyers and job seekers both search estate names, so the
-  // (locations) layout has no phone.
+  // Mixed audience: buyers and job seekers both search estate names. The
+  // (locations) layout shows the business phone (owner decision, 29 Nov 2026).
   { path: LOCATIONS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": LOCATIONS_STATUS }, parent: "/", updated: LOCATIONS_UPDATED, changeFrequency: "monthly", priority: 0.6 },
   ...LOCATION_CLUSTERS.flatMap((cluster) => [
     { path: locationPath(cluster), kind: "cluster-hub", audience: "mixed", locales: LOCATION_LOCALES[cluster] ?? { "en-IN": LOCATIONS_STATUS }, retiredTo: locationRetiredTo(cluster, locationPath(cluster)), parent: LOCATIONS_PATH, cluster, updated: LOCATION_TRANSLATED[cluster] ?? LOCATION_ADDED[cluster] ?? LOCATIONS_UPDATED, changeFrequency: "monthly", priority: 0.8 } satisfies PageEntry,
@@ -447,8 +447,8 @@ export const pageEntries: readonly PageEntry[] = [
   { path: "/professional-tax", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.5 },
   { path: "/professional-tax/karnataka", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/professional-tax", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: WAGE_METHOD_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: WAGE_HUB_PATH, updated: EDITORIAL_POLICY, changeFrequency: "yearly", priority: 0.5 },
-  // Guides sit in the reference section beside the wage pages (its header,
-  // no phone), so their trail runs through the wage hub, not /compliance.
+  // Guides sit in the reference section beside the wage pages (its header),
+  // so their trail runs through the wage hub, not /compliance.
   ...Object.entries(GUIDE_STATUS).map(
     ([slug, guide]) =>
       ({

@@ -4,9 +4,9 @@
 //   C2  nothing collides in the /jobs/<slug> namespace, and stored ids agree;
 //       C2c: every cluster has a market record (src/markets), its sides
 //       match its buyer and jobs hubs, and every location page's place id
-//       is a known place in the page's own market; C2d: each location
-//       page's title and description fit the snippet, with no agency term
-//       in its title or H1;
+//       is a known place in the page's own market; C2d: no agency term in
+//       a location page's title or H1 (its title and description lengths
+//       only warn);
 //   C8  every minimum wage file (src/content/wages) is valid: its shape, every
 //       monthly rate is basic + VDA, daily rates follow the state's rule,
 //       every rate cites a source, and every built wage page has a file.
@@ -160,10 +160,11 @@ const routes = walk(appDir)
     return { path, pattern, group, dynamic: /\[/.test(path) };
   });
 // The audience flag decides the layout (PLAN §1a, §7.3): business pages live
-// in (marketing) with the phone, jobs pages in (jobs), mixed pages in the
-// phone-free (reference) group, or (locations), the business header without
-// the phone. The home page sits in (marketing).
-const GROUP_OF_AUDIENCE = { business: ["marketing"], jobs: ["jobs"], mixed: ["reference", "locations"] };
+// in (marketing) with the phone, jobs pages in (jobs), mixed pages in
+// (reference) or (locations), both with the phone since 29 Nov 2026, or in
+// the phone-free (legal) group (privacy, terms), which job seekers reach from
+// every jobs form. The home page sits in (marketing).
+const GROUP_OF_AUDIENCE = { business: ["marketing"], jobs: ["jobs"], mixed: ["reference", "locations", "legal"] };
 // The kinds of page each dynamic route renders. Any other page under it (a
 // static page such as /minimum-wages/how-we-check) needs its own route
 // folder, which Next.js matches before the dynamic segment.
@@ -257,8 +258,9 @@ if (Object.keys(AREA_CLUSTERS).join() !== areaIds.join()) fail("C2 AREA_CLUSTERS
     if (!isPlaceId(page.placeId)) fail(`C2c location ${path}: placeId "${page.placeId}" is not in src/markets/places.ts`);
     else if (placeById(page.placeId).market !== page.cluster) fail(`C2c location ${path}: placeId "${page.placeId}" is in market ${placeById(page.placeId).market}, not the page's ${page.cluster}`);
     // C2d: the snippet fits (src/content/locations/types.ts), and agency words stay out of the title and H1 (docs/brand-rules.md).
-    if (page.metaTitle.length > 55) fail(`C2d location ${path}: title is ${page.metaTitle.length} characters (max 55)`);
-    if (page.description.length < 140 || page.description.length > 160) fail(`C2d location ${path}: meta description is ${page.description.length} characters (140 to 160)`);
+    // Lengths are a guide, not a rule: Google sets no limit, so they warn.
+    if (page.metaTitle.length > 55) warn(`C2d location ${path}: title is ${page.metaTitle.length} characters (aim for 55 or fewer)`);
+    if (page.description.length < 140 || page.description.length > 160) warn(`C2d location ${path}: meta description is ${page.description.length} characters (aim for 140 to 160)`);
     for (const [label, text] of [["title", page.metaTitle], ["H1", page.heading]]) {
       if (/\b(agency|agencies|consultancy|placement|staffing)\b/i.test(text)) fail(`C2d location ${path}: agency term in the ${label}: ${text}`);
     }
@@ -387,8 +389,8 @@ for (const slug of WAGE_STATE_SLUGS) {
     const agencyTerms = prose.match(AGENCY_TERMS) ?? [];
     if (agencyTerms.length > 3) fail(`C10 ${path}: ${agencyTerms.length} agency terms outside tables (max 3): ${agencyTerms.join(", ")}`);
     if (guide.review && guide.review.on > today) fail(`C10 ${path}: review date ${guide.review.on} is in the future`);
-    if (guide.title.length > 55) fail(`C10 ${path}: title is ${guide.title.length} characters (max 55)`);
-    if (guide.description.length < 140 || guide.description.length > 160) fail(`C10 ${path}: meta description is ${guide.description.length} characters (140 to 160)`);
+    if (guide.title.length > 55) warn(`C10 ${path}: title is ${guide.title.length} characters (aim for 55 or fewer)`);
+    if (guide.description.length < 140 || guide.description.length > 160) warn(`C10 ${path}: meta description is ${guide.description.length} characters (aim for 140 to 160)`);
     for (const [label, text] of [["title", guide.title], ["H1", guide.h1], ["meta description", guide.description], ...guide.sections.map((s) => ["heading", s.heading])]) {
       if (AGENCY.test(text)) fail(`C10 ${path}: agency word in the ${label} "${text}" (contractor terms only)`);
     }

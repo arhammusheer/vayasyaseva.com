@@ -1,7 +1,7 @@
 /**
  * /guides/new-labour-codes (PLAN §4 row 11, §5.6): an employer guide to the
- * four codes, for plant HR and compliance heads. The reference layout, so
- * no phone. It stays on the four codes: contract labour licensing and the
+ * four codes, for plant HR and compliance heads. The reference layout. It
+ * stays on the four codes: contract labour licensing and the
  * principal employer's duties are parked for a future
  * /guides/contract-labour-act (docs/guide-drafts/contract-labour-act.md).
  *

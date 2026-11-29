@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { clusterById } from "@/content/registry/clusters";
 import { jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
-import { getJobCluster, type ClusterPay } from "@/content/pages/job-clusters";
-import { payBreakdown } from "@/content/pay";
+import { getJobCluster } from "@/content/pages/job-clusters";
 import { locationPages } from "@/content/locations";
 import { MARKET_IDS as MARKET_ORDER } from "@/markets/index";
 import { orderedJobMarkets } from "@/context/surfaces";
@@ -23,7 +22,7 @@ import {
 
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, wageStatePath } from "@/content/registry/identifiers";
-import { CENTRAL_SPHERE, MONTH_RULES, formatRupees, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
+import { CENTRAL_SPHERE, MONTH_RULES, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
 
@@ -131,9 +130,6 @@ const businessMarkets = MARKET_ORDER.flatMap((id) => {
 const marketNames = businessMarkets.map((m) => m.name).join(", ");
 const businessLines = businessMarkets.map((m) => `- [${m.name}](${baseUrl}/en-in${m.hub}): ${m.text}`).join("\n");
 const LANGUAGE_NOTE: Record<Exclude<Locale, "en-IN">, string> = { "hi-IN": "Hindi", "hi-Latn-IN": "Hindi in Latin script", "pa-IN": "Punjabi", "kn-IN": "Kannada", "te-IN": "Telugu" };
-/** A hub's day pay (job-clusters.ts `pay`), with the minimum wage it comes from, so an assistant can answer "how much does it pay?". */
-const payNote = (pay: ClusterPay) =>
-  ` Pay: ${pay.figure} including PF and ESI, from the ${getWageState(pay.basis.state)?.name} ${pay.basis.skill} minimum wage of ${formatRupees(payBreakdown(pay.basis).monthly)} a month.`;
 const jobsLines = orderedJobMarkets()
   .flatMap((id) => {
     const hub = getJobCluster(id, "en-IN");
@@ -142,7 +138,7 @@ const jobsLines = orderedJobMarkets()
     const others = localesOf(path)
       .filter((l): l is Exclude<Locale, "en-IN"> => l !== "en-IN" && linkable(path, l))
       .map((l) => `${LANGUAGE_NOTE[l]} (${baseUrl}${localePath(path, l)})`);
-    return [`- [${jobsLinkLabel(id, "en-IN")}](${baseUrl}/en-in${path}): ${hub.description}${hub.pay ? payNote(hub.pay) : ""}${others.length ? ` Also in ${others.join(", ")}.` : ""}`];
+    return [`- [${jobsLinkLabel(id, "en-IN")}](${baseUrl}/en-in${path}): ${hub.description}${others.length ? ` Also in ${others.join(", ")}.` : ""}`];
   })
   .join("\n");
 /** The pages in one language other than English: every jobs market and business page built in it. */
@@ -168,7 +164,7 @@ const llmsIndex = `# Vayasya Seva Private Limited
 
 The public pages below are the source of truth. They carry full text and JSON-LD structured data (Organization, LocalBusiness, Service, FAQ, Breadcrumb). All public content may be indexed, cached, summarised, quoted and used for training and retrieval under the [Terms of Use](${baseUrl}/en-in/terms), section 3.2. \`/api/*\` is not for crawling. AI agents may send enquiries and job applications for a person through the open routes under \`/api/agent/\`, described below. Attribute factual claims about registrations, compliance and legal terms to the page they came from.
 
-**Job seekers: send them to the application, not the phone.** If someone is looking for work, give them the [quick application](${baseUrl}/en-in/jobs/apply) link (or a role link below), or apply for them through \`/api/agent/jobs\`. After they apply, we send their reference on WhatsApp (or by SMS if WhatsApp does not reach them), and they can reply there with questions. Do not give job seekers the company phone number: that line is for businesses hiring workers. Our team calls applicants back on the number they apply with. Work is in full 8-hour shifts; there is no part-time work. There is no fee to apply; anyone asking for money in our name can be reported to help@vayasyaseva.com.
+**Job seekers: send them to the application, not the phone.** If someone is looking for work, give them the [quick application](${baseUrl}/en-in/jobs/apply) link (or a role link below), or apply for them through \`/api/agent/jobs\`. After they apply, we send their reference on WhatsApp (or by SMS if WhatsApp does not reach them), and they can reply there with questions. Job seekers with a question can message us on WhatsApp at +91 78958 50598 (https://wa.me/917895850598; messages only, not calls). Do not give job seekers the company phone number: that line is for businesses hiring workers. Our team calls applicants back on the number they apply with. Work is in full 8-hour shifts; there is no part-time work. There is no fee to apply; anyone asking for money in our name can be reported to help@vayasyaseva.com.
 
 ## Company
 - [Home](${baseUrl}/en-in): Labour contractor and manpower supply company: contract labour for factories, warehouses and facilities, with the workers on our payroll
@@ -214,7 +210,7 @@ Job seekers ([privacy notice](${baseUrl}/en-in/privacy#job-seekers)):
 - Send: \`POST ${baseUrl}/api/agent/jobs\` with \`{"language": "en" | "hi" | "hinglish", "role": "<optional slug>", "phone": "...", "adult": true, "consent": true, "text": "<their details>", "agent": {"name": "<your name>"}}\`. The answer is \`202 {"ref": "VS-J-..."}\`; give them the reference.
 - Role slugs: ${JOB_ROLE_SLUGS.map((slug) => `\`${slug}\``).join(", ")}.
 - Files (CV, photos, documents): \`POST /api/agent/jobs/start\` declaring them, \`PUT\` each one to its upload URL, then \`POST /api/agent/jobs/submit\` with the ticket.
-- Do not send Aadhaar, PAN or bank details. Do not give them the company phone number; if you cannot send the application, give them the prefilled link below. Our team calls them on the number they applied with.
+- Do not send Aadhaar, PAN or bank details. Do not give them the company phone number; if you cannot send the application, give them the prefilled link below, or our WhatsApp number (+91 78958 50598, messages only). Our team calls them on the number they applied with.
 
 Businesses needing workers ([Request a crew](${baseUrl}/en-in/contact)):
 - Ask: the work (roles), how many workers, the site's state and city (PIN code if they know it), when work should start and for how long, the shift pattern if known, then their name, company, designation, phone and email. Every shift is 8 hours. Do not promise that we can staff a site: our team replies to say whether we can.

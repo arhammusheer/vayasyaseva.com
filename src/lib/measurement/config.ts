@@ -7,8 +7,8 @@ export const gaId =
   (process.env.NODE_ENV === "production" ? "G-80VCZT0V6G" : undefined);
 
 
-// Google Ads conversion measurement, after "Allow All" only, with ad
-// personalisation off (no remarketing). Loaded through the same gtag.js as GA4.
+// Google Ads: conversions, enhanced conversions, remarketing and ad
+// personalisation, on every visit. Loaded through the same gtag.js as GA4.
 export const googleAdsId =
   process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ||
   (process.env.NODE_ENV === "production" ? "AW-18475903983" : undefined);
@@ -21,6 +21,10 @@ export const adsConversions = {
 } as const;
 export type AdsConversion = keyof typeof adsConversions;
 
+// Meta Pixel, on every visit once NEXT_PUBLIC_META_PIXEL_ID is set (Vercel,
+// production). The privacy notice already describes it (§2, §3, §5).
+export const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || undefined;
+
 // Umami runs on our own infrastructure; the tag is proxied through /_t (next.config.ts).
 export const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
@@ -30,6 +34,7 @@ export type MeasurementEnv = {
   production: boolean;
   gaId?: string;
   googleAdsId?: string;
+  metaPixelId?: string;
   umamiWebsiteId?: string;
 };
 
@@ -38,5 +43,6 @@ export const measurementEnv: MeasurementEnv = {
   production: process.env.NODE_ENV === "production",
   gaId,
   googleAdsId,
+  metaPixelId,
   umamiWebsiteId,
 };

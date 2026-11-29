@@ -10,7 +10,7 @@
  *   - every browser event comes from something the visitor did (a click, a
  *     tap, a key press, a submit): a visit that lands and leaves sends one
  *     page view and no event, so Umami's bounce rate stays true.
- * Visitor context and consent state go in session data (SESSION_PROPS), which
+ * Visitor context goes in session data (SESSION_PROPS), which
  * does not count as an interaction.
  *
  * Data classes:
@@ -26,14 +26,13 @@ import type { AdsConversion } from "../config";
 import type { PurposeId } from "../purposes";
 
 export type DataClass = "anonymous" | "pseudonymous" | "personal";
-export type Sink = "umami" | "ga4" | "google-ads" | "umami-server";
+export type Sink = "umami" | "ga4" | "meta" | "google-ads" | "umami-server";
 /** Who reads an event: an Umami board or funnel, a GA4 key event, bidding, a doc's metric (data-demand: use of the wage data files). */
 export type Consumer =
   | "area-intent-board"
   | "area-intent-metrics"
   | "form-funnel"
   | "jobs-ads-board"
-  | "consent-funnel"
   | "ga4-key-event"
   | "ads-bidding"
   | "site-health"
@@ -41,7 +40,7 @@ export type Consumer =
 
 type YesNo = "yes" | "no";
 /** Where a link sits on the page (AnalyticsTracker zoneOf). */
-export type Zone = "picker" | "mobile_menu" | "header" | "footer" | "privacy_banner" | "main";
+export type Zone = "picker" | "mobile_menu" | "header" | "footer" | "main";
 /** The enquiry forms: the crew form (contact, or site_assessment from ?type=assessment), the compliance form and the callback form. */
 export type FormType = "contact" | "site_assessment" | "compliance_help" | "callback";
 /** Why a send failed on the way or at the server (failureOfStatus, src/lib/form-analytics.ts). */
@@ -52,7 +51,7 @@ export type PickOutcome = "confirmed" | "corrected" | "self_chosen";
 /** Campaign facts of the visit's first page, sent with a submission (src/lib/measurement/attribution.ts). */
 export type FirstTouch = { first_utm_source?: string; first_utm_campaign?: string; landing?: string };
 
-/** The browser's events (gateway track): Umami for every visitor, GA4 with Allow All. */
+/** The browser's events (gateway track): Umami and GA4 for every visitor. */
 export interface BrowserEventProps {
   // The job application (src/components/jobs/quick-apply.tsx).
   /** The first answer, tap or file in the jobs form. */
@@ -139,8 +138,6 @@ export interface BrowserEventProps {
   market_pick: { market: string; surface: string; outcome: PickOutcome; decided: string; band: string; position: number; explicit: YesNo; v: number };
   /** A language picked in the header or on the language picker. */
   language_select: { to: string; surface: "header" | "picker"; position?: number | "more"; order_key?: string };
-  /** The consent banner's buttons (store.ts setChoice). */
-  consent_choice: { choice: "accepted" | "rejected"; from: "allow_all" | "required_only" | "none" };
 
   // Minimum wage rate alerts (docs/rate-alerts.md): the state, never the address.
   rate_alert_subscribe: { state: string };
@@ -176,9 +173,9 @@ export interface ServerEventProps {
 }
 
 export interface EventProps extends BrowserEventProps, ServerEventProps {
-  /** Allow All only, Umami only (gateway trackDraft): what an unsent form held, by field name. */
+  /** Umami only (gateway trackDraft): what an unsent form held, by field name. */
   form_abandon_draft: { form: string; last_field: string; [field: string]: string | number };
-  /** The Google tag's Ads conversion (gateway trackConversion), Allow All only. */
+  /** The Google tag's Ads conversion (gateway trackConversion). */
   conversion: { send_to: AdsConversion };
 }
 
@@ -193,6 +190,8 @@ export type EventSpec = {
   /** Every property it may carry ("*" for any key), with its data class. */
   props: Readonly<Record<string, DataClass>>;
   consumers: readonly Consumer[];
+  /** The Meta standard event it maps to (routes.ts META_EVENTS). */
+  meta?: string;
   /** The name GA4 receives instead (routes.ts GA4_NAMES). */
   ga4Name?: string;
   /** The Google Ads conversion sent beside it (gateway trackConversion). */
@@ -234,9 +233,10 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   job_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: { reason: A, checks: A, file_kind: A, challenged: A }, consumers: ["form-funnel", "site-health"], source: `${QUICK}, src/components/jobs/job-files.tsx` },
   job_form_submit: {
     purpose: "form-behaviour",
-    sinks: TRACKED,
+    sinks: [...TRACKED, "meta"],
     props: { work: A, experience: A, questions: A, files: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A },
     consumers: ["form-funnel", "jobs-ads-board", "ga4-key-event", "area-intent-metrics"],
+    meta: "SubmitApplication",
     adsConversion: "jobApplication",
     completesForm: "quick",
     source: QUICK,
@@ -253,9 +253,10 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   contact_form_error: { purpose: "form-behaviour", sinks: TRACKED, props: { form_type: A, reason: A, step: A, checks: A, challenged: A }, consumers: ["form-funnel"], source: CONTACT },
   contact_form_submit: {
     purpose: "form-behaviour",
-    sinks: TRACKED,
+    sinks: [...TRACKED, "meta"],
     props: { form_type: A, cluster: A, headcount_band: A, site_state: A, needs: A, duration_band: A, start_window: A, qualified: A, form_seconds: A, challenged: A },
     consumers: ["form-funnel", "ga4-key-event"],
+    meta: "Lead",
     ga4Name: "generate_lead",
     adsConversion: "businessEnquiry",
     completesForm: "contact",
@@ -269,7 +270,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
     source: TRACKER,
   },
 
-  contact_click: { purpose: "basic-counts", sinks: TRACKED, props: { method: A, zone: A }, consumers: ["ga4-key-event", "jobs-ads-board"], source: TRACKER },
+  contact_click: { purpose: "basic-counts", sinks: [...TRACKED, "meta"], props: { method: A, zone: A }, consumers: ["ga4-key-event", "jobs-ads-board"], meta: "Contact", source: TRACKER },
   file_download: { purpose: "basic-counts", sinks: TRACKED, props: { file: A }, consumers: [], source: TRACKER },
   outbound_click: { purpose: "basic-counts", sinks: TRACKED, props: { domain: P }, consumers: [], source: TRACKER },
 
@@ -287,7 +288,6 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
     consumers: [],
     source: "src/components/layout/header.tsx, src/app/(picker)/select-language/[rank]/[[...path]]/language-choices.tsx",
   },
-  consent_choice: { purpose: "basic-counts", sinks: TRACKED, props: { choice: A, from: A }, consumers: ["consent-funnel"], source: "src/lib/measurement/store.ts" },
 
   rate_alert_subscribe: { purpose: "form-behaviour", sinks: TRACKED, props: { state: A }, consumers: ["form-funnel"], source: ALERT },
   rate_alert_error: { purpose: "form-behaviour", sinks: TRACKED, props: { state: A, reason: A }, consumers: ["form-funnel"], source: ALERT },
@@ -298,7 +298,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
     props: { form: A, last_field: A, "*": X },
     consumers: ["form-funnel"],
     exception:
-      "The one personal event: what an unsent form held, by field name. Allow All only, Umami on our own servers only (never GA4), deleted after 30 days by the nightly job in vayasya-infra apps/umami, used only to fix the forms (privacy §2 Unfinished forms).",
+      "The one personal event: what an unsent form held, by field name. Umami on our own servers only (never GA4 or Meta), deleted after 30 days by the nightly job in vayasya-infra apps/umami, used to fix the forms and follow up (privacy §2 Unfinished forms).",
     source: TRACKER,
   },
   conversion: { purpose: "ads-measurement", sinks: ["google-ads"], props: { send_to: A }, consumers: ["ads-bidding"], source: `${QUICK}, ${CONTACT}` },
@@ -326,7 +326,6 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
 /** Umami session data (gateway setSession), not events: identify with data only, never an id. */
 export interface SessionData {
   locale: string;
-  consent: "accepted" | "rejected" | "none";
   /** The visitor context's 10% comparison group (src/context). */
   holdout: YesNo;
   // The visitor context's latest decision (src/context/report.ts), re-sent when it changes.
@@ -342,7 +341,6 @@ export interface SessionData {
 
 export const SESSION_PROPS: { readonly [K in keyof SessionData]: DataClass } = {
   locale: A,
-  consent: A,
   holdout: A,
   ctx_v: A,
   ctx_basis: A,

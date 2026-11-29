@@ -5,7 +5,7 @@
  * cited source. Nothing about a state's fund is typed here.
  *
  * Reference voice: short sentences, read by employers and workers alike,
- * no phone, no agency words, nothing that implies we supply crews in a
+ * no agency words, nothing that implies we supply crews in a
  * state outside our markets.
  */
 import type { WageStateSlug } from "@/content/registry/identifiers";

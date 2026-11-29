@@ -316,6 +316,9 @@ export function serviceLandingSchema(page: {
 
 /** A notification or order, as schema.org Legislation, cited by wage datasets. */
 /** Where an instrument applies: a state within India, or India itself (the central sphere's notifications). */
+// Google's Dataset check takes spatialCoverage only as a plain Place (or text), not AdministrativeArea or Country.
+const coverageOf = (name: string | null) => ({ "@type": "Place", name: name ? `${name}, India` : "India" });
+
 const jurisdictionOf = (name: string | null) => (name ? { "@type": "AdministrativeArea", name, containedInPlace: { "@type": "Country", name: "India" } } : { "@type": "Country", name: "India" });
 
 /** jurisdiction: the state's name, or null for an instrument of the Centre's that applies across India. */
@@ -383,7 +386,7 @@ export function wageStateSchema(
         url,
         inLanguage: "en-IN",
         license: pageUrl("/terms"),
-        spatialCoverage: jurisdictionOf(central ? null : state.name),
+        spatialCoverage: coverageOf(central ? null : state.name),
         temporalCoverage: `${effective}/..`,
         // creator, publisher, isAccessibleForFree, dateModified (checked.on) and the creditText.
         ...citationFields(citation),
@@ -411,7 +414,7 @@ export function wageHubSchema(page: {
   url: string;
   dateModified: string;
   reviewed: boolean;
-  states: { name: string; url: string }[];
+  states: { name: string; url: string; place: string }[];
   inLanguage?: string;
   citation: Citation;
   downloads: { json: string; csv: string; changes: string; atom: string };
@@ -445,9 +448,16 @@ export function wageHubSchema(page: {
         url,
         inLanguage: "en-IN",
         license: pageUrl("/terms"),
-        spatialCoverage: { "@type": "Country", name: "India" },
+        spatialCoverage: coverageOf(null),
         ...citationFields(citation),
-        hasPart: page.states.map((s) => ({ "@id": `${pageUrl(s.url)}#dataset` })),
+        // Typed in full: Google reads a bare @id here as an object of the wrong type.
+        hasPart: page.states.map((s) => ({
+          "@type": "Dataset",
+          "@id": `${pageUrl(s.url)}#dataset`,
+          name: `Minimum wage rates in ${s.place}`,
+          description: `Current minimum wage rates in ${s.place}, entered by hand from the government's own notifications and orders.`,
+          url: pageUrl(s.url),
+        })),
         distribution: [
           { "@type": "DataDownload", name: `${citation.title} (JSON)`, encodingFormat: "application/json", contentUrl: downloads.json },
           { "@type": "DataDownload", name: `${citation.title} (CSV)`, encodingFormat: "text/csv", contentUrl: downloads.csv },

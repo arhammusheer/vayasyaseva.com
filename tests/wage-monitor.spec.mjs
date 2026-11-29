@@ -962,3 +962,20 @@ test('the archive keeps each fetched PDF once, by hash, and never fails the fetc
   assert.ok((await broken.fetcher('https://a/x.pdf')).ok);
   assert.equal(broken.log.failed.length, 1);
 });
+
+test("Gujarat's News page: the Gujarati circulars are kept, the other notices dropped", () => {
+  // The special allowance circulars appear on the News page before the Rates page, in Gujarati (October 2026).
+  const news = registry.states.gujarat.listings.find((l) => l.url === 'https://col.gujarat.gov.in/news.htm');
+  assert.equal(news.topic ?? 'wages', 'wages');
+  const html = `<table>
+    <tr><td><a href="/Portal/News/1660_3_Common.pdf">અનુસૂચિત જનજાતિના પ્રમાણપત્રની ચકાસણી</a></td></tr>
+    <tr><td><a href="/Portal/News/1644_3_Circular205102026.pdf">કોન્ટ્રાકટ મજૂર (નિયમન અને નાબુદી) અધિનિયમ,૧૯૭૦ હેઠળના લઘુત્તમ વેતન દર બહાર પાડવા બાબત.</a></td></tr>
+    <tr><td><a href="/Portal/News/1643_3_Circular105102026.pdf">લઘુત્તમ વેતન અધિનિયમ,૧૯૪૮ હેઠળના ખાસ ભથ્થાની જાહેરાત</a></td></tr>
+    <tr><td><a href="/Portal/News/1630_3_News06082026.pdf">કરારીય ધોરણે મેળવવાની કાયદા સલાહકાર અંગેની જાહેરાત</a></td></tr>
+  </table>`;
+  const links = documentLinks(html, news.url, new RegExp(news.match, 'i'));
+  assert.deepEqual(links.map((l) => l.url), ['https://col.gujarat.gov.in/Portal/News/1643_3_Circular105102026.pdf', 'https://col.gujarat.gov.in/Portal/News/1644_3_Circular205102026.pdf']);
+  // Every cited circular's listing is a wages listing in the registry, and Gujarat's PT, LWF and licence are watched.
+  assert.deepEqual(registryProblems(wageStates, registry).filter((p) => p.startsWith('gujarat')), []);
+  assert.deepEqual(coverageProblems(wageStates, registry).filter((p) => p.startsWith('gujarat')), []);
+});

@@ -12,6 +12,7 @@ import type { WageStateSlug } from "@/content/registry/identifiers";
 import andhraPradesh from "./andhra-pradesh.json" with { type: "json" };
 import central from "./central.json" with { type: "json" };
 import delhi from "./delhi.json" with { type: "json" };
+import gujarat from "./gujarat.json" with { type: "json" };
 import haryana from "./haryana.json" with { type: "json" };
 import karnataka from "./karnataka.json" with { type: "json" };
 import punjab from "./punjab.json" with { type: "json" };
@@ -40,6 +41,21 @@ export const SKILLS = {
   "all-workers": "All workers",
   "watch-ward-unarmed": "Without arms",
   "watch-ward-armed": "With arms",
+  // Gujarat's job classes where its notifications name jobs, not skill levels (brick 2021, tobacco and garments 2020).
+  "brick-patlawala-a": "Patlawala-A: moulder who also digs the earth (490 bricks)",
+  "brick-patlawala-b": "Patlawala-B: moulder given the earth (490 bricks)",
+  "brick-bhartiwala": "Bhartiwala: raw brick carrier (1,100 bricks)",
+  "brick-khadkania": "Khadkania: brick arranger (1,000 bricks)",
+  "brick-nakashi": "Nakashi: finished brick carrier (1,000 bricks)",
+  "brick-staff": "Accountant, supervisors, mukadam, mistry, fireman, clerk, chowkidar, peon and other labour",
+  "bidi-maker": "Bidi makers, for 1,000 bidis a day",
+  "tobacco-clerical": "Accountants, motor vehicle drivers and clerks",
+  "tobacco-machine": "Mill and grinding machine attendants, hand grinders and vehicle cleaners",
+  "tobacco-other": "Bidi wrappers, chowkidars, packers, labourers and all others",
+  "garments-cat-1-2": "Categories I and II: managers, designers, cutters, tailors grade 1, accountants",
+  "garments-cat-3-4": "Categories III and IV: tailors grades 2 and 3, machine operators, clerks, ironers, drivers",
+  "garments-cat-5": "Category V: thread cutters, helpers, peons, sweepers, watchmen",
+  "garments-process": "Process work to the 8-hour production norm (Categories VI and VII, Schedule II category 2)",
 } as const;
 export type Skill = keyof typeof SKILLS;
 
@@ -68,7 +84,7 @@ export type WageSource = {
   url: string;
   /** The department page that lists the document. */
   listing: string;
-  language: "en" | "hi" | "kn" | "te";
+  language: "en" | "hi" | "kn" | "te" | "gu";
   /** SHA-256 of the file as retrieved, for the daily source monitor. */
   sha256: string;
   /** File size, shown in the link text so data-conscious readers know before they tap. */
@@ -276,7 +292,7 @@ export type ListingCheck = { on: string; datasetCheckedOn: string };
  * direction, 17 Oct 2026). The central sphere is not a state, so it follows
  * the states rather than sorting among them.
  */
-export const wageStates = [andhraPradesh, delhi, haryana, karnataka, punjab, telangana, uttarPradesh, uttarakhand, central] as unknown as readonly WageState[];
+export const wageStates = [andhraPradesh, delhi, gujarat, haryana, karnataka, punjab, telangana, uttarPradesh, uttarakhand, central] as unknown as readonly WageState[];
 
 /** The central sphere's dataset: the Centre's rates for its own establishments and their contractors, not a state's. */
 export const CENTRAL_SPHERE = "central" satisfies WageStateSlug;
@@ -284,7 +300,24 @@ export const isCentralSphere = (state: Pick<WageState, "state">) => state.state 
 /** The name inside a sentence: "the central sphere", else the state's name. */
 export const inPhrase = (state: Pick<WageState, "name" | "phrase">) => state.phrase ?? state.name;
 
-/** The month a day-basis table divides by: Code on Wages (Central) Rules, 2026, rule 3(2). */
+/**
+ * What a jurisdiction's zones are called in a sentence ("by zone"), where
+ * "district category" would be wrong: the central sphere's areas A, B and C,
+ * Gujarat's Zone I and Zone II (municipal limits, not districts).
+ */
+const ZONE_TERMS: Partial<Record<WageStateSlug, string>> = { central: "area", gujarat: "zone" };
+export const zoneTerm = (state: Pick<WageState, "state">) => ZONE_TERMS[state.state] ?? "district category";
+
+/**
+ * The rule that makes a month the day rate × 26, for jurisdictions whose
+ * instruments fix day rates only (each table's `monthlyRule` says it in full).
+ */
+export const MONTH_RULES: Partial<Record<WageStateSlug, string>> = {
+  central: "the Code on Wages (Central) Rules, 2026, rule 3(2)",
+  gujarat: "the Code on Wages (Gujarat) Rules, 2021, rule 3(2)",
+};
+
+/** The month a day-basis table divides by: the Code on Wages (Central) Rules, 2026 and the Code on Wages (Gujarat) Rules, 2021, rule 3(2) each. */
 export const DAYS_A_MONTH = 26;
 /** A table's basic or VDA figure a month: as stored, or × 26 where the table's rates are per day. */
 export const perMonth = (table: Pick<WageTable, "basis">, value: number) => (table.basis === "day" ? value * DAYS_A_MONTH : value);

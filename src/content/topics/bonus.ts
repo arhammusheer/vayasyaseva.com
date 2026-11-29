@@ -11,6 +11,8 @@ import type { TopicPage } from "./types";
  * Not found and so not claimed: any of our six states' own notifications
  * under s.26(1) or 26(2). The page says the figures are the Central
  * sphere's and that the states had not notified theirs when checked.
+ * Gujarat (29 Nov 2026): GR/2026/57 of 20 May 2026 sets ₹21,000 under
+ * s.26(1); GR/2026/58 under s.26(2) names no amount, so no figure is given.
  */
 export const bonusTopic: TopicPage = {
   path: "/bonus",
@@ -71,10 +73,10 @@ export const bonusTopic: TopicPage = {
     },
     {
       question: "Do the ₹21,000 and ₹7,000 apply in my state?",
-      answer: "They are notified for the Central sphere. None of Uttarakhand, Uttar Pradesh, Delhi, Haryana, Punjab or Karnataka had notified its own figures when we checked on 18 October 2026, nor had Andhra Pradesh, whose Code on Wages rules of June 2026 set none, on 22 October 2026, or Telangana, whose rules were still in draft on 24 November 2026; we will update this page when one does.",
+      answer: "They are notified for the Central sphere. None of Uttarakhand, Uttar Pradesh, Delhi, Haryana, Punjab or Karnataka had notified its own figures when we checked on 18 October 2026, nor had Andhra Pradesh, whose Code on Wages rules of June 2026 set none, on 22 October 2026, or Telangana, whose rules were still in draft on 24 November 2026. Gujarat notified the same ₹21,000 limit for its own establishments on 20 May 2026; its notification under section 26(2) names no amount. We will update this page when another state notifies its figures.",
     },
   ],
-  sources: ["cow-2019-bonus", "bonus-eligibility-2026", "bonus-ceiling-2026", "cow-central-rules-2026", "uk-wages-rules-2026"],
+  sources: ["cow-2019-bonus", "bonus-eligibility-2026", "bonus-ceiling-2026", "cow-central-rules-2026", "uk-wages-rules-2026", "gj-bonus-2026"],
   links: [
     { href: "/minimum-wages", label: "Minimum wages by state" },
     { href: "/epf", label: "EPF for employers" },

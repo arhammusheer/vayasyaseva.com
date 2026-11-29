@@ -1,0 +1,1647 @@
+{
+ "state": "gujarat",
+ "name": "Gujarat",
+ "titleName": "Gujarat",
+ "nextRevision": {
+  "expected": "2027-04-01",
+  "basis": "Clause (b) of each notification has the special allowance adjusted every six months, from 1 April and 1 October, on the average cost of living index for the six months ending 31 December and 30 June (agriculture: 31 March and 30 September), and rule 5 of the Code on Wages (Gujarat) Rules, 2021 has it computed before 1 April and 1 October. The circular for 1 October 2026 is dated 5 October 2026. The next is due from 1 April 2027."
+ },
+ "checked": {
+  "on": "2026-11-29"
+ },
+ "sources": [
+  {
+   "id": "gj-sa-2026-10",
+   "kind": "order",
+   "title": "Special allowance under the Minimum Wages Act, 1948 from 1 October 2026 to 31 March 2027: ₹72.50 a day for the 46 scheduled employments, ship-breaking and sweeping and cleaning; ₹158.50 a day for brick manufacturing, jari, ready-made garments, salt, tobacco and bidi making, and agriculture (Gujarati circular)",
+   "number": "Shra.Aa.6/Te.3/2026/503 to 528",
+   "date": "2026-10-05",
+   "authority": "Office of the Labour Commissioner, Gujarat State, Gandhinagar",
+   "legalBasis": "Signed by the Deputy Labour Commissioner as competent authority under the Minimum Wages Act, 1948, Gandhinagar, adjusting the special allowance provided for in each employment's notification. The number and date are handwritten; the rates are typed. On the Labour Commissioner's News page only when checked; the Rates page still listed the April 2026 circulars.",
+   "url": "https://col.gujarat.gov.in/Portal/News/1643_3_Circular105102026.pdf",
+   "listing": "https://col.gujarat.gov.in/news.htm",
+   "language": "gu",
+   "sha256": "1d2ddff09c1dec8a2faba448f22a4b4d19632f5db9629814188caa710e89a8c6",
+   "sizeKb": 27,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-sa-2026-10-1d2ddff0.pdf",
+   "copyKb": 27
+  },
+  {
+   "id": "gj-clra-2026-10",
+   "kind": "order",
+   "title": "Minimum wages for contract labour under the Contract Labour (Regulation and Abolition) Act, 1970: day rates for employments outside the schedule (Zone I ₹474, ₹462, ₹452; Zone II ₹462, ₹452, ₹441) in force from 24 April 2023, and a special allowance of ₹72.50 a day from 1 October 2026 to 31 March 2027 (Gujarati circular)",
+   "number": "Shra.Aa.6/Te.3/2026/525",
+   "date": "2026-10-05",
+   "authority": "Director of Labour, Gujarat State, Gandhinagar",
+   "legalBasis": "As the circular states: licence condition 4 of licences issued to contractors under the Contract Labour (Regulation and Abolition) Act, 1970 and the Gujarat Rules, 1972 (scheduled employments pay the schedule's rate and allowance), and licence condition 6 of licences issued under rule 23 of those Rules (the rates for other employments). Those Rules were superseded by the Gujarat Occupational Safety, Health and Working Conditions Rules, 2025.",
+   "url": "https://col.gujarat.gov.in/Portal/News/1644_3_Circular205102026.pdf",
+   "listing": "https://col.gujarat.gov.in/news.htm",
+   "language": "gu",
+   "sha256": "b66ee7a0d1a13f1ad003cf8fa94a00c8b12879bab3ffb6f0b8589717c8ab33b4",
+   "sizeKb": 53,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-clra-2026-10-b66ee7a0.pdf",
+   "copyKb": 53
+  },
+  {
+   "id": "gj-sa-2026-04",
+   "kind": "order",
+   "title": "Special allowance under the Minimum Wages Act, 1948 from 1 April 2026 to 30 September 2026: ₹60.50 and ₹146.00 a day (Gujarati circular)",
+   "number": "Shra.Aa.6/Te.3/2026/242 to 264",
+   "date": "2026-04-02",
+   "authority": "Office of the Labour Commissioner, Gujarat State, Gandhinagar",
+   "legalBasis": "Signed by the Deputy Labour Commissioner as competent authority under the Minimum Wages Act, 1948, Gandhinagar.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2896_1_1.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "gu",
+   "sha256": "17f7e68f933470fb09d765ccb3efccaec9a88c4c5e811fb1051becb2faf5c3f7",
+   "sizeKb": 399,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-sa-2026-04-17f7e68f.pdf",
+   "copyKb": 109
+  },
+  {
+   "id": "gj-clra-2026-04",
+   "kind": "order",
+   "title": "Minimum wages for contract labour: special allowance of ₹60.50 a day from 1 April 2026 to 30 September 2026 (Gujarati circular)",
+   "number": "Shra.Aa.6/Te.3/2026/265",
+   "date": "2026-04-01",
+   "authority": "Director of Labour, Gujarat State, Gandhinagar",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2897_1_2.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "gu",
+   "sha256": "036e129a9d4ca6f8c84acb2a6a64d96c6744e516d916af556f08aff9a1f56e28",
+   "sizeKb": 53,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-clra-2026-04-036e129a.pdf",
+   "copyKb": 53
+  },
+  {
+   "id": "gj-46-2023",
+   "kind": "notification",
+   "title": "Revision of minimum wages in 46 scheduled employments from 1 April 2023: basic day rates by zone and class (skilled, semi-skilled, unskilled), the zones, the special allowance clause and the annexure of jobs in each class",
+   "number": "KHR/2023/28/LVD/10/2022/18/M2",
+   "date": "2023-03-27",
+   "authority": "Labour, Skill Development and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) read with section 4(1)(i), after the draft of 5 May 2022; supersedes KHR/2014/188/LVD/10/2013/575849/M(2) of 26 December 2014. Special allowance: ₹0.20 a day (₹5.20 a month) for every five points over cost of living index 7270, adjusted from 1 October and 1 April. The Rates page also lists the same file as 3_1405_1_998_3_minimum_wages_46_Schedule_Employment_27.03.2023__1_.pdf (identical bytes).",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2873_1_notification_1_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "92829864325e5a6b3e3075cfaab2c9d834119b897832f0364fcd9e496223678f",
+   "sizeKb": 1440,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-46-2023-92829864.pdf",
+   "copyKb": 1440
+  },
+  {
+   "id": "gj-sweeping-2023",
+   "kind": "notification",
+   "title": "Revision of minimum wages in sweeping and cleaning from 1 April 2023: Areas A, B and C",
+   "number": "KHR/2023/31/LVD/10/2009/431439/M2",
+   "date": "2023-04-01",
+   "authority": "Labour, Skill Development and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) and (3) read with section 4(1)(i); supersedes KHR-2014-51-MWA-10-2009-437-M(2) of 21 February 2014.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2890_1_notification_18_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "8da1eb52890d531361f9b143b6e0dc43fc5234c35883a14df7b3c279297442d6",
+   "sizeKb": 1807,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-sweeping-2023-8da1eb52.pdf",
+   "copyKb": 378
+  },
+  {
+   "id": "gj-ship-2022",
+   "kind": "notification",
+   "title": "Revision of minimum wages in ship breaking activities: the entire state as Zone I",
+   "number": "KHR/2022/115/LVD/10/2009/116193/M2",
+   "date": "2022-09-05",
+   "authority": "Labour, Skill Development and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) read with section 4(1)(i); supersedes KHR-2014-50-MWA-10-2009-GOI.2-M(2) of 21 February 2014.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2885_1_notification_13_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "032cfda7613bb7376483c36de38977876ef3f6ad9b825a5205ce4c4eb0b78aa9",
+   "sizeKb": 1397,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-ship-2022-032cfda7.pdf",
+   "copyKb": 398
+  },
+  {
+   "id": "gj-agri-2021",
+   "kind": "notification",
+   "title": "Revision of minimum wages in agriculture: ₹268 a day for 8 hours plus the special allowance on cost of living index 5124",
+   "number": "KHR/2021/27/LVD/10/2020/532316/M(2)",
+   "date": "2021-03-30",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) read with section 4(1)(i); supersedes KHR/2016/175/LVD/10/2011/GOI.04/2019/M(2) of 19 September 2016 and KHR/2019/05/LVD/10/2013/137275/M(2) of 21 January 2019. The allowance is adjusted on the index for the six months ending 30 September and 31 March.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2876_1_notification_4_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "79d5f326cd639c8b0983856ed0d385990bbedb3728df67b39f4d1025acf4ea40",
+   "sizeKb": 180,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-agri-2021-79d5f326.pdf",
+   "copyKb": 180
+  },
+  {
+   "id": "gj-brick-2021",
+   "kind": "notification",
+   "title": "Revision of minimum wages in brick manufacturing industry, with production norms for 8 hours",
+   "number": "KHR/2021/127/LVD/10/2013/755760/M2",
+   "date": "2021-10-05",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) read with section 4(1)(i), after the Minimum Wages Advisory Board's recommendations and a time and motion study by the Mahatma Gandhi Labour Institute, Ahmedabad; supersedes KHR/2020/4/LVD/10/2013/M(2) of 2 January 2020.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2877_1_notification_5_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "c0632708b8eb0f95e5eb5668a0aa36fdb7b1d3bbd0467a4368a2b6bcd2681eef",
+   "sizeKb": 8083,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-brick-2021-c0632708.pdf",
+   "copyKb": 625
+  },
+  {
+   "id": "gj-tobacco-2020",
+   "kind": "notification",
+   "title": "Revision of minimum wages in tobacco (including bidi making manufacturing)",
+   "number": "KHR/2020/7/LVD/10/2013/755760/M(2)",
+   "date": "2020-01-02",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) read with section 4(1)(i); supersedes KHR-55-MWA-102008-302-M(2) of 11 February 2009.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2891_1_notification_19_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "4fadc4a0d44267407a3318f2608d7a78fd0cb517ede76802e3c28482cc1eb85c",
+   "sizeKb": 5574,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-tobacco-2020-4fadc4a0.pdf",
+   "copyKb": 561
+  },
+  {
+   "id": "gj-jari-2020",
+   "kind": "notification",
+   "title": "Revision of minimum wages in jari industry: day rates, akhadedars' piece rates per kg and their special allowance",
+   "number": "KHR/2020/6/LVD/10/2013/755760/M(2)",
+   "date": "2020-01-02",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2882_1_notification_10_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "8134cb1fdf558ba8db07dc49ce075364cd75d48d6ec947323d1aeee11b05a0ab",
+   "sizeKb": 8213,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-jari-2020-8134cb1f.pdf",
+   "copyKb": 722
+  },
+  {
+   "id": "gj-garments-2020",
+   "kind": "notification",
+   "title": "Revision of minimum wages in establishments manufacturing ready-made garments or accessories and tailoring establishments employing more than three workers",
+   "number": "KHR/2020/5/LVD/10/2013/755760/M(2)",
+   "date": "2020-01-02",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b) read with section 4(1)(i); supersedes KHR-35-MWA-102008-302-M(2) of 11 February 2009.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2883_1_notification_11_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "8c2703051cd8f7b9f239749bcf2469a771d21eb9e0293a1d45802799db0c3ef1",
+   "sizeKb": 1990,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-garments-2020-8c270305.pdf",
+   "copyKb": 729
+  },
+  {
+   "id": "gj-salt-2020",
+   "kind": "notification",
+   "title": "Revision of minimum wages in salt pan industry",
+   "number": "KHR/2020/8/LVD/10/2013/755760/M(2)",
+   "date": "2020-01-02",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2884_1_notification_12_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "588d89e39ee718f1576792811e3ec6c81a049eeca81fa6b320a6a16d07b502e2",
+   "sizeKb": 6022,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-salt-2020-588d89e3.pdf",
+   "copyKb": 537
+  },
+  {
+   "id": "gj-sugarcane-2023",
+   "kind": "notification",
+   "title": "Revision of the minimum piece rate for sugarcane cutting and loading from 1 April 2023: ₹476 a ton",
+   "number": "KHR-2023-27-LVD-10-2013-137275(P.F.)-M(2)",
+   "date": "2023-03-27",
+   "authority": "Labour, Skill Development and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b), in consultation with the Gujarat Minimum Wages Advisory Board; supersedes KHR-2015-08-LVD-10-2013-137275-M(2) of 21 January 2015. No special allowance clause.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2888_1_notification_16_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "96985dd4c453dfea25728ab125b2144446bc638812c17e57f35220a1a213f91e",
+   "sizeKb": 71,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-sugarcane-2023-96985dd4.pdf",
+   "copyKb": 71
+  },
+  {
+   "id": "gj-agarbatti-2009",
+   "kind": "notification",
+   "title": "Revision of minimum wages in agarbatti making industry (including home based employment), Gujarat Government Gazette, Extraordinary, Part I-L, Extra No. 41",
+   "number": "KHR-2009-144-MWA-102008-385-M(2)",
+   "date": "2009-09-14",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "legalBasis": "Minimum Wages Act, 1948, section 3(1)(b), for schedule entry 57; supersedes KHR-2004-110-MWA-1094-I-26-M(2) of 25 August 2004. No special allowance clause.",
+   "url": "https://col.gujarat.gov.in/Portal/Document/3_2878_1_notification_6_09032026.pdf",
+   "listing": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+   "language": "en",
+   "sha256": "90bbcaf0e14aca1bfb63b379511c1c35c457d84bb2f012229c1abc36c7caf88d",
+   "sizeKb": 1018,
+   "retrievedOn": "2026-11-29",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-agarbatti-2009-90bbcaf0.pdf",
+   "copyKb": 275
+  },
+  {
+   "id": "gj-cow-rules-2021",
+   "kind": "notification",
+   "title": "Code on Wages (Gujarat) Rules, 2021: rule 3(2), a month is the day rate × 26; rule 5, the cost of living allowance computed before 1 April and before 1 October",
+   "number": "KHR/2021/128/LVD/10/2020/555709/M(2)",
+   "date": "2021-10-05",
+   "authority": "Labour and Employment Department, Government of Gujarat",
+   "legalBasis": "Code on Wages, 2019, section 67; in force from the date the Code commenced (rule 1(3)); supersedes the Gujarat Minimum Wages Rules, 1961 and the Gujarat Payment of Wages Rules, 1963, among others.",
+   "url": "https://employmentlaw.lkslaw.com/file/updates/gujarat-wages-rules.pdf",
+   "listing": "https://employmentlaw.lkslaw.com/states/gujarat/wages",
+   "language": "en",
+   "sha256": "57d4d4123d5107c4906c8e10ca9fa5fca08559236fc50d1c73b41ff47cfce416",
+   "sizeKb": 8114,
+   "retrievedOn": "2026-11-29",
+   "via": "A third-party copy: Lakshmikumaran and Sridharan's scan of the signed notification (19 pages). We found no copy on a Gujarat government site.",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-cow-rules-2021-57d4d412.pdf",
+   "copyKb": 2224
+  },
+  {
+   "id": "gj-cow-2026-05",
+   "kind": "notification",
+   "title": "Ten notifications under the Code on Wages, 2019 (Gujarat Government Gazette, Extraordinary, Part IV-A, Extra Nos. 62 to 71, 29 May 2026), among them the Commissioner of Labour as competent authority for the cost of living allowance (section 7(2)), wages by cheque or bank where 10 or more persons are employed (section 15) and bonus eligibility up to ₹21,000 a month (section 26(1))",
+   "number": "GR/2026/54 to 63/LED/MWA/e-file/11/2026/0040/M2",
+   "date": "2026-05-20",
+   "authority": "Labour, Skill Development and Employment Department, Government of Gujarat",
+   "url": "https://simpliance.in/download/file/dXBsb2Fkcy9nb3Z0bm90aWZpY2F0aW9uL011bHRpcGxlIG5vdGlmaWNhdGlvbnMgdW5kZXIgQ29kZSBvbiBXYWdlcywgMjAxOSBpbiBHdWphcmF0LnBkZg==",
+   "listing": "https://simpliance.in/India/LEI/govt_notification/Gujarat/multiple-notifications-under-code-on-wages-2019-in-gujarat-9581",
+   "language": "en",
+   "sha256": "1da284d341e09e6017ad1a35b04d17f37bcbeac8036eb65964bff7a467e64732",
+   "sizeKb": 176,
+   "retrievedOn": "2026-11-29",
+   "via": "A third-party copy: Simpliance's compilation of the ten Gazette issues, each digitally signed by the Government Central Press, Gandhinagar (5 and 6 June 2026). We found no copy on a Gujarat government site.",
+   "copy": "https://cdn.vayasyaseva.com/sources/gujarat/gj-cow-2026-05-1da284d3.pdf",
+   "copyKb": 176
+  }
+ ],
+ "tables": [
+  {
+   "id": "scheduled-employments",
+   "headline": true,
+   "title": "46 scheduled employments",
+   "appliesTo": "The 46 employments of the notification of 27 March 2023, from factories and other manufacturing, engineering, construction, shops and commercial establishments, hotels and restaurants to hospitals and private security; the annexure names the jobs in each class.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-46-2023",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "zone-1",
+     "name": "Zone I",
+     "areas": "Within the limits of a municipal corporation (Gujarat Provincial Municipal Corporations Act, 1949) or a municipality (Gujarat Municipalities Act, 1963), and the areas under an urban development authority or nagar palika. A university, agricultural university or cantonment campus pays the rate of the nearest zone."
+    },
+    {
+     "id": "zone-2",
+     "name": "Zone II",
+     "areas": "Every other area of the state."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹72.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "zone-1",
+     "skill": "unskilled",
+     "basic": 452,
+     "vda": 72.5,
+     "monthly": 13637,
+     "daily": 524.5
+    },
+    {
+     "zone": "zone-1",
+     "skill": "semi-skilled",
+     "basic": 462,
+     "vda": 72.5,
+     "monthly": 13897,
+     "daily": 534.5
+    },
+    {
+     "zone": "zone-1",
+     "skill": "skilled",
+     "basic": 474,
+     "vda": 72.5,
+     "monthly": 14209,
+     "daily": 546.5
+    },
+    {
+     "zone": "zone-2",
+     "skill": "unskilled",
+     "basic": 441,
+     "vda": 72.5,
+     "monthly": 13351,
+     "daily": 513.5
+    },
+    {
+     "zone": "zone-2",
+     "skill": "semi-skilled",
+     "basic": 452,
+     "vda": 72.5,
+     "monthly": 13637,
+     "daily": 524.5
+    },
+    {
+     "zone": "zone-2",
+     "skill": "skilled",
+     "basic": 462,
+     "vda": 72.5,
+     "monthly": 13897,
+     "daily": 534.5
+    }
+   ]
+  },
+  {
+   "id": "sweeping-cleaning",
+   "title": "Sweeping and cleaning",
+   "appliesTo": "Sweeping and cleaning, excluding work prohibited under the Employment of Manual Scavengers and Construction of Dry Latrines (Prohibition) Act, 1993 (schedule entry 60). One rate for every worker in an area.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-sweeping-2023",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "area-a",
+     "name": "Area A",
+     "areas": "Ahmedabad Municipal Corporation, and every place within 10 km of its limits."
+    },
+    {
+     "id": "area-b",
+     "name": "Area B",
+     "areas": "Rajkot, Bhavnagar, Surat, Vadodara, Jamnagar, Gandhinagar and Junagadh Municipal Corporations, and every place within 5 km of their limits."
+    },
+    {
+     "id": "area-c",
+     "name": "Area C",
+     "areas": "Every other area of the state."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹72.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "area-a",
+     "skill": "all-workers",
+     "basic": 452,
+     "vda": 72.5,
+     "monthly": 13637,
+     "daily": 524.5
+    },
+    {
+     "zone": "area-b",
+     "skill": "all-workers",
+     "basic": 452,
+     "vda": 72.5,
+     "monthly": 13637,
+     "daily": 524.5
+    },
+    {
+     "zone": "area-c",
+     "skill": "all-workers",
+     "basic": 441,
+     "vda": 72.5,
+     "monthly": 13351,
+     "daily": 513.5
+    }
+   ]
+  },
+  {
+   "id": "ship-breaking",
+   "title": "Ship-breaking",
+   "appliesTo": "Ship breaking activities (schedule entry 61). Skilled: manager, mukadam, supervisor, crane and electric operator. Semi-skilled: battiwala (gas cutter). Unskilled: malpani, begari, helper.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-ship-2022",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is treated as Zone I."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹72.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "unskilled",
+     "basic": 404,
+     "vda": 72.5,
+     "monthly": 12389,
+     "daily": 476.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "semi-skilled",
+     "basic": 417,
+     "vda": 72.5,
+     "monthly": 12727,
+     "daily": 489.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "skilled",
+     "basic": 430,
+     "vda": 72.5,
+     "monthly": 13065,
+     "daily": 502.5
+    }
+   ]
+  },
+  {
+   "id": "agriculture",
+   "title": "Agriculture",
+   "appliesTo": "Employees employed in agriculture, for 8 hours of work a day.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-agri-2021",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is one zone."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹158.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "all-workers",
+     "basic": 268,
+     "vda": 158.5,
+     "monthly": 11089,
+     "daily": 426.5
+    }
+   ]
+  },
+  {
+   "id": "brick",
+   "title": "Brick manufacturing",
+   "appliesTo": "Brick manufacturing industry, each class for 8 hours at the production norm shown. Truck and car drivers are paid at the rate for drivers in motor transport.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-brick-2021",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is one zone."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹158.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "brick-patlawala-a",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-patlawala-b",
+     "basic": 284,
+     "vda": 158.5,
+     "monthly": 11505,
+     "daily": 442.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-bhartiwala",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-khadkania",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-nakashi",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-staff",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    }
+   ]
+  },
+  {
+   "id": "tobacco",
+   "title": "Tobacco and bidi making",
+   "appliesTo": "Tobacco, including bidi making manufacturing. Bidi makers' rate is for rolling 1,000 bidis a day, with leaves supplied in bundles of 25.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-tobacco-2020",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is one zone."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹158.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "bidi-maker",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "tobacco-other",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "tobacco-machine",
+     "basic": 284,
+     "vda": 158.5,
+     "monthly": 11505,
+     "daily": 442.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "tobacco-clerical",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    }
+   ]
+  },
+  {
+   "id": "jari",
+   "title": "Jari industry",
+   "appliesTo": "Jari industry, Schedule I: the jobs in each class are listed in the notification.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-jari-2020",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is one zone."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹158.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "unskilled",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "semi-skilled",
+     "basic": 284,
+     "vda": 158.5,
+     "monthly": 11505,
+     "daily": 442.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "skilled",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    }
+   ]
+  },
+  {
+   "id": "garments",
+   "title": "Ready-made garments",
+   "appliesTo": "Establishments manufacturing ready-made garments or accessories, and tailoring establishments, employing more than three workers (Schedule I, and the process work in Annexures A and B and Schedule II category 2).",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-garments-2020",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is one zone."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹158.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "garments-cat-5",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "garments-cat-3-4",
+     "basic": 284,
+     "vda": 158.5,
+     "monthly": 11505,
+     "daily": 442.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "garments-cat-1-2",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "garments-process",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    }
+   ]
+  },
+  {
+   "id": "salt",
+   "title": "Salt pans",
+   "appliesTo": "Salt pan industry. Skilled: mistry, carpenter, fitter, welder, drivers, supervisor, clerk, foreman and others. Semi-skilled: mukadam tally clerk, lineman, pumpman, brine man, kantawala and others. Unskilled: majdoor, sweeper, cleaner, peon, watchman, gunny bag stitcher.",
+   "sources": [
+    "gj-sa-2026-10",
+    "gj-salt-2020",
+    "gj-cow-rules-2021"
+   ],
+   "effectiveFrom": "2026-10-01",
+   "zones": [
+    {
+     "id": "gujarat",
+     "name": "Whole state",
+     "areas": "The entire state is one zone."
+    }
+   ],
+   "daily": "stated",
+   "basis": "day",
+   "monthlyRule": "A month is the day rate × 26 (Code on Wages (Gujarat) Rules, 2021, rule 3(2)); the notifications fix day rates only.",
+   "basicLabel": "Basic",
+   "vdaLabel": "Special allowance (VDA) from 1 Oct 2026",
+   "vdaNote": "The Labour Commissioner's circular of 5 October 2026 sets the special allowance at ₹158.50 a day from 1 October 2026 to 31 March 2027; the notification makes the minimum wage the basic rate plus that allowance.",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "unskilled",
+     "basic": 276,
+     "vda": 158.5,
+     "monthly": 11297,
+     "daily": 434.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "semi-skilled",
+     "basic": 284,
+     "vda": 158.5,
+     "monthly": 11505,
+     "daily": 442.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "skilled",
+     "basic": 293,
+     "vda": 158.5,
+     "monthly": 11739,
+     "daily": 451.5
+    }
+   ]
+  }
+ ],
+ "employments": {
+  "groups": [
+   {
+    "id": "scheduled-employments",
+    "title": "46 scheduled employments",
+    "number": "KHR/2023/28/LVD/10/2022/18/M2",
+    "date": "2023-03-27",
+    "table": "scheduled-employments",
+    "employments": [
+     "Automobile repairing, workshops and garages",
+     "Bakeries",
+     "Bobbin industry",
+     "Bone crushing industry",
+     "Cement prestressed products industry",
+     "Maintenance of buildings, and construction or maintenance of roads or building operations",
+     "Cotton ginning or cotton pressing manufactories",
+     "Dispensaries of medical practitioners and medical consultants, and clinical or pathological laboratories other than those of hospitals and nursing homes",
+     "Drilling operations and maintenance of tube wells",
+     "Electronics and allied or incidental industries",
+     "Film industry, including production, distribution and exhibition of films",
+     "Fisheries industries",
+     "Forestry and timber operations, other than by a farmer as part of farm operations",
+     "Hosiery industry",
+     "Hospitals and nursing homes",
+     "Industrial engineering establishments with fewer than 50 workers, other than automobile repairing workshops and garages",
+     "Industrial engineering establishments with 50 or more workers making, reconditioning, assembling or repairing goods of iron, steel or non-ferrous metals, including foundries, forging and extrusion plants",
+     "Khandsary industry",
+     "Local authority: municipal corporations",
+     "Local authority: municipalities and nagar panchayats",
+     "Local authority: gram panchayats",
+     "Any manufacturing process under section 2(k) of the Factories Act, 1948 not covered by another entry in the schedule",
+     "Oil mills",
+     "Petrol and diesel pumps",
+     "Pharmaceuticals industry",
+     "Plastics industries",
+     "Potteries industry",
+     "Power loom industry, including winding, beaming, sizing, weaving, dyeing, bleaching, calendaring, folding and finishing",
+     "Pre-weaving and textile processing industry, including mercerising, printing and glazing",
+     "Printing by letter press, lithography, photogravure or similar work, and book binding",
+     "Public motor transport",
+     "Pulp and paper or board manufactories",
+     "Residential hotels, restaurants and eating houses (Gujarat Shops and Establishments Act, 2019)",
+     "Rice mills, flour mills and dal mills",
+     "Roofing tiles manufacturing",
+     "Rubber and rubber products, including artificial rubber products",
+     "Soap making industry",
+     "Stone breaking or stone crushing industry",
+     "Sugar industry",
+     "Tanneries and leather manufactories",
+     "Tobacco processing establishments",
+     "Woollen carpet making or shawl weaving establishments",
+     "Shops and commercial establishments not covered by another entry in the schedule",
+     "Non-teaching staff in private non-grant-in-aid educational institutions",
+     "Zardosi work",
+     "Private security guard services"
+    ],
+    "note": "The notification's annexure names the jobs in each class: for example, in private security guard services a trained security guard is skilled; in shops, a clerk or salesman is skilled and a peon or watchman unskilled."
+   },
+   {
+    "id": "sweeping-cleaning",
+    "number": "KHR/2023/31/LVD/10/2009/431439/M2",
+    "date": "2023-04-01",
+    "table": "sweeping-cleaning",
+    "employments": [
+     "Sweeping and cleaning, excluding work prohibited under the Employment of Manual Scavengers and Construction of Dry Latrines (Prohibition) Act, 1993"
+    ]
+   },
+   {
+    "id": "ship-breaking",
+    "number": "KHR/2022/115/LVD/10/2009/116193/M2",
+    "date": "2022-09-05",
+    "table": "ship-breaking",
+    "employments": [
+     "Ship breaking activities"
+    ]
+   },
+   {
+    "id": "agriculture",
+    "number": "KHR/2021/27/LVD/10/2020/532316/M(2)",
+    "date": "2021-03-30",
+    "table": "agriculture",
+    "employments": [
+     "Agriculture"
+    ]
+   },
+   {
+    "id": "brick",
+    "number": "KHR/2021/127/LVD/10/2013/755760/M2",
+    "date": "2021-10-05",
+    "table": "brick",
+    "employments": [
+     "Brick manufacturing industry"
+    ],
+    "note": "Each rate is for 8 hours at the production norm in brackets. Truck and car drivers at a brick kiln are paid the rate and allowance for a driver in motor transport, the notification says."
+   },
+   {
+    "id": "tobacco",
+    "number": "KHR/2020/7/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "table": "tobacco",
+    "employments": [
+     "Tobacco, including bidi making"
+    ],
+    "note": "A bidi maker's rate and allowance are for 1,000 bidis a day, with leaves supplied in bundles of 25; the allowance falls in proportion when output is lower."
+   },
+   {
+    "id": "jari",
+    "number": "KHR/2020/6/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "table": "jari",
+    "employments": [
+     "Jari industry"
+    ]
+   },
+   {
+    "id": "jari-akhadedars",
+    "title": "Jari: kasab winders and wire drawers (akhadedars), piece rates",
+    "number": "KHR/2020/6/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "source": "gj-jari-2020",
+    "employments": [
+     "Jari industry: kasab winders and wire drawers (akhadedars)"
+    ],
+    "unit": "Per kg",
+    "rows": [
+     {
+      "label": "Real slender kasab (pure silk and silver)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       2109
+      ]
+     },
+     {
+      "label": "Imitation slender kasab (pure silk and silver electroplated copper wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       2111
+      ]
+     },
+     {
+      "label": "Real art silk kasab (real silver and art silk of 75 deniers)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       1683
+      ]
+     },
+     {
+      "label": "Imitation kasab (art silk of 55 deniers, 70 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       1270
+      ]
+     },
+     {
+      "label": "Imitation kasab (art silk of 55 deniers, 60 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       852
+      ]
+     },
+     {
+      "label": "Imitation kasab (art silk of 75 deniers, 60 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       799
+      ]
+     },
+     {
+      "label": "Imitation kasab (art silk of 75 deniers, 40 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       636
+      ]
+     },
+     {
+      "label": "Imitation kasab (art silk of 100 deniers, 36 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       569
+      ]
+     },
+     {
+      "label": "Cotton imitation kasab (yarn counts 120/20 and 100/2, 36 to 40 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       427
+      ]
+     },
+     {
+      "label": "Cotton imitation kasab (yarn counts 80/2 and 60/2, 33 to 40 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       348
+      ]
+     },
+     {
+      "label": "Cotton imitation kasab (yarn counts 60/2 and 40/2, 28 to 30 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       283
+      ]
+     },
+     {
+      "label": "Cotton imitation kasab (yarn counts 60/3, 40/3 and 30/3, 24 to 26 gauge wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       239
+      ]
+     },
+     {
+      "label": "Thick cotton yarn kasab (20 or 22 gauge imitation wire)",
+      "group": "Kasab winders (Schedule II), per kg of material (badla)",
+      "values": [
+       165
+      ]
+     },
+     {
+      "label": "80 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       694
+      ]
+     },
+     {
+      "label": "70 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       466
+      ]
+     },
+     {
+      "label": "60 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       311
+      ]
+     },
+     {
+      "label": "50 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       233
+      ]
+     },
+     {
+      "label": "40 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       200
+      ]
+     },
+     {
+      "label": "33.36 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       155
+      ]
+     },
+     {
+      "label": "28.30 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       116
+      ]
+     },
+     {
+      "label": "24.26 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       100
+      ]
+     },
+     {
+      "label": "18.22 gauge",
+      "group": "Imitation wire drawers (tania), per kg of wire",
+      "values": [
+       85
+      ]
+     },
+     {
+      "label": "80 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       6
+      ]
+     },
+     {
+      "label": "70 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       4
+      ]
+     },
+     {
+      "label": "60 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       4
+      ]
+     },
+     {
+      "label": "50 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       4
+      ]
+     },
+     {
+      "label": "40 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       2
+      ]
+     },
+     {
+      "label": "33.36 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       1
+      ]
+     },
+     {
+      "label": "28.30 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       1
+      ]
+     },
+     {
+      "label": "24.26 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       1
+      ]
+     },
+     {
+      "label": "18.22 gauge",
+      "group": "Special allowance to wire drawers (Schedule III), per kg of wire",
+      "values": [
+       1
+      ]
+     }
+    ],
+    "note": "Piece rates as printed in Schedule II, and the fixed allowance per kg Schedule III adds for wire drawers. The notification does not say whether the special allowance is added to these piece rates, so they are shown as printed. A piece-rate worker must still earn at least the day rate for the class."
+   },
+   {
+    "id": "garments",
+    "number": "KHR/2020/5/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "table": "garments",
+    "employments": [
+     "Ready-made garments or accessories, and tailoring establishments with more than three workers"
+    ],
+    "note": "Process work (Categories VI and VII, and Schedule II category 2: kurti, chaniya, pant, shirt, chudidar, anarkali) is paid the day rate for the 8-hour production norm the notification sets for each process or item."
+   },
+   {
+    "id": "garments-piece",
+    "title": "Ready-made garments: piece rates per dozen",
+    "number": "KHR/2020/5/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "source": "gj-garments-2020",
+    "employments": [
+     "Ready-made garments: piece-rated items (Schedule II, category 1)"
+    ],
+    "unit": "Per dozen",
+    "rows": [
+     {
+      "label": "Petticoat blouse (set); target 2 items",
+      "values": [
+       500
+      ]
+     },
+     {
+      "label": "Petticoat (special), frock (midi), frock (ordinary), baba suit; target 12 items",
+      "values": [
+       287
+      ]
+     },
+     {
+      "label": "Gown (zabba), bushshirt or sadra; target 36 items",
+      "values": [
+       258
+      ]
+     },
+     {
+      "label": "Chadibag; target 60 items",
+      "values": [
+       254
+      ]
+     }
+    ],
+    "note": "Rates for one dozen, with the targeted number of items the notification gives. The notification does not say whether the special allowance is added to these piece rates, so they are shown as printed."
+   },
+   {
+    "id": "salt",
+    "number": "KHR/2020/8/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "table": "salt",
+    "employments": [
+     "Salt pan industry"
+    ]
+   },
+   {
+    "id": "salt-inland",
+    "title": "Salt pans: inland salt works paid by output",
+    "number": "KHR/2020/8/LVD/10/2013/755760/M(2)",
+    "date": "2020-01-02",
+    "source": "gj-salt-2020",
+    "employments": [
+     "Salt pan industry: inland salt works paid on the salt manufactured"
+    ],
+    "unit": "Per 30 kg of salt",
+    "rows": [
+     {
+      "label": "Implements provided by the employer",
+      "values": [
+       5
+      ]
+     },
+     {
+      "label": "Cost of implements borne by the workers",
+      "values": [
+       8
+      ]
+     }
+    ],
+    "note": "Paid on the salt manufactured at the end of the season, including the preliminary work from the start of the season. These workers also get a special allowance in the same ratio to their wages as a time-rated semi-skilled worker's allowance bears to that worker's wages."
+   },
+   {
+    "id": "sugarcane",
+    "number": "KHR-2023-27-LVD-10-2013-137275(P.F.)-M(2)",
+    "date": "2023-03-27",
+    "source": "gj-sugarcane-2023",
+    "employments": [
+     "Sugarcane cutting and loading"
+    ],
+    "unit": "Per ton",
+    "rows": [
+     {
+      "label": "Sugarcane cutting and loading",
+      "values": [
+       476
+      ]
+     }
+    ],
+    "note": "A piece rate from 1 April 2023, for the whole state. The notification has no special allowance clause, and neither circular names this employment."
+   },
+   {
+    "id": "agarbatti",
+    "number": "KHR-2009-144-MWA-102008-385-M(2)",
+    "date": "2009-09-14",
+    "source": "gj-agarbatti-2009",
+    "employments": [
+     "Agarbatti making, including home-based work"
+    ],
+    "unit": "A day",
+    "rows": [
+     {
+      "label": "Skilled: manager, accountant, head clerk, salesman, dipper, driver",
+      "group": "Schedule A",
+      "values": [
+       115
+      ]
+     },
+     {
+      "label": "Semi-skilled: sales assistant",
+      "group": "Schedule A",
+      "values": [
+       105
+      ]
+     },
+     {
+      "label": "Unskilled: peon, helper, watchman, sweeper, cleaner",
+      "group": "Schedule A",
+      "values": [
+       100
+      ]
+     },
+     {
+      "label": "Water-based agarbatti making",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       7.5
+      ],
+      "unit": "Per 1,000 agarbatti"
+     },
+     {
+      "label": "Oil-based agarbatti making",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       8
+      ],
+      "unit": "Per 1,000 agarbatti"
+     },
+     {
+      "label": "Raw agarbatti packing",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       0.3
+      ],
+      "unit": "Per 500 g"
+     },
+     {
+      "label": "Roll agarbatti packing, 100 g",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       0.08
+      ],
+      "unit": "Each"
+     },
+     {
+      "label": "Roll agarbatti packing, 250 g",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       0.17
+      ],
+      "unit": "Each"
+     },
+     {
+      "label": "Roll agarbatti packing, 500 g",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       0.27
+      ],
+      "unit": "Each"
+     },
+     {
+      "label": "Box batti packing",
+      "group": "Schedule B: home and factory workers",
+      "values": [
+       1.1
+      ],
+      "unit": "Per dozen"
+     }
+    ],
+    "note": "The rates of the 2009 Gazette notification, still listed by the Labour Commissioner as in force. It has no special allowance clause. It says Schedule B workers get a 20% rise every year until the rates are revised; no revised figures have been published, so none are shown."
+   }
+  ]
+ },
+ "history": [
+  {
+   "table": "scheduled-employments",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "zone-1",
+     "skill": "unskilled",
+     "monthly": 13325,
+     "daily": 512.5
+    },
+    {
+     "zone": "zone-1",
+     "skill": "semi-skilled",
+     "monthly": 13585,
+     "daily": 522.5
+    },
+    {
+     "zone": "zone-1",
+     "skill": "skilled",
+     "monthly": 13897,
+     "daily": 534.5
+    },
+    {
+     "zone": "zone-2",
+     "skill": "unskilled",
+     "monthly": 13039,
+     "daily": 501.5
+    },
+    {
+     "zone": "zone-2",
+     "skill": "semi-skilled",
+     "monthly": 13325,
+     "daily": 512.5
+    },
+    {
+     "zone": "zone-2",
+     "skill": "skilled",
+     "monthly": 13585,
+     "daily": 522.5
+    }
+   ]
+  },
+  {
+   "table": "sweeping-cleaning",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "area-a",
+     "skill": "all-workers",
+     "monthly": 13325,
+     "daily": 512.5
+    },
+    {
+     "zone": "area-b",
+     "skill": "all-workers",
+     "monthly": 13325,
+     "daily": 512.5
+    },
+    {
+     "zone": "area-c",
+     "skill": "all-workers",
+     "monthly": 13039,
+     "daily": 501.5
+    }
+   ]
+  },
+  {
+   "table": "ship-breaking",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "unskilled",
+     "monthly": 12077,
+     "daily": 464.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "semi-skilled",
+     "monthly": 12415,
+     "daily": 477.5
+    },
+    {
+     "zone": "gujarat",
+     "skill": "skilled",
+     "monthly": 12753,
+     "daily": 490.5
+    }
+   ]
+  },
+  {
+   "table": "agriculture",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "all-workers",
+     "monthly": 10764,
+     "daily": 414
+    }
+   ]
+  },
+  {
+   "table": "brick",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "brick-patlawala-a",
+     "monthly": 11414,
+     "daily": 439
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-patlawala-b",
+     "monthly": 11180,
+     "daily": 430
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-bhartiwala",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-khadkania",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-nakashi",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "brick-staff",
+     "monthly": 11414,
+     "daily": 439
+    }
+   ]
+  },
+  {
+   "table": "tobacco",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "bidi-maker",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "tobacco-other",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "tobacco-machine",
+     "monthly": 11180,
+     "daily": 430
+    },
+    {
+     "zone": "gujarat",
+     "skill": "tobacco-clerical",
+     "monthly": 11414,
+     "daily": 439
+    }
+   ]
+  },
+  {
+   "table": "jari",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "unskilled",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "semi-skilled",
+     "monthly": 11180,
+     "daily": 430
+    },
+    {
+     "zone": "gujarat",
+     "skill": "skilled",
+     "monthly": 11414,
+     "daily": 439
+    }
+   ]
+  },
+  {
+   "table": "garments",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "garments-cat-5",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "garments-cat-3-4",
+     "monthly": 11180,
+     "daily": 430
+    },
+    {
+     "zone": "gujarat",
+     "skill": "garments-cat-1-2",
+     "monthly": 11414,
+     "daily": 439
+    },
+    {
+     "zone": "gujarat",
+     "skill": "garments-process",
+     "monthly": 11414,
+     "daily": 439
+    }
+   ]
+  },
+  {
+   "table": "salt",
+   "effectiveFrom": "2026-04-01",
+   "effectiveTo": "2026-09-30",
+   "source": "gj-sa-2026-04",
+   "rates": [
+    {
+     "zone": "gujarat",
+     "skill": "unskilled",
+     "monthly": 10972,
+     "daily": 422
+    },
+    {
+     "zone": "gujarat",
+     "skill": "semi-skilled",
+     "monthly": 11180,
+     "daily": 430
+    },
+    {
+     "zone": "gujarat",
+     "skill": "skilled",
+     "monthly": 11414,
+     "daily": 439
+    }
+   ]
+  }
+ ],
+ "verification": [
+  "2026-11-29: Published (owner, 29 November 2026: build the Gujarat page for publication, following the wage playbook). Basis: every figure on the page read from the page images of the Labour Commissioner's own files (below); the special allowance circular of 5 October 2026 is in force from 1 October 2026. Still open: a named checker; the Code on Wages (Gujarat) Rules, 2021 and the 20 May 2026 notifications are cited from third-party copies (Lakshmikumaran and Sridharan, Simpliance), as no government-hosted copy was found; the official notification of the nine municipal corporations announced in January 2025 was not found, so the page says only that Zone I follows municipal limits and that sweeping's Area B names seven corporations; the 2026 contract labour circulars cite licence conditions under the Contract Labour (Gujarat) Rules, 1972, which the Gujarat OSH Rules, 2025 superseded, and the page states what each says without reading one against the other; the October circulars are signed by the Deputy Labour Commissioner as competent authority under the 1948 Act, while GR/2026/55 of 20 May 2026 makes the Commissioner of Labour the competent authority under section 7(2) of the Code (stated, not reconciled).",
+  "2026-11-29: 1643_3_Circular105102026.pdf (27,236 bytes, 2 pages, the second blank, sha256 1d2ddff0…a8c6), a Gujarati scan with no text layer, read from the page image (130 dpi). Office of the Labour Commissioner, Gujarat State, Gandhinagar; No. Shra.Aa.6/Te.3/2026/503 to 528 (handwritten), dated 05/10/2026 (handwritten); 'declaration of special allowance under the Minimum Wages Act, 1948'; daily special allowance for 01-10-2026 to 31-03-2027: row 1, the 46 scheduled employments, ship breaking and sweeping and cleaning, Rs. 72.50; row 2, six scheduled employments (1 brick production, 2 jari industry, 3 ready made garment, 4 salt industry, 5 tobacco and bidi making, 6 agriculture), Rs. 158.50. Signed by the Deputy Labour Commissioner and competent authority under the Minimum Wages Act, 1948, Gandhinagar. Listed on col.gujarat.gov.in/news.htm, not on the Rates page, when checked.",
+  "2026-11-29: 1644_3_Circular205102026.pdf (54,732 bytes, 2 pages, sha256 b66ee7a0…33b4), Gujarati scan, read from the page images (130 dpi, the rule number at 300 dpi). No. Shra.Aa.6/Te.3/2026/525, 05/10/2026, signed by the Director of Labour (Shram Niyamak); copies 526 to 537. Contractors in scheduled employments pay the schedule's rates and allowance (licence condition 4 under the Contract Labour Act, 1970 and the Gujarat Rules, 1972); for employments outside the schedule, under licence condition 6 of licences issued under rule 23 of the Gujarat Rules, 1972 (the research note said rule 25; the image reads 23, the same glyph as the 3 in 2023 on that page), basic day rates in force from 24-04-2023: Zone 1 skilled 474.00, semi-skilled 462.00, unskilled 452.00; Zone 2 462.00, 452.00, 441.00; zones defined as in the 46-employment notification; special allowance Rs. 72.50 a day (written out in words) for 01.10.2026 to 31.03.2027. Shown in prose on the page, not as a table: the figures equal the 46-employment table.",
+  "2026-11-29: 3_2896_1_1.pdf (409,005 bytes, 1 page, sha256 17f7e68f…c3f7) and 3_2897_1_2.pdf (53,786 bytes, 2 pages, sha256 036e129a…6e28), Gujarati scans read from the images: the April 2026 circulars, No. Shra.Aa.6/Te.3/2026/242 to 264 of 02/04/2026 (special allowance for 01-04-2026 to 30-09-2026: Rs. 60.50 for row 1, Rs. 146.00 for row 2, the same two rows) and No. Shra.Aa.6/Te.3/2026/265 of 01/04/2026 (contract labour, Rs. 60.50 written out in words, the same basic rates). The history entries are basic plus these allowances, and the month × 26.",
+  "2026-11-29: 3_2873_1_notification_1_09032026.pdf (1,474,925 bytes, 22 pages, sha256 92829864…678f; byte-identical to 3_1405_1_998_3_minimum_wages_46_Schedule_Employment_27.03.2023__1_.pdf on the same page), a Xerox scan with no text layer, read from the page images (110 dpi). Notification No. KHR/2023/28/LVD/10/2022/18/M2, 27 March 2023, Labour, Skill Development and Employment Department, in force from 1 April 2023 in the whole state. Schedule, rates payable per day (Rs.): Skilled Zone-I 474.00, Zone-II 462.00; Semi-Skilled 462.00, 452.00; Un-skilled 452.00, 441.00. Explanation (1)(a) Zone-I: within the limits of a municipal corporation under the Gujarat Provincial Municipal Corporations Act, 1949, a municipality under the Gujarat Municipalities Act, 1963, and the areas within the jurisdiction of the urban development authority and nagar palika; (b) Zone-II all other areas; (2) piece-rate workers not less than the day rate for a normal working day; (3) university, agricultural university and cantonment campuses at the nearest zone's rate; (4) part-time up to four hours 50%, over four hours the full rate; (5) contractors' employees not less than their category's rate plus allowance; (8) apprentices on skilled or semi-skilled work 75% for the first three months. Clause (b): ₹0.20 a day for every five points over index 7270, adjusted from 1 October and 1 April on the six months ending 30 June and 31 December. The 46 employment headings from the annexure (pages 3 to 22), read from OCR checked against the page crops; names lightly normalised and the longest abridged on the page (the Industrial Engineering 50+ heading, the power loom process list, whose 'wrapping' is printed for warping, omitted), numbering kept in order.",
+  "2026-11-29: 3_2890_1_notification_18_09032026.pdf (1,850,843 bytes, 3 pages, sha256 8da1eb52…42d6), scan, read from the images (100 dpi). No. KHR/2023/31/LVD/10/2009/431439/M2, 1 April 2023, in force 1 April 2023, schedule entry 60: Area-A (Ahmedabad Municipal Corporation and 10 km around its limits) Rs. 452.00 + special allowance; Area-B (Rajkot, Bhavnagar, Surat, Vadodara, Jamnagar, Gandhinagar and Junagadh Municipal Corporations and 5 km around) Rs. 452.00 +; Area-C (all other areas) Rs. 441.00 +. No skill classes.",
+  "2026-11-29: 3_2885_1_notification_13_09032026.pdf (1,430,851 bytes, 3 pages, sha256 032cfda7…8aa9), read from the images: No. KHR/2022/115/LVD/10/2009/116193/M2, 5 September 2022, entry 61, ship breaking: skilled (manager, mukadam, supervisor crane and vij (electric) operator) Rs. 430.00 +; semi-skilled (battiwala, gas cutter) 417.00 +; un-skilled (malpani, begari, helper) 404.00 +; 'The entire State shall be treated as Zone I'. No in-force date other than the notification's.",
+  "2026-11-29: 3_2876_1_notification_4_09032026.pdf (184,616 bytes, 4 pages, sha256 79d5f326…ea40), read from the images: No. KHR/2021/27/LVD/10/2020/532316/M(2), 30 March 2021: employees employed in agriculture Rs. 268.00 a day for 8 hours; special allowance on index 5124, adjusted from 1 October and 1 April on the six months ending 30 September and 31 March; the entire State one zone.",
+  "2026-11-29: 3_2877_1_notification_5_09032026.pdf (8,277,222 bytes, 4 pages, phone scan, sha256 c0632708…1eef), read from the images (80 dpi): No. KHR/2021/127/LVD/10/2013/755760/M2, 5 October 2021: Patlawala-A (bricks moulder who digs earth) 293.00 (490 bricks); Patlawala-B (earth provided) 284.00 (490 bricks); Bhartiwala (raw brick carrier) 276.00 (1100 bricks); Khadkania (bricks arranger) 276.00 (1000 bricks); Nakashi (finished bricks carrier) 276.00 (1000 bricks); accountant, supervisors, mukadam; mistry; jalalya (fireman) and clerk; tikdiwala, chokidar, peon and other miscellaneous labour 293.00 each; truck and car driver 293.00 with the footnote that a driver is paid the rate and allowance of a driver in motor transport (so drivers are left out of the table and named in the note); index base 5124; one zone.",
+  "2026-11-29: 3_2891_1_notification_19_09032026.pdf (5,707,651 bytes, 3 pages, sha256 4fadc4a0…b85c), read from the images: No. KHR/2020/7/LVD/10/2013/755760/M(2), 2 January 2020: bidi makers for making 1000 bidis, (a) asotari and double nakh, (b) single nakh 276.00 each; accountants, motor vehicle drivers, clerks 293.00; power aid mill attendants and hand tobacco grinders, motor vehicle cleaners, power aid grinding machine attendants 284.00; bidi wrappers, chokidar, packers, labourers, tobacco drivers and all others 276.00; explanation 9: leaves in bundles of 25, allowance for 1000 bidis a day, proportionately less for lower output; one zone.",
+  "2026-11-29: 3_2882_1_notification_10_09032026.pdf (8,410,432 bytes, 4 pages, sha256 8134cb1f…a0ab), read from the images: No. KHR/2020/6/LVD/10/2013/755760/M(2), 2 January 2020: Schedule I skilled 293.00, semi-skilled 284.00, unskilled 276.00; Schedule II kasab winders per kg of material (badla) 2109.00, 2111.00, 1683.00, 1270.00, 852.00, 799.00, 636.00, 569.00, 427.00, 348.00, 283.00, 239.00, 165.00; imitation wire drawers (tania) per kg of wire 80 gauge 694.00, 70 466.00, 60 311.00, 50 233.00, 40 200.00, 33.36 155.00, 28.30 116.00, 24.26 100.00, 18.22 85.00; Schedule III allowance to those akhadedars 6.00, 4.00, 4.00, 4.00, 2.00, 1.00, 1.00, 1.00, 1.00; one zone.",
+  "2026-11-29: 3_2883_1_notification_11_09032026.pdf (2,037,377 bytes, 6 pages, sha256 8c270305…3ef1), read from the images: No. KHR/2020/5/LVD/10/2013/755760/M(2), 2 January 2020: Schedule I categories I and II 293.00, III and IV 284.00, V 276.00, VI and VII as per Annexures A and B (every process 293.00 a day at its 8-hour norm); Schedule II category 1 per dozen: petticoat blouse (set) 500.00 (target 02), petticoat (special), frock (midi), frock (ordinary), baba suit 287.00 (12), gown (zabba), bushshirt/sadra 258.00 (36), chadibag 254.00 (60); category 2 (kurti, chaniya, pent, shirt, chudidar, anarkali satin and net) 293.00 a day at the norm; one zone.",
+  "2026-11-29: 3_2884_1_notification_12_09032026.pdf (6,166,157 bytes, 3 pages, sha256 588d89e3…02e2), read from the images: No. KHR/2020/8/LVD/10/2013/755760/M(2), 2 January 2020 (the column is headed 'Proposed Rates Payable per day'): skilled 293.00, semi-skilled 284.00, un-skilled 276.00; inland salt works per 30 kg Rs. 5.00 with the employer's implements, Rs. 8.00 when the workers bear them, with allowance in the semi-skilled ratio; one zone.",
+  "2026-11-29: 3_2888_1_notification_16_09032026.pdf (72,297 bytes, 2 pages, sha256 96985dd4…f91e), read from the images: No. KHR-2023-27-LVD-10-2013-137275(P.F.)-M(2), 27 March 2023, in force 1 April 2023: employees in sugarcane cutting and loading Rs. 476.00 per ton; one zone; no special allowance clause. 3_2878_1_notification_6_09032026.pdf (1,042,835 bytes, 4 pages, sha256 90bbcaf0…f88d), Gazette Extra No. 41 of 14 September 2009, read from the images: Schedule A skilled 115.00, semi-skilled 105.00, un-skilled 100.00 a day; Schedule B water-based 7-50 and oil-based 8-00 per 1000, raw packing 0-30 per 500 g, roll packing 0-08, 0-17, 0-27 (100, 250, 500 g each), box batti 1-10 per dozen; explanation (6) a 20% rise every year for Schedule B until revised (not computed); no special allowance clause.",
+  "2026-11-29: Code on Wages (Gujarat) Rules, 2021 (Lakshmikumaran and Sridharan copy, 8,308,467 bytes, 19 pages, sha256 57d4d412…e416, OCR text layer): rule 1(3) in force from the Code's commencement; rule 3(1) day basis, 3(2) the day rate × 26 for a month, fractions of one-half and more rounded up; rule 5 cost of living allowance computed before 1 April and 1 October; supersedes the Gujarat Minimum Wages Rules, 1961. Every monthly figure here is the day rate × 26, all whole rupees, so no rounding arises; the notifications' own ₹0.20 a day = ₹5.20 a month agrees.",
+  "2026-11-29: the 20 May 2026 notifications (Simpliance compilation, 179,867 bytes, 12 pages, sha256 1da284d3…4732, text layer, each issue signed by the Government Central Press): GR/2026/55 Commissioner of Labour as competent authority to compute the cost of living allowance (section 7(2)); GR/2026/56 establishments with 10 or more persons pay wages only by cheque, bank credit or electronic mode (section 15); GR/2026/57 bonus wage limit ₹21,000 a month (section 26(1)); GR/2026/58 under section 26(2), with no separate amount; the rest appoint authorities. None revises a rate.",
+  "2026-11-29: listings. col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm links 104 documents (newest the April 2026 circulars); col.gujarat.gov.in/news.htm links 10, two of them the October 2026 circulars (Gujarati link text: minimum wage, special allowance). Both answered the monitor's user agent with GET from this Mac and from a growth pod on 29 November 2026; generic user agents and HEAD get the state firewall's block page. Cluster probe: col.gujarat.gov.in, glwb.gujarat.gov.in, www.suratmunicipal.gov.in, employmentlaw.lkslaw.com and simpliance.in direct; commercialtax.gujarat.gov.in sends no intermediate certificate (the Entrust OV TLS Issuing RSA CA 2 certificate is added to the monitor's certs) and one of its two addresses sometimes times out; ahmedabadcity.gov.in times out from the cluster and needs legacy TLS from here, so it is not watched."
+ ]
+}

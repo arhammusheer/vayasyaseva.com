@@ -4598,7 +4598,7 @@ a:hover > svg {
 }
 
 /* Wage table chooser: one table at a time where the browser has :has(),
-   every table otherwise. Up to six (the central sphere's). */
+   every table otherwise. Up to nine (Gujarat's). */
 .wage-pick {
   margin: 28px 0 0;
   padding: 0;
@@ -4651,7 +4651,10 @@ a:hover > svg {
 .wage-picker:has(.wage-pick label:nth-child(3) input:checked) .wage-table-block:nth-child(3),
 .wage-picker:has(.wage-pick label:nth-child(4) input:checked) .wage-table-block:nth-child(4),
 .wage-picker:has(.wage-pick label:nth-child(5) input:checked) .wage-table-block:nth-child(5),
-.wage-picker:has(.wage-pick label:nth-child(6) input:checked) .wage-table-block:nth-child(6) {
+.wage-picker:has(.wage-pick label:nth-child(6) input:checked) .wage-table-block:nth-child(6),
+.wage-picker:has(.wage-pick label:nth-child(7) input:checked) .wage-table-block:nth-child(7),
+.wage-picker:has(.wage-pick label:nth-child(8) input:checked) .wage-table-block:nth-child(8),
+.wage-picker:has(.wage-pick label:nth-child(9) input:checked) .wage-table-block:nth-child(9) {
   display: block;
 }
 .wage-picker:has(.wage-pick) .wage-table-block + .wage-table-block {

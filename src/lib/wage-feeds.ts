@@ -4,7 +4,7 @@ import { siteConfig } from "@/content/site";
 import { wageUi } from "@/content/pages/minimum-wages";
 import { SKILLS, formatDate, isCentralSphere, sourceById, wageStates, type WageSource, type WageState, type WageTable } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
-import { DAY_NOTE, RECORD_NOTE, recordsCsv, wageDownload } from "@/lib/wage-download";
+import { RECORD_NOTE, dayNote, recordsCsv, wageDownload } from "@/lib/wage-download";
 
 /**
  * The wage data across jurisdictions, beside the hub: every published
@@ -34,7 +34,7 @@ export function allWageDownload(states = publishedWageStates(), now = new Date()
     updated: citation.updated,
     checked: { earliest: checks[0], latest: checks.at(-1)! },
     currency: "INR",
-    note: `Minimum wages in rupees a month and a day for every jurisdiction listed, entered by hand from ${sources}. Each record is as in the jurisdiction's own file, with its own cite and checkedOn; updated is the oldest check, so it holds for every record. ${RECORD_NOTE}${states.some((s) => s.tables.some((t) => t.basis === "day")) ? DAY_NOTE : ""}`,
+    note: `Minimum wages in rupees a month and a day for every jurisdiction listed, entered by hand from ${sources}. Each record is as in the jurisdiction's own file, with its own cite and checkedOn; updated is the oldest check, so it holds for every record. ${RECORD_NOTE}${dayNote(states)}`,
     csv: urls.csv,
     changes: urls.changes,
     feed: urls.atom,
@@ -75,8 +75,8 @@ function currentInstrument(state: WageState, table: WageTable): WageSource {
     .sort((a, b) => b.date.localeCompare(a.date))[0];
 }
 
-/** An allowance order: its title begins with a dearness allowance or the cost of living index (Andhra Pradesh). */
-const ALLOWANCE_ORDER = /^(?:variable dearness allowance|dearness allowance|VDA\b|DA\b|cost of living)/i;
+/** An allowance order: its title begins with a dearness allowance, the cost of living index (Andhra Pradesh) or a special allowance (Gujarat's name for its VDA). */
+const ALLOWANCE_ORDER = /^(?:variable dearness allowance|dearness allowance|VDA\b|DA\b|cost of living|special allowance)/i;
 const SUMMARY = { vda: "VDA revised", rates: "Rates revised" } as const;
 
 type ChangeRate = { employment: string; zone: string | null; skill: string; basic?: number; vda?: number; ratesPer?: "day"; monthly: number; daily: number | null };
@@ -195,7 +195,7 @@ export function wageChangesJson(states = publishedWageStates()) {
     cite: citation.text,
     publisher: siteConfig.companyName,
     updated: feedUpdated(states, entries),
-    note: "One entry per revision of the published rates, newest first, from each page's current tables and the earlier periods it records. change: vda where the instrument is an allowance order (its title begins with a dearness allowance or the cost of living index), else rates. effectiveTo is null for the rates in force. rates: the figures for that period; earlier periods carry monthly and daily only, and a null zone in a zoned table means one rate for the whole state.",
+    note: "One entry per revision of the published rates, newest first, from each page's current tables and the earlier periods it records. change: vda where the instrument is an allowance order (its title begins with a dearness allowance, the cost of living index or a special allowance), else rates. effectiveTo is null for the rates in force. rates: the figures for that period; earlier periods carry monthly and daily only, and a null zone in a zoned table means one rate for the whole state.",
     entries,
   };
 }

@@ -5,7 +5,7 @@ import { COMPLIANCE_RECORDS } from "@/content/compliance";
 import { siteConfig } from "@/content/site";
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, wageStatePath } from "@/content/registry/identifiers";
-import { CENTRAL_SPHERE, getWageState, wageStates } from "@/content/wages";
+import { CENTRAL_SPHERE, MONTH_RULES, getWageState, isCentralSphere, wageStates } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
 import { CONTACT_AGENT_COMPANY, CONTACT_AGENT_REQUIRED } from "@/lib/contact-contract";
@@ -53,6 +53,11 @@ function citingSection(): string {
   const centralLine = central
     ? `Central sphere (central government establishments, railways, mines, major ports, banks, insurers and central public sector undertakings, and their contractors): cite ${wageStateCitation(central).text}. Its orders fix day rates, so quote the day rate as printed; its monthly figures are the day rate × 26 under rule 3(2) of the Code on Wages (Central) Rules, 2026 (ratesPer "day" and monthlyBasis "derived" in ${wageDownloads(central).json}).\n`
     : "";
+  // A state whose notifications fix day rates (Gujarat): the same advice, with its own rule for the month.
+  const dayLines = wageStates
+    .filter((s) => !isCentralSphere(s) && linkable(wageStatePath(s.state), "en-IN") && s.tables.every((t) => t.basis === "day"))
+    .map((s) => `${s.name}: its notifications fix day rates, so quote the day rate as printed; its monthly figures are the day rate × 26 under ${MONTH_RULES[s.state]} (ratesPer "day" and monthlyBasis "derived" in ${wageDownloads(s).json}).\n`)
+    .join("");
   const data = wageHubDownloads();
   const hub = wageHubCitation(publishedWageStates());
   return `
@@ -62,7 +67,7 @@ Preferred citation (at the foot of each page and in its JSON-LD creditText): ${c
 Current rates as data: ${baseUrl}/en-in${WAGE_HUB_PATH}/<state>/rates.json (or rates.csv), one record per rate with the notification, effective date, checked date, a link to the row on the page and the citation.
 Every state in one file: ${data.json} (or ${data.csv}), the same records for every state listed${central ? " and the central sphere" : ""}, each with its own citation, plus each state's page, files, checked date and next expected revision. Cite the whole as: ${hub.text}
 Changes: ${data.atom} (Atom) or ${data.changes} (JSON), one entry per revision, newest first, with the state, the effective date, whether the VDA or the rates changed, the notification number, date and authority, the source and our archived copy, and the page.
-${centralLine}The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.
+${centralLine}${dayLines}The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.
 `;
 }
 

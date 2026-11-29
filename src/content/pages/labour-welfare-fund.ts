@@ -55,8 +55,11 @@ export const lwfStamp = () => `Updated ${formatShortMonth(STATUTORY_CHECKED)}`;
 export const lwfCopy = {
   /** Before " | Vayasya Seva": at most 55 characters. */
   title: "Labour Welfare Fund (LWF) 2026: Contribution by State",
-  description: (names: string[]) =>
-    `LWF in ${list(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP" } as Record<string, string>)[n] ?? n))}: worker and employer shares, who it covers and the due date. ${lwfStamp()}.`,
+  description: (names: string[]) => {
+    const states = list(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP" } as Record<string, string>)[n] ?? n));
+    // Nine states (Gujarat, 29 Nov 2026) run past 160 characters with the longer frame.
+    return names.length > 8 ? `LWF in ${states}: worker and employer shares, coverage and due dates. ${lwfStamp()}.` : `LWF in ${states}: worker and employer shares, who it covers and the due date. ${lwfStamp()}.`;
+  },
   breadcrumb: "Labour Welfare Fund",
   heading: "Labour Welfare Fund contributions by state.",
   /** The answer first: each state runs its own fund, and two take no regular contribution. */

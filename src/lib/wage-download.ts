@@ -1,5 +1,5 @@
 import { siteConfig } from "@/content/site";
-import { SKILLS, isCentralSphere, wageRecords, type WageState } from "@/content/wages";
+import { MONTH_RULES, SKILLS, inPhrase, isCentralSphere, wageRecords, type WageState } from "@/content/wages";
 import { rateRowId, wageDownloads, wageStateCitation } from "@/lib/wage-citation";
 
 /**
@@ -43,7 +43,7 @@ export function wageDownload(state: WageState) {
     publisher: siteConfig.companyName,
     updated: citation.updated,
     currency: "INR",
-    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. ${RECORD_NOTE}${state.tables.some((t) => t.basis === "day") ? DAY_NOTE : ""}`,
+    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. ${RECORD_NOTE}${dayNote([state])}`,
     csv: wageDownloads(state).csv,
     records,
   };
@@ -52,8 +52,22 @@ export function wageDownload(state: WageState) {
 /** How to read a record: the same in every file. */
 export const RECORD_NOTE = "dailyBasis: stated (in the notification), derived (monthly / 26 by the state's rule) or none (daily is null). Each record names the notification and links the original and, where we keep one, our archived copy.";
 
-/** Added to the note where the rates are per day (the central sphere). */
-export const DAY_NOTE = " ratesPer day: the orders fix day rates, so basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under the Code on Wages (Central) Rules, 2026, rule 3(2) (monthlyBasis derived).";
+const andList = (parts: readonly string[]) => (parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0]);
+
+/**
+ * Added to the note where the rates are per day (the central sphere,
+ * Gujarat), naming the rule each jurisdiction derives its month by; empty
+ * where none of the states has a day-rate table.
+ */
+export function dayNote(states: readonly WageState[]) {
+  const byDay = states.filter((s) => s.tables.some((t) => t.basis === "day"));
+  if (!byDay.length) return "";
+  if (byDay.length === 1) {
+    const [s] = byDay;
+    return ` ratesPer day: the ${isCentralSphere(s) ? "orders" : "notifications"} fix day rates, so basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under ${MONTH_RULES[s.state]} (monthlyBasis derived).`;
+  }
+  return ` ratesPer day: where the instruments fix day rates (${andList(byDay.map(inPhrase))}), basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under ${andList(byDay.map((s) => MONTH_RULES[s.state]!))} (monthlyBasis derived).`;
+}
 
 const csvCell = (v: string | number | null | undefined) => {
   if (v === null || v === undefined) return "";

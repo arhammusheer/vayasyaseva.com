@@ -1046,7 +1046,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           url: localePath(WAGE_HUB_PATH, "en-IN"),
           dateModified: lastChecked,
           reviewed: states.every((s) => s.checked.by),
-          states: states.map((s) => ({ name: `Minimum wages in ${inPhrase(s)}`, url: wageStatePath(s.state) })),
+          states: states.map((s) => ({ name: `Minimum wages in ${inPhrase(s)}`, url: wageStatePath(s.state), place: inPhrase(s) })),
           citation: wageHubCitation(states),
           downloads: data,
         })}

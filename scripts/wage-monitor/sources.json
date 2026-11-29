@@ -702,6 +702,114 @@
           "topic": "licence"
         }
       ]
+    },
+    "gujarat": {
+      "listings": [
+        {
+          "url": "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm",
+          "name": "Labour Commissioner, Gujarat: rates of minimum wages (every notification in force and the special allowance circulars once they move here; files are re-uploaded under new names with the same bytes, so a new link may be an old document)"
+        },
+        {
+          "url": "https://col.gujarat.gov.in/news.htm",
+          "name": "Labour Commissioner, Gujarat: news. The special allowance and contract labour circulars appear here first (October 2026's were here and not on the rates page); filtered to minimum wage and allowance links, whose text is in Gujarati",
+          "match": "લઘુત્તમ|લધુતમ|લઘુતમ|વેતન|ભથ્થ|minimum wage|special allowance|code on wages"
+        },
+        {
+          "url": "https://col.gujarat.gov.in/e-citizen-act-and-rule.htm",
+          "name": "Labour Commissioner, Gujarat: acts and rules (the Shops and Establishments Act and its 2026 amendment, contract labour rules)",
+          "topic": "licence",
+          "match": "shops|actrules|SERE|contract|occupational|\\bOSH\\b"
+        },
+        {
+          "url": "https://commercialtax.gujarat.gov.in/vatwebsite/home/home.jsp",
+          "name": "Commercial Tax Department, Gujarat: home page downloads (profession tax guideline, Act, dashboard)",
+          "topic": "pt",
+          "match": "profession|\\bPT\\b|PT_"
+        },
+        {
+          "url": "https://www.suratmunicipal.gov.in/Departments/ProfessionalTaxHome",
+          "name": "Surat Municipal Corporation: profession tax, with the Finance Department's notifications (rates, designated authorities, interest)",
+          "topic": "pt",
+          "match": "ProfessionalTax|profession"
+        },
+        {
+          "url": "https://glwb.gujarat.gov.in/index.htm",
+          "name": "Gujarat Labour Welfare Board: the Act, Form A-1 and the online payment resolution",
+          "topic": "lwf"
+        }
+      ],
+      "pages": [
+        {
+          "url": "https://www.sgcms.com/regulatory-updates/category/minimum-wages/",
+          "name": "Lead: SGCMS (a compliance firm) minimum wage posts on Gujarat. Firms often post an order before the state does; confirm against the order itself.",
+          "match": "gujarat",
+          "allowEmpty": true
+        },
+        {
+          "url": "https://ascent-hr.com/notification/",
+          "name": "Lead: AscentHR (a compliance firm) notifications on Gujarat. Firms often post an order before the state does; confirm against the order itself.",
+          "match": "gujarat",
+          "ignore": "^(?:[^,]{1,40} , )*gujarat(?: , [^,]{1,40})*$",
+          "allowEmpty": true
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://www.suratmunicipal.gov.in/Content/Documents/Departments/ProfessionalTax/ghpt35.pdf",
+          "name": "Profession tax rates from 1 April 2022, GHN-35 (SMC copy)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://commercialtax.gujarat.gov.in/vatwebsite/download/schedule/Rate_of_Profession_Tax.pdf",
+          "name": "Rate of profession tax where the State is the designated authority (Commercial Tax Department)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://www.suratmunicipal.gov.in/Content/Documents/Departments/ProfessionalTax/ghpt9.pdf",
+          "name": "Profession tax designated authorities, GHN-9 of 2008 (SMC copy)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://commercialtax.gujarat.gov.in/vatwebsite/download/Professional%20Tax%20Flow_24072017.pdf",
+          "name": "Professional tax registration and returns guideline (Form 5 by the 15th)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://www.suratmunicipal.gov.in/Content/Documents/Departments/ProfessionalTax/ghpt77.pdf",
+          "name": "Interest on profession tax, GHN-77 of 2023 (SMC copy)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://glwb.gujarat.gov.in/images/glwb/pdf/Bombay-labour-welfare-fund-act-1953.pdf",
+          "name": "Bombay Labour Welfare Fund Act, 1953 as amended in Gujarat, with rules",
+          "topic": "lwf"
+        },
+        {
+          "url": "https://glwb.gujarat.gov.in/images/glwb/pdf/labour-welfare-fund-form-a-1.pdf",
+          "name": "Labour Welfare Fund Form A-1 (employee ₹6, employer ₹12)",
+          "topic": "lwf"
+        },
+        {
+          "url": "https://glwb.gujarat.gov.in/images/glwb/pdf/online.pdf",
+          "name": "Labour Welfare Fund payable online from 1 July 2022 (Board resolution 67)",
+          "topic": "lwf"
+        },
+        {
+          "url": "https://employmentlaw.lkslaw.com/file/updates/gujarat-osh-rules.pdf",
+          "name": "Gujarat OSH Rules, 2025 (Lakshmikumaran and Sridharan's copy): contractor licences, rules 46 to 52",
+          "topic": "licence"
+        },
+        {
+          "url": "https://col.gujarat.gov.in/images/lc/17-The-guja-shops-and-Act-2019.pdf",
+          "name": "Gujarat Shops and Establishments Act, 2019",
+          "topic": "licence"
+        },
+        {
+          "url": "https://col.gujarat.gov.in/Portal/Document/3_3276_1_actrules25092026.pdf",
+          "name": "Gujarat Shops and Establishments (Amendment) Act, 2026",
+          "topic": "licence"
+        }
+      ]
     }
   },
   "national": {

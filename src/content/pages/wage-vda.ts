@@ -23,6 +23,7 @@ export const VDA_CYCLE: Record<WageStateSlug, string> = {
   "andhra-pradesh": "1 April and 1 October",
   telangana: "1 April and 1 October",
   central: "1 April and 1 October",
+  gujarat: "1 April and 1 October",
 };
 
 /** The start of the half-year we are in: 1 April or 1 October. */
@@ -80,7 +81,8 @@ export const wageVdaCopy = {
   /** `stamp` is "Checked Oct 2026" once every state is signed off, else "Updated Oct 2026", as on the hub. */
   description: (names: string[], stamp: string) => {
     const list = listNames(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP", "Central sphere": "the central sphere" } as Record<string, string>)[n] ?? n));
-    // With the central sphere the list runs long: a shorter frame keeps it within 160 characters.
+    // With the central sphere the list runs long: a shorter frame keeps it within 160 characters (shorter still with Gujarat).
+    if (names.includes("Central sphere") && names.includes("Gujarat")) return `VDA and DA in ${list}: current and due revisions. ${stamp}.`;
     return names.includes("Central sphere") ? `VDA and DA in ${list}: what is in force and what is due. ${stamp}.` : `VDA and DA revisions in ${list}: the allowance in force and what is due. ${stamp}.`;
   },
   breadcrumb: "VDA",

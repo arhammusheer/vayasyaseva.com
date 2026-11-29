@@ -332,6 +332,8 @@ test('state page doors come from the markets: a jobs hub where the state has one
     telangana: ['/jobs/telangana', '/locations/hyderabad'],
     // No region, so no market: the official source (the Chief Labour Commissioner) and the neutral crew door.
     central: [dept.href, '/contact'],
+    // No market in Gujarat yet: the Labour Commissioner's site and the neutral crew door.
+    gujarat: [dept.href, '/contact'],
   });
   const [official] = stateDoors('central', 'Central sphere', { ...dept, heading: 'Chief Labour Commissioner (Central).' });
   assert.equal(official.heading, 'Chief Labour Commissioner (Central).');
@@ -415,7 +417,7 @@ test('day rates reach the data downloads and the VDA tracker per their unit', as
   const r = wageDownload(cs).records.find((x) => x.link.endsWith('#construction-unskilled') && x.zone === 'Area A');
   assert.deepEqual([r.basic, r.vda, r.daily, r.monthly, r.ratesPer, r.monthlyBasis], [523, 317, 840, 21840, 'day', 'derived']);
   // Every other state's records keep their shape: no day fields.
-  for (const s of wageStates.filter((x) => x.state !== 'central')) assert.ok(wageDownload(s).records.every((x) => !('ratesPer' in x)), s.state);
+  for (const s of wageStates.filter((x) => !['central', 'gujarat'].includes(x.state))) assert.ok(wageDownload(s).records.every((x) => !('ratesPer' in x)), s.state);
   // The tracker's column is a month: the day VDA × 26.
   assert.equal(allowanceNow(cs).text, '₹5,590 to ₹8,242');
 });
@@ -498,4 +500,60 @@ test('the changes feed: one entry per revision from the current tables and histo
   }
   assert.doesNotMatch(atom.replace(/&(?:amp|lt|gt|quot);/g, ''), /&/, 'every ampersand is escaped');
   assert.ok(atom.trimEnd().endsWith('</feed>'));
+});
+
+test('Gujarat: basic day rates as the notifications print them, plus the special allowance from 1 October 2026', async () => {
+  const gj = wageStates.find((s) => s.state === 'gujarat');
+  // [basic per day, allowance per day], read from the page images of each notification and the circular of 5 October 2026.
+  const printed = {
+    'scheduled-employments': { 'zone-1': { unskilled: [452, 72.5], 'semi-skilled': [462, 72.5], skilled: [474, 72.5] }, 'zone-2': { unskilled: [441, 72.5], 'semi-skilled': [452, 72.5], skilled: [462, 72.5] } },
+    'sweeping-cleaning': { 'area-a': { 'all-workers': [452, 72.5] }, 'area-b': { 'all-workers': [452, 72.5] }, 'area-c': { 'all-workers': [441, 72.5] } },
+    'ship-breaking': { gujarat: { unskilled: [404, 72.5], 'semi-skilled': [417, 72.5], skilled: [430, 72.5] } },
+    agriculture: { gujarat: { 'all-workers': [268, 158.5] } },
+    brick: { gujarat: { 'brick-patlawala-a': [293, 158.5], 'brick-patlawala-b': [284, 158.5], 'brick-bhartiwala': [276, 158.5], 'brick-khadkania': [276, 158.5], 'brick-nakashi': [276, 158.5], 'brick-staff': [293, 158.5] } },
+    tobacco: { gujarat: { 'bidi-maker': [276, 158.5], 'tobacco-other': [276, 158.5], 'tobacco-machine': [284, 158.5], 'tobacco-clerical': [293, 158.5] } },
+    jari: { gujarat: { unskilled: [276, 158.5], 'semi-skilled': [284, 158.5], skilled: [293, 158.5] } },
+    garments: { gujarat: { 'garments-cat-5': [276, 158.5], 'garments-cat-3-4': [284, 158.5], 'garments-cat-1-2': [293, 158.5], 'garments-process': [293, 158.5] } },
+    salt: { gujarat: { unskilled: [276, 158.5], 'semi-skilled': [284, 158.5], skilled: [293, 158.5] } },
+  };
+  assert.deepEqual(gj.tables.map((t) => t.id), Object.keys(printed));
+  for (const [id, zones] of Object.entries(printed)) {
+    const table = gj.tables.find((t) => t.id === id);
+    assert.equal(table.basis, 'day', id);
+    assert.equal(table.effectiveFrom, '2026-10-01', id);
+    assert.equal(table.rates.length, Object.values(zones).reduce((n, z) => n + Object.keys(z).length, 0), id);
+    for (const [zone, skills] of Object.entries(zones)) {
+      for (const [skill, [basic, sa]] of Object.entries(skills)) {
+        const r = table.rates.find((x) => x.zone === zone && x.skill === skill);
+        assert.deepEqual([r.basic, r.vda, r.daily, r.monthly], [basic, sa, basic + sa, (basic + sa) * 26], `${id} ${zone} ${skill}`);
+      }
+    }
+  }
+  // Zone I unskilled: ₹524.50 a day, ₹13,637 a month; Zone II ₹513.50, ₹13,351.
+  assert.equal(headlineRange(gj), '₹13,351 to ₹13,637');
+  assert.equal(gj.nextRevision.expected, '2027-04-01');
+  // 1 April 2026: the same basic rates with ₹60.50 and ₹146.00.
+  const apr = gj.history.find((h) => h.table === 'scheduled-employments');
+  assert.deepEqual(apr.rates.map((r) => r.daily), [512.5, 522.5, 534.5, 501.5, 512.5, 522.5]);
+  assert.equal(gj.history.find((h) => h.table === 'agriculture').rates[0].daily, 414);
+  // Piece rates and the employments with no allowance clause, as printed (no allowance added on the page).
+  const figures = (id) => {
+    const g = gj.employments.groups.find((x) => x.id === id);
+    return g.rows.map((r) => employmentFigure(gj.employments, g, r, 0));
+  };
+  assert.deepEqual(figures('sugarcane'), [476]);
+  assert.deepEqual(figures('agarbatti'), [115, 105, 100, 7.5, 8, 0.3, 0.08, 0.17, 0.27, 1.1]);
+  assert.deepEqual(figures('salt-inland'), [5, 8]);
+  assert.deepEqual(figures('garments-piece'), [500, 287, 258, 254]);
+  assert.deepEqual(figures('jari-akhadedars').slice(0, 13), [2109, 2111, 1683, 1270, 852, 799, 636, 569, 427, 348, 283, 239, 165]);
+  // The 46 employments of the 27 March 2023 notification, once each.
+  const all = gj.employments.groups.find((g) => g.id === 'scheduled-employments').employments;
+  assert.equal(all.length, 46);
+  assert.equal(new Set(all).size, 46);
+  // The October circulars are Gujarati; the data says so.
+  assert.deepEqual(gj.sources.filter((s) => s.language === 'gu').map((s) => s.id), ['gj-sa-2026-10', 'gj-clra-2026-10', 'gj-sa-2026-04', 'gj-clra-2026-04']);
+  const { wageDownload } = await importTs('src/lib/wage-download.ts');
+  const r = wageDownload(gj).records.find((x) => x.link.endsWith('#scheduled-employments-unskilled') && x.zone === 'Zone I');
+  assert.deepEqual([r.basic, r.vda, r.daily, r.monthly, r.ratesPer, r.monthlyBasis], [452, 72.5, 524.5, 13637, 'day', 'derived']);
+  assert.match(wageDownload(gj).note, /Code on Wages \(Gujarat\) Rules, 2021, rule 3\(2\)/);
 });

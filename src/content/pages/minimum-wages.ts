@@ -383,6 +383,78 @@ const copy: Record<WageStateSlug, ((s: WageState) => WageStateCopy) | undefined>
       headingPlace: "the central sphere",
     };
   },
+  gujarat: (s) => {
+    const t = "scheduled-employments";
+    const [z1, z2] = ["zone-1", "zone-2"].map((z) => rate(s, t, z, "unskilled"));
+    const day = (r: { daily: number | null }) => formatRupees(r.daily ?? 0);
+    const from = s.tables.find((x) => x.id === t)!.effectiveFrom;
+    const allowance = (table: string) => formatRupees(s.tables.find((x) => x.id === table)!.rates[0].vda);
+    return {
+      title: (year, month) => `Gujarat Minimum Wages${dated(year, month)}: Rates by Zone`,
+      description: `Gujarat minimum wage from ${formatShortDate(from)}: ${day(z1)} a day unskilled in Zone I, ${day(z2)} in Zone II, basic plus special allowance, every employment. ${stamp([s])}.`,
+      answer: `From ${formatDate(from)}, unskilled work in Gujarat's 46 main scheduled employments pays at least ${day(z1)} a day (${formatRupees(z1.monthly)} a month) in Zone I, the municipal and urban development authority areas, and ${day(z2)} a day elsewhere: the basic rate plus a special allowance of ${allowance(t)} a day. Every employer and contractor in these employments must pay it.`,
+      whichTable: {
+        legend: "Which work?",
+        rule: "Piece rates, sugarcane cutting and agarbatti making are under Every scheduled employment.",
+        labels: {
+          "scheduled-employments": "46 employments",
+          "sweeping-cleaning": "Sweeping and cleaning",
+          "ship-breaking": "Ship-breaking",
+          agriculture: "Agriculture",
+          brick: "Brick kilns",
+          tobacco: "Tobacco and bidi",
+          jari: "Jari",
+          garments: "Garments",
+          salt: "Salt pans",
+        },
+      },
+      note: {
+        text: "The special allowance changes every 1 April and 1 October.",
+        link: { href: "/minimum-wages/vda", label: "VDA revisions by state" },
+      },
+      scheduleIntro: `Gujarat fixes minimum wages for 56 employments in 11 notifications: a basic day rate, plus the special allowance where the notification provides one. Fifty-four are in the tables above, at ${allowance(t)} or ${allowance("agriculture")} a day from ${formatDate(from)}. Piece rates are shown as printed. Sugarcane cutting and agarbatti making have no special allowance clause.`,
+      sections: [
+        {
+          id: "zones",
+          heading: "Zones and who is covered",
+          paragraphs: [
+            "Zone I is the area within a municipal corporation or municipality, and the areas under an urban development authority or nagar palika; the rest of the state is Zone II. A university, agricultural university or cantonment campus pays the rate of the nearest zone. Zone I is defined by these limits, not by a list of places.",
+            "Sweeping and cleaning has areas of its own: Area A is Ahmedabad and 10 km around it, and Area B lists seven municipal corporations by name. The nine municipal corporations Gujarat announced in January 2025 are not among them, and we found no amendment adding them. Ship-breaking treats the whole state as Zone I; the other separately notified employments have one rate for the whole state.",
+            "The rates apply to piece-rate workers too, who must earn at least the day rate for a normal working day, and to workers engaged through a contractor. Part-time work of up to four hours earns half the day rate and allowance; more than four hours, the full rate. An apprentice on skilled or semi-skilled work may be paid 75% for the first three months.",
+          ],
+        },
+        {
+          id: "code-on-wages",
+          heading: "The Code on Wages in Gujarat",
+          paragraphs: [
+            "The Code on Wages, 2019 replaced the Minimum Wages Act, 1948 from 21 November 2025, and the Code on Wages (Gujarat) Rules, 2021 came into force with it. Section 69(2) of the Code keeps notifications made under the old Act in force, to the extent they are not contrary to it, until they are replaced. The basic rates here are those notifications', and the Labour Commissioner's circulars of October 2026 still cite the 1948 Act.",
+            "Rule 3(2) of the Gujarat rules makes a month the day rate × 26, which is how the monthly figures here are worked out; the notifications fix day rates only. Rule 5 has the cost of living allowance computed before 1 April and 1 October.",
+            "Notifications of 20 May 2026 under the Code require establishments with 10 or more persons to pay wages by cheque, bank transfer or electronic mode (section 15), make the Commissioner of Labour the competent authority to compute the cost of living allowance (section 7(2)), and set the bonus wage limit at ₹21,000 a month (section 26(1)). The October 2026 circular is signed by the Deputy Labour Commissioner as competent authority under the 1948 Act.",
+            "For contract workers in employments outside the schedule, the Labour Commissioner's circular of 5 October 2026 sets the same day rates as the 46 employments, by zone, plus the same allowance, under licence conditions of the Contract Labour (Gujarat) Rules, 1972. Those rules were superseded by the Gujarat Occupational Safety, Health and Working Conditions Rules, 2025, which came into force with the OSH Code.",
+          ],
+        },
+        {
+          id: "shops",
+          heading: "Shops and establishments",
+          paragraphs: [
+            "The Gujarat Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2019, as amended by Gujarat Act 1 of 2026 from 16 December 2025, applies to shops and establishments with 20 or more workers, which register within 60 days of starting. One with fewer gives an online intimation instead, also within 60 days.",
+            "A worker may work up to 10 hours a day and 48 a week, with a break of at least half an hour after six hours. Overtime is paid at twice the ordinary rate, up to 144 hours in three months. Women may work between 9 pm and 6 am with their consent, where the employer provides a rest room, night creche, ladies' toilet, protection of their safety and from sexual harassment, and transport to their door.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "Which zone applies to my unit in Gujarat?",
+          answer: `Zone I if the unit is within a municipal corporation or municipality, or in an area under an urban development authority or nagar palika; Zone II anywhere else. For unskilled work in the 46 employments the difference is ${formatRupees((z1.daily ?? 0) - (z2.daily ?? 0))} a day. A university, agricultural university or cantonment campus pays the nearest zone's rate.`,
+        },
+        {
+          question: "Is the special allowance part of the minimum wage?",
+          answer: `Yes. Each notification fixes the minimum wage as the basic rate plus a special allowance, which the Labour Commissioner revises every 1 April and 1 October from the cost of living index. From ${formatDate(from)} it is ${allowance(t)} a day for the 46 employments, ship-breaking and sweeping and cleaning, and ${allowance("agriculture")} for brick kilns, jari, ready-made garments, salt pans, tobacco and bidi, and agriculture. The next revision is due from ${formatDate(s.nextRevision.expected)}.`,
+        },
+      ],
+      labourDepartment: { href: "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm", label: "Labour Commissioner, Gujarat" },
+    };
+  },
 };
 
 export function getWageStateCopy(slug: WageStateSlug): WageStateCopy | undefined {
@@ -410,7 +482,10 @@ export const wageHubCopy = {
    * stamp is true for every one.
    */
   description: (states: readonly WageState[]) =>
-    `Minimum wages in ${andList(states.map(shortStateName))} by skill${states.some(isCentralSphere) ? "" : " level"}, from each ${states.some(isCentralSphere) ? "" : "state's "}notification. ${stamp(states)}.`,
+    // With the central sphere and Gujarat the list runs long: "as notified" keeps it within 160 characters.
+    states.some(isCentralSphere)
+      ? `Minimum wages in ${andList(states.map(shortStateName))}, by skill, as notified. ${stamp(states)}.`
+      : `Minimum wages in ${andList(states.map(shortStateName))} by skill level, from each state's notification. ${stamp(states)}.`,
   heading: (year: string | null) => (year ? `Minimum wages in ${year}, by state.` : "Minimum wages by state."),
   /**
    * The answer, first: the hero lede carries what the old one-question FAQ
@@ -576,7 +651,7 @@ export const wageUi = {
     employer: "Employer",
     help: "Behind on any of this? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.",
   },
-  inLanguage: { hi: "In Hindi", kn: "In Kannada", te: "In English and Telugu" } as Record<"hi" | "kn" | "te", string>,
+  inLanguage: { hi: "In Hindi", kn: "In Kannada", te: "In English and Telugu", gu: "In Gujarati" } as Record<"hi" | "kn" | "te" | "gu", string>,
   notice: {
     staleStrong: "These rates may have been revised.",
     staleText: "Check the latest notification.",
@@ -593,6 +668,8 @@ export const wageUi = {
     dayDerived: "Per day (÷ 26)",
     /** Under "Skill" in a table of day rates (the central sphere): the day as fixed, then the month worked out from it. */
     unitsByDay: "a day, then a month (× 26)",
+    /** Column heads of a one-zone table of day rates (Gujarat's whole-state notifications): the day as fixed, then the month. */
+    monthByDay: "Per month (× 26)",
     /** Under "Skill" in a zoned table: what the two figures in each cell are. */
     units: "a month, then a day",
     unitsDerived: "a month, then a day (÷ 26)",
@@ -647,8 +724,8 @@ export const wageUi = {
   /** After a document we host: the link to where the state (or a third party) publishes it. */
   original: (host: string) => `Original on ${host}`,
   /** The link to a cited file: "PDF, Hindi, 120 KB" or "Excel sheet, 22 KB". */
-  file: (kind: "pdf" | "xls", language: "en" | "hi" | "kn" | "te", size: string | null) =>
-    `${kind === "xls" ? "Excel sheet" : "PDF"}${language === "hi" ? ", Hindi" : language === "kn" ? ", Kannada" : language === "te" ? ", English and Telugu" : ""}${size ? `, ${size}` : ""}`,
+  file: (kind: "pdf" | "xls", language: "en" | "hi" | "kn" | "te" | "gu", size: string | null) =>
+    `${kind === "xls" ? "Excel sheet" : "PDF"}${language === "hi" ? ", Hindi" : language === "kn" ? ", Kannada" : language === "te" ? ", English and Telugu" : language === "gu" ? ", Gujarati" : ""}${size ? `, ${size}` : ""}`,
   sections: {
     rates: (name: string) => `Pay rates in ${name}`,
     questions: "Questions",
@@ -665,6 +742,7 @@ export const wageUi = {
     inForce: "In force from",
     byCategory: "by district category",
     byArea: "by area",
+    byZone: "by zone",
     mayBeRevised: "may have been revised",
     checked: "Updated from each state's own notifications.",
     checkedWithCentre: "Updated from each state's and the Centre's own notifications.",

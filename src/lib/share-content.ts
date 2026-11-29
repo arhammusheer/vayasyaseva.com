@@ -42,6 +42,7 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/minimum-wages/punjab": { heading: "Minimum wages\nin Punjab.", description: "Monthly and daily rates by skill level, from the state's notification." },
   "/minimum-wages/karnataka": { heading: "Minimum wages\nin Karnataka.", description: "Basic wage plus VDA by zone and skill, from the 22 May 2026 notification." },
   "/minimum-wages/andhra-pradesh": { heading: "Minimum wages\nin Andhra Pradesh.", description: "Every scheduled employment, basic wage plus VDA, from the state's notifications." },
+  "/minimum-wages/gujarat": { heading: "Minimum wages\nin Gujarat.", description: "Day rates by zone and work, basic wage plus special allowance, from the state's notifications." },
   "/minimum-wages/central": { heading: "Central sphere\nminimum wages.", description: "Day rates by area and skill, basic wage plus VDA, from the Centre's orders." },
   "/locations": { heading: "Where we\nsupply crews.", description: "Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand, each with its own page." },
 };

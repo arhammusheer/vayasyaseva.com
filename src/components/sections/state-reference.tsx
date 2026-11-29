@@ -35,6 +35,7 @@ const STATE_NAMES: Record<WageStateSlug, Partial<Record<Locale, string>> & { "en
   "andhra-pradesh": { "en-IN": "Andhra Pradesh", "hi-IN": "आंध्र प्रदेश", "te-IN": "ఆంధ్రప్రదేశ్" },
   telangana: { "en-IN": "Telangana", "hi-IN": "तेलंगाना", "te-IN": "తెలంగాణ" },
   central: { "en-IN": "Central sphere", "hi-IN": "केंद्रीय क्षेत्र" },
+  gujarat: { "en-IN": "Gujarat", "hi-IN": "गुजरात" },
 };
 
 /** The wage states of a market, from its region codes (src/markets/data.ts). */

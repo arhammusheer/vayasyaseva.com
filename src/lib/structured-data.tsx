@@ -5,7 +5,7 @@ import { localizeHref } from "@/lib/i18n";
 import { clusters, linkable } from "@/content/registry";
 import { MARKET_IDS as MARKET_ORDER } from "@/markets/index";
 import { MARKET_PLACES, type SchemaPlace } from "@/markets/schema-org";
-import { formatDate, inPhrase, isCentralSphere, type WageSource, type WageState } from "@/content/wages";
+import { formatDate, inPhrase, isCentralSphere, zoneTerm, type WageSource, type WageState } from "@/content/wages";
 import type { Guide } from "@/content/guides";
 import type { GuideSource } from "@/content/guides/sources";
 import type { StatutorySource } from "@/content/statutory";
@@ -329,7 +329,8 @@ export function legislationSchema(source: WageSource, jurisdiction: string | nul
     legislationType: source.kind === "notification" ? "Notification" : source.kind === "order" ? "Order" : "Corrigendum",
     legislationJurisdiction: jurisdictionOf(jurisdiction),
     legislationPassedBy: { "@type": "GovernmentOrganization", name: source.authority },
-    inLanguage: source.language === "hi" ? "hi-IN" : "en-IN",
+    // Gujarat's allowance circulars are in Gujarati.
+    inLanguage: source.language === "hi" ? "hi-IN" : source.language === "gu" ? "gu-IN" : "en-IN",
     url: source.url,
   };
 }
@@ -352,7 +353,7 @@ export function wageStateSchema(
   // The central sphere: areas A, B and C rather than district categories, India rather than a state, and day rates as its orders fix them.
   const central = isCentralSphere(state);
   const byDay = state.tables.every((t) => t.basis === "day");
-  const by = [state.tables.length > 1 && "employment", state.tables.some((t) => t.zones.length > 1) && (central ? "area" : "district category"), "skill level"].filter(Boolean) as string[];
+  const by = [state.tables.length > 1 && "employment", state.tables.some((t) => t.zones.length > 1) && zoneTerm(state), "skill level"].filter(Boolean) as string[];
   const byClause = by.length > 1 ? `${by.slice(0, -1).join(", ")} and ${by.at(-1)}` : by[0];
   const parts = [...new Set(state.tables.filter((t) => t.rates.some((r) => r.vda > 0)).flatMap((t) => [t.basicLabel, t.vdaLabel]))];
   const place = inPhrase(state);
@@ -377,7 +378,7 @@ export function wageStateSchema(
         "@id": `${url}#dataset`,
         name: `Minimum wage rates in ${place}`,
         description: byDay
-          ? `Daily minimum wage rates in ${place} by ${byClause}, with monthly figures worked out as the day rate times 26, in force from ${formatDate(effective)}. Entered by hand from the Centre's notifications and VDA orders; the sources were last checked on ${formatDate(state.checked.on)}.`
+          ? `Daily minimum wage rates in ${place} by ${byClause}, with monthly figures worked out as the day rate times 26, in force from ${formatDate(effective)}. Entered by hand from ${central ? "the Centre's notifications and VDA orders" : "the state's own notifications and allowance orders"}; the sources were last checked on ${formatDate(state.checked.on)}.`
           : `Monthly and daily minimum wage rates in ${state.name} by ${byClause}, in force from ${formatDate(effective)}. Entered by hand from the state's own notifications and orders; the state's sources were last checked on ${formatDate(state.checked.on)}.`,
         url,
         inLanguage: "en-IN",

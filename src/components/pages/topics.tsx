@@ -144,7 +144,7 @@ export function ProfessionalTaxHubPage() {
       <Section id="states" className="pt-10 sm:pt-14 lg:pt-16">
         <div className="wage-table-scroll">
           <table className="wage-table is-index">
-            <caption className="sr-only">Professional tax on salaries in the six states we cover</caption>
+            <caption className="sr-only">Professional tax on salaries in the states we cover</caption>
             <thead>
               <tr>
                 <th scope="col">State</th>
@@ -179,7 +179,7 @@ export function ProfessionalTaxHubPage() {
             </tbody>
           </table>
         </div>
-        <p className="wage-note">In Karnataka, Andhra Pradesh, Telangana and Punjab the employer deducts the tax from salary and pays it every month.</p>
+        <p className="wage-note">In Karnataka, Andhra Pradesh, Telangana, Gujarat and Punjab the employer deducts the tax from salary and pays it every month.</p>
       </Section>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
       <Doors doors={doors} />
@@ -212,7 +212,7 @@ export function BonusPage() {
       <RefWide id="calendar" heading="Earned over the year, paid by 30 November." intro="Bonus is worked out on the wages of the accounting year, and paid within the eight months that follow it.">
         <BonusCalendar />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro="On the state's unskilled minimum wage, for a full year. The ₹21,000 and ₹7,000 are the Central sphere's figures; no state we cover had notified its own when we checked." subtle>
+      <RefSection id="calculator" heading="Work it out." intro="On the state's unskilled minimum wage, for a full year. The ₹21,000 and ₹7,000 are the Central sphere's figures; Gujarat has notified the same ₹21,000 limit for its own establishments, and no other state we cover had notified its own when we checked." subtle>
         <BonusCalculator places={bonusPlaces()} />
       </RefSection>
       <RefSection id="rules" heading="The rules.">

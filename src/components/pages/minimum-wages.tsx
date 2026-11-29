@@ -34,6 +34,7 @@ import {
   vdaPoints,
   wageStates,
   wageStatus,
+  zoneTerm,
   type Skill,
   type EmploymentGroup,
   type WageState,
@@ -243,8 +244,17 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
             <thead>
               <tr>
                 <th scope="col">{x.table.skill}</th>
-                <th scope="col">{x.table.month}</th>
-                {hasDay && <th scope="col">{derived ? x.table.dayDerived : x.table.day}</th>}
+                {byDay ? (
+                  <>
+                    <th scope="col">{x.table.day}</th>
+                    <th scope="col">{x.table.monthByDay}</th>
+                  </>
+                ) : (
+                  <>
+                    <th scope="col">{x.table.month}</th>
+                    {hasDay && <th scope="col">{derived ? x.table.dayDerived : x.table.day}</th>}
+                  </>
+                )}
                 {split && (
                   <>
                     <th scope="col" className="col-split is-quiet">{table.basicLabel}</th>
@@ -259,10 +269,22 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
                 return (
                   <tr key={skill} id={rateRowId(table, skill)} className={skill === "unskilled" ? "is-headline" : undefined}>
                     <th scope="row">{SKILLS[skill]}</th>
-                    <td>
-                      <strong>{formatRupees(r.monthly)}</strong>
-                    </td>
-                    {hasDay && <td>{day(r.daily)}</td>}
+                    {/* Day rates as fixed (Gujarat's whole-state notifications): the day first, then the month worked out from it. */}
+                    {byDay ? (
+                      <>
+                        <td>
+                          <strong>{day(r.daily)}</strong>
+                        </td>
+                        <td>{formatRupees(r.monthly)}</td>
+                      </>
+                    ) : (
+                      <>
+                        <td>
+                          <strong>{formatRupees(r.monthly)}</strong>
+                        </td>
+                        {hasDay && <td>{day(r.daily)}</td>}
+                      </>
+                    )}
                     {split && (
                       <>
                         <td className="col-split is-quiet">{formatRupees(r.basic)}</td>
@@ -583,7 +605,7 @@ const hostOf = (url: string) => new URL(url).host.replace(/^www\./, "");
  * link text is our English title, so lang="hi-IN" made screen readers read
  * English in a Hindi voice.
  */
-const langTag = (language: "en" | "hi" | "kn" | "te") => ({ en: "en-IN", hi: "hi-IN", kn: "kn-IN", te: "te-IN" })[language];
+const langTag = (language: "en" | "hi" | "kn" | "te" | "gu") => ({ en: "en-IN", hi: "hi-IN", kn: "kn-IN", te: "te-IN", gu: "gu-IN" })[language];
 /** A title quoted in the document's own script (some UP orders keep their Hindi title): it gets the document's lang too. */
 const inOwnScript = (title: string) => /[\u0900-\u0DFF]/.test(title);
 /** "PDF" or "Excel": Andhra Pradesh's department publishes its wage tables as spreadsheets. */
@@ -1052,7 +1074,9 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
                 const stale = wageStatus(state, today).stale;
                 const change = wageHubCopy.lastChange[state.state]?.(state);
                 // Only what changes the reading of the row: UP's categories, or a stale rate.
-                const note = [table.zones.length > 1 && (isCentralSphere(state) ? x.hub.byArea : x.hub.byCategory), stale && x.hub.mayBeRevised].filter(Boolean).join(" · ");
+                // Zones by their own name: the central sphere's areas, Gujarat's zones, else district categories.
+                const zones = table.zones.length > 1 && (({ area: x.hub.byArea, zone: x.hub.byZone }) as Record<string, string>)[zoneTerm(state)];
+                const note = [table.zones.length > 1 && (zones || x.hub.byCategory), stale && x.hub.mayBeRevised].filter(Boolean).join(" · ");
                 return (
                   <tr key={state.state} className="wage-row">
                     <th scope="row">

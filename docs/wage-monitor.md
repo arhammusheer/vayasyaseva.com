@@ -68,6 +68,7 @@ Sources by state today (`scripts/wage-monitor/sources.json`):
 | Andhra Pradesh | Labour Department site, read from its app bundle (`spa-bundle`: VDA notifications, contract labour wages, the wage sheets) | Tax on Professions Act (PRS copy); the 2013 amendment's slabs (LegitQuest copy: the Commercial Taxes Department's own schedule PDF is down) | Same site (LWF pattern); LWF Act, 1987; LWF Rules, 1988; G.O.Ms. 9 of 2020 | Same site (codes and contract labour pattern); OSH (AP) Rules, 2026 (G.O.Rt. 146); the other three final code rules |
 | Telangana | Labour Department minimum wages page (wage sheets, price index notifications; its PDFs are linked through `forceDownload` scripts, which `documentLinks` reads); G.O.Ms. No. 6 of 2026 (copy matching the GOIR file); the state e-Gazette's list of every extraordinary gazette (wage and cost of living pattern); the three High Court cases on G.O. 6 (`tshc-case`, below) | Commercial Taxes Department: PT schedule, Act sections 5 and 7 (pages); its PT G.O.s list (a new date); e-Gazette (PT pattern) | Acts and rules listing (LWF pattern); the LWF Act, 1987 and LWF Rules, 1988 (LegitQuest copy) (pages); e-Gazette (LWF pattern) | Home page notices (draft and final labour code rules); procedures and fees page (Contract Labour Act licence); e-Gazette (codes and contract labour pattern) |
 | Central sphere | Labour Bureau home page and its what's new list (VDA pattern); the Chief Labour Commissioner's minimum wages page (every VDA order); the Ministry's gazette notifications API (minimum wage, floor wage and VDA pattern); SGCMS and AscentHR leads | Not applicable (`notApplicable`, below) | Not applicable | OSH (Central) Rules, 2026 |
+| Gujarat | Labour Commissioner's rates of minimum wages page (every notification); its News page (minimum wage and allowance pattern, in Gujarati: the special allowance circulars appear here first); SGCMS and AscentHR leads | Commercial Tax Department home page downloads (PT pattern); Surat Municipal Corporation's profession tax page (the Finance Department's notifications); the PT schedule, guideline and notifications cited | Gujarat Labour Welfare Board home page; the LWF Act, Form A-1 and the online resolution | Acts and rules page (shops and contract labour pattern); Gujarat OSH Rules, 2025 (LKS copy); Shops Act, 2019 and its 2026 amendment |
 | National | | | | Labour codes handbook |
 
 National EPF, ESIC and codes: EPFO circulars; wage ceiling circular and FAQs;
@@ -114,6 +115,31 @@ its reason, in place of a source; `coverageProblems` accepts it and
 reason. clc.gov.in times out from the cluster (connect timeout from a
 `growth` pod on 29 November 2026, while labourbureau.gov.in, the Ministry's
 API and the eGazette answered), so it goes through the relay.
+
+**Gujarat** (`states.gujarat`): the Labour Commissioner (col.gujarat.gov.in)
+publishes every notification on its rates page, but the half-yearly special
+allowance circulars (Gujarat's VDA) appeared on its News page first: the
+October 2026 circulars were on the News page and not on the rates page
+when the page was built. So both are wage listings. The News page also
+carries unrelated notices (certificates, election leave, recruitment), so
+its listing keeps links whose text or path matches a minimum wage or
+allowance pattern written in Gujarati script (લઘુત્તમ, વેતન, ભથ્થ, with the
+spelling variants). The circulars are one- or two-page Gujarati scans with
+handwritten numbers, so a change shows as a new hash, size and page count.
+The rates page re-uploads files under new names with identical bytes (6 and
+9 March, 15 and 16 May 2026), so a new link there may be an old document:
+compare the hash. The state's firewall answers generic user agents, HEAD
+requests and bursts with a block page served as HTTP 500 (a failed load,
+not a change); the monitor's own user agent with GET loads, from this Mac
+and from a `growth` pod (29 November 2026), so the host is fetched directly.
+commercialtax.gujarat.gov.in sends its certificate without the Entrust OV
+TLS Issuing RSA CA 2 intermediate, so that certificate is in `certs/` (taken
+from col.gujarat.gov.in's chain, which includes it); one of its two
+addresses sometimes timed out from the cluster, which the retry covers.
+The Ahmedabad Municipal Corporation's profession tax page is not watched:
+it timed out from the cluster and needs legacy TLS renegotiation from a
+home connection. Gujarat's Code on Wages rules and its 20 May 2026
+notifications were found only as third-party copies (cited with `via`).
 
 **Leads** (`pages` with `allowEmpty`): SGCMS's minimum wage posts and
 AscentHR's notifications, one target per state with the state's name as the
@@ -351,7 +377,8 @@ monitor trusts the two Let's Encrypt certificates in
 `scripts/wage-monitor/certs/` (the YR1 intermediate and Root YR cross-signed
 by ISRG Root X1), and pblabour.gov.in and psdt.punjab.gov.in omit their
 intermediates, so it also trusts Sectigo Public Server Authentication CA DV
-R36 and GeoTrust TLS RSA CA G1 from the same folder. www.labour.gov.in refuses descriptive user agents and ascent-hr.com
+R36 and GeoTrust TLS RSA CA G1 from the same folder, and
+commercialtax.gujarat.gov.in omits Entrust OV TLS Issuing RSA CA 2. www.labour.gov.in refuses descriptive user agents and ascent-hr.com
 answers them with an empty page (since 18 October 2026), so both get a plain
 one (`plainUserAgentHosts`).
 
@@ -443,7 +470,7 @@ source, unless that one already fixed an earlier period or predates it (a
 basic-rate notification under a newer VDA order, as in Uttarakhand); then it
 is the table's newest source, leaving out corrigenda (`currentInstrument` in
 `src/lib/wage-feeds.ts`). `change` is `vda` when the instrument is an
-allowance order (its title begins with a dearness allowance or the cost of
+allowance order (its title begins with a dearness allowance, a special allowance (Gujarat) or the cost of
 living index), and `rates` otherwise, read as "Rates revised" with the
 notification: the data does not say more. Fetches are counted as
 `data_fetch` (docs/marketing-stack.md).

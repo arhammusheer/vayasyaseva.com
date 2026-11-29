@@ -23,7 +23,7 @@ import {
 
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, wageStatePath } from "@/content/registry/identifiers";
-import { CENTRAL_SPHERE, formatRupees, getWageState, isCentralSphere, wageStates } from "@/content/wages";
+import { CENTRAL_SPHERE, MONTH_RULES, formatRupees, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
 
@@ -33,6 +33,8 @@ const baseUrl = "https://www.vayasyaseva.com";
 const citeExample = wageStates.find((s) => linkable(wageStatePath(s.state), "en-IN"));
 /** The central sphere's page, once published: its rates are per day, so its citation line says how the month is worked out. */
 const central = linkable(wageStatePath(CENTRAL_SPHERE), "en-IN") ? getWageState(CENTRAL_SPHERE) : undefined;
+/** Published states (not the central sphere) whose notifications fix day rates only. */
+const dayStates = wageStates.filter((s) => !isCentralSphere(s) && linkable(wageStatePath(s.state), "en-IN") && s.tables.every((t) => t.basis === "day"));
 /** The files across states (src/lib/wage-feeds.ts), with the hub's citation for the whole. */
 const hubData = wageHubDownloads();
 const citingSection = citeExample
@@ -53,6 +55,11 @@ const citingSection = citeExample
               `- Central sphere (central government establishments, railways, mines, major ports, banks, insurers and central public sector undertakings, and their contractors): cite [${wageStateCitation(central).title}](${wageStateCitation(central).url}). Its orders fix day rates, so quote the day rate as printed; its monthly figures are the day rate × 26 under rule 3(2) of the Code on Wages (Central) Rules, 2026 (\`ratesPer: "day"\`, \`monthlyBasis: "derived"\` in [its JSON](${wageDownloads(central).json})).`,
             ]
           : []),
+        // A state whose notifications fix day rates (Gujarat): the same advice, with its own rule for the month.
+        ...dayStates.map(
+          (s) =>
+            `- ${s.name}: its notifications fix day rates, so quote the day rate as printed; its monthly figures are the day rate × 26 under ${MONTH_RULES[s.state]} (\`ratesPer: "day"\`, \`monthlyBasis: "derived"\` in [its JSON](${wageDownloads(s).json})).`,
+        ),
         "- The figures are entered by hand from each state's own notifications. Each page links every source document: the original, and our archived copy where we keep one.",
         "",
       ].join("\n");
@@ -74,7 +81,9 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
         .map((s) =>
           isCentralSphere(s)
             ? `- [Minimum wages in the central sphere](${baseUrl}/en-in${wageStatePath(s.state)}): Daily rates by employment, area (A, B, C) and skill level for central government establishments, railways, mines, major ports, banks, insurers and central public sector undertakings and their contractors, with monthly figures as the day rate × 26, from the 2017 notifications and the Labour Bureau's VDA orders, with the basic wage and VDA. Figures last updated ${s.checked.on}`
-            : `- [Minimum wages in ${s.name}](${baseUrl}/en-in${wageStatePath(s.state)}): ${s.tables.every((t) => t.daily === "none") ? "Monthly rates" : "Monthly and daily rates"} by ${s.tables.some((t) => t.zones.length > 1) ? "district category and " : ""}skill level, from the state's own notifications and orders${s.tables.some((t) => t.basicLabel === "Basic" && t.rates.some((r) => r.vda > 0)) ? ", with the basic wage and VDA" : ""}. Figures last updated ${s.checked.on}`,
+            : dayStates.includes(s)
+              ? `- [Minimum wages in ${s.name}](${baseUrl}/en-in${wageStatePath(s.state)}): Daily rates by employment, ${zoneTerm(s)} and skill level, with monthly figures as the day rate × 26, from the state's own notifications and allowance orders, with the basic wage and allowance. Figures last updated ${s.checked.on}`
+              : `- [Minimum wages in ${s.name}](${baseUrl}/en-in${wageStatePath(s.state)}): ${s.tables.every((t) => t.daily === "none") ? "Monthly rates" : "Monthly and daily rates"} by ${s.tables.some((t) => t.zones.length > 1) ? "district category and " : ""}skill level, from the state's own notifications and orders${s.tables.some((t) => t.basicLabel === "Basic" && t.rates.some((r) => r.vda > 0)) ? ", with the basic wage and VDA" : ""}. Figures last updated ${s.checked.on}`,
         ),
       ...(linkable(WAGE_VDA_PATH, "en-IN")
         ? [`- [VDA and DA tracker](${baseUrl}/en-in${WAGE_VDA_PATH}): The variable dearness allowance or DA in force in each state above, when it last changed, each state's revision dates, and which revisions are due but not yet published`]

@@ -125,6 +125,7 @@ export const WAGE_STATE_UPDATED: Readonly<Partial<Record<WageStateSlug, string>>
   "andhra-pradesh": "2026-11-19",
   telangana: "2026-11-24",
   central: "2026-11-29",
+  gujarat: "2026-11-29",
 };
 /**
  * The day each wage page was first published (its status first set to
@@ -141,6 +142,7 @@ export const WAGE_STATE_PUBLISHED: Readonly<Partial<Record<WageStateSlug, string
   karnataka: "2026-11-01",
   telangana: "2026-11-24",
   central: "2026-11-29",
+  gujarat: "2026-11-29",
 };
 /** The hub went up with the first three states; the VDA tracker on 18 October 2026. */
 export const WAGE_HUB_PUBLISHED = "2026-10-16";
@@ -206,6 +208,16 @@ const WAGE_STATE_STATUS: Partial<Record<WageStateSlug, PageStatus>> = {
   // places added to Areas A and B for HRA since 2017 (central.json,
   // verification).
   central: "published",
+  // Published 29 Nov 2026 (owner asked for it built for publication): the
+  // basic day rates of the eleven notifications in force plus the special
+  // allowance from 1 October 2026 (Labour Commissioner's circular of 5 October
+  // 2026, News page), every figure read from the page images. Still open: a
+  // named checker; the Code on Wages (Gujarat) Rules, 2021 and the 20 May 2026
+  // notifications are cited from third-party copies; how the nine municipal
+  // corporations announced in January 2025 sit in the zones and in sweeping's
+  // Area B; the 2026 contract labour circulars cite the superseded 1972 rules,
+  // stated as written (gujarat.json, verification).
+  gujarat: "published",
 };
 
 /**

@@ -30,7 +30,6 @@ Last compiled: 16 October 2026, for the national phase 1 pull request; business 
 | "Most of our work is here" / "some of our work is around Roorkee, Bhagwanpur and Bahadrabad" | /jobs/haridwar, /jobs FAQ. /locations/haridwar now says only "We also take requirements from units in Bhagwanpur, Bahadrabad and Roorkee"; home no longer says it | A | Owner to confirm current work in all three areas | | 16 Apr 2027 |
 | You are on our payroll; we pay your PF and ESIC where they apply | Role and hub pages (3 languages) | C | As the payroll line above | | 16 Oct 2027 |
 | We track each worker’s training and how long they stay (no figures) | Home benefit 2, contract labour explainer (review) | A | Owner positioning note; any figure is B and needs data | | 16 Oct 2027 |
-| Questions on WhatsApp at +91 78958 50598 (messages only) | Under every jobs form (5 languages), llms.txt | C | Owner decision, 29 Nov 2026; the WhatsApp Business number that sends the acknowledgements | Owner, 29 Nov 2026 | On any number change |
 | Applicant details are shared with the client company where we propose someone, partner firms, and (once placed) as the site and the law need; automated tools may read and sort applications | /privacy §10, /jobs/privacy (5 languages) | C | Owner decision, 29 Nov 2026 | Owner, 29 Nov 2026 | 29 Nov 2027 |
 
 ## Minimum wage alerts

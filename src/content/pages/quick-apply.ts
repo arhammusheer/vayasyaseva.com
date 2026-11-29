@@ -148,8 +148,6 @@ export interface QuickApplyCopy {
   };
   /** The form's footer: the page's one no-fee line. */
   noFee: string;
-  /** Before the WhatsApp link under the form (src/content/whatsapp-number.ts). */
-  whatsapp: string;
   /** One calm line above the form: full 8-hour shifts, no part-time work. */
   shifts: string;
 }
@@ -264,7 +262,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `Elsewhere in ${state}`,
     },
     noFee: NO_FEE["en-IN"],
-    whatsapp: "Questions? WhatsApp us:",
     shifts: SHIFTS_LINE["en-IN"],
   },
   "hi-IN": {
@@ -375,7 +372,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} में कहीं और`,
     },
     noFee: NO_FEE["hi-IN"],
-    whatsapp: "सवाल हो तो WhatsApp करें:",
     shifts: SHIFTS_LINE["hi-IN"],
   },
   "hi-Latn-IN": {
@@ -486,7 +482,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} mein kahin aur`,
     },
     noFee: NO_FEE["hi-Latn-IN"],
-    whatsapp: "Sawaal ho to WhatsApp karein:",
     shifts: SHIFTS_LINE["hi-Latn-IN"],
   },
   "pa-IN": {
@@ -597,7 +592,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} ਵਿੱਚ ਕਿਤੇ ਹੋਰ`,
     },
     noFee: NO_FEE["pa-IN"],
-    whatsapp: "ਸਵਾਲ ਹੋਵੇ ਤਾਂ WhatsApp ਕਰੋ:",
     shifts: SHIFTS_LINE["pa-IN"],
   },
   "kn-IN": {
@@ -708,7 +702,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} – ಬೇರೆ ಊರು`,
     },
     noFee: NO_FEE["kn-IN"],
-    whatsapp: "ಪ್ರಶ್ನೆ ಇದ್ದರೆ WhatsApp ಮಾಡಿ:",
     shifts: SHIFTS_LINE["kn-IN"],
   },
 };

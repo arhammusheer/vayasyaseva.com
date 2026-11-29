@@ -10,7 +10,6 @@ import { FormDraftNotice } from "@/components/form-draft-notice";
 import { revealFormTarget } from "@/lib/form-navigation";
 import { cn } from "@/lib/utils";
 import { currentAdClick, track, trackConversion } from "@/lib/measurement/gateway";
-import { WHATSAPP_DISPLAY, WHATSAPP_HREF } from "@/content/whatsapp-number";
 import type { PropsOf } from "@/lib/measurement/catalogue";
 import { formTiming } from "@/lib/form-analytics";
 import { jobsCopy } from "@/content/pages/jobs";
@@ -633,12 +632,6 @@ export function QuickApply({
           questions are answered, and only shows if it needs an interaction. */}
       <div ref={turnstileBox} data-turnstile className="mt-5" />
       <p className="quick-note">{t.noFee}</p>
-      <p className="quick-note">
-        {t.whatsapp}{" "}
-        <a href={WHATSAPP_HREF} className="font-data underline underline-offset-2" lang="en-IN" dir="ltr">
-          {WHATSAPP_DISPLAY}
-        </a>
-      </p>
     </div>
   );
 }

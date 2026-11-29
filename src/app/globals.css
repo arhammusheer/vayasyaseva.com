@@ -2472,10 +2472,6 @@ a:hover > svg {
 .quick-note:lang(hi):not(:lang(hi-Latn)) {
   line-height: 1.7;
 }
-/* The WhatsApp line sits right under the no-fee line. */
-.quick-note + .quick-note {
-  margin-top: 6px;
-}
 /* The form's anchor (#apply): clear the sticky header when scrolled to. */
 .quick-anchor {
   scroll-margin-top: 16px;

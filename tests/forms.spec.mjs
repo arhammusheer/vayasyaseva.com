@@ -131,9 +131,8 @@ try {
   await page.locator('main a.jobs-submit').click();await page.waitForURL('**/en-in/jobs/apply**');await page.locator('[data-draft-notice]').waitFor();
   assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
   assert.equal(await page.locator('[name=agree]').isChecked(),false);
-  // One no-fee line in the page (the form's footer, then the WhatsApp line), with no link off the form; the done screen says only what we do if the work fits.
-  assert.match(await page.locator('main .quick-note').first().textContent(),/No fee to apply\./);
-  assert.match(await page.locator('main .quick-note').nth(1).textContent(),/Questions\? WhatsApp us: \+91 78958 50598/);
+  // One no-fee line in the page (the form's footer), with no link off the form; the done screen says only what we do if the work fits.
+  assert.match(await page.locator('main .quick-note').textContent(),/No fee to apply\./);
   assert.equal(await page.locator('main a[href*="fees-and-fraud"]').count(),0);
   await fill();await send();await visible('.jobs-done h2');
   assert.match(await page.locator('.jobs-done').textContent(),/If the work fits, we call you\./);
@@ -176,12 +175,12 @@ try {
   await page.locator('[data-step=work] .quick-pill',{hasText:'Warehouse'}).click();
   await page.locator('[data-step=work] .jobs-submit').click();await tick();
   assert.match(await page.locator('[data-step=work]').innerText(),/Packing, Warehouse/);
-  // No pay figures on jobs pages (owner decision, 29 Nov 2026); the WhatsApp line sits under the form.
+  // No pay figures on jobs pages (owner decision, 29 Nov 2026), and no WhatsApp number.
   assert.equal(await page.locator('.quick-pay, .role-pay').count(),0);
-  assert.equal(await page.locator('.quick-note a[href="https://wa.me/917895850598"]').count(),1);
+  assert.equal(await page.locator('a[href*="wa.me"]').count(),0);
   await open('/hi-in/jobs/haridwar');assert.equal(await page.locator('.quick-pay').count(),0);
   await open('/en-in/jobs/electrician');assert.equal(await page.locator('.role-pay').count(),0);
-  console.log('Given answers show as confirmed lines with change; no pay figures; the WhatsApp line under the form');
+  console.log('Given answers show as confirmed lines with change; no pay figures, no WhatsApp number');
   // The cluster jobs hub sends "web", its locale, its cluster and its page path.
   for (const [locale, tag] of [['en-in','en-IN'],['hi-latn-in','hi-Latn-IN']]) {
     await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/haridwar'+complete);

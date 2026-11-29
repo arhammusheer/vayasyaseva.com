@@ -15,9 +15,9 @@
 // - llms.txt or llms-full.txt carries the phone (agents were handing it to
 //   job seekers);
 // - the jobs routes of the OpenAPI spec, or the schemas they use, carry it;
-// - any page in the sitemap has JobPosting markup (not yet: PLAN §5.1).
-// The WhatsApp number (src/content/whatsapp-number.ts) may show anywhere: the
-// jobs form links it for job seekers.
+// - any page in the sitemap has JobPosting markup (not yet: PLAN §5.1);
+// - the WhatsApp number shows at all (digits, tel: or wa.me): it sends the
+//   acknowledgements and takes replies only (src/content/whatsapp-number.ts).
 import { fileURLToPath } from "node:url";
 
 const SITE = "https://www.vayasyaseva.com";
@@ -29,10 +29,13 @@ const PHONE_FREE = [/^\/jobs(\/|$)/, /^\/privacy$/, /^\/terms$/];
 const JOBS_404_PROBES = ["en-in", "hi-in", "hi-latn-in", "pa-in", "kn-in"].map((segment) => `/${segment}/jobs/c7-no-such-role`);
 
 const { businessPhone } = await import("../src/content/business-contact.ts");
+const { WHATSAPP_NUMBER } = await import("../src/content/whatsapp-number.ts");
 
 /** Ten digits with any spacing or punctuation between them: 72920 14101, 72920-14101, 7292014101. */
 const spaced = (digits) => new RegExp(digits.split("").join("[\\s\\u00a0().\\-]*"));
 const digitsPattern = spaced(businessPhone.digits);
+/** The WhatsApp number, in any spacing (a wa.me link carries the digits too). */
+const whatsappPattern = spaced(WHATSAPP_NUMBER.slice(-10));
 
 const neutralPath = (path) => path.replace(LOCALE_SEGMENT, "") || "/";
 export const isPhoneFree = (path) => PHONE_FREE.some((re) => re.test(neutralPath(path)));
@@ -60,6 +63,7 @@ export function phoneIn(text, { tel = true } = {}) {
   const found = [];
   if (tel && /href=["']?tel:|\btel:\+?\d/i.test(text)) found.push("tel: link");
   if (digitsPattern.test(text)) found.push("phone digits");
+  if (whatsappPattern.test(text)) found.push("WhatsApp number");
   return found;
 }
 

@@ -27,7 +27,7 @@ import type { PurposeId } from "../purposes";
 
 export type DataClass = "anonymous" | "pseudonymous" | "personal";
 export type Sink = "umami" | "ga4" | "google-ads" | "umami-server";
-/** Who reads an event: an Umami board or funnel, a GA4 key event, bidding, a doc's metric. */
+/** Who reads an event: an Umami board or funnel, a GA4 key event, bidding, a doc's metric (data-demand: use of the wage data files). */
 export type Consumer =
   | "area-intent-board"
   | "area-intent-metrics"
@@ -36,7 +36,8 @@ export type Consumer =
   | "consent-funnel"
   | "ga4-key-event"
   | "ads-bidding"
-  | "site-health";
+  | "site-health"
+  | "data-demand";
 
 type YesNo = "yes" | "no";
 /** Where a link sits on the page (AnalyticsTracker zoneOf). */
@@ -165,6 +166,13 @@ export interface ServerEventProps {
   rate_alert: { action: string; states: number; result: string };
   /** A crawler or assistant, never a person; the event URL is the path it read. */
   ai_fetch: { bot: string; operator: string; kind: string; signed: YesNo; country: string };
+  /**
+   * A wage data file fetched (src/lib/data-fetch.ts): file is the
+   * jurisdiction's slug, "all" or "changes"; format json, csv or atom;
+   * client the AI bot's name or script, crawler, browser or other. The event
+   * URL is the file's path.
+   */
+  data_fetch: { file: string; format: string; client: string };
 }
 
 export interface EventProps extends BrowserEventProps, ServerEventProps {
@@ -311,6 +319,8 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   },
   rate_alert: { purpose: "server-counts", sinks: SERVER, props: { action: A, states: A, result: A }, consumers: [], source: "src/server/submissions/types/rate-alert.ts" },
   ai_fetch: { purpose: "server-counts", sinks: SERVER, props: { bot: A, operator: A, kind: A, signed: A, country: A }, consumers: ["site-health"], source: "src/proxy.ts" },
+  // Who depends on the wage data, measured before any paid feed is considered (owner, 29 Nov 2026).
+  data_fetch: { purpose: "server-counts", sinks: SERVER, props: { file: A, format: A, client: A }, consumers: ["data-demand"], source: "src/proxy.ts" },
 };
 
 /** Umami session data (gateway setSession), not events: identify with data only, never an id. */

@@ -669,5 +669,7 @@ export const wageUi = {
     checked: "Updated from each state's own notifications.",
     checkedWithCentre: "Updated from each state's and the Centre's own notifications.",
     vda: "VDA revisions by state",
+    /** "Data: all states as JSON or CSV, and a feed of changes." Links on JSON, CSV and the feed. */
+    data: { lead: "Data: all states as", or: "or", and: ", and a", feed: "feed of changes" },
   },
 };

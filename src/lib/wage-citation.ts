@@ -51,6 +51,16 @@ export const wageDownloads = (state: WageState) => {
   return { json: `${page}/rates.json`, csv: `${page}/rates.csv` };
 };
 
+/**
+ * The files beside the hub: every published jurisdiction's rates in one file
+ * (rates.json, rates.csv) and the revisions as a feed (changes.json, and
+ * changes.xml in Atom). src/app/[locale]/(reference)/minimum-wages/*.
+ */
+export const wageHubDownloads = () => {
+  const hub = absolute(WAGE_HUB_PATH);
+  return { json: `${hub}/rates.json`, csv: `${hub}/rates.csv`, changes: `${hub}/changes.json`, atom: `${hub}/changes.xml` };
+};
+
 export function wageStateCitation(state: WageState): Citation {
   // "Minimum wages in the central sphere": the name as it reads in a sentence.
   const title = wageUi.cite.stateTitle(inPhrase(state));

@@ -1,6 +1,7 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { AI_READ_FILES, aiFetchOf } from "@/lib/ai-fetch";
-import { reportAiFetch } from "@/lib/measurement/server";
+import { dataClientOf, dataFileOf } from "@/lib/data-fetch";
+import { reportAiFetch, reportDataFetch } from "@/lib/measurement/server";
 import { FALLBACK_LOCALE, type Locale, fromLegacyPrefix, isGone, isUnknownJobsPath, localePath, localesOf, movedPathname, neutralTarget, splitLocalePath } from "@/lib/i18n";
 import { LANGUAGE_COOKIE, isRankSegment, rankSegmentFor, visitorCity, visitorRegion } from "@/lib/language-rank";
 import { parsePicksCookie } from "@/context/collect";
@@ -255,9 +256,23 @@ function countAiFetch(request: NextRequest, event: NextFetchEvent) {
 
 const isAiReadFile = (pathname: string) => (AI_READ_FILES as readonly string[]).includes(pathname);
 
+/**
+ * One `data_fetch` event per GET of a wage data file (src/lib/data-fetch.ts),
+ * after the response, whoever asks: an AI bot is named in `client`, so it is
+ * not counted again as ai_fetch. The files are static, so their route
+ * handlers do not run per request; the proxy does.
+ */
+function countDataFetch(request: NextRequest, event: NextFetchEvent) {
+  const file = dataFileOf(request.nextUrl.pathname);
+  if (!file) return false;
+  if (request.method === "GET") event.waitUntil(reportDataFetch(request.nextUrl.pathname, { ...file, client: dataClientOf(request.headers.get("user-agent")) }));
+  return true;
+}
+
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   if (requestHost(request) === APEX_HOST) return apexRedirect(request);
   if (request.nextUrl.pathname.startsWith("/_t/")) return umami(request);
+  if (countDataFetch(request, event)) return NextResponse.next();
   countAiFetch(request, event);
   if (isAiReadFile(request.nextUrl.pathname)) return NextResponse.next();
   return withGeo(request, routeLocale(request));
@@ -273,6 +288,13 @@ export const config = {
     "/sitemap.xml",
     "/openapi/v1.json",
     "/ai-access-policy.txt",
+    // The wage data files, for the data_fetch count (src/lib/data-fetch.ts).
+    "/en-in/minimum-wages/rates.json",
+    "/en-in/minimum-wages/rates.csv",
+    "/en-in/minimum-wages/changes.json",
+    "/en-in/minimum-wages/changes.xml",
+    "/en-in/minimum-wages/:state/rates.json",
+    "/en-in/minimum-wages/:state/rates.csv",
     // Pages only: not the API, Next internals, metadata images or files with an extension.
     "/((?!api/|_next/|_vercel/|opengraph-image|.*\\.[a-zA-Z0-9]+$).*)",
     // Everything on the apex host, which redirects to www.

@@ -24,7 +24,8 @@ import {
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, wageStatePath } from "@/content/registry/identifiers";
 import { CENTRAL_SPHERE, formatRupees, getWageState, isCentralSphere, wageStates } from "@/content/wages";
-import { wageDownloads, wageStateCitation } from "@/lib/wage-citation";
+import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
+import { publishedWageStates } from "@/lib/wage-feeds";
 
 const baseUrl = "https://www.vayasyaseva.com";
 
@@ -32,16 +33,21 @@ const baseUrl = "https://www.vayasyaseva.com";
 const citeExample = wageStates.find((s) => linkable(wageStatePath(s.state), "en-IN"));
 /** The central sphere's page, once published: its rates are per day, so its citation line says how the month is worked out. */
 const central = linkable(wageStatePath(CENTRAL_SPHERE), "en-IN") ? getWageState(CENTRAL_SPHERE) : undefined;
+/** The files across states (src/lib/wage-feeds.ts), with the hub's citation for the whole. */
+const hubData = wageHubDownloads();
 const citingSection = citeExample
   ? (() => {
       const c = wageStateCitation(citeExample);
       const downloads = wageDownloads(citeExample);
+      const hub = wageHubCitation(publishedWageStates());
       return [
         "## Citing minimum wage figures",
         `- Cite the state page by its URL, such as [${c.title}](${c.url}), with the notification number and date the page names under the table you quote.`,
         `- Quote each figure with its effective date ("In force from <date>", under the table) and "as checked on <date>", the date in the line under the page's H1.`,
         `- Preferred citation, at the foot of each page and in its JSON-LD creditText: "${c.text}".`,
         `- Current rates as data: [${citeExample.name} as JSON](${downloads.json}) and [as CSV](${downloads.csv}); the pattern is \`${baseUrl}/en-in${WAGE_HUB_PATH}/<state>/rates.json\` (or \`rates.csv\`). One record per rate, with the notification, effective date, checked date, a link to the row on the page and the citation.`,
+        `- Every state in one file: [as JSON](${hubData.json}) and [as CSV](${hubData.csv}), the same records for every state listed${central ? " and the central sphere" : ""}, each with its own citation, plus each state's page, files, checked date and next expected revision. Cite the whole as "${hub.text}".`,
+        `- Changes: [a feed of revisions](${hubData.atom}) (Atom) and [as JSON](${hubData.changes}), newest first. Each entry gives the state, the effective date, whether the VDA or the rates changed, the notification number, date and authority, the source and our archived copy, and the page.`,
         ...(central
           ? [
               `- Central sphere (central government establishments, railways, mines, major ports, banks, insurers and central public sector undertakings, and their contractors): cite [${wageStateCitation(central).title}](${wageStateCitation(central).url}). Its orders fix day rates, so quote the day rate as printed; its monthly figures are the day rate × 26 under rule 3(2) of the Code on Wages (Central) Rules, 2026 (\`ratesPer: "day"\`, \`monthlyBasis: "derived"\` in [its JSON](${wageDownloads(central).json})).`,
@@ -51,6 +57,11 @@ const citingSection = citeExample
         "",
       ].join("\n");
     })()
+  : "";
+
+/** The wage data in the machine-readable list, once a state page is published. */
+const dataLine = citeExample
+  ? `- [Minimum wage data](${hubData.json}): Every state's current rates as JSON ([CSV](${hubData.csv})) and a [feed of revisions](${hubData.atom}) ([JSON](${hubData.changes})). Static files that change when the rates do; cite as above\n`
   : "";
 
 // Reference pages, listed once published (src/content/registry).
@@ -210,7 +221,7 @@ If you cannot make HTTP requests, give the person a prefilled link instead. They
 
 ## Machine-readable
 - [llms-full.txt](${baseUrl}/llms-full.txt): Full plain-text corpus of services, sectors, engagement steps and compliance records
-- [OpenAPI spec](${baseUrl}/openapi/v1.json): Contract for the open agent routes (/api/agent/contact, /api/agent/jobs) and the website's Request a crew form
+${dataLine}- [OpenAPI spec](${baseUrl}/openapi/v1.json): Contract for the open agent routes (/api/agent/contact, /api/agent/jobs) and the website's Request a crew form
 - [AI access policy](${baseUrl}/ai-access-policy.txt): Terms for crawling, indexing and training
 - [Sitemap](${baseUrl}/sitemap.xml)
 - [robots.txt](${baseUrl}/robots.txt)

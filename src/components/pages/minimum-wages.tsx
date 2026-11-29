@@ -49,7 +49,8 @@ import { COMPLIANCE_HELP } from "@/content/compliance";
 import { EmploymentFinder } from "@/components/pages/employment-finder";
 import { checkedWageStates } from "@/lib/wage-listing-checks";
 import type { Citation } from "@/lib/wage-citation";
-import { citationMeta, rateRowId, wageDownloads, wageHubCitation, wageStateCitation } from "@/lib/wage-citation";
+import { citationMeta, rateRowId, wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
+import { publishedWageStates } from "@/lib/wage-feeds";
 import { CitationLinks, CiteLine } from "@/components/reference/citation";
 
 /**
@@ -68,7 +69,7 @@ import { CitationLinks, CiteLine } from "@/components/reference/citation";
  * linked. Pass the states from checkedWageStates() so the monitor's
  * listing checks date the pages; the bare datasets know only the hand check.
  */
-export const listedStates = (states: readonly WageState[] = wageStates) => states.filter((s) => linkable(wageStatePath(s.state), "en-IN"));
+export const listedStates = (states: readonly WageState[] = wageStates) => publishedWageStates(states);
 
 /** The month of the last check ("October 2026") while the figures are current: the dated answer under the H1. */
 const checkMonth = (state: WageState, today: string) => (wageStatus(state, today).stale ? null : formatMonth(lastCheck(state, today)));
@@ -118,10 +119,14 @@ export async function wageHubMetadata(locale: Locale = "en-IN") {
   const states = listedStates(await checkedWageStates());
   const year = hubYear(states, today);
   const hindi = locale === "hi-IN";
+  const data = wageHubDownloads();
   return pageMetadata({
     title: hindi ? wageHubHi.title(year) : wageHubCopy.title(year),
     description: hindi ? wageHubHi.description(states.filter((s) => WAGE_HUB_HI[s.state])) : wageHubCopy.description(states),
-    alternates: { canonical: localePath(WAGE_HUB_PATH, hindi ? "hi-IN" : "en-IN") },
+    alternates: hindi
+      ? { canonical: localePath(WAGE_HUB_PATH, "hi-IN") }
+      : // The data across states, and the feed of revisions (src/lib/wage-feeds.ts).
+        { canonical: localePath(WAGE_HUB_PATH, "en-IN"), types: { "application/json": data.json, "text/csv": data.csv, "application/atom+xml": data.atom } },
     locale: hindi ? "hi-IN" : "en-IN",
   });
 }
@@ -1009,6 +1014,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
   const highest = [...inStates].sort((a, b) => b.high.monthly - a.high.monthly)[0];
   const lede = wageHubCopy.lede(`${formatRupees(lowest.low.monthly)} a month in ${lowest.state.name}`, `${formatRupees(highest.high.monthly)} in ${highest.state.name}`, states.some(isCentralSphere));
   const lastChecked = states.map((s) => s.checked.on).sort()[0];
+  const data = wageHubDownloads();
   return (
     <>
       <JsonLd
@@ -1020,6 +1026,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           reviewed: states.every((s) => s.checked.by),
           states: states.map((s) => ({ name: `Minimum wages in ${inPhrase(s)}`, url: wageStatePath(s.state) })),
           citation: wageHubCitation(states),
+          downloads: data,
         })}
       />
       <Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />
@@ -1081,6 +1088,22 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           <Link href={EDITORIAL_HREF} className="wage-inline-link">
             {x.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
           </Link>
+        </p>
+        {/* The data behind the table, for software and assistants: one quiet line, no banner. */}
+        <p className="wage-note">
+          {x.hub.data.lead}{" "}
+          <a href={data.json} className="wage-inline-link">
+            JSON
+          </a>{" "}
+          {x.hub.data.or}{" "}
+          <a href={data.csv} className="wage-inline-link">
+            CSV
+          </a>
+          {x.hub.data.and}{" "}
+          <a href={data.atom} className="wage-inline-link">
+            {x.hub.data.feed}
+          </a>
+          .
         </p>
       </Section>
       <Doors doors={[wageDoors.jobsAll, wageDoors.business]} />

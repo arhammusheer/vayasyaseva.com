@@ -399,25 +399,62 @@ export function wageStateSchema(
   };
 }
 
-/** The wage hub: a CollectionPage listing the state pages. */
-export function wageHubSchema(page: { name: string; description: string; url: string; dateModified: string; reviewed: boolean; states: { name: string; url: string }[]; inLanguage?: string; citation: Citation }) {
+/**
+ * The wage hub: a CollectionPage listing the state pages, and a Dataset of
+ * every listed jurisdiction's rates, made of the state pages' own Datasets,
+ * with the files beside the hub as its distribution (src/lib/wage-feeds.ts).
+ */
+export function wageHubSchema(page: {
+  name: string;
+  description: string;
+  url: string;
+  dateModified: string;
+  reviewed: boolean;
+  states: { name: string; url: string }[];
+  inLanguage?: string;
+  citation: Citation;
+  downloads: { json: string; csv: string; changes: string; atom: string };
+}) {
   const url = pageUrl(page.url);
+  const { citation, downloads } = page;
   return {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "@id": `${url}#webpage`,
-    name: page.name,
-    description: page.description,
-    url,
-    isPartOf: { "@id": SITE_ID },
-    inLanguage: page.inLanguage ?? "en-IN",
-    ...citationFields(page.citation),
-    dateModified: page.dateModified,
-    ...(page.reviewed ? { lastReviewed: page.dateModified, reviewedBy: { "@id": ORG_ID } } : {}),
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: page.states.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: pageUrl(s.url) })),
-    },
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        name: page.name,
+        description: page.description,
+        url,
+        isPartOf: { "@id": SITE_ID },
+        inLanguage: page.inLanguage ?? "en-IN",
+        ...citationFields(citation),
+        dateModified: page.dateModified,
+        ...(page.reviewed ? { lastReviewed: page.dateModified, reviewedBy: { "@id": ORG_ID } } : {}),
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: page.states.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: pageUrl(s.url) })),
+        },
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${url}#dataset`,
+        name: citation.title,
+        description: "Current minimum wage rates by state, one record per rate with the notification it comes from, and each revision as a feed. Entered by hand from the government's own notifications and orders.",
+        url,
+        inLanguage: "en-IN",
+        license: pageUrl("/terms"),
+        spatialCoverage: { "@type": "Country", name: "India" },
+        ...citationFields(citation),
+        hasPart: page.states.map((s) => ({ "@id": `${pageUrl(s.url)}#dataset` })),
+        distribution: [
+          { "@type": "DataDownload", name: `${citation.title} (JSON)`, encodingFormat: "application/json", contentUrl: downloads.json },
+          { "@type": "DataDownload", name: `${citation.title} (CSV)`, encodingFormat: "text/csv", contentUrl: downloads.csv },
+          { "@type": "DataDownload", name: "Revisions (JSON)", encodingFormat: "application/json", contentUrl: downloads.changes },
+          { "@type": "DataDownload", name: "Revisions (Atom)", encodingFormat: "application/atom+xml", contentUrl: downloads.atom },
+        ],
+      },
+    ],
   };
 }
 

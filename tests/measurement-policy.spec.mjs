@@ -227,3 +227,31 @@ test("retention: every period in the privacy notice matches the registry", async
   const { problems } = await privacyRetentionProblems();
   assert.deepEqual(problems, []);
 });
+
+test("data_fetch: the wage data files and a coarse client, nothing else", async () => {
+  const { dataFileOf, dataClientOf } = await importTs("src/lib/data-fetch.ts");
+  assert.deepEqual(dataFileOf("/en-in/minimum-wages/uttarakhand/rates.json"), { file: "uttarakhand", format: "json" });
+  assert.deepEqual(dataFileOf("/en-in/minimum-wages/central/rates.csv"), { file: "central", format: "csv" });
+  assert.deepEqual(dataFileOf("/en-in/minimum-wages/rates.json"), { file: "all", format: "json" });
+  assert.deepEqual(dataFileOf("/en-in/minimum-wages/rates.csv"), { file: "all", format: "csv" });
+  assert.deepEqual(dataFileOf("/en-in/minimum-wages/changes.json"), { file: "changes", format: "json" });
+  assert.deepEqual(dataFileOf("/en-in/minimum-wages/changes.xml"), { file: "changes", format: "atom" });
+  for (const path of ["/en-in/minimum-wages", "/en-in/minimum-wages/uttarakhand", "/en-in/minimum-wages/nowhere/rates.json", "/hi-in/minimum-wages/rates.json", "/en-in/minimum-wages/uttarakhand/changes.xml", "/en-in/minimum-wages/a/b/rates.json", "/en-in/minimum-wages/constructor/rates.json"]) {
+    assert.equal(dataFileOf(path), null, path);
+  }
+  assert.equal(dataClientOf("curl/8.7.1"), "script");
+  assert.equal(dataClientOf("python-requests/2.32.3"), "script");
+  assert.equal(dataClientOf("node"), "script");
+  assert.equal(dataClientOf("Go-http-client/1.1"), "script");
+  assert.equal(dataClientOf("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"), "ClaudeBot");
+  assert.equal(dataClientOf("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"), "ChatGPT-User");
+  assert.equal(dataClientOf("Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"), "crawler");
+  assert.equal(dataClientOf("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"), "browser");
+  assert.equal(dataClientOf(null), "other");
+  assert.equal(dataClientOf("SomethingElse/1.0"), "other");
+  const spec = catalogue.EVENTS.data_fetch;
+  assert.deepEqual([...spec.sinks], ["umami-server"], "server events website only, never the browser website");
+  assert.deepEqual(Object.keys(spec.props), ["file", "format", "client"]);
+  assert.deepEqual(catalogue.sanitise("data_fetch", { file: "uttarakhand", format: "json", client: "script" }, ["umami-server"]), []);
+  assert.equal(catalogue.sanitise("data_fetch", { file: "all", format: "json", client: "script" }, ["umami"]).length, 1, "the browser website is not a sink");
+});

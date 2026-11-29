@@ -287,40 +287,6 @@
               "type": "null"
             }
           ]
-        },
-        "measurement": {
-          "default": null,
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "v": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 1000
-                },
-                "choice": {
-                  "type": "string",
-                  "enum": [
-                    "all",
-                    "required",
-                    "none"
-                  ]
-                },
-                "legacyRefused": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "v",
-                "choice",
-                "legacyRefused"
-              ]
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       },
       "required": [

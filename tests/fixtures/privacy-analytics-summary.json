@@ -1,32 +1,30 @@
 [
   {
-    "what": "Cookie-free page counts (Vercel Web Analytics, and Umami on our own servers)",
-    "when": "Every visit",
-    "gets": "Pages viewed, referring site, device type, approximate location, and which links and form steps are used. Not what you type."
+    "what": "Page counts (Vercel Web Analytics, and Umami on our own servers)",
+    "gets": "Pages viewed, referring site, device type, approximate location, and which links and form steps are used."
   },
   {
     "what": "Ad-click report for job applications (Google Ads)",
-    "when": "Unless you choose Required Only",
-    "gets": "That one of our ad clicks led to an application: the click identifier, time and our reference. Nothing about you."
+    "gets": "That one of our ad clicks led to an application: the click identifier, time and our reference."
   },
   {
     "what": "Google Analytics",
-    "when": "Only with Allow All",
-    "gets": "Pages, traffic sources, approximate location, device details and site actions. It may set cookies."
+    "gets": "Pages, traffic sources, approximate location, device details and site actions, linked to Google signals. Sets cookies."
   },
   {
     "what": "Recordings and heatmaps (Umami, on our own servers)",
-    "when": "Only with Allow All",
     "gets": "Your visit as you saw it, including what you type into forms, not file contents. Kept one year unless saved to fix a problem."
   },
   {
     "what": "Unfinished forms (Umami, on our own servers)",
-    "when": "Only with Allow All",
-    "gets": "What you typed in a form you left unsent, used only to fix the forms. Deleted after 30 days."
+    "gets": "What you typed in a form you left unsent, so we can fix the form or follow up with you. Deleted after 30 days."
   },
   {
-    "what": "Ad measurement for enquiries and applications (Google Ads)",
-    "when": "Only with Allow All",
-    "gets": "That a visit from one of our ads ended in an enquiry or application. No form details, no ad targeting and no remarketing."
+    "what": "Google Ads",
+    "gets": "That a visit from one of our ads ended in an enquiry or application, and your visit, for showing you our ads later (remarketing)."
+  },
+  {
+    "what": "Meta Pixel (Facebook and Instagram)",
+    "gets": "Pages viewed and whether you applied, sent an enquiry or tapped to contact us, for ad measurement and showing you our ads. Sets cookies."
   }
 ]

@@ -1,23 +1,14 @@
 {
-  "unanswered": [
-    "[\"umami.pageview\",\"/en-in/jobs/apply\"]",
-    "[\"umami.session\",{\"locale\":\"en-IN\",\"consent\":\"none\",\"holdout\":\"no\",\"ctx_v\":11,\"ctx_basis\":\"ambient\",\"ctx_band\":\"leaning\",\"ctx_aud\":\"jobs\",\"ctx_intent\":\"haridwar\",\"ctx_jobs\":\"haridwar\",\"ctx_business\":\"haridwar\",\"ctx_lang\":\"hi-IN+hi-Latn-IN+en-IN\"}]",
-    "[\"umami.track\",\"job_form_error\",{\"reason\":\"validation\",\"checks\":\"name,phone,agree\",\"challenged\":\"no\"}]",
-    "[\"umami.track\",\"job_form_start\",{\"entry\":\"preset\",\"variant\":\"quick\"}]",
-    "[\"umami.track\",\"job_form_submit\",{\"work\":\"any\",\"experience\":\"fresher\",\"questions\":6,\"files\":0,\"cluster\":\"haridwar\",\"area_source\":\"decision\",\"band\":\"leaning\",\"home_state\":\"none\",\"form_seconds\":\"<n>\",\"corrections\":\"none\",\"pastes\":\"none\",\"challenged\":\"no\"}]"
-  ],
-  "allow all": [
-    "[\"dataLayer\",[\"config\",\"AW-18475903983\",{\"allow_ad_personalization_signals\":false,\"allow_enhanced_conversions\":false}]]",
+  "visit": [
+    "[\"dataLayer\",[\"config\",\"AW-18475903983\",{\"allow_ad_personalization_signals\":true,\"allow_enhanced_conversions\":true}]]",
     "[\"dataLayer\",[\"config\",\"G-80VCZT0V6G\"]]",
-    "[\"dataLayer\",[\"consent\",\"default\",{\"ad_storage\":\"granted\",\"analytics_storage\":\"granted\",\"ad_user_data\":\"granted\",\"ad_personalization\":\"denied\"}]]",
     "[\"dataLayer\",[\"event\",\"conversion\",{\"send_to\":\"AW-18475903983/AzNfCOO8nI4dEO_X_-lE\"}]]",
     "[\"dataLayer\",[\"event\",\"job_form_error\",{\"reason\":\"validation\",\"checks\":\"name,phone,agree\",\"challenged\":\"no\"}]]",
     "[\"dataLayer\",[\"event\",\"job_form_start\",{\"entry\":\"preset\",\"variant\":\"quick\"}]]",
     "[\"dataLayer\",[\"event\",\"job_form_submit\",{\"work\":\"any\",\"experience\":\"fresher\",\"questions\":6,\"files\":0,\"cluster\":\"haridwar\",\"area_source\":\"decision\",\"band\":\"leaning\",\"home_state\":\"none\",\"form_seconds\":\"<n>\",\"corrections\":\"none\",\"pastes\":\"none\",\"challenged\":\"no\"}]]",
     "[\"dataLayer\",[\"js\",\"<date>\"]]",
-    "[\"dataLayer\",[\"set\",{\"allow_google_signals\":false,\"allow_ad_personalization_signals\":false}]]",
     "[\"umami.pageview\",\"/en-in/jobs/apply\"]",
-    "[\"umami.session\",{\"locale\":\"en-IN\",\"consent\":\"accepted\",\"holdout\":\"no\",\"ctx_v\":11,\"ctx_basis\":\"ambient\",\"ctx_band\":\"leaning\",\"ctx_aud\":\"jobs\",\"ctx_intent\":\"haridwar\",\"ctx_jobs\":\"haridwar\",\"ctx_business\":\"haridwar\",\"ctx_lang\":\"hi-IN+hi-Latn-IN+en-IN\"}]",
+    "[\"umami.session\",{\"locale\":\"en-IN\",\"holdout\":\"no\",\"ctx_v\":11,\"ctx_basis\":\"ambient\",\"ctx_band\":\"leaning\",\"ctx_aud\":\"jobs\",\"ctx_intent\":\"haridwar\",\"ctx_jobs\":\"haridwar\",\"ctx_business\":\"haridwar\",\"ctx_lang\":\"hi-IN+hi-Latn-IN+en-IN\"}]",
     "[\"umami.track\",\"job_form_error\",{\"reason\":\"validation\",\"checks\":\"name,phone,agree\",\"challenged\":\"no\"}]",
     "[\"umami.track\",\"job_form_start\",{\"entry\":\"preset\",\"variant\":\"quick\"}]",
     "[\"umami.track\",\"job_form_submit\",{\"work\":\"any\",\"experience\":\"fresher\",\"questions\":6,\"files\":0,\"cluster\":\"haridwar\",\"area_source\":\"decision\",\"band\":\"leaning\",\"home_state\":\"none\",\"form_seconds\":\"<n>\",\"corrections\":\"none\",\"pastes\":\"none\",\"challenged\":\"no\"}]"

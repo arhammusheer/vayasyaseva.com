@@ -69,23 +69,17 @@ All text published on vayasyaseva.com must adhere to this policy. Every claim fa
 
 ---
 
-## 2. Prohibited Language
+## 2. Words that need backing
 
-The following words and phrases are **never** to be used in website copy:
+No law bans a word. The Consumer Protection Act, 2019, the CCPA's Guidelines for Prevention of Misleading Advertisements, 2022 and the ASCI Code require that a claim is true and can be backed up; leadership claims ("leading", "No. 1") need independent evidence under ASCI. So these words are allowed wherever the claim behind them holds, and `pnpm lint:slop` lists them for a second read without failing the build (owner decision, 29 Nov 2026):
 
-| Word/Phrase | Reason |
-|-------------|--------|
-| "best" | Unqualified superlative. Invites challenge. |
-| "world-class" | Meaningless without a defined standard. |
-| "seamless" | Nothing involving workforce operations is seamless. Overpromises. |
-| "revolutionary" | VSPL is process-driven, not disruptive. Mispositions the brand. |
-| "guaranteed" (unqualified) | Only use if backed by a contractual SLA with defined remedy. |
-| "100%" (unqualified) | Only use if backed by audited data for a specific period. |
-| "leading" / "No. 1" | Requires third-party ranking evidence. |
-| "hassle-free" | Subjective and overpromising. |
-| "one-stop" | Vague and overused. Describe specific capabilities instead. |
-
----
+| Word/Phrase | Use it when |
+|-------------|-------------|
+| "best", "leading", "No. 1" | A ranking or award you can show. |
+| "world-class", "seamless", "revolutionary", "hassle-free", "one-stop" | Rarely: they say little. Prefer the specific thing. |
+| "guaranteed" | A contract or SLA backs it, with a remedy. |
+| "100%" | Data for a stated period backs it. |
+| "always", "never" | It is true without exception: "We never charge a fee to apply." |
 
 ## 3. Review Process
 
@@ -93,7 +87,7 @@ The following words and phrases are **never** to be used in website copy:
 
 1. **Categorize every claim.** Tag each statement as Directional (A), Measured (B), or Contractual (C).
 2. **Verify evidence.** For Category B and C claims, confirm the evidence source exists and is current.
-3. **Check prohibited words.** Search the content for any word from the prohibited list above.
+3. **Check the words in section 2.** Each one needs the backing its row names.
 4. **Read aloud.** If a sentence sounds like it belongs in a sales pitch rather than an operations brief, rewrite it.
 5. **Brand owner sign-off.** Final approval per `docs/content-approval-workflow.md`.
 
@@ -109,10 +103,10 @@ The following words and phrases are **never** to be used in website copy:
 
 | Bad | Problem | Good |
 |-----|---------|------|
-| "VSPL is the best manpower company in Uttarakhand." | Unqualified superlative, no ranking evidence. | "VSPL is a registered workforce operations partner operating in SIDCUL and across Haridwar." |
-| "We provide seamless end-to-end HR solutions." | "Seamless" is prohibited; "end-to-end" is vague. | "Our service scope covers recruitment, deployment, statutory compliance (PF/ESI), and attendance management." |
+| "VSPL is the best manpower company in Uttarakhand." | Superlative with no ranking evidence. | "VSPL is a registered workforce operations partner operating in SIDCUL and across Haridwar." |
+| "We provide seamless end-to-end HR solutions." | "Seamless" and "end-to-end" say nothing specific. | "Our service scope covers recruitment, deployment, statutory compliance (PF/ESI), and attendance management." |
 | "100% client satisfaction guaranteed." | Unverifiable, unqualified guarantee. | "We maintain ongoing client relationships with defined SLAs and periodic performance reviews." |
-| "World-class workforce management." | "World-class" is prohibited and meaningless. | "Process-driven workforce management aligned to client SOPs and statutory requirements." |
+| "World-class workforce management." | "World-class" names no standard. | "Process-driven workforce management aligned to client SOPs and statutory requirements." |
 | "Instant deployment of workers." | "Instant" is unrealistic and sets wrong expectations. | "Our deployment process is designed to place trained associates within contracted SLA timelines." |
 
 ---

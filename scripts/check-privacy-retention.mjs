@@ -24,8 +24,7 @@ const normalise = (phrase) => phrase.toLowerCase().replace(/\s+/g, " ").replace(
 export async function privacyRetentionProblems() {
   const { privacyContent, analyticsSummary } = await importTs("src/content/privacy.ts");
   const { RETENTION } = await importTs("src/lib/measurement/retention.ts");
-  const { CONSENT_MAX_AGE_DAYS } = await importTs("src/lib/measurement/policy.ts");
-  const text = [privacyContent, ...analyticsSummary.flatMap((row) => [row.what, row.when, row.gets])].join("\n");
+  const text = [privacyContent, ...analyticsSummary.flatMap((row) => [row.what, row.gets])].join("\n");
   const inNotice = new Set([...text.matchAll(PERIOD)].map((m) => normalise(m[0])));
   const declared = new Map();
   for (const store of RETENTION) if (store.notice) declared.set(normalise(store.notice), [...(declared.get(normalise(store.notice)) ?? []), store]);
@@ -40,8 +39,6 @@ export async function privacyRetentionProblems() {
       if (store.days !== periodDays(phrase)) problems.push(`${store.id}: notice says "${phrase}" (${periodDays(phrase)} days) but the store keeps ${store.days} days`);
     }
   }
-  const consent = RETENTION.find((s) => s.id === "consent-choice");
-  if (consent?.days !== CONSENT_MAX_AGE_DAYS) problems.push(`consent-choice keeps ${consent?.days} days but policy.ts expires Allow All after ${CONSENT_MAX_AGE_DAYS}`);
   return { problems, periods: [...inNotice].sort() };
 }
 

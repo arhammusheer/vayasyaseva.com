@@ -1,13 +1,14 @@
 /**
- * The business phone line. It is for businesses hiring workers or services,
- * so it appears on business pages only: never on a jobs page, a reference
- * page (wages, guides) or anything a job seeker is likely to land on.
+ * The business phone line, for businesses hiring workers or services. It
+ * appears on business, location and reference pages (wages, statutory
+ * topics, guides), never on a jobs page or the privacy notice and terms the
+ * jobs forms link to (owner decision, 29 Nov 2026).
  *
- * Jobs and reference code cannot import this file (ESLint
- * no-restricted-imports in eslint.config.mjs), and the shared header and
- * footer receive the phone as a prop from the business layout. After a
- * build, `pnpm phone:check` (also run by `pnpm seo:check`) fails if the
- * number reaches a jobs page, llms.txt or the jobs routes in the OpenAPI spec.
+ * Jobs and legal code cannot import this file (ESLint no-restricted-imports
+ * in eslint.config.mjs), and the shared header and footer receive the phone
+ * as a prop from the layouts that show it. After a build, `pnpm phone:check`
+ * (also run by `pnpm seo:check`) fails if the number reaches a jobs page,
+ * the legal pages, llms.txt or the jobs routes in the OpenAPI spec.
  *
  * Keep this file free of imports: scripts/check-jobs-phone.mjs reads it
  * directly with Node.

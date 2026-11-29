@@ -9,7 +9,7 @@ import { useSessionDraft } from "@/lib/use-session-draft";
 import { FormDraftNotice } from "@/components/form-draft-notice";
 import { revealFormTarget } from "@/lib/form-navigation";
 import { cn } from "@/lib/utils";
-import { currentAdClick, measurementClaim, track, trackConversion } from "@/lib/measurement/gateway";
+import { currentAdClick, track, trackConversion } from "@/lib/measurement/gateway";
 import type { PropsOf } from "@/lib/measurement/catalogue";
 import { formTiming } from "@/lib/form-analytics";
 import { jobsCopy } from "@/content/pages/jobs";
@@ -403,7 +403,7 @@ export function QuickApply({
         try {
           ref = await submission.send({
             start: { source: WEB_SOURCE, locale: jobsLocale(locale), pageCluster: cluster, pagePath, role, hub, turnstileToken: token, files: declared },
-            payload: { phone, adult: true, consent: true, text: null, form: "quick", name: name.trim().slice(0, MAX_APPLICANT_NAME_LENGTH), answers: sent, adClick: currentAdClick(), measurement: measurementClaim() },
+            payload: { phone, adult: true, consent: true, text: null, form: "quick", name: name.trim().slice(0, MAX_APPLICANT_NAME_LENGTH), answers: sent, adClick: currentAdClick() },
             resetVerification: resetTurnstile,
             upload: async (uploads) => {
               try {
@@ -434,6 +434,7 @@ export function QuickApply({
         cluster: submissionCluster(cluster, answers as QuickAnswers),
         area_source: areaSource,
         band: ctx?.region.band ?? "unknown",
+        // The state the person lives in goes to Umami and GA4 only, never to Meta (Meta gets no parameters).
         home_state: (answers.home?.[0] && homeStateOf(answers.home[0])) ?? "none",
         ...formTiming("quick"),
         challenged,

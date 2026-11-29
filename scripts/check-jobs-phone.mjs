@@ -1,4 +1,4 @@
-// Check C7 (PLAN §7.3): the business phone never reaches a job seeker.
+// Check C7 (PLAN §7.3): the business phone stays off the jobs pages.
 //
 //   pnpm phone:check                       -> http://localhost:3000 (after pnpm build && pnpm start)
 //   pnpm phone:check https://www.vayasyaseva.com
@@ -6,11 +6,11 @@
 // Also run by `pnpm seo:check`, which CI runs after the build.
 //
 // Fails when
-// - a jobs or reference page (/jobs/** in every locale, the privacy notice
-//   and terms that every jobs form and footer links, and later
-//   /minimum-wages, /guides, /locations), or the
-//   jobs 404 (an unknown URL under /jobs, in each jobs language), has a
-//   tel: link, the phone digits in any spacing, or a JSON-LD "telephone";
+// - a jobs page (/jobs/** in every locale), the privacy notice or terms
+//   (every jobs form and footer links them), or the jobs 404 (an unknown
+//   URL under /jobs, in each jobs language), has a tel: link, the phone
+//   digits in any spacing, or a JSON-LD "telephone". Location, wage and
+//   guide pages show the phone (owner decision, 29 Nov 2026);
 // - a script those pages load carries the phone digits;
 // - llms.txt or llms-full.txt carries the phone (agents were handing it to
 //   job seekers);
@@ -23,15 +23,8 @@ import { fileURLToPath } from "node:url";
 const SITE = "https://www.vayasyaseva.com";
 const LOCALE_SEGMENT = /^\/(en-in|hi-in|hi-latn-in|pa-in|kn-in)(?=\/|$)/;
 
-/** Neutral paths whose pages are for job seekers, or for everyone (no phone). */
-const PHONE_FREE = [
-  /^\/jobs(\/|$)/,
-  /^\/privacy$/,
-  /^\/terms$/,
-  /^\/minimum-wages(\/|$)/,
-  /^\/guides(\/|$)/,
-  /^\/locations(\/|$)/,
-];
+/** Neutral paths of the pages job seekers use (no business phone). */
+const PHONE_FREE = [/^\/jobs(\/|$)/, /^\/privacy$/, /^\/terms$/];
 /** A URL under /jobs that is no page, in every jobs language: each answers the jobs 404. */
 const JOBS_404_PROBES = ["en-in", "hi-in", "hi-latn-in", "pa-in", "kn-in"].map((segment) => `/${segment}/jobs/c7-no-such-role`);
 
@@ -121,8 +114,8 @@ export async function checkJobsPhone(base, urls) {
     phoneFreePages.map(async (path) => {
       const { status, body } = await get(path);
       if (status !== 200) return fail(path, `status ${status}`);
-      for (const where of phoneIn(body)) fail(path, `${where} on a jobs/reference page`);
-      if (jsonLdBlocks(body).some((block) => hasKey(block, "telephone"))) fail(path, 'JSON-LD "telephone" on a jobs/reference page');
+      for (const where of phoneIn(body)) fail(path, `${where} on a jobs or legal page`);
+      if (jsonLdBlocks(body).some((block) => hasKey(block, "telephone"))) fail(path, 'JSON-LD "telephone" on a jobs or legal page');
       for (const [, src] of body.matchAll(/<script[^>]+src="(\/_next\/static\/[^"]+)"/g)) scripts.add(src);
     }),
   );
@@ -192,5 +185,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(`Jobs phone check (C7) failed (${errors.length}):\n- ${errors.sort().join("\n- ")}`);
     process.exit(1);
   }
-  console.log(`Jobs phone check (C7) passed: ${urls.filter((u) => isPhoneFree(u.slice(SITE.length))).length} jobs/reference URLs, the jobs 404s, llms.txt, llms-full.txt and the OpenAPI jobs routes on ${base}`);
+  console.log(`Jobs phone check (C7) passed: ${urls.filter((u) => isPhoneFree(u.slice(SITE.length))).length} jobs and legal URLs, the jobs 404s, llms.txt, llms-full.txt and the OpenAPI jobs routes on ${base}`);
 }

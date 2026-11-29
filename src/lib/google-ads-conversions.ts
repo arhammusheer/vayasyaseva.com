@@ -7,12 +7,12 @@ import type { AdClick } from "@/lib/talent-intake/contract";
  * src/lib/measurement/server.ts, reportAdClickConversion): when an application the server accepted
  * came from an ad click, tell Google Ads which click (the gclid, gbraid or
  * wbraid Google added to the landing URL). Nothing else about the applicant
- * is sent. The browser leaves the click out after "Required Only"
- * (src/lib/measurement/gateway.ts, currentAdClick); the privacy notice describes this.
+ * is sent (src/lib/measurement/gateway.ts, currentAdClick); the privacy
+ * notice describes this.
  *
  * Counts into the "Job application (server)" click-import conversion action,
  * the primary one for bidding. The browser tag's conversion ("Job Application
- * form Filled", "Allow All" only) is secondary, so nothing counts twice.
+ * form Filled") is secondary, so nothing counts twice.
  *
  * Sent through Google's Data Manager API: the Google Ads API's
  * UploadClickConversions is closed to new integrations.
@@ -50,7 +50,7 @@ async function accessToken(key: ServiceAccountKey) {
 }
 
 /** After the response: upload one job application conversion for this ad click. */
-export function uploadJobApplicationConversion(click: AdClick, ref: string, consent: { adPersonalization: "CONSENT_DENIED" }) {
+export function uploadJobApplicationConversion(click: AdClick, ref: string, consent: { adUserData: "CONSENT_GRANTED"; adPersonalization: "CONSENT_GRANTED" }) {
   const raw = process.env.GOOGLE_ADS_SERVICE_ACCOUNT_KEY;
   const action = process.env.GOOGLE_ADS_JOB_CONVERSION_ACTION_ID;
   if (!raw || !action || process.env.VERCEL_ENV !== "production") return;
@@ -79,7 +79,6 @@ export function uploadJobApplicationConversion(click: AdClick, ref: string, cons
             },
           ],
           encoding: "HEX",
-          // Measurement only: never used for ad personalisation (policy.ts dataManagerConsent).
           consent,
         }),
         signal: AbortSignal.timeout(8000),

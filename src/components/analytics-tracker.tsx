@@ -14,7 +14,7 @@ import { FALLBACK_LOCALE, splitLocalePath } from "@/lib/i18n";
  * phone, email and WhatsApp taps, file downloads and outbound links (one
  * click listener), and a started form left unsent. Everything else Umami
  * records itself (the page, referrer, campaign tags, time on page, web
- * vitals; heatmaps and replays with Allow All), so nothing here fires
+ * vitals; heatmaps and replays), so nothing here fires
  * without the visitor doing something. Every value is a fixed label, a file
  * name, a host name or a count. The one exception is draftOf: with "Allow
  * All", what an unfinished form held goes to Umami only (trackDraft).
@@ -34,7 +34,6 @@ function zoneOf(el: Element): Zone {
   if (el.closest("[role=dialog]")) return "mobile_menu";
   if (el.closest("header")) return "header";
   if (el.closest("footer")) return "footer";
-  if (el.closest("[aria-label='Privacy choices']")) return "privacy_banner";
   return "main";
 }
 

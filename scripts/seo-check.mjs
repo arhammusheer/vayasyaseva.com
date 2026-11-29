@@ -30,8 +30,10 @@ const HOME_ADDRESS_MARKER = "Deep Ganga";
 const HOME_ADDRESS_PAGES = new Set(["/en-in/privacy", "/en-in/terms"]);
 
 const errors = [];
+const warnings = [];
 const checkedImages = new Map();
 const fail = (path, message) => errors.push(`${path || "/"}: ${message}`);
+const warn = (path, message) => warnings.push(`${path || "/"}: ${message}`);
 const local = (url) => base + url.slice(SITE.length);
 const trim = (url) => url.replace(/\/$/, "");
 
@@ -91,7 +93,8 @@ for (const [, block] of sitemap.body.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
 
 // Title and description lengths on every sitemap URL (PLAN §5.1, §10.1):
 // title at most 55 characters before " | Vayasya Seva", description 140 to
-// 160. Devanagari is measured without its combining marks (matras, nukta,
+// 160. Warnings only: search engines set no fixed limit, so a long title or
+// short description never fails the build. A missing description fails. Devanagari is measured without its combining marks (matras, nukta,
 // virama), which is close to its visible width, and only the upper limits
 // apply to it. LENGTH_ALLOWLIST holds pages left alone on purpose.
 const TITLE_MAX = 55;
@@ -107,11 +110,11 @@ const visibleLength = (text) => (DEVANAGARI.test(text) ? [...text].filter((ch) =
 function checkLengths(path, title, description) {
   if (LENGTH_ALLOWLIST.has(path)) return;
   const base = title.replace(TITLE_SUFFIX, "");
-  if (visibleLength(base) > TITLE_MAX) fail(path, `title is ${visibleLength(base)} characters before "${TITLE_SUFFIX}" (max ${TITLE_MAX}): ${base}`);
+  if (visibleLength(base) > TITLE_MAX) warn(path, `title is ${visibleLength(base)} characters before "${TITLE_SUFFIX}" (aim for ${TITLE_MAX} or fewer): ${base}`);
   if (!description) return fail(path, "no meta description");
   const length = visibleLength(description);
-  if (length > DESCRIPTION_MAX) fail(path, `meta description is ${length} characters (max ${DESCRIPTION_MAX})`);
-  if (!DEVANAGARI.test(description) && length < DESCRIPTION_MIN) fail(path, `meta description is ${length} characters (min ${DESCRIPTION_MIN})`);
+  if (length > DESCRIPTION_MAX) warn(path, `meta description is ${length} characters (aim for ${DESCRIPTION_MAX} or fewer)`);
+  if (!DEVANAGARI.test(description) && length < DESCRIPTION_MIN) warn(path, `meta description is ${length} characters (aim for ${DESCRIPTION_MIN} or more)`);
 }
 
 await Promise.all(
@@ -276,6 +279,7 @@ for (const locale of Object.keys(localeInfo)) {
 // C7 covers the noindex pages too (the application form is a jobs page).
 errors.push(...(await checkJobsPhone(base, [...urls, ...[...noindexPaths].map((path) => `${SITE}${path}`)])));
 
+if (warnings.length) console.warn(`SEO check warnings (${warnings.length}):\n- ${warnings.sort().join("\n- ")}`);
 if (errors.length) {
   console.error(`SEO check failed (${errors.length}):\n- ${errors.sort().join("\n- ")}`);
   process.exit(1);

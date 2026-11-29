@@ -2,7 +2,6 @@ import type { FaqItem } from "../types";
 import { jobsLocale } from "@/lib/i18n";
 import type { JobsLocale, Locale } from "@/lib/i18n";
 import type { ClusterId } from "@/content/registry/identifiers";
-import type { PayBasis } from "@/content/pay";
 import { AGE_FAQ } from "./job-hubs";
 
 /**
@@ -19,14 +18,8 @@ import { AGE_FAQ } from "./job-hubs";
  * happens after you apply and three questions (role links live on /jobs). "Who pays me?" is the only payroll line on the jobs
  * side. Job-page voice (PLAN §6.2): short sentences, words a class-10 reader
  * knows. Claims discipline: no promised call, no guarantee of work, no
- * employer names, no part-time. The one pay figure is a market's `pay`:
- * the state's unskilled minimum wage with the employer's PF and ESI, as a
- * day's floor ("₹600+ a day" in Punjab, the figure Kapurthala's ads carry
- * since 24 Oct 2026; "₹580+ a day" in Uttarakhand since 29 Nov 2026),
- * broken down from the wage dataset (src/content/pay.ts). Only states whose
- * minimum wage is one rate for the whole state and the work these hubs
- * offer get one; no wage above the minimum is promised. hi-IN and
- * hi-Latn-IN are drafts pending native review.
+ * employer names, no part-time, and no pay figures (owner decision, 29 Nov
+ * 2026). hi-IN and hi-Latn-IN are drafts pending native review.
  */
 export interface JobClusterCopy {
   slug: Extract<ClusterId, "haridwar" | "bengaluru" | "jalandhar" | "kapurthala" | "uttarakhand" | "punjab" | "dehradun" | "visakhapatnam" | "andhra-pradesh" | "hyderabad" | "telangana">;
@@ -43,125 +36,7 @@ export interface JobClusterCopy {
   after: { label: string; steps: [string, string, string] };
   faqTitle: string;
   faqs: FaqItem[];
-  /** The day's pay at the state minimum wage, where the dataset supports one figure for the market. Shown under the lede only where present. */
-  pay?: ClusterPay;
 }
-
-/**
- * The pay line and its breakdown. `basis` names the minimum wage the
- * figures are worked out from (src/content/pay.ts); the copy only words them.
- */
-export interface ClusterPay {
-  basis: PayBasis;
-  /** The big figure: "₹600+ a day". */
-  figure: string;
-  /** Directly under it: "including PF + ESI". */
-  includes: string;
-  how: {
-    summary: string;
-    /** The wage line, given the monthly minimum as printed ("₹13,486"). */
-    wage: (monthly: string) => string;
-    employerPf: string;
-    employerEsic: string;
-    total: string;
-    workerShare: string;
-    takeHome: string;
-    note: string;
-  };
-}
-
-type PayLocale = "en-IN" | "hi-IN" | "hi-Latn-IN" | "pa-IN";
-
-/**
- * The words around the figures, per language. `floor` is the headline
- * figure without its unit ("₹600+"), which the unit test checks against the
- * breakdown; `wage` names the minimum wage the breakdown starts from.
- */
-const PAY_WORDS: Record<PayLocale, (floor: string, wage: ClusterPay["how"]["wage"]) => Omit<ClusterPay, "basis">> = {
-  "en-IN": (floor, wage) => ({
-    figure: `${floor} a day`,
-    includes: "including PF + ESI",
-    how: {
-      summary: `How ${floor} is made up`,
-      wage,
-      employerPf: "PF paid by the employer, with EDLI and admin",
-      employerEsic: "ESI paid by the employer",
-      total: "Total a day",
-      workerShare: "Your own PF (12%) and ESI (0.75%), cut from the wage",
-      takeHome: "In hand a day, at the minimum wage",
-      note: "The client company pays at least this. Your offer letter gives the exact wage.",
-    },
-  }),
-  "hi-IN": (floor, wage) => ({
-    figure: `${floor} रोज़ाना`,
-    includes: "PF + ESI मिलाकर",
-    how: {
-      summary: `${floor} कैसे बनता है`,
-      wage,
-      employerPf: "एम्प्लॉयर का PF, EDLI और एडमिन के साथ",
-      employerEsic: "एम्प्लॉयर का ESI",
-      total: "कुल रोज़ाना",
-      workerShare: "आपका अपना PF (12%) और ESI (0.75%), मज़दूरी से कटते हैं",
-      takeHome: "न्यूनतम मज़दूरी पर हाथ में रोज़ाना",
-      note: "क्लाइंट कंपनी कम से कम इतना देती है। पक्की रकम आपके ऑफ़र लेटर में लिखी होगी।",
-    },
-  }),
-  "hi-Latn-IN": (floor, wage) => ({
-    figure: `${floor} rozana`,
-    includes: "PF + ESI milakar",
-    how: {
-      summary: `${floor} kaise banta hai`,
-      wage,
-      employerPf: "Employer ka PF, EDLI aur admin ke saath",
-      employerEsic: "Employer ka ESI",
-      total: "Kul rozana",
-      workerShare: "Aapka apna PF (12%) aur ESI (0.75%), wage se katta hai",
-      takeHome: "Minimum wage par haath mein rozana",
-      note: "Client company kam se kam itna deti hai. Sahi wage aapke offer letter mein hogi.",
-    },
-  }),
-  "pa-IN": (floor, wage) => ({
-    figure: `${floor} ਰੋਜ਼ਾਨਾ`,
-    includes: "PF + ESI ਸਮੇਤ",
-    how: {
-      summary: `${floor} ਕਿਵੇਂ ਬਣਦਾ ਹੈ`,
-      wage,
-      employerPf: "ਐਂਪਲਾਇਰ ਦਾ PF, EDLI ਅਤੇ ਐਡਮਿਨ ਸਮੇਤ",
-      employerEsic: "ਐਂਪਲਾਇਰ ਦਾ ESI",
-      total: "ਕੁੱਲ ਰੋਜ਼ਾਨਾ",
-      workerShare: "ਤੁਹਾਡਾ ਆਪਣਾ PF (12%) ਅਤੇ ESI (0.75%), ਜੋ ਤਨਖ਼ਾਹ ਵਿੱਚੋਂ ਕੱਟੇ ਜਾਂਦੇ ਹਨ",
-      takeHome: "ਘੱਟੋ-ਘੱਟ ਤਨਖ਼ਾਹ 'ਤੇ ਰੋਜ਼ ਹੱਥ ਵਿੱਚ",
-      note: "ਕਲਾਇੰਟ ਕੰਪਨੀ ਘੱਟੋ-ਘੱਟ ਇੰਨਾ ਦਿੰਦੀ ਹੈ। ਤੁਹਾਡੀ ਤਨਖ਼ਾਹ ਕਿੰਨੀ ਹੋਵੇਗੀ, ਇਹ ਆਫ਼ਰ ਲੈਟਰ ਵਿੱਚ ਲਿਖਿਆ ਹੋਵੇਗਾ।",
-    },
-  }),
-};
-
-/**
- * Punjab's markets (Kapurthala, Jalandhar, the rest of Punjab): the Punjab
- * unskilled minimum, one rate for the whole state, the figure Kapurthala's
- * ads carry. ₹519 + ₹67 + ₹17 = ₹603 a day at the 1 May 2026 rate.
- */
-const PUNJAB_UNSKILLED: PayBasis = { state: "punjab", skill: "unskilled" };
-const PUNJAB_PAY: Record<PayLocale, ClusterPay> = {
-  "en-IN": { basis: PUNJAB_UNSKILLED, ...PAY_WORDS["en-IN"]("₹600+", (m) => `Punjab minimum wage, unskilled (${m} a month ÷ 26 days)`) },
-  "hi-IN": { basis: PUNJAB_UNSKILLED, ...PAY_WORDS["hi-IN"]("₹600+", (m) => `पंजाब की न्यूनतम मज़दूरी, अकुशल (${m} महीना ÷ 26 दिन)`) },
-  "hi-Latn-IN": { basis: PUNJAB_UNSKILLED, ...PAY_WORDS["hi-Latn-IN"]("₹600+", (m) => `Punjab ki minimum wage, unskilled (${m} mahina ÷ 26 din)`) },
-  "pa-IN": { basis: PUNJAB_UNSKILLED, ...PAY_WORDS["pa-IN"]("₹600+", (m) => `ਪੰਜਾਬ ਦੀ ਘੱਟੋ-ਘੱਟ ਤਨਖ਼ਾਹ, ਅਨਸਕਿੱਲਡ (${m} ਮਹੀਨਾ ÷ 26 ਦਿਨ)`) },
-};
-
-/**
- * Uttarakhand's markets (Haridwar, Dehradun, the rest of the state): the
- * unskilled rate of the factories table (notification 289 plus VDA, one rate
- * for the whole state, from 1 Oct 2026). ₹505 + ₹66 + ₹16 = ₹587 a day.
- * "₹580+" also holds on the state's lower schedules a factory or warehouse
- * worker may fall under (shops, Ayurvedic pharmacies: about ₹582).
- */
-const UTTARAKHAND_UNSKILLED: PayBasis = { state: "uttarakhand", skill: "unskilled" };
-const UTTARAKHAND_PAY: Record<Exclude<PayLocale, "pa-IN">, ClusterPay> = {
-  "en-IN": { basis: UTTARAKHAND_UNSKILLED, ...PAY_WORDS["en-IN"]("₹580+", (m) => `Uttarakhand minimum wage for factories, unskilled (${m} a month ÷ 26 days)`) },
-  "hi-IN": { basis: UTTARAKHAND_UNSKILLED, ...PAY_WORDS["hi-IN"]("₹580+", (m) => `उत्तराखंड में फ़ैक्टरियों की न्यूनतम मज़दूरी, अकुशल (${m} महीना ÷ 26 दिन)`) },
-  "hi-Latn-IN": { basis: UTTARAKHAND_UNSKILLED, ...PAY_WORDS["hi-Latn-IN"]("₹580+", (m) => `Uttarakhand mein factory ki minimum wage, unskilled (${m} mahina ÷ 26 din)`) },
-};
 
 export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
   "en-IN": [
@@ -174,7 +49,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · HARIDWAR",
       heading: "Factory and warehouse jobs in Haridwar and Roorkee.",
       lede: "Work in SIDCUL, Bahadrabad, Bhagwanpur and Roorkee.",
-      pay: UTTARAKHAND_PAY["en-IN"],
       after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call if the work fits", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
@@ -235,7 +109,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · JALANDHAR",
       heading: "Factory and warehouse work in Jalandhar.",
       lede: "We're building a list of workers in Jalandhar, Kartarpur, Goraya and Phillaur. When a site there needs people, we call you.",
-      pay: PUNJAB_PAY["en-IN"],
       after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
@@ -257,7 +130,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · KAPURTHALA",
       heading: "Packing and factory jobs in Kapurthala and Phagwara.",
       lede: "Packing work in Kapurthala now. Factory and warehouse work across Phagwara and Sultanpur Lodhi.",
-      pay: PUNJAB_PAY["en-IN"],
       after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call if the work fits", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
@@ -286,7 +158,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · UTTARAKHAND",
       heading: "Factory and warehouse work in Rudrapur, Kashipur and across Uttarakhand.",
       lede: "We're building a list of workers across Uttarakhand. When a site near you needs people, we call you.",
-      pay: UTTARAKHAND_PAY["en-IN"],
       after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
@@ -307,7 +178,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · DEHRADUN",
       heading: "Factory and warehouse work in Dehradun.",
       lede: "We're building a list of workers in Dehradun, Selaqui, Vikasnagar and Rishikesh. When a site there needs people, we call you.",
-      pay: UTTARAKHAND_PAY["en-IN"],
       after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
@@ -328,7 +198,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · PUNJAB",
       heading: "Factory and packing work across Punjab.",
       lede: "We're building a list of workers across Punjab. When a site near you needs people, we call you.",
-      pay: PUNJAB_PAY["en-IN"],
       after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
@@ -427,7 +296,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · हरिद्वार",
       heading: "हरिद्वार और रुड़की में फ़ैक्टरी और वेयरहाउस की नौकरी।",
       lede: "सिडकुल, बहादराबाद, भगवानपुर और रुड़की में काम।",
-      pay: UTTARAKHAND_PAY["hi-IN"],
       after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "आपके लायक काम हुआ तो हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
@@ -485,7 +353,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · जालंधर",
       heading: "जालंधर में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम जालंधर, करतारपुर, गुराया और फिल्लौर में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      pay: PUNJAB_PAY["hi-IN"],
       after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
@@ -504,7 +371,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · कपूरथला",
       heading: "कपूरथला और फगवाड़ा में पैकिंग और फ़ैक्टरी की नौकरी।",
       lede: "कपूरथला में अभी पैकिंग का काम है। फगवाड़ा और सुल्तानपुर लोधी में फ़ैक्टरी और वेयरहाउस का काम।",
-      pay: PUNJAB_PAY["hi-IN"],
       after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "आपके लायक काम हुआ तो हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
@@ -531,7 +397,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · उत्तराखंड",
       heading: "रुद्रपुर, काशीपुर और पूरे उत्तराखंड में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम पूरे उत्तराखंड में वर्करों की लिस्ट बना रहे हैं। आपके आस-पास किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      pay: UTTARAKHAND_PAY["hi-IN"],
       after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
@@ -550,7 +415,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · देहरादून",
       heading: "देहरादून में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम देहरादून, सेलाकुई, विकासनगर और ऋषिकेश में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      pay: UTTARAKHAND_PAY["hi-IN"],
       after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
@@ -569,7 +433,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · पंजाब",
       heading: "पूरे पंजाब में फ़ैक्टरी और पैकिंग का काम।",
       lede: "हम पूरे पंजाब में वर्करों की लिस्ट बना रहे हैं। आपके आस-पास किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      pay: PUNJAB_PAY["hi-IN"],
       after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
@@ -662,7 +525,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Haridwar",
       heading: "Haridwar aur Roorkee mein factory aur warehouse ki job.",
       lede: "SIDCUL, Bahadrabad, Bhagwanpur aur Roorkee mein kaam.",
-      pay: UTTARAKHAND_PAY["hi-Latn-IN"],
       after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Kaam aapke hisaab ka hua to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
@@ -720,7 +582,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Jalandhar",
       heading: "Jalandhar mein factory aur warehouse ka kaam.",
       lede: "Hum Jalandhar, Kartarpur, Goraya aur Phillaur mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      pay: PUNJAB_PAY["hi-Latn-IN"],
       after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
@@ -739,7 +600,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Kapurthala",
       heading: "Kapurthala aur Phagwara mein packing aur factory ki job.",
       lede: "Kapurthala mein abhi packing ka kaam hai. Phagwara aur Sultanpur Lodhi mein factory aur warehouse ka kaam.",
-      pay: PUNJAB_PAY["hi-Latn-IN"],
       after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Kaam aapke hisaab ka hua to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
@@ -766,7 +626,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Uttarakhand",
       heading: "Rudrapur, Kashipur aur poore Uttarakhand mein factory aur warehouse ka kaam.",
       lede: "Hum poore Uttarakhand mein workers ki list bana rahe hain. Aapke aas-paas kisi site ko log chahiye honge to hum aapko call karenge.",
-      pay: UTTARAKHAND_PAY["hi-Latn-IN"],
       after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
@@ -785,7 +644,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Dehradun",
       heading: "Dehradun mein factory aur warehouse ka kaam.",
       lede: "Hum Dehradun, Selaqui, Vikasnagar aur Rishikesh mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      pay: UTTARAKHAND_PAY["hi-Latn-IN"],
       after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
@@ -804,7 +662,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Punjab",
       heading: "Poore Punjab mein factory aur packing ka kaam.",
       lede: "Hum poore Punjab mein workers ki list bana rahe hain. Aapke aas-paas kisi site ko log chahiye honge to hum aapko call karenge.",
-      pay: PUNJAB_PAY["hi-Latn-IN"],
       after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
@@ -898,7 +755,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ਨੌਕਰੀ · ਜਲੰਧਰ",
       heading: "ਜਲੰਧਰ ਵਿੱਚ ਫ਼ੈਕਟਰੀ ਅਤੇ ਵੇਅਰਹਾਊਸ ਦਾ ਕੰਮ।",
       lede: "ਅਸੀਂ ਜਲੰਧਰ, ਕਰਤਾਰਪੁਰ, ਗੁਰਾਇਆ ਅਤੇ ਫਿਲੌਰ ਵਿੱਚ ਵਰਕਰਾਂ ਦੀ ਲਿਸਟ ਬਣਾ ਰਹੇ ਹਾਂ। ਉੱਥੇ ਕਿਸੇ ਸਾਈਟ ਨੂੰ ਲੋਕ ਚਾਹੀਦੇ ਹੋਣਗੇ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਾਂਗੇ।",
-      pay: PUNJAB_PAY["pa-IN"],
       after: { label: "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਬਾਅਦ", steps: ["WhatsApp ਜਾਂ SMS", "ਸਾਈਟ ਨੂੰ ਲੋੜ ਹੋਣ 'ਤੇ ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ", "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"] },
       faqTitle: "ਸਵਾਲ।",
       faqs: [
@@ -917,7 +773,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ਨੌਕਰੀ · ਕਪੂਰਥਲਾ",
       heading: "ਕਪੂਰਥਲਾ ਅਤੇ ਫਗਵਾੜਾ ਵਿੱਚ ਪੈਕਿੰਗ ਅਤੇ ਫ਼ੈਕਟਰੀ ਦੀ ਨੌਕਰੀ।",
       lede: "ਕਪੂਰਥਲਾ ਵਿੱਚ ਹੁਣ ਪੈਕਿੰਗ ਦਾ ਕੰਮ ਹੈ। ਫਗਵਾੜਾ ਅਤੇ ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿੱਚ ਫ਼ੈਕਟਰੀ ਅਤੇ ਵੇਅਰਹਾਊਸ ਦਾ ਕੰਮ।",
-      pay: PUNJAB_PAY["pa-IN"],
       after: { label: "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਬਾਅਦ", steps: ["WhatsApp ਜਾਂ SMS", "ਕੰਮ ਲਾਇਕ ਹੋਇਆ ਤਾਂ ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ", "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"] },
       faqTitle: "ਸਵਾਲ।",
       faqs: [
@@ -944,7 +799,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ਨੌਕਰੀ · ਪੰਜਾਬ",
       heading: "ਪੂਰੇ ਪੰਜਾਬ ਵਿੱਚ ਫ਼ੈਕਟਰੀ ਅਤੇ ਪੈਕਿੰਗ ਦਾ ਕੰਮ।",
       lede: "ਅਸੀਂ ਪੂਰੇ ਪੰਜਾਬ ਵਿੱਚ ਵਰਕਰਾਂ ਦੀ ਲਿਸਟ ਬਣਾ ਰਹੇ ਹਾਂ। ਤੁਹਾਡੇ ਨੇੜੇ ਕਿਸੇ ਸਾਈਟ ਨੂੰ ਲੋਕ ਚਾਹੀਦੇ ਹੋਣਗੇ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਾਂਗੇ।",
-      pay: PUNJAB_PAY["pa-IN"],
       after: { label: "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਬਾਅਦ", steps: ["WhatsApp ਜਾਂ SMS", "ਸਾਈਟ ਨੂੰ ਲੋੜ ਹੋਣ 'ਤੇ ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ", "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"] },
       faqTitle: "ਸਵਾਲ।",
       faqs: [

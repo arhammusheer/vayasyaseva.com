@@ -11,9 +11,8 @@ import type { JobRole } from "@/lib/talent-intake/rules";
  * One job per page: a one-sentence lede that says who the work suits, the
  * form, the duties, two or three questions about this work only, and three
  * related roles. Fees and shifts each have one home elsewhere (the form's
- * lines and the market hubs' FAQ). Pay: the entry roles (PAY_ROLES) list
- * each state's day floor from the market hubs' `pay` (job-clusters.ts),
- * the same figures and no others (owner direction, 29 Nov 2026). No market
+ * lines and the market hubs' FAQ). No pay figures (owner decision, 29 Nov
+ * 2026). No market
  * is named first (owner direction, 17 Oct 2026): titles and headings name the
  * work, descriptions list the markets alphabetically, and the form asks the
  * visitor's market (src/context).
@@ -41,8 +40,6 @@ export interface JobRoleLabels {
   related: string;
   allJobs: string;
   faqTitle: string;
-  /** The pay list on PAY_ROLES pages: its accessible name, and the line under it. */
-  pay: { label: string; note: string };
 }
 
 export const jobRoleLabels: CopyIn<JobRoleLabels> = {
@@ -51,31 +48,20 @@ export const jobRoleLabels: CopyIn<JobRoleLabels> = {
     related: "Related work",
     allJobs: "All jobs",
     faqTitle: "Questions.",
-    pay: { label: "Pay", note: "Including PF + ESI, at the state minimum wage for unskilled work. Your offer letter gives the exact wage." },
   },
   "hi-IN": {
     workHeading: "काम क्या है।",
     related: "मिलते-जुलते काम",
     allJobs: "सभी नौकरियाँ",
     faqTitle: "सवाल।",
-    pay: { label: "सैलरी", note: "PF + ESI मिलाकर, अकुशल काम की राज्य की न्यूनतम मज़दूरी पर। पक्की रकम आपके ऑफ़र लेटर में लिखी होगी।" },
   },
   "hi-Latn-IN": {
     workHeading: "Kaam kya hai.",
     related: "Milte-julte kaam",
     allJobs: "Saari naukriyan",
     faqTitle: "Sawaal.",
-    pay: { label: "Salary", note: "PF + ESI milakar, unskilled kaam ki state minimum wage par. Sahi wage aapke offer letter mein hogi." },
   },
 };
-
-/**
- * Role pages that list pay: entry work, paid at the unskilled minimum wage.
- * Operators, drivers, trades and data entry fall in other skill or clerical
- * categories, which each state's notification assigns by the work; nothing
- * in the wage dataset maps these roles to one, so their pages state no pay.
- */
-export const PAY_ROLES: readonly JobRole[] = ["factory-helper", "packing", "warehouse", "housekeeping"];
 
 /** Three related roles per role page, closest first. */
 export const RELATED_ROLES: Record<JobRole, [JobRole, JobRole, JobRole]> = {

@@ -44,7 +44,7 @@ Nothing at the moment.
 
 ## Work in progress, owner to decide
 
-- **Consent and data collection (frozen at current behaviour).** Owner direction, 17 Oct 2026: the default is the most data-collective, unrestricted setup, and decisions come later. Recordings stay unmasked, with typed input recorded, under Allow All. Nothing is restricted until the owner decides. Open for that discussion: v7 and v8 sign-off with counsel; per-purpose choices; the legal-basis wording; consent receipts; the old-refusal, blocked-storage and cross-tab rules; what GA4 receives; Data Manager `adUserData`; the notice's backup wording. The one standing rule: the notice and banner describe what is collected.
+- **Consent and data collection.** Owner direction, 17 Oct 2026: the default is the most data-collective, unrestricted setup. Owner decision, 29 Nov 2026: no consent banner until the DPDP Act's notice and consent duties start (13 May 2027); every tag runs on every visit, Google signals, remarketing, ad personalisation and enhanced conversions on, the Meta Pixel back, and the privacy notice written for Indian law only (docs/marketing-stack.md). The one standing rule: the notice describes what is collected. Before 13 May 2027: a DPDP notice and consent flow.
 - **Retention pipeline.** The owner wants a better pipeline designed before more retention automation. Known gaps: no retention on Umami events; enquiry deletion after 24 months is not automated; infra purges can't be verified from this repo. `src/lib/measurement/retention.ts` lists the stores, and content check C14 compares it with the notice.
 
 ## Outside the code (owner)

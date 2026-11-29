@@ -4,8 +4,10 @@
  *
  * Scans user-facing copy in content files, marketing pages, and section
  * components. Extracts string literals and JSX text, then checks them
- * against the registry. Prints counts and offending lines. Non-zero exit
- * only on Tier 1 words or prohibited words from docs/claim-policy.md.
+ * against the registry. Prints counts and offending lines for review. The
+ * word lists never fail the build (owner decision, 29 Nov 2026): no law bans
+ * a word, and a true, backed claim may use any of them ("We never charge a
+ * fee"). Non-zero exit only on a place-name error (PLACE_ERRORS).
  *
  *   node scripts/slop-lint.mjs
  *   node scripts/slop-lint.mjs --all   # include Tier 3 and Tier V
@@ -20,6 +22,8 @@ const SCAN = [
   "src/app/[locale]/(marketing)",
   "src/app/[locale]/(jobs)",
   "src/app/[locale]/(reference)",
+  "src/app/[locale]/(legal)",
+  "src/app/[locale]/(locations)",
   "src/components/jobs",
   "src/components/pages",
   "src/app/(picker)",
@@ -37,6 +41,7 @@ const TIER1 = [
   "unravel", "supercharge", "spearhead", "catapult", "utilize", "leverage",
   "facilitate",
 ];
+// Words to read twice: each claim using one needs backing (docs/claim-policy.md).
 const PROHIBITED = [
   "world-class", "seamless", "revolutionary", "guaranteed", "100%",
   "leading", "no. 1", "hassle-free", "one-stop", "best",
@@ -45,14 +50,16 @@ const PROHIBITED = [
   "नंबर वन",
   // hi-Latn-IN (Hindi in Latin script) equivalents
   "guarantee", "hamesha", "kabhi nahi", "sabse best", "number 1", "number one",
-  // SIDCUL is inside Haridwar, not beside it (docs/brand-rules.md): write
-  // "SIDCUL Haridwar" or "in SIDCUL and across Haridwar".
+];
+// SIDCUL is inside Haridwar, not beside it (docs/brand-rules.md): write
+// "SIDCUL Haridwar" or "in SIDCUL and across Haridwar". A factual error, so
+// the one list that fails the lint.
+const PLACE_ERRORS = [
   "Haridwar and SIDCUL", "Haridwar & SIDCUL", "Haridwar &amp; SIDCUL", "Haridwar–SIDCUL",
   "Haridwar aur SIDCUL", "हरिद्वार और सिडकुल",
 ];
-// Banned in copy (docs/claim-policy.md) but common in code comments, so
-// checked only on copy lines that are not comments, and not in the brand
-// page's own rules text.
+// Absolutes to check are true, common in code comments, so checked only on
+// copy lines that are not comments, and not in the brand page's own rules text.
 const COPY_ONLY = ["always", "never"];
 const COPY_ONLY_SKIP = /src\/content\/brand\.ts$/;
 const TIER2 = [
@@ -105,7 +112,7 @@ function walk(p, out) {
 const files = [];
 for (const s of SCAN) walk(join(ROOT, s), files);
 
-const hits = { tier1: [], prohibited: [], tier2: [], tier3: [], tierV: [], constructions: [], dashes: [] };
+const hits = { place: [], tier1: [], prohibited: [], tier2: [], tier3: [], tierV: [], constructions: [], dashes: [] };
 let totalDashes = 0;
 let totalChars = 0;
 const wordCounts = new Map();
@@ -144,6 +151,7 @@ for (const file of files) {
         }
       }
     };
+    check(PLACE_ERRORS, "place");
     check(TIER1, "tier1");
     check(PROHIBITED, "prohibited");
     if (!/^(\/\/|\*|\/\*)/.test(text) && !/\bError\(/.test(text) && !COPY_ONLY_SKIP.test(rel)) check(COPY_ONLY, "prohibited");
@@ -169,7 +177,8 @@ const trunc = (s, n = 110) => (s.length > n ? s.slice(0, n) + "…" : s);
 console.log(`Scanned ${files.length} files.`);
 console.log(`Em dashes: ${totalDashes} (1 per ${totalDashes ? Math.round(totalChars / totalDashes) : "∞"} chars of copy; registry threshold 1 per 220)`);
 
-section("Tier 1 / prohibited (fail)", [...hits.tier1, ...hits.prohibited], (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
+section("Place-name errors (fail)", hits.place, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
+section("Tier 1 / claim words (review: does the claim hold?)", [...hits.tier1, ...hits.prohibited], (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Tier 2 (review)", hits.tier2, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Constructions (review)", hits.constructions, (h) => `${h.loc}  [${h.id}]  ${trunc(h.text)}`);
 section("Lines with 2+ em dashes", hits.dashes, (h) => `${h.loc}  ${trunc(h.text)}`);
@@ -184,6 +193,6 @@ if (top.length) {
   for (const [w, n] of top) console.log(`  ${String(n).padStart(4)}  ${w}`);
 }
 
-const fail = hits.tier1.length + hits.prohibited.length;
+const fail = hits.place.length;
 console.log(fail ? `\n${fail} hard failure(s).` : "\nNo hard failures.");
 process.exit(fail ? 1 : 0);

@@ -19,7 +19,7 @@ import { guideSource, type GuideSource } from "@/content/guides/sources";
  * tables, and each section's sources listed at its foot, numbered against
  * the document list at the end of the page. The method, checks and
  * corrections live on /minimum-wages/how-we-check. They are in the
- * (reference) layout, so no phone on any of them.
+ * (reference) layout, with the business phone in its header.
  */
 
 /** Source numbers follow the guide's `sources` order. A citation that isn't listed fails the build. */

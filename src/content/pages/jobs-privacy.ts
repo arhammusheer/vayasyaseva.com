@@ -46,11 +46,11 @@ export const jobsPrivacyCopy: Record<JobsLocale, JobsPrivacyCopy> = {
       },
       {
         title: "Automated checks",
-        text: "A person reads every application; nothing is decided automatically. A browser check (Cloudflare Turnstile) keeps robots off the form.",
+        text: "We may use automated tools, including AI, to read and sort applications. A browser check (Cloudflare Turnstile) keeps robots off the form.",
       },
       {
         title: "Who else receives it",
-        text: "We don't sell your details or give them to another company. If that ever changes for a job you want, we ask you first. If you came from one of our Google ads, Google learns only that the click led to an application.",
+        text: "When we put you forward for work, we share your details with the company where the work is. Google and Meta learn which pages you saw and that you applied. We don't sell your details.",
       },
     ],
     full: "Full privacy notice (English)",
@@ -76,11 +76,11 @@ export const jobsPrivacyCopy: Record<JobsLocale, JobsPrivacyCopy> = {
       },
       {
         title: "मशीन से जाँच",
-        text: "हर आवेदन हमारी टीम का कोई व्यक्ति पढ़ता है; कोई फ़ैसला अपने-आप नहीं होता। ब्राउज़र की एक जाँच (Cloudflare Turnstile) फ़ॉर्म को रोबोट से बचाती है।",
+        text: "आवेदन पढ़ने और छाँटने के लिए हम मशीन और AI टूल इस्तेमाल कर सकते हैं। ब्राउज़र की एक जाँच (Cloudflare Turnstile) फ़ॉर्म को रोबोट से बचाती है।",
       },
       {
         title: "और किसे मिलती है",
-        text: "हम आपकी जानकारी बेचते नहीं, न किसी दूसरी कंपनी को देते हैं। किसी नौकरी के लिए ऐसा करना हो, तो पहले आपसे पूछेंगे। अगर आप हमारे Google विज्ञापन से आए हैं, तो Google को सिर्फ़ इतना पता चलता है कि उस क्लिक से आवेदन हुआ।",
+        text: "जब हम आपको किसी काम के लिए भेजते हैं, तो आपकी जानकारी उस कंपनी को देते हैं जहाँ काम है। Google और Meta को पता चलता है कि आपने कौन से पेज देखे और आवेदन किया। हम आपकी जानकारी बेचते नहीं।",
       },
     ],
     full: "पूरी गोपनीयता नीति (अंग्रेज़ी में)",
@@ -106,11 +106,11 @@ export const jobsPrivacyCopy: Record<JobsLocale, JobsPrivacyCopy> = {
       },
       {
         title: "Machine se jaanch",
-        text: "Har application hamari team ka koi vyakti padhta hai; koi faisla apne-aap nahi hota. Browser ki ek jaanch (Cloudflare Turnstile) form ko robots se bachati hai.",
+        text: "Application padhne aur chhantne ke liye hum machine aur AI tools use kar sakte hain. Browser ki ek jaanch (Cloudflare Turnstile) form ko robots se bachati hai.",
       },
       {
         title: "Aur kise milti hai",
-        text: "Hum aapki jaankari bechte nahi, na kisi dusri company ko dete hain. Kisi job ke liye aisa karna ho, to pehle aapse poochhenge. Agar aap hamare Google ad se aaye hain, to Google ko sirf itna pata chalta hai ki us click se application hua.",
+        text: "Jab hum aapko kisi kaam ke liye bhejte hain, to aapki jaankari us company ko dete hain jahan kaam hai. Google aur Meta ko pata chalta hai ki aapne kaun se page dekhe aur apply kiya. Hum aapki jaankari bechte nahi.",
       },
     ],
     full: "Poori privacy policy (English mein)",
@@ -136,11 +136,11 @@ export const jobsPrivacyCopy: Record<JobsLocale, JobsPrivacyCopy> = {
       },
       {
         title: "ਮਸ਼ੀਨ ਨਾਲ ਜਾਂਚ",
-        text: "ਹਰ ਅਰਜ਼ੀ ਸਾਡੀ ਟੀਮ ਦਾ ਕੋਈ ਵਿਅਕਤੀ ਪੜ੍ਹਦਾ ਹੈ; ਕੋਈ ਫ਼ੈਸਲਾ ਆਪਣੇ-ਆਪ ਨਹੀਂ ਹੁੰਦਾ। ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਇੱਕ ਜਾਂਚ (Cloudflare Turnstile) ਫ਼ਾਰਮ ਨੂੰ ਰੋਬੋਟਾਂ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ।",
+        text: "ਅਰਜ਼ੀਆਂ ਪੜ੍ਹਨ ਅਤੇ ਛਾਂਟਣ ਲਈ ਅਸੀਂ ਮਸ਼ੀਨ ਅਤੇ AI ਟੂਲ ਵਰਤ ਸਕਦੇ ਹਾਂ। ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਇੱਕ ਜਾਂਚ (Cloudflare Turnstile) ਫ਼ਾਰਮ ਨੂੰ ਰੋਬੋਟਾਂ ਤੋਂ ਬਚਾਉਂਦੀ ਹੈ।",
       },
       {
         title: "ਹੋਰ ਕਿਸ ਨੂੰ ਮਿਲਦੀ ਹੈ",
-        text: "ਅਸੀਂ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਵੇਚਦੇ ਨਹੀਂ ਅਤੇ ਕਿਸੇ ਹੋਰ ਕੰਪਨੀ ਨੂੰ ਨਹੀਂ ਦਿੰਦੇ। ਜੇ ਤੁਹਾਡੀ ਮਨਪਸੰਦ ਨੌਕਰੀ ਲਈ ਕਦੇ ਇਹ ਬਦਲੇ, ਤਾਂ ਅਸੀਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਪੁੱਛਾਂਗੇ। ਜੇ ਤੁਸੀਂ ਸਾਡੇ Google ਇਸ਼ਤਿਹਾਰ ਤੋਂ ਆਏ ਹੋ, ਤਾਂ Google ਨੂੰ ਸਿਰਫ਼ ਇਹ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਕਲਿੱਕ ਤੋਂ ਅਰਜ਼ੀ ਆਈ।",
+        text: "ਜਦੋਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਿਸੇ ਕੰਮ ਲਈ ਭੇਜਦੇ ਹਾਂ, ਤਾਂ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਉਸ ਕੰਪਨੀ ਨੂੰ ਦਿੰਦੇ ਹਾਂ ਜਿੱਥੇ ਕੰਮ ਹੈ। Google ਅਤੇ Meta ਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿਹੜੇ ਪੇਜ ਵੇਖੇ ਅਤੇ ਅਪਲਾਈ ਕੀਤਾ। ਅਸੀਂ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਵੇਚਦੇ ਨਹੀਂ।",
       },
     ],
     full: "ਪੂਰਾ ਪ੍ਰਾਈਵੇਸੀ ਨੋਟਿਸ (English)",
@@ -161,8 +161,8 @@ export const jobsPrivacyCopy: Record<JobsLocale, JobsPrivacyCopy> = {
     detailsLabel: "ಇನ್ನಷ್ಟು ಮಾಹಿತಿ",
     details: [
       { title: "ಏನು ಕಳುಹಿಸಬಾರದು", text: "ಆಧಾರ್, PAN ಅಥವಾ ಬ್ಯಾಂಕ್ ವಿವರಗಳು. ಅರ್ಜಿ ಸಲ್ಲಿಸಲು ಅವು ಬೇಕಿಲ್ಲ. ಸಂದೇಶದಲ್ಲಿ ಬರೆದ ಸಂಖ್ಯೆಗಳನ್ನು ಮರೆಮಾಡಲಾಗುತ್ತದೆ; ಫೈಲ್‌ಗಳು ನೀವು ಕಳುಹಿಸಿದಂತೆಯೇ ಉಳಿಯುತ್ತವೆ." },
-      { title: "ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆ", text: "ಪ್ರತಿ ಅರ್ಜಿಯನ್ನು ನಮ್ಮ ತಂಡದ ಒಬ್ಬ ವ್ಯಕ್ತಿ ಓದುತ್ತಾರೆ; ಯಾವುದೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನಿರ್ಧಾರವಾಗುವುದಿಲ್ಲ. ಬ್ರೌಸರ್ ಪರಿಶೀಲನೆ (Cloudflare Turnstile) ಫಾರ್ಮ್ ಅನ್ನು ರೋಬೋಟ್‌ಗಳಿಂದ ರಕ್ಷಿಸುತ್ತದೆ." },
-      { title: "ಬೇರೆ ಯಾರಿಗೆ ಸಿಗುತ್ತದೆ", text: "ನಾವು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಮಾರುವುದಿಲ್ಲ ಅಥವಾ ಬೇರೆ ಕಂಪನಿಗೆ ಕೊಡುವುದಿಲ್ಲ. ನೀವು ಬಯಸುವ ಕೆಲಸಕ್ಕಾಗಿ ಇದು ಎಂದಾದರೂ ಬದಲಾದರೆ, ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತೇವೆ. ನೀವು ನಮ್ಮ Google ಜಾಹೀರಾತಿನಿಂದ ಬಂದಿದ್ದರೆ, ಆ ಕ್ಲಿಕ್‌ನಿಂದ ಅರ್ಜಿ ಬಂತು ಎಂದು ಮಾತ್ರ Google ಗೆ ತಿಳಿಯುತ್ತದೆ." },
+      { title: "ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆ", text: "ಅರ್ಜಿಗಳನ್ನು ಓದಲು ಮತ್ತು ವಿಂಗಡಿಸಲು ನಾವು ಸ್ವಯಂಚಾಲಿತ ಮತ್ತು AI ಸಾಧನಗಳನ್ನು ಬಳಸಬಹುದು. ಬ್ರೌಸರ್ ಪರಿಶೀಲನೆ (Cloudflare Turnstile) ಫಾರ್ಮ್ ಅನ್ನು ರೋಬೋಟ್‌ಗಳಿಂದ ರಕ್ಷಿಸುತ್ತದೆ." },
+      { title: "ಬೇರೆ ಯಾರಿಗೆ ಸಿಗುತ್ತದೆ", text: "ನಿಮ್ಮನ್ನು ಕೆಲಸಕ್ಕೆ ಶಿಫಾರಸು ಮಾಡಿದಾಗ, ಕೆಲಸ ಇರುವ ಕಂಪನಿಗೆ ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಕೊಡುತ್ತೇವೆ. ನೀವು ಯಾವ ಪುಟಗಳನ್ನು ನೋಡಿದಿರಿ ಮತ್ತು ಅರ್ಜಿ ಸಲ್ಲಿಸಿದಿರಿ ಎಂದು Google ಮತ್ತು Meta ಗೆ ತಿಳಿಯುತ್ತದೆ. ನಾವು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಮಾರುವುದಿಲ್ಲ." },
     ],
     full: "ಪೂರ್ಣ ಗೌಪ್ಯತಾ ಸೂಚನೆ (English)",
     back: "ಅರ್ಜಿಗೆ ಹಿಂತಿರುಗಿ",

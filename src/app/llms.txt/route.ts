@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { clusterById } from "@/content/registry/clusters";
 import { jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
-import { getJobCluster, type ClusterPay } from "@/content/pages/job-clusters";
-import { payBreakdown } from "@/content/pay";
+import { getJobCluster } from "@/content/pages/job-clusters";
 import { locationPages } from "@/content/locations";
 import { MARKET_IDS as MARKET_ORDER } from "@/markets/index";
 import { orderedJobMarkets } from "@/context/surfaces";
@@ -23,7 +22,7 @@ import {
 
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, wageStatePath } from "@/content/registry/identifiers";
-import { CENTRAL_SPHERE, MONTH_RULES, formatRupees, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
+import { CENTRAL_SPHERE, MONTH_RULES, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
 
@@ -131,9 +130,6 @@ const businessMarkets = MARKET_ORDER.flatMap((id) => {
 const marketNames = businessMarkets.map((m) => m.name).join(", ");
 const businessLines = businessMarkets.map((m) => `- [${m.name}](${baseUrl}/en-in${m.hub}): ${m.text}`).join("\n");
 const LANGUAGE_NOTE: Record<Exclude<Locale, "en-IN">, string> = { "hi-IN": "Hindi", "hi-Latn-IN": "Hindi in Latin script", "pa-IN": "Punjabi", "kn-IN": "Kannada", "te-IN": "Telugu" };
-/** A hub's day pay (job-clusters.ts `pay`), with the minimum wage it comes from, so an assistant can answer "how much does it pay?". */
-const payNote = (pay: ClusterPay) =>
-  ` Pay: ${pay.figure} including PF and ESI, from the ${getWageState(pay.basis.state)?.name} ${pay.basis.skill} minimum wage of ${formatRupees(payBreakdown(pay.basis).monthly)} a month.`;
 const jobsLines = orderedJobMarkets()
   .flatMap((id) => {
     const hub = getJobCluster(id, "en-IN");
@@ -142,7 +138,7 @@ const jobsLines = orderedJobMarkets()
     const others = localesOf(path)
       .filter((l): l is Exclude<Locale, "en-IN"> => l !== "en-IN" && linkable(path, l))
       .map((l) => `${LANGUAGE_NOTE[l]} (${baseUrl}${localePath(path, l)})`);
-    return [`- [${jobsLinkLabel(id, "en-IN")}](${baseUrl}/en-in${path}): ${hub.description}${hub.pay ? payNote(hub.pay) : ""}${others.length ? ` Also in ${others.join(", ")}.` : ""}`];
+    return [`- [${jobsLinkLabel(id, "en-IN")}](${baseUrl}/en-in${path}): ${hub.description}${others.length ? ` Also in ${others.join(", ")}.` : ""}`];
   })
   .join("\n");
 /** The pages in one language other than English: every jobs market and business page built in it. */

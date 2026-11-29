@@ -13,7 +13,7 @@ export const generateStaticParams = localeParams("/privacy");
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How Vayasya Seva Private Limited collects, uses, shares and keeps information from vayasyaseva.com and its subdomains, your rights and the Grievance Officer.",
+    "How Vayasya Seva Private Limited collects, uses, shares and keeps information from vayasyaseva.com and its subdomains, your rights and how to reach us.",
   alternates: { canonical: "/privacy" },
 });
 
@@ -32,16 +32,15 @@ function ApplicantLanguages() {
   ));
 }
 
-/** §3 at a glance: what runs, when, and what it receives. The detail stays in §2. */
+/** §3 at a glance: what runs and what it receives. The detail stays in §2. */
 function AnalyticsTable() {
   return (
     <div className="legal-table-wrap">
       <table className="legal-table">
-        <caption className="sr-only">What each kind of measurement does, and when it runs</caption>
+        <caption className="sr-only">What each kind of measurement does</caption>
         <thead>
           <tr>
             <th scope="col">What</th>
-            <th scope="col">When</th>
             <th scope="col">What it receives</th>
           </tr>
         </thead>
@@ -49,7 +48,6 @@ function AnalyticsTable() {
           {analyticsSummary.map((row) => (
             <tr key={row.what}>
               <th scope="row">{row.what}</th>
-              <td>{row.when}</td>
               <td>{row.gets}</td>
             </tr>
           ))}
@@ -66,7 +64,7 @@ export default function PrivacyPage() {
         data={webPageSchema({
           name: "Privacy Policy",
           description:
-            "How Vayasya Seva Private Limited collects, uses, shares and keeps information from vayasyaseva.com and its subdomains, your rights and the Grievance Officer.",
+            "How Vayasya Seva Private Limited collects, uses, shares and keeps information from vayasyaseva.com and its subdomains, your rights and how to reach us.",
           url: "/privacy",
         })}
       />

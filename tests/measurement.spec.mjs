@@ -1,12 +1,12 @@
-// What the site measures, as it stands, for the consent and measurement
-// refactor (roadmap 1C) to keep exactly:
-//   1. the consent matrix: for each stored consent state, which tags load,
-//      the Consent Mode default, whether the ad click is kept and sent, and
-//      whether the banner shows;
+// What the site measures, pinned in a real browser. There is no consent
+// banner (owner decision, 29 Nov 2026), so every tag loads on every visit:
+//   1. the tags: for a fresh visit, a visit with an old consent choice still
+//      in storage, and blocked storage, which tags load and whether the ad
+//      click is kept and sent with a job application;
 //   2. the golden payloads: every Umami and Google tag call a full job
-//      application makes, unanswered and with Allow All, timings stripped
-//      (tests/fixtures/measurement-golden.json); Umami's identify calls are
-//      merged into one session-data entry, as Umami merges them;
+//      application makes, timings stripped (tests/fixtures/measurement-golden.json);
+//      Umami's identify calls are merged into one session-data entry, as
+//      Umami merges them;
 //   3. land and leave: key pages loaded with no interaction send one page
 //      view and session data only, never an event (Group Wiki, "Web
 //      Tracking Standard": any event stops a visit counting as a bounce).
@@ -15,14 +15,13 @@
 //   NEXT_PUBLIC_UMAMI_WEBSITE_ID=00000000-0000-4000-8000-000000000000 pnpm build && pnpm start
 //   pnpm measurement:check            (MEASUREMENT_TEST_ORIGIN, default http://localhost:3000)
 //   MEASUREMENT_WRITE=1 pnpm measurement:check   rewrites the golden file (an intended change only)
+// The Meta Pixel needs its own build (NEXT_PUBLIC_META_PIXEL_ID); without one only "off" is checked.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const origin = process.env.MEASUREMENT_TEST_ORIGIN ?? "http://localhost:3000";
 const GOLDEN = new URL("./fixtures/measurement-golden.json", import.meta.url);
-const KEY = "vayasya-site-measurement-v9";
-const DAY = 864e5;
 const GCLID = "TeStClIcK-0123456789abcdef";
 const APPLY = "/en-in/jobs/apply?work=any&experience=fresher&education=12th&shift=day&start=now&area=laksar";
 
@@ -58,6 +57,7 @@ async function session(stored, { blockStorage = false } = {}) {
   await context.route("**/_t/recorder.js", (r) => (requested.add("umami-recorder"), r.fulfill({ contentType: "application/javascript", body: "" })));
   await context.route("**/_t/e", (r) => r.fulfill({ status: 200, body: "" }));
   await context.route(/googletagmanager\.com\//, (r) => (requested.add("gtag.js"), r.fulfill({ contentType: "application/javascript", body: "" })));
+  await context.route(/connect\.facebook\.net\//, (r) => (requested.add("meta"), r.fulfill({ contentType: "application/javascript", body: "" })));
   await context.route("**/_vercel/insights/**", (r) => r.fulfill({ status: 200, body: "" }));
   await context.route("**/challenges.cloudflare.com/**", (r) => r.fulfill({ contentType: "application/javascript", body: "" }));
   await context.route("**/api/context", (r) => r.fulfill({ json: { country: "IN", state: "UK", market: "haridwar", level: "city" } }));
@@ -73,29 +73,15 @@ async function session(stored, { blockStorage = false } = {}) {
   return { context, page, requested, calls, errors };
 }
 
-const fresh = () => ({ [KEY]: "accepted", [`${KEY}-at`]: String(Date.now() - DAY) });
 const STATES = {
-  unanswered: [{}],
-  "allow all": [fresh()],
-  "allow all, 181 days old": [{ [KEY]: "accepted", [`${KEY}-at`]: String(Date.now() - 181 * DAY) }],
-  "allow all, dated in the future": [{ [KEY]: "accepted", [`${KEY}-at`]: String(Date.now() + DAY) }],
-  "required only": [{ [KEY]: "rejected" }],
-  "required only under v4, then allow all": [{ ...fresh(), "vayasya-site-measurement-v4": "rejected" }],
+  "fresh visit": [{}],
+  // A choice from the old banner (removed 29 Nov 2026) changes nothing.
+  "old Required Only in storage": [{ "vayasya-site-measurement-v9": "rejected", "vayasya-site-measurement-v4": "rejected" }],
   "storage blocked": [{}, { blockStorage: true }],
 };
 
-/** Today's behaviour per state. The refactor keeps every cell. */
-const EXPECTED = {
-  unanswered: { banner: true, gtag: false, consentDefault: false, adsConfig: false, recorder: false, adClickKept: true, adClickSent: true },
-  "allow all": { banner: false, gtag: true, consentDefault: true, adsConfig: true, recorder: true, adClickKept: true, adClickSent: true },
-  "allow all, 181 days old": { banner: true, gtag: false, consentDefault: false, adsConfig: false, recorder: false, adClickKept: true, adClickSent: true },
-  "allow all, dated in the future": { banner: true, gtag: false, consentDefault: false, adsConfig: false, recorder: false, adClickKept: true, adClickSent: true },
-  "required only": { banner: false, gtag: false, consentDefault: false, adsConfig: false, recorder: false, adClickKept: false, adClickSent: false },
-  // An old refusal still stops the ad-click report after a later Allow All (src/lib/ad-click.ts scans every version).
-  "required only under v4, then allow all": { banner: false, gtag: true, consentDefault: true, adsConfig: true, recorder: true, adClickKept: false, adClickSent: false },
-  // Blocked storage: opt-in tags fail closed, the ad-click report fails open.
-  "storage blocked": { banner: true, gtag: false, consentDefault: false, adsConfig: false, recorder: false, adClickKept: true, adClickSent: true },
-};
+/** Every state: all tags load and the ad click goes with the application. */
+const EXPECTED = { gtag: true, adsConfig: true, recorder: true, adClickKept: true, adClickSent: true };
 
 /** Sends a full guided application from an ad click; returns the submitted body. */
 async function apply(s, extra = "") {
@@ -174,36 +160,27 @@ try {
     const s = await session(stored, opts);
     const body = await apply(s);
     const seen = await s.page.evaluate(() => ({
-      banner: Boolean(document.querySelector(".consent-banner")),
-      consentDefault: Boolean(document.querySelector("#google-consent")),
       adsConfig: Boolean(document.querySelector("#google-ads-config")),
-      firstDataLayer: window.dataLayer?.[0] ? Array.from(window.dataLayer[0]) : null,
+      metaPixel: Boolean(document.querySelector("#meta-pixel")),
     }));
     const actual = {
-      banner: seen.banner,
       gtag: s.requested.has("gtag.js"),
-      consentDefault: seen.consentDefault,
       adsConfig: seen.adsConfig,
       recorder: s.requested.has("umami-recorder"),
       adClickKept: await s.page.evaluate(() => { try { return sessionStorage.getItem("vayasya-ad-click") !== null; } catch { return null; } }),
       adClickSent: Boolean(body?.adClick),
     };
-    assert.deepEqual(actual, EXPECTED[name], name);
-    if (actual.consentDefault) {
-      // Consent Mode default goes first, ahead of the Google tag's own init.
-      assert.deepEqual(seen.firstDataLayer, ["consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "denied" }], name);
-    }
-    if (actual.adClickSent) assert.deepEqual(body.adClick, { type: "gclid", id: GCLID }, name);
+    assert.deepEqual(actual, EXPECTED, name);
+    assert.equal(seen.metaPixel || s.requested.has("meta"), false, `${name}: Meta Pixel is dormant without an id`);
+    assert.deepEqual(body.adClick, { type: "gclid", id: GCLID }, name);
+    assert.equal("measurement" in body, false, `${name}: no consent claim is sent`);
     assert.deepEqual(s.errors, [], `${name}: no script errors`);
-    if (name === "unanswered" || name === "allow all") {
-      golden[name] = withSession(await trackerCalls(s.page)).map((c) => stable(c)).map((c) => JSON.stringify(c)).sort();
-    }
+    if (name === "fresh visit") golden.visit = withSession(await trackerCalls(s.page)).map((c) => stable(c)).map((c) => JSON.stringify(c)).sort();
     await s.context.close();
-    console.log(`consent: ${name} ✓`);
+    console.log(`tags: ${name} ✓`);
   }
 
-  await landAndLeave("unanswered", {});
-  await landAndLeave("allow all", fresh());
+  await landAndLeave("fresh visit", {});
 
   if (process.env.MEASUREMENT_WRITE) {
     writeFileSync(GOLDEN, `${JSON.stringify(golden, null, 2)}\n`);
@@ -215,7 +192,7 @@ try {
       const extra = golden[state].filter((c) => !expected[state].includes(c));
       assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, `golden payloads, ${state}`);
     }
-    console.log("golden payloads match: every tracker call of a job application, unanswered and with Allow All");
+    console.log("golden payloads match: every tracker call of a job application");
   }
   console.log("Measurement checks passed (mocked third parties and APIs; nothing sent).");
 } finally {

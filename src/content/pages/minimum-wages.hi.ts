@@ -16,7 +16,7 @@
  * zones by hash (HUB_HI_SOURCE_HASH).
  *
  * Voice: short, plain Hindi a worker reads on a phone. आप with -इए forms,
- * acronyms in Latin, Western digits, no agency words, no phone.
+ * acronyms in Latin, Western digits, no agency words.
  */
 import type { WageStateSlug } from "@/content/registry/identifiers";
 import { formatRupees, type Skill, type WageState } from "@/content/wages";

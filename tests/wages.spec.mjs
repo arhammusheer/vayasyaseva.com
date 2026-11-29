@@ -419,3 +419,83 @@ test('day rates reach the data downloads and the VDA tracker per their unit', as
   // The tracker's column is a month: the day VDA × 26.
   assert.equal(allowanceNow(cs).text, '₹5,590 to ₹8,242');
 });
+
+test('the file across states: every published jurisdiction, each record as in its own file, cited by the hub', async () => {
+  const { allWageDownload, allWageCsv, publishedWageStates } = await importTs('src/lib/wage-feeds.ts');
+  const { wageDownload, wageCsv } = await importTs('src/lib/wage-download.ts');
+  const { wageHubCitation } = await importTs('src/lib/wage-citation.ts');
+  const listed = wageStates.filter((s) => statusOf(`/minimum-wages/${s.state}`, 'en-IN') === 'published');
+  assert.deepEqual(publishedWageStates().map((s) => s.state), listed.map((s) => s.state), 'the hub\'s states, in hub order');
+  const all = allWageDownload(listed, new Date('2026-11-29T10:00:00Z'));
+  assert.equal(all.cite, wageHubCitation(listed).text);
+  assert.equal(all.url, 'https://www.vayasyaseva.com/en-in/minimum-wages');
+  assert.equal(all.generated, '2026-11-29T10:00:00Z');
+  assert.deepEqual(all.checked, { earliest: listed.map((s) => s.checked.on).sort()[0], latest: listed.map((s) => s.checked.on).sort().at(-1) });
+  assert.deepEqual(all.records, listed.flatMap((s) => wageDownload(s).records));
+  assert.deepEqual(all.jurisdictions.map((j) => [j.slug, j.checkedOn, j.nextRevisionExpected, j.json]), listed.map((s) => [s.state, s.checked.on, s.nextRevision.expected, `https://www.vayasyaseva.com/en-in/minimum-wages/${s.state}/rates.json`]));
+  // A state in review stays out (the hub's rule).
+  const inReview = { ...listed[0], state: 'not-published' };
+  assert.equal(publishedWageStates([inReview]).length, 0);
+  // CSV: one header, one row per record; day-rate columns keep their place after vda.
+  const lines = allWageCsv(listed).trimEnd().split('\r\n');
+  assert.equal(lines.length, all.records.length + 1);
+  const header = lines[0].split(',');
+  if (listed.some((s) => s.state === 'central')) assert.equal(header.indexOf('ratesPer'), header.indexOf('vda') + 1);
+  // A state's own CSV is unchanged by the shared writer.
+  for (const s of listed) assert.equal(wageCsv(s).split('\r\n')[0], Object.keys(wageDownload(s).records[0]).join(','), s.state);
+});
+
+test('the changes feed: one entry per revision from the current tables and history, newest first', async () => {
+  const { wageChanges, wageChangesJson, wageChangesAtom } = await importTs('src/lib/wage-feeds.ts');
+  const entries = wageChanges();
+  const ids = entries.map((e) => e.id);
+  assert.equal(new Set(ids).size, ids.length, 'ids are unique');
+  for (const e of entries) {
+    assert.match(e.id, /^tag:vayasyaseva\.com,2026:minimum-wages\/[a-z-]+\/\d{4}-\d{2}-\d{2}\/[a-z0-9-]+$/);
+    const state = wageStates.find((s) => s.state === e.jurisdiction);
+    const source = state.sources.find((s) => s.number === e.notificationNumber && s.date === e.notificationDate);
+    assert.ok(source, `${e.id}: the notification is in the dataset`);
+    assert.equal(e.sourceUrl, source.url);
+    assert.equal(e.archiveUrl, source.copy ?? null);
+    assert.ok(['vda', 'rates'].includes(e.change));
+    assert.equal(e.summary, e.change === 'vda' ? 'VDA revised' : 'Rates revised');
+    assert.ok(e.rates.length > 0);
+  }
+  // Every current table and every history period is in exactly one entry.
+  for (const s of wageStates.filter((x) => statusOf(`/minimum-wages/${x.state}`, 'en-IN') === 'published')) {
+    const mine = entries.filter((e) => e.jurisdiction === s.state);
+    const periods = s.tables.reduce((n, t) => n + t.rates.length, 0) + s.history.reduce((n, h) => n + h.rates.length, 0);
+    assert.equal(mine.reduce((n, e) => n + e.rates.length, 0), periods, s.state);
+    assert.equal(mine.filter((e) => e.effectiveTo === null).reduce((n, e) => n + e.rates.length, 0), s.tables.reduce((n, t) => n + t.rates.length, 0), `${s.state}: rates in force`);
+  }
+  const sorted = [...entries].sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
+  assert.deepEqual(entries.map((e) => e.effectiveFrom), sorted.map((e) => e.effectiveFrom), 'newest first');
+  // The instrument behind the rates in force: a VDA order under an older basic notification, not that notification.
+  const uk = entries.find((e) => e.jurisdiction === 'uttarakhand' && e.effectiveTo === null && e.employments.includes('Registered factories and other industries'));
+  assert.deepEqual([uk.notificationNumber, uk.change], ['3259/4-01/2024', 'vda']);
+  // Haryana's October implementation order does not revise the April rates.
+  const hr = entries.find((e) => e.jurisdiction === 'haryana' && e.effectiveTo === null);
+  assert.deepEqual([hr.notificationDate, hr.change], ['2026-04-09', 'rates']);
+  // The central sphere's six tables on one VDA order are one revision.
+  const cs = entries.filter((e) => e.jurisdiction === 'central' && e.effectiveFrom === '2026-10-01');
+  assert.equal(cs.length, 1);
+  assert.equal(cs[0].employments.length, 6);
+  const json = wageChangesJson();
+  assert.equal(json.entries.length, entries.length);
+  // Atom (RFC 4287): the feed and every entry have id, title, updated and a link; dates are full timestamps.
+  const atom = wageChangesAtom();
+  assert.match(atom, /^<\?xml version="1\.0" encoding="utf-8"\?>\n<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom"/);
+  const head = atom.slice(0, atom.indexOf('<entry>'));
+  for (const tag of ['id', 'title', 'updated', 'author']) assert.match(head, new RegExp(`<${tag}>`), `feed ${tag}`);
+  assert.match(head, /<link rel="self" type="application\/atom\+xml" href="https:\/\/www\.vayasyaseva\.com\/en-in\/minimum-wages\/changes\.xml"\/>/);
+  const blocks = atom.split('<entry>').slice(1);
+  assert.equal(blocks.length, entries.length);
+  for (const b of blocks) {
+    for (const tag of ['id', 'title', 'updated', 'summary type="text"']) assert.match(b, new RegExp(`<${tag}>[^<]+</`), `entry ${tag}`);
+    assert.match(b, /<updated>\d{4}-\d{2}-\d{2}T00:00:00\+05:30<\/updated>/);
+    assert.match(b, /<link rel="alternate" type="text\/html" href="https:\/\/www\.vayasyaseva\.com\/en-in\/minimum-wages\/[a-z-]+"\/>/);
+    assert.match(b, /<\/entry>/);
+  }
+  assert.doesNotMatch(atom.replace(/&(?:amp|lt|gt|quot);/g, ''), /&/, 'every ampersand is escaped');
+  assert.ok(atom.trimEnd().endsWith('</feed>'));
+});

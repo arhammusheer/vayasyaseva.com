@@ -43,14 +43,17 @@ export function wageDownload(state: WageState) {
     publisher: siteConfig.companyName,
     updated: citation.updated,
     currency: "INR",
-    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. dailyBasis: stated (in the notification), derived (monthly / 26 by the state's rule) or none (daily is null). Each record names the notification and links the original and, where we keep one, our archived copy.${state.tables.some((t) => t.basis === "day") ? DAY_NOTE : ""}`,
+    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. ${RECORD_NOTE}${state.tables.some((t) => t.basis === "day") ? DAY_NOTE : ""}`,
     csv: wageDownloads(state).csv,
     records,
   };
 }
 
+/** How to read a record: the same in every file. */
+export const RECORD_NOTE = "dailyBasis: stated (in the notification), derived (monthly / 26 by the state's rule) or none (daily is null). Each record names the notification and links the original and, where we keep one, our archived copy.";
+
 /** Added to the note where the rates are per day (the central sphere). */
-const DAY_NOTE = " ratesPer day: the orders fix day rates, so basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under the Code on Wages (Central) Rules, 2026, rule 3(2) (monthlyBasis derived).";
+export const DAY_NOTE = " ratesPer day: the orders fix day rates, so basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under the Code on Wages (Central) Rules, 2026, rule 3(2) (monthlyBasis derived).";
 
 const csvCell = (v: string | number | null | undefined) => {
   if (v === null || v === undefined) return "";
@@ -58,9 +61,30 @@ const csvCell = (v: string | number | null | undefined) => {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
 
-/** The records as CSV (RFC 4180): a header row, then one row per rate. */
-export function wageCsv(state: WageState) {
-  const { records } = wageDownload(state);
-  const keys = Object.keys(records[0]) as (keyof (typeof records)[number])[];
-  return [keys.join(","), ...records.map((r) => keys.map((k) => csvCell(r[k])).join(","))].join("\r\n") + "\r\n";
+/**
+ * Every column the records use, in record order. Day-rate records (the
+ * central sphere) carry ratesPer and monthlyBasis after vda; a file mixing
+ * them with monthly records keeps those columns in that place.
+ */
+function columnsOf(records: readonly object[]) {
+  const columns: string[] = [];
+  for (const record of records) {
+    let at = -1;
+    for (const key of Object.keys(record)) {
+      const i = columns.indexOf(key);
+      if (i === -1) columns.splice(++at, 0, key);
+      else at = i;
+    }
+  }
+  return columns;
 }
+
+/** Records as CSV (RFC 4180): a header row, then one row per rate. */
+export function recordsCsv(records: readonly object[]) {
+  const keys = columnsOf(records);
+  const rows = records.map((r) => keys.map((k) => csvCell((r as Record<string, string | number | null | undefined>)[k])).join(","));
+  return [keys.join(","), ...rows].join("\r\n") + "\r\n";
+}
+
+/** A state's records as CSV. */
+export const wageCsv = (state: WageState) => recordsCsv(wageDownload(state).records);

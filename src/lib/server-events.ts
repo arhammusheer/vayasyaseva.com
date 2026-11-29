@@ -21,21 +21,28 @@ export function trackServerEvent(name: string, url: string, data: Record<string,
 
 /**
  * The send itself, for callers that keep the request alive another way (the
- * proxy, with NextFetchEvent.waitUntil). Never rejects.
+ * proxy, with NextFetchEvent.waitUntil). Never rejects. With
+ * SERVER_EVENTS_DEBUG=1 (a local `next start`), it prints the body it would
+ * send and sends nothing.
  */
 export async function postServerEvent(name: string, url: string, data: Record<string, string | number>) {
+  const body = JSON.stringify({
+    type: "event",
+    payload: {
+      website: SERVER_WEBSITE_ID, hostname: "www.vayasyaseva.com", url, name, data,
+      language: "en-IN", screen: "0x0", browser: "server", os: "server", device: "server",
+    },
+  });
+  if (process.env.SERVER_EVENTS_DEBUG === "1") {
+    console.info(`[server-event] ${body}`);
+    return;
+  }
   if (process.env.NODE_ENV !== "production") return;
   try {
     await fetch(COLLECT_URL, {
       method: "POST",
       headers: { "content-type": "application/json", "user-agent": USER_AGENT },
-      body: JSON.stringify({
-        type: "event",
-        payload: {
-          website: SERVER_WEBSITE_ID, hostname: "www.vayasyaseva.com", url, name, data,
-          language: "en-IN", screen: "0x0", browser: "server", os: "server", device: "server",
-        },
-      }),
+      body,
       signal: AbortSignal.timeout(3000),
     });
   } catch {

@@ -4,6 +4,7 @@ import { getWageState } from "@/content/wages";
 import { locales } from "@/lib/i18n";
 import { wageStateCitation } from "@/lib/wage-citation";
 import { wageDownload } from "@/lib/wage-download";
+import { wageDataResponse } from "@/lib/wage-feeds";
 
 /**
  * A state's current rates as JSON, beside its page and in the same languages
@@ -20,10 +21,5 @@ export function generateStaticParams() {
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string; state: string }> }) {
   const state = getWageState((await params).state);
   if (!state) return new Response("Not found", { status: 404 });
-  return Response.json(wageDownload(state), {
-    headers: {
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-      Link: `<${wageStateCitation(state).url}>; rel="cite-as"`,
-    },
-  });
+  return wageDataResponse(JSON.stringify(wageDownload(state)), "json", wageStateCitation(state).url);
 }

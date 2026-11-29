@@ -416,3 +416,34 @@ Government portals move, replace and drop files, so we keep our own.
 Sources are public government pages, and the leads public pages of
 compliance firms. The registry and the messages hold URLs, document titles
 and the text of public orders only.
+
+## The data files
+
+The same datasets are served as data, free to use with attribution (owner,
+29 November 2026). They are static files, not an API: they change with a
+deploy that changes a dataset or the registry, so they stay out of the
+OpenAPI document (which covers the submission routes and their contracts)
+and are listed in llms.txt, llms-full.txt and the hub's JSON-LD (a Dataset
+whose parts are the state pages' Datasets) instead.
+
+| File | What |
+|---|---|
+| `/en-in/minimum-wages/<state>/rates.json`, `rates.csv` | A state's current rates, one record per rate, with its citation |
+| `/en-in/minimum-wages/rates.json`, `rates.csv` | Every published jurisdiction's records (the same shape, each with its own `cite`), and in JSON the hub's citation, the oldest and latest checks and each jurisdiction's page, files, check and next expected revision |
+| `/en-in/minimum-wages/changes.json`, `changes.xml` (Atom) | One entry per revision, newest first, from each table's current rates and its `history` |
+
+Only jurisdictions the hub lists (published in English) are in the files
+across states. Every file sends `Link: <page>; rel="cite-as"` (the state
+page, or the hub) and is cached for an hour at the edge.
+
+A revision is a set of periods of one jurisdiction that start on the same
+day under the same instrument. For an earlier period the instrument is the
+history entry's `source`. For the rates in force it is the table's first
+source, unless that one already fixed an earlier period or predates it (a
+basic-rate notification under a newer VDA order, as in Uttarakhand); then it
+is the table's newest source, leaving out corrigenda (`currentInstrument` in
+`src/lib/wage-feeds.ts`). `change` is `vda` when the instrument is an
+allowance order (its title begins with a dearness allowance or the cost of
+living index), and `rates` otherwise, read as "Rates revised" with the
+notification: the data does not say more. Fetches are counted as
+`data_fetch` (docs/marketing-stack.md).

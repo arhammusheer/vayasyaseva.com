@@ -21,7 +21,7 @@ const clean = (data: object) =>
  * rate_alert): every accepted submission, whatever the visitor chose
  * (server-counts: always; production only). Fixed labels only.
  */
-export function reportServerCount<E extends Exclude<ServerEvent, "ai_fetch">>(name: E, url: string, data: PropsOf<E>) {
+export function reportServerCount<E extends Exclude<ServerEvent, "ai_fetch" | "data_fetch">>(name: E, url: string, data: PropsOf<E>) {
   if (!decide("server-counts", blockedState(Date.now()), measurementEnv)) return;
   trackServerEvent(name, url, clean(data));
 }
@@ -38,6 +38,15 @@ export const firstTouchOfRequest = (headers: Headers): FirstTouch => firstTouchO
 export function reportAiFetch(path: string, data: PropsOf<"ai_fetch">): Promise<void> {
   if (!decide("server-counts", blockedState(Date.now()), measurementEnv)) return Promise.resolve();
   return postServerEvent("ai_fetch", path, data);
+}
+
+/**
+ * One `data_fetch` count: a wage data file was fetched (src/lib/data-fetch.ts);
+ * the event URL is the file's path. From the proxy, like reportAiFetch.
+ */
+export function reportDataFetch(path: string, data: PropsOf<"data_fetch">): Promise<void> {
+  if (!decide("server-counts", blockedState(Date.now()), measurementEnv)) return Promise.resolve();
+  return postServerEvent("data_fetch", path, data);
 }
 
 /**

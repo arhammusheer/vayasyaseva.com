@@ -47,6 +47,8 @@ export interface OpeningCopy {
   /** One sentence under the title: where, and how many. */
   lede: (o: { title: string; place: string; openings: number | null }) => string;
   detailsHeading: string;
+  /** Phones: the one folded row below the form that holds the facts, duties and employer. */
+  detailsFold: string;
   workHeading: string;
   /** "Apply with the form": over the form, so the page reads in order. */
   applyHeading: string;
@@ -109,6 +111,7 @@ export const openingCopy: Record<JobsLocale, OpeningCopy> = {
     employer: "Vayasya Seva. You are on our payroll; we pay you, with EPF and ESIC where they apply.",
     lede: ({ place, openings }) => (openings ? `${openings === 1 ? "One opening" : `${openings} openings`} in ${place}.` : `Open now in ${place}.`),
     detailsHeading: "About this job.",
+    detailsFold: "Job details",
     workHeading: "The work.",
     applyHeading: "Apply for this job",
     related: "More work",
@@ -170,6 +173,7 @@ export const openingCopy: Record<JobsLocale, OpeningCopy> = {
     employer: "Vayasya Seva। आप हमारे पेरोल पर रहेंगे; वेतन हम देते हैं, जहाँ लागू हो वहाँ ईपीएफ़ और ईएसआईसी के साथ।",
     lede: ({ place, openings }) => (openings ? `${place} में ${openings} लोगों की ज़रूरत है।` : `${place} में अभी भर्ती चल रही है।`),
     detailsHeading: "इस नौकरी के बारे में।",
+    detailsFold: "नौकरी की पूरी जानकारी",
     workHeading: "काम।",
     applyHeading: "इस नौकरी के लिए अप्लाई करें",
     related: "और काम",
@@ -231,6 +235,7 @@ export const openingCopy: Record<JobsLocale, OpeningCopy> = {
     employer: "Vayasya Seva. Aap hamare payroll par rahenge; salary hum dete hain, jahan lagu ho wahan EPF aur ESIC ke saath.",
     lede: ({ place, openings }) => (openings ? `${place} mein ${openings} logon ki zaroorat hai.` : `${place} mein abhi bharti chal rahi hai.`),
     detailsHeading: "Is naukri ke baare mein.",
+    detailsFold: "Naukri ki poori jaankari",
     workHeading: "Kaam.",
     applyHeading: "Is naukri ke liye apply karein",
     related: "Aur kaam",
@@ -292,6 +297,7 @@ export const openingCopy: Record<JobsLocale, OpeningCopy> = {
     employer: "Vayasya Seva। ਤੁਸੀਂ ਸਾਡੇ ਪੇਰੋਲ 'ਤੇ ਹੋਵੋਗੇ; ਤਨਖ਼ਾਹ ਅਸੀਂ ਦਿੰਦੇ ਹਾਂ, ਜਿੱਥੇ ਲਾਗੂ ਹੋਵੇ ਉੱਥੇ ਈਪੀਐਫ਼ ਅਤੇ ਈਐਸਆਈਸੀ ਨਾਲ।",
     lede: ({ place, openings }) => (openings ? `${place} ਵਿੱਚ ${openings} ਲੋਕਾਂ ਦੀ ਲੋੜ ਹੈ।` : `${place} ਵਿੱਚ ਹੁਣ ਭਰਤੀ ਚੱਲ ਰਹੀ ਹੈ।`),
     detailsHeading: "ਇਸ ਨੌਕਰੀ ਬਾਰੇ।",
+    detailsFold: "ਨੌਕਰੀ ਦੀ ਪੂਰੀ ਜਾਣਕਾਰੀ",
     workHeading: "ਕੰਮ।",
     applyHeading: "ਇਸ ਨੌਕਰੀ ਲਈ ਅਪਲਾਈ ਕਰੋ",
     related: "ਹੋਰ ਕੰਮ",
@@ -353,6 +359,7 @@ export const openingCopy: Record<JobsLocale, OpeningCopy> = {
     employer: "Vayasya Seva. ನೀವು ನಮ್ಮ ಪೇರೋಲ್‌ನಲ್ಲಿ ಇರುತ್ತೀರಿ; ಸಂಬಳ ನಾವು ಕೊಡುತ್ತೇವೆ, ಅನ್ವಯವಾಗುವಲ್ಲಿ ಇಪಿಎಫ್ ಮತ್ತು ಇಎಸ್ಐಸಿ ಜೊತೆ.",
     lede: ({ place, openings }) => (openings ? `${place}ನಲ್ಲಿ ${openings} ಹುದ್ದೆಗಳು ಖಾಲಿ ಇವೆ.` : `${place}ನಲ್ಲಿ ಈಗ ಹುದ್ದೆ ಖಾಲಿ ಇದೆ.`),
     detailsHeading: "ಈ ಕೆಲಸದ ಬಗ್ಗೆ.",
+    detailsFold: "ಕೆಲಸದ ಪೂರ್ಣ ವಿವರ",
     workHeading: "ಕೆಲಸ.",
     applyHeading: "ಈ ಕೆಲಸಕ್ಕೆ ಅರ್ಜಿ ಹಾಕಿ",
     related: "ಇನ್ನಷ್ಟು ಕೆಲಸ",

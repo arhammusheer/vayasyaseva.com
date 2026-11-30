@@ -12,7 +12,7 @@ import {
 import { EDUCATION_CATEGORY, EXPERIENCE_MONTHS, openingCopy, type OpeningCopy } from "@/content/pages/job-openings";
 import { siteConfig } from "@/content/site";
 import { pageEntry } from "@/content/registry";
-import { jobsLinkLabel } from "@/markets/labels";
+import { jobsLinkLabel, marketName } from "@/markets/labels";
 import { isIndexable, jobsLocale, localePath, locales, type JobsLocale, type Locale } from "@/lib/i18n";
 
 /**
@@ -80,6 +80,31 @@ export function clusterHubPath(cluster: string): string | null {
 
 /** The place as the page says it: the locality staff wrote, which already names the town. */
 export const placeOf = (o: Pick<Opening, "locality">) => o.locality;
+
+const escapeRe = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * The opening's address for Google's job search: the town as
+ * addressLocality, the rest of the place staff wrote ("SIDCUL Haridwar") as
+ * streetAddress, the PIN when staff gave one. The town is the market's when
+ * the place names it; otherwise (a state-wide market, or a place outside
+ * the market's town) the place itself, without the state. Never the
+ * client's site address: the place is what workers are told.
+ */
+export function jobAddress(o: Pick<Opening, "locality" | "region" | "postalCode" | "cluster">) {
+  const place = o.locality.replace(new RegExp(`[,\\s]*${escapeRe(o.region)}\\s*$`, "i"), "").trim() || o.locality;
+  const town = marketName(o.cluster, "en-IN");
+  const named = Boolean(town) && new RegExp(`(^|[^\\p{L}])${escapeRe(town!)}($|[^\\p{L}])`, "iu").test(place);
+  const locality = named ? town! : place;
+  return {
+    "@type": "PostalAddress",
+    ...(place.toLowerCase() !== locality.toLowerCase() ? { streetAddress: place } : {}),
+    addressLocality: locality,
+    addressRegion: o.region,
+    ...(o.postalCode ? { postalCode: o.postalCode } : {}),
+    addressCountry: "IN",
+  };
+}
 
 /** The title on a page in this language: staff's own in English, the role's name elsewhere. */
 export const titleIn = (o: Pick<Opening, "title" | "role">, locale: JobsLocale) => (locale === "en-IN" ? o.title : openingCopy[locale].roleTitle[o.role]);
@@ -181,13 +206,7 @@ export function jobPostingSchema(o: Opening, locale: Locale, duties: string[], n
     },
     jobLocation: {
       "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: o.locality,
-        addressRegion: o.region,
-        ...(o.postalCode ? { postalCode: o.postalCode } : {}),
-        addressCountry: "IN",
-      },
+      address: jobAddress(o),
     },
     ...salary,
     ...(o.openings ? { totalJobOpenings: o.openings } : {}),

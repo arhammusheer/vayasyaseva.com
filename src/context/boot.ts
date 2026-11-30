@@ -17,6 +17,8 @@ import { resolveContext } from "./core";
 import { contextCss } from "./css";
 import { LOCALE_CODES, collectData, contextTables } from "./tables";
 import { MARKET_IDS } from "@/markets/index";
+import { JOB_ROLE_SLUGS } from "@/lib/talent-intake/rules";
+import { JOB_GROUP_ROLES } from "@/content/pages/jobs";
 
 import { LEGACY_CHOICE_KEY, SESSION_KEY } from "./keys";
 
@@ -36,4 +38,8 @@ window.__vsctx={pathname:location.pathname,search:location.search,ctx:x,signals:
 }
 
 let css: string | undefined;
-export const bootCss = () => (css ??= contextCss(MARKET_IDS));
+export const bootCss = () =>
+  (css ??= contextCss(MARKET_IDS, {
+    roles: JOB_ROLE_SLUGS,
+    groups: Object.fromEntries(Object.entries(JOB_GROUP_ROLES).flatMap(([g, roles]) => roles.map((r) => [r, g]))),
+  }));

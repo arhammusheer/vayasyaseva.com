@@ -1,12 +1,14 @@
 # Visitor context: who, where, which language
 
-One engine (`src/context/`, model version 4 since 18 Oct 2026) decides for
+One engine (`src/context/`, model version 4 since 18 Oct 2026, now 12) decides for
 every visitor:
 
 1. **Who**: a job seeker, a client, or not known yet.
 2. **Where**: the market(s) to put first, and the visitor's state even
    where no market covers it.
 3. **Which language**: the order of the language picker and the header switch.
+4. **What work** (model 12, 1 Dec 2026): the kinds of work a job seeker
+   wants, to put first in the jobs lists.
 
 No market is the default (owner direction, 17 Oct 2026). The site decides
 what to put first and measures what people pick. Owner decisions of
@@ -158,6 +160,32 @@ The holdout covers markets only. Audience (doors, button order) and language
 (the switch's order) are inferred for every session, so it is not an
 unpersonalised control: lift against it is what market personalisation adds
 on top of the rest.
+
+## What work (model 12)
+
+Added 1 Dec 2026 for /jobs, whose open jobs and filters follow the visitor.
+An audit then found the engine knew where and who but nothing about the
+work: role pages, `?work=`/`?role=` and ad words only marked a job seeker.
+
+| Signal | Points |
+|---|---|
+| The jobs form's work answer, this session | **decides** (first) |
+| The same answer from an earlier session (30 days, `w.` item in `vs_ctx`) | 6 |
+| The arrival names it: `?work=` or `?role=` (role slugs), or a role word in its UTM tags (`ROLE_WORDS` in tables.ts: packing, forklift, loading, welder…) | 8 |
+| Role pages viewed this session (`/jobs/packing`), each | 3, at most 9 |
+
+A role counts from 6 points (one role page alone is not enough); at most two
+roles, strongest first (`ctx.work.roles`, `<html data-ctx-w1/-w2>`). The
+holdout gets only a stated answer. It orders, never filters or presets a
+form answer. Weights: `WORK` in weights.ts.
+
+On /jobs (`src/components/jobs/openings-browser.tsx`), all CSS before paint:
+the open jobs are grouped by market in a `.ctx-j` list (the visitor's
+markets, then nearby ones) and by role inside each group (`.ctx-w`); with no
+place decided the groups step aside so the visitor's work leads the whole
+list. The place chips order like `.ctx-j`, the work chips and the Kinds of
+work groups by `.ctx-wg` (the group holding the visitor's role first), the
+roles inside by `.ctx-w`.
 
 ## What follows the decision
 

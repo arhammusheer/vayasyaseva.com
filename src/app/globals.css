@@ -2059,6 +2059,223 @@ a:hover > svg {
   gap: 10px;
 }
 
+/* /jobs (1 Dec 2026): the quiet hero, then sections on the list-page
+   skeleton (heading and intro left, the list right). Orders come from the
+   visitor context's CSS (.ctx-j, .ctx-w, .ctx-wg), so every ordered list is
+   a flex column or row. Rows are ruled by a top rule each, the first visual
+   one clipped (the wrapper's -1px), so the list never shows two rules. */
+.jobs-hero {
+  padding-block: 40px 56px;
+}
+.jobs-hero-lede {
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--muted-foreground);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.jobs-hero-lede strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.jobs-index-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 48px;
+}
+.jobs-index-heading {
+  font-family: var(--stack-display);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.jobs-index-intro {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.openings-filter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.openings-filter-label {
+  flex: none;
+  width: 52px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+.openings-filter ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.openings-chip {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.openings-chip:hover {
+  border-color: var(--foreground);
+}
+.openings-chip[aria-pressed="true"] {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+.openings-browser {
+  overflow: hidden;
+}
+.open-now-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  margin-bottom: -1px;
+}
+.open-now-list,
+.open-now-list ul {
+  list-style: none;
+  padding: 0;
+}
+.open-now-list ul {
+  display: flex;
+  flex-direction: column;
+}
+/* No place decided for the visitor (no jobs side, no nearby markets): the
+   place groups step aside, so the visitor's work leads the whole list. */
+html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li,
+html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
+  display: contents;
+}
+.open-now-list ul > li {
+  margin-top: -1px;
+  border-top: 1px solid var(--border);
+}
+.open-now-list ul > li .open-now-link {
+  padding-block: 18px;
+}
+.openings-none {
+  padding-block: 18px;
+  color: var(--muted-foreground);
+}
+.openings-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.openings-apply {
+  margin-top: 28px;
+  color: var(--muted-foreground);
+}
+.openings-apply .ctx-apply {
+  display: inline;
+}
+.jobs-states {
+  display: grid;
+}
+.jobs-state {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 32px;
+  padding-block: 20px;
+}
+.jobs-state + .jobs-state {
+  border-top: 1px solid var(--border);
+}
+.jobs-state:first-child {
+  padding-top: 0;
+}
+.jobs-state h3 {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+.jobs-state-markets {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jobs-state-markets strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+.jobs-state-markets svg,
+.jobs-groups .jobs-work-link svg {
+  color: var(--gold-700);
+}
+.jobs-state-markets a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jobs-groups {
+  display: flex;
+  flex-direction: column;
+}
+.jobs-groups {
+  overflow: hidden;
+}
+/* Reordered by the visitor's work: every group gets a top rule, the first visual one clipped. */
+.jobs-groups .jobs-group,
+.jobs-groups .jobs-group:first-child {
+  margin-top: -1px;
+  padding-block: 20px;
+  border-top: 1px solid var(--border);
+}
+.jobs-groups .jobs-group ul {
+  display: flex;
+}
+@media (min-width: 900px) {
+  .jobs-index-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .jobs-state {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    align-items: baseline;
+  }
+}
+@media (min-width: 1024px) {
+  .jobs-hero {
+    padding-block: 72px 88px;
+  }
+}
+@media (max-width: 640px) {
+  .openings-filter {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .openings-filter ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .jobs-state-markets strong {
+    font-size: 20px;
+  }
+}
+
 /* A job opening (/jobs/open/<slug>-<code>, docs/job-postings.md): the facts
    as a ruled list under the lede (label left, value right, one rule between
    rows, none boxed), a plain heading over the form, and the "Open now" list

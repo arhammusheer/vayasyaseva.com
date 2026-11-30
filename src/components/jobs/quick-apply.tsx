@@ -19,7 +19,7 @@ import { pickOutcome } from "@/context/report";
 import { readPrefill } from "@/lib/prefill";
 import { localePath, splitLocalePath, type Locale, jobsLocale } from "@/lib/i18n";
 import { clusterById } from "@/content/registry/clusters";
-import { noteAudience, notePick } from "@/context/runtime";
+import { noteAudience, notePick, noteWork } from "@/context/runtime";
 import { useVisitorContext } from "@/context/use-context";
 import { isMarketId } from "@/markets/index";
 import { AREA_CLUSTERS, submissionCluster, type QuickAnswers, MAX_APPLICANT_NAME_LENGTH, WEB_SOURCE, cleanQuickAnswers, isJobRole, isJobHub, isPagePath, normaliseIndianMobile, type IntakeCluster, type JobHub, type JobRole } from "@/lib/talent-intake/rules";
@@ -290,6 +290,8 @@ export function QuickApply({
         const c = AREA_CLUSTERS[value as keyof typeof AREA_CLUSTERS];
         if (isMarketId(c)) notePick("answer", c);
       }
+      // The work they want (model 12): orders the jobs lists for them, kept 30 days.
+      if (step.id === "work" && isJobRole(value)) noteWork(value);
       const params: PropsOf<"job_form_step"> = { step: step.id, answer: value };
       if (before && before !== value) params.changed = "yes";
       // A reopened answer closes again on the pick, changed or not.

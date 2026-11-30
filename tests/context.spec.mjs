@@ -321,3 +321,41 @@ test("runtime: a pick holds on the page when the cookie can't be written", async
     }
   }
 });
+
+test("what work (model 12): the form's answer states it; arrivals and role pages add up; the holdout keeps only the answer", () => {
+  const work = (over) => decide(over).work;
+  assert.deepEqual(work({}), { roles: [], stated: false });
+  // One role page alone is not enough; three are (3 points each, 6 needed).
+  assert.deepEqual(work({ work: { views: { packing: 1 } } }).roles, []);
+  assert.deepEqual(work({ work: { views: { packing: 2 } } }).roles, ["packing"]);
+  // An ad naming the work counts more than browsing; at most two roles, the strongest first.
+  assert.deepEqual(work({ work: { arrival: ["forklift-operator"], views: { packing: 2, welder: 3 } } }).roles, ["welder", "forklift-operator"]);
+  // The form's answer this session leads, whatever else says; an older one only adds points.
+  const fresh = { role: "machine-operator", at: NOW - HOUR / 8 };
+  assert.deepEqual(work({ workPick: fresh, work: { arrival: ["packing"] } }), { roles: ["machine-operator", "packing"], stated: true });
+  const old = { role: "machine-operator", at: NOW - 10 * 24 * HOUR };
+  assert.deepEqual(work({ workPick: old }), { roles: ["machine-operator"], stated: false });
+  assert.deepEqual(work({ workPick: { role: "machine-operator", at: NOW - 40 * 24 * HOUR } }).roles, []);
+  // Unknown roles never count; the holdout sees only a stated answer.
+  assert.deepEqual(work({ work: { arrival: ["astronaut"] } }).roles, []);
+  assert.deepEqual(work({ holdout: true, work: { arrival: ["packing"] } }).roles, []);
+  assert.deepEqual(work({ holdout: true, workPick: fresh }).roles, ["machine-operator"]);
+});
+
+test("collect (model 12): role pages, ?work= and UTM role words, and the work answer in the cookie", () => {
+  const D = collectData();
+  const at = NOW - HOUR / 8;
+  const view = (pathname, search = "", session = null, cookie = "") =>
+    collectSignals({ now: NOW, pathname, search, cookie, session, languages: [], random: 0.5 }, D);
+  const a = view("/hi-in/jobs/packing");
+  assert.deepEqual(a.signals.work.views, { packing: 1 });
+  const b = view("/en-in/jobs/apply", "?work=forklift-operator&utm_campaign=jobs_kapurthala&utm_term=packing+helper", a.session);
+  assert.deepEqual(b.signals.work.arrival, ["forklift-operator", "packing", "factory-helper"]);
+  assert.deepEqual(view("/en-in/jobs/packing", "", b.session).signals.work.views, { packing: 1 }, "one page in two languages counts once");
+  const cookie = `vs_ctx=${encodeURIComponent(picksCookie([], undefined, { role: "welder", at }))}`;
+  assert.deepEqual(view("/en-in/jobs", "", null, cookie).signals.workPick, { role: "welder", at: Math.floor(at / 1000) * 1000 });
+  const attrs = contextAttributes(decide({ workPick: { role: "welder", at } }), { locale: "en-IN" }, LOCALE_CODES);
+  assert.equal(attrs["data-ctx-w1"], "welder");
+  assert.match(bootCss(), /html\[data-ctx-w1="welder"\] \.ctx-w>\[data-w="welder"\]\{order:1\}/);
+  assert.match(bootCss(), /html\[data-ctx-w1="welder"\] \.ctx-wg>\[data-wg="iti"\]\{order:1\}/);
+});

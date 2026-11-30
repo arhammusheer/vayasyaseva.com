@@ -19,8 +19,8 @@ export const holidayState: HolidayStateDetail = {
   name: "Uttarakhand",
   expected: {
     lastYear: 2026,
-    lastNotified: "December 2025",
-    note: "Uttarakhand notified its 2026 list in December 2025; the 2027 list is likely in December.",
+    lastNotified: "late 2025",
+    note: "Uttarakhand notified its 2026 list late in 2025; the 2027 list is likely in December.",
   },
   factory: {
     act: "UP Industrial Establishments (National Holidays) Act, 1961",
@@ -82,7 +82,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Uttarakhand's 2027 holiday list out?",
-      answer: "Not on 1 December 2026. The 2026 list came in December 2025. Factory and shop holidays do not wait for it: they come from the Acts.",
+      answer: "Not on 1 December 2026. The 2026 list came late in 2025. Factory and shop holidays do not wait for it: they come from the Acts.",
     },
   ],
   sourceIds: ["up-hol-act-1961", "up-hol-rules-1965", "uk-hol-shops-act-hi", "uk-hol-shops-act-en", "osh-code-2020"],

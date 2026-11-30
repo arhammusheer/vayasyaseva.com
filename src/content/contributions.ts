@@ -53,6 +53,66 @@ export function karnatakaPt(salary: number) {
   return { due, month: due ? 200 : 0, february: due ? 300 : 0, year: due ? 2500 : 0 };
 }
 
+/** The shape of a state's professional tax that the calculator needs (src/content/pt/types.ts). */
+export type PtRule = {
+  frame: "monthly" | "annual" | "half-yearly";
+  slabs: { from: number; to?: number; tax: number; gender?: "men" | "women" }[];
+  february?: { month: string; tax: number; whenTax: number };
+  annualSplit?: { kind: "twelfths"; lastMonth: string } | { kind: "text"; note: string };
+};
+
+/** The band a salary falls in, for one gender where the Schedule splits them. */
+export function ptBand(rule: Pick<PtRule, "slabs">, amount: number, gender?: "men" | "women") {
+  const slabs = rule.slabs.filter((s) => !s.gender || !gender || s.gender === gender);
+  return slabs.find((s) => amount >= s.from && (s.to === undefined || amount <= s.to)) ?? slabs[0];
+}
+
+/**
+ * Professional tax on one steady monthly salary, as the state frames it:
+ * - monthly: the month's band; a special month (Maharashtra's February) on
+ *   the band that names it
+ * - annual: the year's band on 12 × the month; spread in twelfths with the
+ *   rounding in the last month (Madhya Pradesh Rule 13)
+ * - half-yearly: the half-year's band on 6 × the month, twice a year
+ * Bands are inclusive at both ends and whole rupees, as the Schedules print them.
+ */
+export function ptTax(rule: PtRule, monthlySalary: number, gender?: "men" | "women") {
+  const salary = Math.floor(monthlySalary);
+  if (rule.frame === "monthly") {
+    const month = ptBand(rule, salary, gender)?.tax ?? 0;
+    const special = rule.february && month > 0 && month === rule.february.whenTax ? rule.february : undefined;
+    const year = special ? month * 11 + special.tax : month * 12;
+    return { frame: rule.frame, base: salary, period: month, month, special: special ? { month: special.month, tax: special.tax } : undefined, year };
+  }
+  if (rule.frame === "annual") {
+    const base = salary * 12;
+    const year = ptBand(rule, base, gender)?.tax ?? 0;
+    if (rule.annualSplit?.kind === "twelfths") {
+      const month = Math.floor(year / 12);
+      const last = year - month * 11;
+      return { frame: rule.frame, base, period: year, month, special: last !== month ? { month: rule.annualSplit.lastMonth, tax: last } : undefined, year };
+    }
+    return { frame: rule.frame, base, period: year, month: undefined, special: undefined, year };
+  }
+  const base = salary * 6;
+  const half = ptBand(rule, base, gender)?.tax ?? 0;
+  return { frame: rule.frame, base, period: half, month: undefined, special: undefined, year: half * 2 };
+}
+
+/**
+ * Pay for working on a national or festival holiday, on one day's wages,
+ * under the state's Holidays Act: twice the wages; or the worker's choice of
+ * twice the wages or the wages and another day off; or (Kerala) both.
+ */
+export function holidayWorkPay(dayWage: number, rule: "double" | "double-or-substitute" | "double-and-substitute" | "none") {
+  const wage = Math.round(dayWage * 100) / 100;
+  const twice = Math.round(wage * 200) / 100;
+  if (rule === "none") return { rule, twice: undefined, single: wage, dayOff: false };
+  if (rule === "double") return { rule, twice, single: undefined, dayOff: false };
+  if (rule === "double-and-substitute") return { rule, twice, single: undefined, dayOff: true };
+  return { rule, twice, single: wage, dayOff: true };
+}
+
 export const BONUS_ELIGIBLE_UP_TO = 21_000;
 export const BONUS_CALCULATION_CEILING = 7_000;
 /**

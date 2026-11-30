@@ -21,7 +21,9 @@ import {
 } from "@/lib/contact-contract";
 
 import { linkable } from "@/content/registry";
-import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, wageStatePath } from "@/content/registry/identifiers";
+import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, PT_STATE_SLUGS, HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, wageStatePath } from "@/content/registry/identifiers";
+import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
+import { ptStates } from "@/content/pt";
 import { CENTRAL_SPHERE, MONTH_RULES, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
@@ -95,11 +97,20 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
         ["/bonus", "Statutory bonus", "8.33% to 20% of wages for workers on up to ₹21,000 a month under the Code on Wages, worked out on ₹7,000 or the minimum wage, paid by 30 November; contract workers and penalties"],
         ["/gratuity", "Gratuity", "15 days' wages for each year of service under the Code on Social Security, due after five years or one year on a fixed term, up to ₹20 lakh, paid within 30 days; contract workers and penalties"],
         ["/esic", "ESIC for employers", "3.25% and 0.75% contributions on wages up to ₹21,000 a month, contribution periods, due date, damages and contract workers"],
-        ["/professional-tax", "Professional Tax by state", "Which of Karnataka, Andhra Pradesh, Telangana, Punjab, Uttarakhand, Uttar Pradesh, Delhi and Haryana levy professional tax, and the ₹2,500 cap"],
+        ["/professional-tax", "Professional Tax by state", "The slabs in every state that levies professional tax, which states levy none (Odisha repealed its tax from 1 April 2026), and the ₹2,500 cap"],
         ["/professional-tax/karnataka", "Professional Tax in Karnataka", "₹200 a month on salaries of ₹25,000 or more, ₹300 in February, Form 5-A by the 20th, penalties and examples"],
+        ...PT_STATE_SLUGS.map((slug) => [ptStatePath(slug), `Professional Tax in ${ptStates[slug].name}`, `${ptStates[slug].hub.amount}: ${ptStates[slug].hub.who}. The bands, a calculator, what the employer files and when, and late payment, from the state's own Act and notifications`]),
       ]
         .filter(([path]) => linkable(path, "en-IN"))
         .map(([path, label, text]) => `- [${label}](${baseUrl}/en-in${path}): ${text}`),
+      ...(linkable(HOLIDAYS_PATH, "en-IN")
+        ? [
+            `- [Holidays in ${HOLIDAY_YEAR}](${baseUrl}/en-in${HOLIDAYS_PATH}): Which governments have notified their ${HOLIDAY_YEAR} holiday list, and how many paid national and festival holidays each state's Holidays Act gives factory and shop workers`,
+            ...HOLIDAY_STATE_SLUGS.filter((s) => linkable(holidayStatePath(s), "en-IN")).map(
+              (s) => `- [${holidayStates[s].title}](${baseUrl}/en-in${holidayStatePath(s)}): ${holidayStates[s].list ? `The ${HOLIDAY_YEAR} list (${holidayStates[s].hub.list}), ` : ""}${holidayStates[s].hub.factory}; who chooses the festival days, and pay for working a holiday`,
+            ),
+          ]
+        : []),
       ...(linkable(WAGE_METHOD_PATH, "en-IN")
         ? [`- [How we check minimum wages](${baseUrl}/en-in${WAGE_METHOD_PATH}): Where the minimum wage rates come from, when we check them, and how to report a mistake`]
         : []),

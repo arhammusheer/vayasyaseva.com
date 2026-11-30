@@ -172,6 +172,8 @@ const DYNAMIC_ROUTE_KINDS = {
   "/jobs/[role]": ["job-role", "job-hub", "jobs-city"],
   "/minimum-wages/[state]": ["wage-state"],
   "/labour-welfare-fund/[state]": ["lwf-state"],
+  "/professional-tax/[state]": ["pt-state"],
+  "/holidays/[state]": ["holiday-state"],
   "/locations/[cluster]": ["cluster-hub"],
   "/locations/[cluster]/[estate]": ["estate"],
   "/services/housekeeping/[market]": ["service"],

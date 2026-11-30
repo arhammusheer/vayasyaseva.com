@@ -24,6 +24,7 @@ export const TOPICS = {
   lwf: "Labour Welfare Fund",
   licence: "Contract labour licence",
   codes: "Labour codes",
+  holidays: "Holidays",
   locations: "Location page sources",
 };
 /** Topics every published state must have at least one source for, and the national ones. */
@@ -32,6 +33,13 @@ export const NATIONAL_TOPICS = ["epf", "esic", "codes"];
 /** State topics a registry entry may mark notApplicable, with a reason (never wages: every wage page is watched). */
 export const NOT_APPLICABLE_TOPICS = ["pt", "lwf", "licence"];
 export const NATIONAL = { state: "national", stateName: "All states" };
+/**
+ * The reference pages beyond the wage states (1 Dec 2026): Professional Tax
+ * in every state that levies it (src/content/pt) and the holiday pages
+ * (src/content/holidays). Their documents sit under the registry's
+ * `reference` key, by topic (pt, holidays).
+ */
+export const REFERENCE = { state: "reference", stateName: "Reference pages" };
 
 /**
  * The snapshot key for a target. Wage sources keep their plain URL (the
@@ -274,6 +282,7 @@ export function buildTargets(wageStates, registry) {
     extra.filter((t) => t.kind !== "document" && t.topic !== "wages").forEach(add);
   }
   if (registry.national) registryTargets(registry.national, NATIONAL).forEach(add);
+  if (registry.reference) registryTargets(registry.reference, REFERENCE).forEach(add);
   return targets;
 }
 
@@ -364,15 +373,18 @@ export function registryProblems(wageStates, registry) {
       }
     }
   }
-  for (const l of [...(registry.national?.listings ?? []), ...(registry.national?.pages ?? []), ...(registry.national?.documents ?? [])]) {
-    if (!/^https:\/\//.test(l.url)) problems.push(`national: ${l.url} is not https`);
-    if (!l.name) problems.push(`national: ${l.url} has no name`);
-    for (const key of ["match", "ignore"]) {
-      if (!l[key]) continue;
-      try {
-        new RegExp(l[key], "i");
-      } catch {
-        problems.push(`national: ${l.url} has an invalid ${key} pattern`);
+  for (const [label, entry] of [["national", registry.national], ["reference", registry.reference]]) {
+    for (const l of [...(entry?.listings ?? []), ...(entry?.pages ?? []), ...(entry?.documents ?? [])]) {
+      if (!/^https:\/\//.test(l.url)) problems.push(`${label}: ${l.url} is not https`);
+      if (!l.name) problems.push(`${label}: ${l.url} has no name`);
+      if (label === "reference" && !["pt", "holidays"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt or holidays`);
+      for (const key of ["match", "ignore"]) {
+        if (!l[key]) continue;
+        try {
+          new RegExp(l[key], "i");
+        } catch {
+          problems.push(`${label}: ${l.url} has an invalid ${key} pattern`);
+        }
       }
     }
   }

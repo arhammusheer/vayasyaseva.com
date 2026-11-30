@@ -8,6 +8,9 @@ import { getJobCluster, jobClusters } from "@/content/pages/job-clusters";
 import { JOB_ROLE_SLUGS, JOB_HUB_SLUGS, isJobRole, type JobRole } from "./talent-intake/rules";
 import { locationCopyIn, locationPages } from "@/content/locations";
 import { servicePages } from "@/content/service-pages";
+import { ptStates } from "@/content/pt";
+import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
+import { HOLIDAY_STATE_SLUGS, PT_STATE_SLUGS, holidayStatePath, ptStatePath } from "@/content/registry/identifiers";
 
 export type ShareContent = { key: string; path: string; locale: Locale; variant: string; heading: string; description: string; eyebrow: string };
 export const shareKey = (path: string, locale: Locale, variant = "") => `${locale}:${path}:${variant}`;
@@ -30,7 +33,8 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/bonus": { heading: "Statutory\nbonus.", description: "8.33% to 20% of wages, for workers on up to ₹21,000, by 30 November." },
   "/epf": { heading: "EPF for\nemployers.", description: "The ₹25,000 ceiling, the 12% split, due dates and contract workers." },
   "/esic": { heading: "ESIC for\nemployers.", description: "3.25% and 0.75% on wages up to ₹21,000, paid by the 15th." },
-  "/professional-tax": { heading: "Professional Tax\nby state.", description: "Which states levy it, and the ₹2,500 a year cap." },
+  "/professional-tax": { heading: "Professional Tax\nby state.", description: "The slabs in every state that levies it, and the ₹2,500 a year cap." },
+  "/holidays": { heading: "Holidays\nin 2027.", description: "The government lists notified so far, and every state's factory holidays law." },
   "/professional-tax/karnataka": { heading: "Professional Tax\nin Karnataka.", description: "₹200 a month on ₹25,000 or more, ₹300 in February." },
   "/labour-welfare-fund/haryana": { heading: "Labour Welfare Fund\nin Haryana.", description: "0.2% of wages up to ₹35 a month, twice that from the employer." },
   "/labour-welfare-fund/delhi": { heading: "Labour Welfare Fund\nin Delhi.", description: "₹0.75 from the worker and ₹2.25 from the employer, each half-year." },
@@ -46,6 +50,16 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/minimum-wages/central": { heading: "Central sphere\nminimum wages.", description: "Day rates by area and skill, basic wage plus VDA, from the Centre's orders." },
   "/locations": { heading: "Where we\nsupply crews.", description: "Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand, each with its own page." },
 };
+
+// Professional Tax and holiday state pages, from their own data (1 Dec 2026).
+for (const slug of PT_STATE_SLUGS) {
+  const d = ptStates[slug];
+  COMMON[ptStatePath(slug)] = { heading: `Professional Tax\nin ${d.name}.`, description: `${d.hub.amount}. ${d.hub.who}.` };
+}
+for (const slug of HOLIDAY_STATE_SLUGS) {
+  const d = holidayStates[slug];
+  COMMON[holidayStatePath(slug)] = { heading: `Holidays in\n${d.name}, ${HOLIDAY_YEAR}.`, description: d.list ? `${d.hub.list}. Factories: ${d.hub.factory}.` : `Factories: ${d.hub.factory}.` };
+}
 
 export { quickShareVariant } from "./share-variant";
 

@@ -5529,3 +5529,61 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .site-suggest-name { font-size: 15px; font-weight: 500; color: var(--foreground); }
 .site-suggest-detail { font-size: 13px; color: var(--muted-foreground); }
 .site-suggest-note { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 10px 14px; font-size: 13px; line-height: 1.45; color: var(--muted-foreground); background: var(--background); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 28px -12px rgb(15 23 42 / 0.2); }
+
+/* Professional tax by state: the salary bands as a ladder, tax drawn to scale. */
+.pt-ladder-group + .pt-ladder-group {
+  margin-top: 28px;
+}
+.pt-ladder-title {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.pt-ladder {
+  display: grid;
+  gap: 2px;
+}
+.pt-ladder > div {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 5.5rem;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pt-ladder .band {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.pt-ladder .track {
+  display: block;
+  height: 14px;
+}
+.pt-ladder .bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--neutral-800);
+}
+.pt-ladder .is-top .bar { background: var(--gold-500); }
+.pt-ladder .tax {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pt-ladder .is-nil .band,
+.pt-ladder .is-nil .tax {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+@media (max-width: 640px) {
+  .pt-ladder > div {
+    grid-template-columns: minmax(0, 1fr) 4.5rem;
+    gap: 6px 12px;
+  }
+  .pt-ladder .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 10px;
+  }
+  .pt-ladder .band { font-size: 14px; }
+}

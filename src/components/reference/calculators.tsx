@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, karnatakaPt, type GratuityExit } from "@/content/contributions";
+import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, ptTax, type GratuityExit, type PtRule } from "@/content/contributions";
 
 /**
  * The reference pages' calculators: one amount in, the shares out, worked
@@ -310,6 +310,75 @@ export function GratuityCalculator({ places }: { places: BonusPlace[] }) {
                 : "A part year counts as a full year only when it is more than six months. Paid within 30 days of falling due."
         }
       />
+    </div>
+  );
+}
+
+/**
+ * Professional tax for one state (/professional-tax/<state>): a monthly
+ * salary in, the tax as the state frames it out (a month, a year spread
+ * over the months, or a half-year), with a men/women switch where the
+ * Schedule has separate bands.
+ */
+export function PtCalculator({ rule, presets, note }: { rule: PtRule; presets: number[]; note: string }) {
+  const [salary, setSalary] = useState(presets[1] ?? presets[0]);
+  const split = rule.slabs.some((s) => s.gender);
+  const [women, setWomen] = useState(false);
+  const r = ptTax(rule, salary, split ? (women ? "women" : "men") : undefined);
+  const rows: [string, string][] =
+    r.frame === "monthly"
+      ? r.special
+        ? [[`Each month except ${r.special.month}`, inr(r.month ?? 0)], [r.special.month, inr(r.special.tax)]]
+        : [["Each month", inr(r.month ?? 0)]]
+      : r.frame === "annual"
+        ? [
+            ["Salary for the year", inr(r.base)],
+            ...(r.month !== undefined
+              ? r.special
+                ? ([[`Each month except ${r.special.month}`, inr(r.month)], [r.special.month, inr(r.special.tax)]] as [string, string][])
+                : ([["Each month", inr(r.month)]] as [string, string][])
+              : []),
+          ]
+        : [
+            ["Income for the half-year", inr(r.base)],
+            ["Each half-year", inr(r.period)],
+          ];
+  return (
+    <div className="ref-calc">
+      <div>
+        <AmountField label="Salary for the month" value={salary} onChange={setSalary} presets={presets} />
+        {split && (
+          <label className="ref-calc-toggle mt-5">
+            <input type="checkbox" checked={women} onChange={(e) => setWomen(e.target.checked)} />
+            The worker is a woman
+          </label>
+        )}
+      </div>
+      <Result rows={rows} total={["The year", inr(r.year)]} note={r.year ? note : "No tax at this salary."} />
+    </div>
+  );
+}
+
+/**
+ * Pay for working on a national or festival holiday, on one day's wages,
+ * under the state's Holidays Act (/holidays/<state>).
+ */
+export function HolidayPayCalculator({ rule, presets }: { rule: "double" | "double-or-substitute" | "double-and-substitute"; presets: number[] }) {
+  const [wage, setWage] = useState(presets[1] ?? presets[0]);
+  const r = holidayWorkPay(wage, rule);
+  const rows: [string, string][] =
+    rule === "double-or-substitute"
+      ? [
+          ["Or the day's wages", inr(r.single ?? 0)],
+          ["with another day off", "Yes"],
+        ]
+      : rule === "double-and-substitute"
+        ? [["And another day off", "Yes"]]
+        : [];
+  return (
+    <div className="ref-calc">
+      <AmountField label="Wages for one day" value={wage} onChange={setWage} presets={presets} />
+      <Result rows={rows} total={["Twice the day's wages", inr(r.twice ?? 0)]} note={rule === "double-or-substitute" ? "The worker chooses: twice the wages, or the day's wages and another day off." : undefined} />
     </div>
   );
 }

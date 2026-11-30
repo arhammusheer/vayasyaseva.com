@@ -12,7 +12,9 @@ import { bonusTopic } from "@/content/topics/bonus";
 import { gratuityTopic } from "@/content/topics/gratuity";
 import { headlineTable, wageStates } from "@/content/wages";
 import { wageStatePath } from "@/content/registry/identifiers";
-import { karnatakaPtTopic, professionalTaxTopic, ptStates } from "@/content/topics/professional-tax";
+import { karnatakaPtTopic, professionalTaxTopic } from "@/content/topics/professional-tax";
+import { ptHubOnly, ptNotLevied, ptStates } from "@/content/pt";
+import { PT_STATE_SLUGS, ptStatePath } from "@/content/registry/identifiers";
 import type { TopicPage } from "@/content/topics/types";
 import { JsonLd, faqSchema, topicSchema } from "@/lib/structured-data";
 import { statutorySources } from "@/content/statutory";
@@ -134,7 +136,17 @@ export function KarnatakaPtPage() {
   );
 }
 
-/** The six states: who levies professional tax. */
+/** Every state's row in the hub table: the levying states first (by name), then those that levy none. */
+function ptHubRows() {
+  const levying = [
+    { name: "Karnataka", href: "/professional-tax/karnataka", amount: "₹200 a month, ₹300 in February", who: "Salary of ₹25,000 or more in the month" },
+    ...PT_STATE_SLUGS.map((slug) => ({ name: ptStates[slug].name, href: ptStatePath(slug), ...ptStates[slug].hub })),
+    ...ptHubOnly.map((r) => ({ name: r.name, href: undefined, amount: r.amount, who: r.who })),
+  ].sort((a, b) => a.name.localeCompare(b.name));
+  return [...levying.map((r) => ({ ...r, levied: true })), ...ptNotLevied.map((r) => ({ name: r.name, href: undefined, amount: r.note, who: "", levied: false }))];
+}
+
+/** Every state: who levies professional tax, how much, on whom. */
 export function ProfessionalTaxHubPage() {
   const t = professionalTaxTopic;
   return (
@@ -144,7 +156,7 @@ export function ProfessionalTaxHubPage() {
       <Section id="states" className="pt-10 sm:pt-14 lg:pt-16">
         <div className="wage-table-scroll">
           <table className="wage-table is-index">
-            <caption className="sr-only">Professional tax on salaries in the states we cover</caption>
+            <caption className="sr-only">Professional tax on salaries by state</caption>
             <thead>
               <tr>
                 <th scope="col">State</th>
@@ -154,39 +166,34 @@ export function ProfessionalTaxHubPage() {
               </tr>
             </thead>
             <tbody>
-              {ptStates.map((s) => {
-                const name = typeof s.state === "string" ? s.state : s.state.text;
-                const href = typeof s.state === "string" ? undefined : s.state.href;
-                return (
-                  <tr key={name} className="wage-row">
-                    <th scope="row">
-                      {href && linkable(href, "en-IN") ? (
-                        <Link href={href} className="wage-row-link">
-                          {name}
-                        </Link>
-                      ) : (
-                        name
-                      )}
-                    </th>
-                    <td>
-                      <span className={s.levied ? "ref-status" : "ref-status is-none"}>{s.levied ? "Yes" : "No"}</span>
-                    </td>
-                    <td>{s.levied ? <strong>{s.amount}</strong> : s.amount}</td>
-                    <td className="col-split">{s.who}</td>
-                  </tr>
-                );
-              })}
+              {ptHubRows().map((s) => (
+                <tr key={s.name} className="wage-row">
+                  <th scope="row">
+                    {s.href && linkable(s.href, "en-IN") ? (
+                      <Link href={s.href} className="wage-row-link">
+                        {s.name}
+                      </Link>
+                    ) : (
+                      s.name
+                    )}
+                  </th>
+                  <td>
+                    <span className={s.levied ? "ref-status" : "ref-status is-none"}>{s.levied ? "Yes" : "No"}</span>
+                  </td>
+                  <td>{s.levied ? <strong>{s.amount}</strong> : s.amount}</td>
+                  <td className="col-split">{s.who}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-        <p className="wage-note">In Karnataka, Andhra Pradesh, Telangana, Gujarat and Punjab the employer deducts the tax from salary and pays it every month.</p>
+        <p className="wage-note">Where it is levied, the employer deducts it from salary and pays it to the state, or in Tamil Nadu, Kerala and Puducherry to the local body, twice a year. Open a state for its bands, due dates and a calculator.</p>
       </Section>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
       <Doors doors={doors} />
     </>
   );
 }
-
 
 /** Each published wage state's unskilled minimum wage (each UP category on its own), for the bonus calculator. */
 function bonusPlaces(): BonusPlace[] {

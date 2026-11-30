@@ -1,4 +1,6 @@
 import type { WageStateSlug } from "@/content/registry/identifiers";
+import { holidaySources } from "@/content/holidays";
+import { ptSources } from "@/content/pt";
 
 /**
  * What an employer owes beyond the wage itself, by state, for the "Employer
@@ -46,7 +48,7 @@ export type StateDues = {
   notLevied?: string;
 };
 
-export const statutorySources: StatutorySource[] = [
+const baseSources: StatutorySource[] = [
   {
     id: "cow-2019",
     title: "The Code on Wages, 2019 (section 17: time limit for payment of wages)",
@@ -637,6 +639,9 @@ export const statutorySources: StatutorySource[] = [
   },
 
 ];
+
+/** The documents every reference page cites, the Professional Tax state pages' (src/content/pt) and the holiday pages' (src/content/holidays) included. */
+export const statutorySources: StatutorySource[] = [...baseSources, ...ptSources, ...holidaySources];
 
 const wages: Deadline = { when: "7th", detail: "of the next month", what: "Wages, in full", sources: ["cow-2019"] };
 const epfEsic: Deadline = {

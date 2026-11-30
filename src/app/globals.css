@@ -2942,10 +2942,6 @@ html:has(#apply) .ctx-apply .header-contact {
 html:has(#apply) .ctx-apply .header-contact svg {
   display: none;
 }
-/* On a job's page the key line already gives the shift and hours: no second note. */
-.quick-top[data-opening-version] .quick-shifts {
-  display: none;
-}
 /* On a job's page the work is the job's: "change" stays, quieter. */
 .quick-top[data-opening-version] .quick-answered-change {
   color: var(--muted-foreground);
@@ -3050,16 +3046,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   outline-offset: 2px;
 }
 /* One calm line above the jobs form: shift-wise work only. */
-.quick-shifts {
-  margin-bottom: 20px;
-  padding-left: 14px;
-  border-left: 2px solid var(--gold-500);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.quick-shifts:lang(hi):not(:lang(hi-Latn)) {
-  line-height: 1.7;
-}
 /* The fee-fraud line: the main trust line, so body size and colour. */
 .quick-note {
   margin-top: 28px;
@@ -3159,13 +3145,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
     display: flex;
     flex-direction: column;
   }
-  /* The 8-hour note and "No fee to apply" come before the first question
-     (owner, 1 Dec 2026: read before the first tap, not after the last). */
-  .quick-shifts {
-    order: -2;
-    margin: 0 0 8px;
-    font-size: 15px;
-  }
+  /* "No fee to apply" comes before the first question (owner, 1 Dec 2026:
+     read before the first tap, not after the last). */
   .quick-note {
     order: -1;
     margin: 0 0 16px;

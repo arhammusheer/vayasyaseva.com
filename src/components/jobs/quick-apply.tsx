@@ -480,7 +480,6 @@ export function QuickApply({
       {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} missingFiles={missingFiles && files.length === 0} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
       <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onError={onVerificationError} />
-      <p className="quick-shifts">{t.shifts}</p>
       {/* The current step is lit, with its number (owner, 1 Dec 2026: empty bars read as long). */}
       <div className="quick-progress-row" aria-hidden="true">
         <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }}>

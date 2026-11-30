@@ -79,14 +79,9 @@ export const NO_FEE: Record<JobsLocale, string> = {
   "kn-IN": "ಅರ್ಜಿ ಹಾಕಲು ಯಾವುದೇ ಫೀಸ್ ಇಲ್ಲ.",
 };
 
-/** Work is shift-wise only: say so plainly (owner, 16 October 2026). The form's header line. */
-export const SHIFTS_LINE: Record<JobsLocale, string> = {
-  "en-IN": "Work is in full 8-hour shifts. There is no part-time work.",
-  "hi-IN": "काम पूरी 8 घंटे की शिफ्ट में होता है। पार्ट-टाइम काम नहीं है।",
-  "hi-Latn-IN": "Kaam poori 8 ghante ki shift mein hota hai. Part-time kaam nahi hai.",
-  "pa-IN": "ਕੰਮ ਪੂਰੀ 8 ਘੰਟੇ ਦੀ ਸ਼ਿਫ਼ਟ ਵਿੱਚ ਹੁੰਦਾ ਹੈ। ਪਾਰਟ-ਟਾਈਮ ਕੰਮ ਨਹੀਂ ਹੈ।",
-  "kn-IN": "ಕೆಲಸ ಪೂರ್ತಿ 8 ಗಂಟೆಯ ಶಿಫ್ಟ್‌ನಲ್ಲಿ ಇರುತ್ತದೆ. ಪಾರ್ಟ್-ಟೈಮ್ ಕೆಲಸ ಇಲ್ಲ.",
-};
+/* The shift line above the form ("Work is in full 8-hour shifts. There is no
+   part-time work.", 16 Oct 2026) was removed on 1 Dec 2026 (owner): a negative
+   note between the visitor and applying. */
 
 /**
  * /jobs in every locale, and the jobs form's strings. /jobs is a router:

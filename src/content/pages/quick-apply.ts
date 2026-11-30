@@ -1,7 +1,7 @@
 import type { JobsLocale } from "@/lib/i18n";
 import { QUICK_ANSWERS, type JobRole, type QuickQuestion } from "@/lib/talent-intake/rules";
 import { areaFilesUnder, formAreas, marketAreaAnswers, type JobsMarketId } from "@/markets/index";
-import { NO_FEE, SHIFTS_LINE } from "@/content/pages/jobs";
+import { NO_FEE } from "@/content/pages/jobs";
 
 /**
  * The guided jobs page (/jobs/apply): tap answers, with follow-up questions
@@ -148,8 +148,6 @@ export interface QuickApplyCopy {
   };
   /** The form's footer: the page's one no-fee line. */
   noFee: string;
-  /** One calm line above the form: full 8-hour shifts, no part-time work. */
-  shifts: string;
 }
 
 
@@ -262,7 +260,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `Elsewhere in ${state}`,
     },
     noFee: NO_FEE["en-IN"],
-    shifts: SHIFTS_LINE["en-IN"],
   },
   "hi-IN": {
     title: "फ़ैक्टरी और वेयरहाउस के काम के लिए अप्लाई करें: छोटा फ़ॉर्म",
@@ -372,7 +369,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} में कहीं और`,
     },
     noFee: NO_FEE["hi-IN"],
-    shifts: SHIFTS_LINE["hi-IN"],
   },
   "hi-Latn-IN": {
     title: "Factory, Warehouse Job: Apply Karein, Chhota Form",
@@ -482,7 +478,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} mein kahin aur`,
     },
     noFee: NO_FEE["hi-Latn-IN"],
-    shifts: SHIFTS_LINE["hi-Latn-IN"],
   },
   "pa-IN": {
     title: "ਫ਼ੈਕਟਰੀ ਅਤੇ ਵੇਅਰਹਾਊਸ ਦੇ ਕੰਮ ਲਈ ਅਪਲਾਈ ਕਰੋ: ਛੋਟਾ ਫ਼ਾਰਮ",
@@ -592,7 +587,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} ਵਿੱਚ ਕਿਤੇ ਹੋਰ`,
     },
     noFee: NO_FEE["pa-IN"],
-    shifts: SHIFTS_LINE["pa-IN"],
   },
   "kn-IN": {
     title: "ಫ್ಯಾಕ್ಟರಿ ಮತ್ತು ವೇರ್‌ಹೌಸ್ ಕೆಲಸಕ್ಕೆ ಅರ್ಜಿ: ಚಿಕ್ಕ ಫಾರ್ಮ್",
@@ -702,6 +696,5 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} – ಬೇರೆ ಊರು`,
     },
     noFee: NO_FEE["kn-IN"],
-    shifts: SHIFTS_LINE["kn-IN"],
   },
 };

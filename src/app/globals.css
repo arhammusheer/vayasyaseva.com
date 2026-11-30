@@ -2258,11 +2258,138 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
     padding-block: 72px 88px;
   }
 }
+/* The job rows' second line: the place, then the pay and the date. One
+   line on wide screens; on a phone the place and the pay stack. */
+.open-now-place + .open-now-detail::before {
+  content: " · ";
+}
+/* Phone folds (/jobs): the summary row shows on a phone only. */
+.phone-fold-summary {
+  display: none;
+}
 @media (max-width: 640px) {
+  .jobs-wide-only {
+    display: none;
+  }
+  .jobs-hero {
+    padding-block: 20px 28px;
+  }
+  .jobs-hero.has-open {
+    padding-bottom: 8px;
+  }
+  .jobs-hero .jobs-title {
+    font-size: 32px;
+  }
+  .jobs-hero-lede {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .jobs-hero-fee {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  /* The jobs follow the hero on the same ground, with a small label for a heading. */
+  .jobs-open-section.section-subtle {
+    background: var(--background);
+  }
+  .jobs-open-section {
+    padding-block: 16px 36px;
+  }
+  .jobs-open-section .jobs-index-grid {
+    gap: 10px;
+  }
+  .jobs-open-section .jobs-index-heading {
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .open-now-list ul > li .open-now-link {
+    padding-block: 14px;
+  }
+  .open-now-title {
+    font-size: 20px;
+  }
+  .open-now-place,
+  .open-now-detail {
+    display: block;
+  }
+  .open-now-place + .open-now-detail::before {
+    content: none;
+  }
+  .open-now-place {
+    color: var(--foreground);
+  }
+  /* Nothing fits: a full-width outline button, the one way on. */
+  .openings-apply {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .openings-apply .ctx-apply a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 16px;
+    line-height: 1.3;
+    border: 1px solid var(--foreground);
+    border-radius: 8px;
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  /* Where we hire and Kinds of work: one ruled row each, on the same ground. */
+  .jobs-fold-section,
+  .jobs-fold-section.section-subtle {
+    padding-block: 0;
+    background: var(--background);
+  }
+  .jobs-fold-section .jobs-index-grid {
+    gap: 0;
+  }
+  .jobs-fold-section + .jobs-fold-section .phone-fold-summary {
+    border-top: 0;
+  }
+  .phone-fold-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--stack-display);
+    font-size: 20px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+  .phone-fold-summary::-webkit-details-marker {
+    display: none;
+  }
+  .phone-fold-summary svg {
+    color: var(--gold-700);
+    transition: transform 0.15s ease;
+  }
+  .phone-fold[open] .phone-fold-summary svg {
+    transform: rotate(180deg);
+  }
+  .phone-fold[open] > :not(summary) {
+    padding-block: 16px 24px;
+  }
+  .jobs-fold-section:last-of-type {
+    padding-bottom: 40px;
+  }
   .openings-filter {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
+  }
+  /* The chips are places; under "Abhi ki naukriyan" they need no label of their own. */
+  .openings-filter-label {
+    display: none;
   }
   .openings-filter ul {
     flex-wrap: nowrap;

@@ -19,12 +19,14 @@ import { subscribe } from "@/context/runtime";
  * too, the visitor's place first. The filter only hides.
  *
  * Every job is in the server HTML (crawlable links); past LIMIT, the ones
- * further down the visitor's order fold under "Show all" after hydration.
+ * further down the visitor's order fold under "Show all" after hydration
+ * (five on a phone, eight wider).
  */
-export type OpeningItem = { code: string; href: string; title: string; meta: string; market: string; role: string };
+export type OpeningItem = { code: string; href: string; title: string; place: string; detail: string; market: string; role: string };
 type Option = { id: string; label: string };
 
-const LIMIT = 8;
+/** Rows before "Show all": five on a phone (a first screen holds three), eight wider. */
+const LIMIT = { phone: 5, wide: 8 };
 const byOrder = (els: Element[]) =>
   els
     .map((el, i) => ({ el, i, o: Number(getComputedStyle(el).order) || 0 }))
@@ -44,6 +46,7 @@ export function OpeningsBrowser({
   const [expanded, setExpanded] = useState(false);
   /** The codes in the visitor's order (null before hydration: everything shows). */
   const [order, setOrder] = useState<string[] | null>(null);
+  const [limit, setLimit] = useState(LIMIT.wide);
   const list = useRef<HTMLOListElement>(null);
 
   const measure = useCallback(() => {
@@ -57,6 +60,7 @@ export function OpeningsBrowser({
     setOrder(items.map((li) => (li as HTMLElement).dataset.code ?? ""));
   }, []);
   useLayoutEffect(() => {
+    setLimit(window.matchMedia("(max-width: 640px)").matches ? LIMIT.phone : LIMIT.wide);
     measure();
     const stop = subscribe(measure);
     return () => {
@@ -67,7 +71,7 @@ export function OpeningsBrowser({
   const matches = (i: OpeningItem) => where === "all" || i.market === where;
   const shown = items.filter(matches);
   const ranked = order ? order.filter((c) => shown.some((i) => i.code === c)) : shown.map((i) => i.code);
-  const folded = !expanded && ranked.length > LIMIT ? new Set(ranked.slice(LIMIT)) : new Set<string>();
+  const folded = !expanded && ranked.length > limit ? new Set(ranked.slice(limit)) : new Set<string>();
   const visible = (i: OpeningItem) => matches(i) && !folded.has(i.code);
   const markets = [...new Set(items.map((i) => i.market))];
 
@@ -88,7 +92,10 @@ export function OpeningsBrowser({
                       <span className="open-now-title">
                         {i.title} <ArrowUpRight size={18} aria-hidden="true" />
                       </span>
-                      <span className="open-now-meta">{i.meta}</span>
+                      <span className="open-now-meta">
+                        <span className="open-now-place">{i.place}</span>
+                        <span className="open-now-detail">{i.detail}</span>
+                      </span>
                     </NextLink>
                   </li>
                 ))}
@@ -97,7 +104,7 @@ export function OpeningsBrowser({
         ))}
       </ol>
       {shown.length === 0 && <p className="openings-none">{labels.noMatch}</p>}
-      {ranked.length > LIMIT && (
+      {ranked.length > limit && (
         <button type="button" className="openings-more" onClick={() => setExpanded((e) => !e)} aria-expanded={expanded}>
           {expanded ? labels.showFewer : labels.showAll} <ArrowRight size={18} aria-hidden="true" className={expanded ? "-rotate-90" : "rotate-90"} />
         </button>

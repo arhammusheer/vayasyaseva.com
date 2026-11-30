@@ -12,6 +12,7 @@ import { localePath, locales, nearestLocalePath, type Locale, jobsLocale } from 
 import { orderedJobMarkets } from "@/context/surfaces";
 import { DecidedApplyLink, MarketList, type MarketItem } from "@/components/sections/market-list";
 import { OpeningsBrowser, type OpeningItem } from "@/components/jobs/openings-browser";
+import { PhoneFold } from "@/components/jobs/phone-fold";
 import { openingsFeedOrEmpty, openingHref, payText, dateText, placeOf, titleIn } from "@/lib/openings";
 import { openingCopy } from "@/content/pages/job-openings";
 import { STATE_NAMES, jobsIndexCopy } from "@/content/pages/jobs-index";
@@ -70,7 +71,8 @@ export async function JobsPage({ locale }: { locale: Locale }) {
     code: x.code,
     href: openingHref(x, locale),
     title: titleIn(x, jl),
-    meta: [placeOf(x), x.pay ? payText(x.pay, o) : null, o.openNowApplyBy(dateText(x.validThrough, o))].filter(Boolean).join(" · "),
+    place: placeOf(x),
+    detail: [x.pay ? payText(x.pay, o) : null, o.openNowApplyBy(dateText(x.validThrough, o))].filter(Boolean).join(" · "),
     market: isMarketId(x.cluster) ? x.cluster : "",
     role: x.role,
   }));
@@ -92,14 +94,19 @@ export async function JobsPage({ locale }: { locale: Locale }) {
         }}
       />
       <Breadcrumbs path={PATH} locale={locale} name={t.breadcrumb} />
-      <section className="jobs-hero">
+      {/* Phones (owner, 1 Dec 2026: no filler on a ~360x640 first screen): the
+          headline and the no-fee line only, and the jobs straight after; the
+          places line, the work list and the jump button are for wider screens. */}
+      <section className={items.length ? "jobs-hero has-open" : "jobs-hero"}>
         <div className="site-shell">
           <h1 className="jobs-title">{t.heading}</h1>
           <p className="jobs-hero-lede">
-            {placeList && <strong>{c.openIn(placeList)}</strong>} {t.lede} {NO_FEE[jl]}
+            {placeList && <strong className="jobs-wide-only">{c.openIn(placeList)} </strong>}
+            <span className="jobs-wide-only">{t.lede} </span>
+            <span className="jobs-hero-fee">{NO_FEE[jl]}</span>
           </p>
           {items.length ? (
-            <a href="#open" className="jobs-submit jobs-top-apply">
+            <a href="#open" className="jobs-submit jobs-top-apply jobs-wide-only">
               {c.seeOpen} <ArrowRight size={20} aria-hidden="true" className="rotate-90" />
             </a>
           ) : (
@@ -109,11 +116,11 @@ export async function JobsPage({ locale }: { locale: Locale }) {
       </section>
 
       {items.length > 0 && (
-        <Section variant="subtle" id="open" className="jobs-index-section">
+        <Section variant="subtle" id="open" className="jobs-index-section jobs-open-section">
           <div className="jobs-index-grid">
             <div>
               <h2 className="jobs-index-heading">{c.openHeading}</h2>
-              <p className="jobs-index-intro">{c.openIntro}</p>
+              <p className="jobs-index-intro jobs-wide-only">{c.openIntro}</p>
             </div>
             <div>
               <OpeningsBrowser
@@ -130,59 +137,61 @@ export async function JobsPage({ locale }: { locale: Locale }) {
         </Section>
       )}
 
-      <Section className="jobs-index-section">
+      <Section className="jobs-index-section jobs-fold-section">
         <div className="jobs-index-grid">
-          <div>
+          <div className="jobs-wide-only">
             <h2 className="jobs-index-heading">{c.whereHeading}</h2>
             <p className="jobs-index-intro">{c.whereIntro}</p>
           </div>
-          <div className="jobs-states">
-            {states.map((state) => (
-              <div key={state} className="jobs-state">
-                <h3>{STATE_NAMES[state]?.[jl] ?? state}</h3>
-                <MarketList items={markets.filter((m) => m.state === state).sort((a, b) => Number(a.cluster === a.state) - Number(b.cluster === b.state))} side="jobs" surface="jobs-index" className="jobs-state-markets" />
-              </div>
-            ))}
-          </div>
+          <PhoneFold summary={c.whereHeading}>
+            <div className="jobs-states">
+              {states.map((state) => (
+                <div key={state} className="jobs-state">
+                  <h3>{STATE_NAMES[state]?.[jl] ?? state}</h3>
+                  <MarketList items={markets.filter((m) => m.state === state).sort((a, b) => Number(a.cluster === a.state) - Number(b.cluster === b.state))} side="jobs" surface="jobs-index" className="jobs-state-markets" />
+                </div>
+              ))}
+            </div>
+          </PhoneFold>
         </div>
       </Section>
 
-      <Section variant="subtle" className="jobs-index-section">
+      <Section variant="subtle" className="jobs-index-section jobs-fold-section">
         <div className="jobs-index-grid">
-          <div>
+          <div className="jobs-wide-only">
             <h2 className="jobs-index-heading">{c.workHeading}</h2>
           </div>
-          <div>
-            {/* The visitor's work first (src/context, model 12): groups by .ctx-wg, roles by .ctx-w. */}
-            <div className="ctx-wg jobs-groups">
-              {JOB_GROUPS[locale].map((group) => (
-                <section key={group.id} id={group.id} className="jobs-group" data-wg={group.id}>
-                  <h3>{group.label}</h3>
-                  <ul className="ctx-w">
-                    {JOB_GROUP_ROLES[group.id].map((role) => (
-                      <li key={role} data-w={role}>
-                        <Link href={nearestLocalePath(jobRolePath(role), locale)} className="jobs-work-link">
-                          {title(role)} <ArrowUpRight size={20} aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-            <dl className="jobs-lines">
-              <div>
-                <dt>{t.who}</dt>
-                <dd>
-                  {JOB_HUB_LINKS[locale].map((hub) => (
-                    <Link key={hub.slug} href={nearestLocalePath(`/jobs/${hub.slug}`, locale)} className="text-link mt-0">
-                      {hub.label} <ArrowRight size={18} aria-hidden="true" />
-                    </Link>
-                  ))}
-                </dd>
+          <PhoneFold summary={c.workHeading}>
+              {/* The visitor's work first (src/context, model 12): groups by .ctx-wg, roles by .ctx-w. */}
+              <div className="ctx-wg jobs-groups">
+                {JOB_GROUPS[locale].map((group) => (
+                  <section key={group.id} id={group.id} className="jobs-group" data-wg={group.id}>
+                    <h3>{group.label}</h3>
+                    <ul className="ctx-w">
+                      {JOB_GROUP_ROLES[group.id].map((role) => (
+                        <li key={role} data-w={role}>
+                          <Link href={nearestLocalePath(jobRolePath(role), locale)} className="jobs-work-link">
+                            {title(role)} <ArrowUpRight size={20} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
               </div>
-            </dl>
-          </div>
+              <dl className="jobs-lines">
+                <div>
+                  <dt>{t.who}</dt>
+                  <dd>
+                    {JOB_HUB_LINKS[locale].map((hub) => (
+                      <Link key={hub.slug} href={nearestLocalePath(`/jobs/${hub.slug}`, locale)} className="text-link mt-0">
+                        {hub.label} <ArrowRight size={18} aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+          </PhoneFold>
         </div>
       </Section>
     </>

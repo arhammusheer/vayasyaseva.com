@@ -190,8 +190,10 @@ for (const entry of pageEntries) {
   }
 }
 // Routes that only ever answer 404: the proxy rewrites unknown URLs to them
-// so the 404 keeps its section's layout and language (src/proxy.ts).
-const NOT_FOUND_ROUTES = new Set(["/jobs/%5Fgone"]);
+// so the 404 keeps its section's layout and language (src/proxy.ts). Also
+// the job openings' two internal routes, which the proxy rewrites each
+// opening's own URL to (docs/job-postings.md); asked for directly, they 404.
+const NOT_FOUND_ROUTES = new Set(["/jobs/%5Fgone", "/jobs/open/%5Fopening", "/jobs/open/%5Fclosed"]);
 for (const route of routes) {
   if (NOT_FOUND_ROUTES.has(route.path)) continue;
   if (!route.dynamic && !byPath.has(route.path)) fail(`C1 route ${route.path} (src/app/[locale]) has no entry in src/content/registry/pages.ts`);

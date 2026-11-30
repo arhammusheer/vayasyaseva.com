@@ -12,6 +12,7 @@ VSPL's back office: job seekers as people with their applications and every mess
 | **Company** | Client companies | (standard) |
 | **Opportunity**, labelled **Crew request** | A crew request | Crew size, Services, Site, Cluster, Start, Lead source, Enquiry, Case ID (unique sync key), from the lead; what workers are told: Job and Place (for workers), Stay and food (select), Interview at, Interview time, Ask for, Map link. No sales stage (removed 19 Nov 2026) |
 | **Crew member** (custom) | A worker invited to interview for a crew request (docs/crew-offers.md) | Status (Invited, Said yes, Said no, No reply, Interview fixed, Can't come, Came, Didn't come, Not needed), Message note, Last reply, Replied, Invite sent, Interview details sent, Reminder sent; → Person (Worker), Crew request |
+| **Job posting** (custom) | A real opening on a crew request, published on the website while Open (docs/job-postings.md) | Status (Open, Filled, Closed, Expired), Role, Cluster, Place (for workers), Pincode, Openings, Pay from / up to / per / basis, Shift, Hours a day, Qualification, Experience, Gender, Stay and food, Work type, Start, Apply by, Details (English, Hindi, Hinglish); set by Windmill: Reference (VS-O-XXXXXX, unique), On the website, Publish note, Page, Went up, Taken down, Google told; → Crew request. Applications link to it (Job posting) |
 
 ## How it is laid out (`layout.mts`)
 
@@ -45,6 +46,7 @@ Idempotent: it creates what is missing and updates select options; it never dele
 - **Applications**: Windmill `f/talent/sync_crm` every minute: each new submission in the talent database becomes (or updates) its person by phone, an application and an SMS-acknowledgement communication; a changed SMS status is written again. The talent database stays the record of truth and consent evidence; `crm_sync` there says what was written. Backfilled on 17 Oct 2026: 37 people, 41 applications, 27 acknowledgements.
 - **Applicants' files**: the dispatcher's `files` target attaches each application's photos and documents to it, labelled `VS-J-XXXXXX-<n>.<ext>` (never the applicant's file name). The Windmill API key's role needs the **Upload files** permission (integrations/windmill/README.md, "Applicants' files into Twenty").
 - **Leads**: the website's `/api/contact` and `/api/agent/contact` post each enquiry (after emailing it, in `after()`) to Windmill `f/leads/intake`, which files the company, the client contact, the crew request at stage New and the enquiry as an inbound communication. Replay-safe by case ID.
+- **Job postings**: the **Post job** button on a crew request (a workflow made in the UI, docs/job-postings.md) creates one; Windmill `f/jobs/publish` puts it on the website and writes back what happened.
 - **By hand**: staff add notes, tasks, calls and anything else in Twenty itself.
 
 ## Erasure and retention

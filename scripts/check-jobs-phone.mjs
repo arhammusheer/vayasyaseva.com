@@ -15,7 +15,8 @@
 // - llms.txt or llms-full.txt carries the phone (agents were handing it to
 //   job seekers);
 // - the jobs routes of the OpenAPI spec, or the schemas they use, carry it;
-// - any page in the sitemap has JobPosting markup (not yet: PLAN §5.1);
+// - any page other than a job opening (/jobs/open/, docs/job-postings.md)
+//   has JobPosting markup, or an opening's page has more than one;
 // - the WhatsApp number shows at all (digits, tel: or wa.me): it sends the
 //   acknowledgements and takes replies only (src/content/whatsapp-number.ts).
 import { fileURLToPath } from "node:url";
@@ -128,13 +129,15 @@ export async function checkJobsPhone(base, urls) {
     }),
   );
 
-  // No page carries JobPosting markup yet.
+  // JobPosting markup only on a real opening's page, once (docs/job-postings.md).
+  const isOpening = (path) => /^\/[a-z-]+\/jobs\/open\/[a-z0-9-]+$/.test(path);
   await Promise.all(
     paths.map(async (path) => {
       const { status, body } = await get(path);
-      if (status === 200 && jsonLdBlocks(body).some((block) => JSON.stringify(block).includes('"JobPosting"'))) {
-        fail(path, "JobPosting markup");
-      }
+      if (status !== 200) return;
+      const postings = jsonLdBlocks(body).filter((block) => JSON.stringify(block).includes('"JobPosting"')).length;
+      if (postings && !isOpening(path)) fail(path, "JobPosting markup outside /jobs/open/");
+      if (postings > 1) fail(path, "more than one JobPosting");
     }),
   );
 
@@ -179,7 +182,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error(`sitemap.xml: status ${sitemap.status}`);
     process.exit(1);
   }
-  const urls = [...new Set([...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]))];
+  const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  // The open jobs' own sitemap (docs/job-postings.md): their pages are jobs pages too.
+  const jobs = await fetch(`${base}/sitemap-jobs.xml`);
+  const urls = [...new Set([...locs(await sitemap.text()), ...(jobs.ok ? locs(await jobs.text()) : [])])];
   const errors = await checkJobsPhone(base, urls);
   if (errors.length) {
     console.error(`Jobs phone check (C7) failed (${errors.length}):\n- ${errors.sort().join("\n- ")}`);

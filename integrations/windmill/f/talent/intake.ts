@@ -33,6 +33,12 @@ const VARIABLES = {
     lead_staff_email_from: { secret: false },
     lead_buyer_email_from: { secret: false },
     lead_inbox_email: { secret: false },
+    cdn_r2_key_id: { secret: true },
+    cdn_r2_secret: { secret: true },
+    cdn_r2_bucket: { secret: false },
+    site_base_url: { secret: false },
+    google_wif_audience: { secret: false },
+    google_indexing_account: { secret: false },
 };
 const isKept = (name) => "kept" in VARIABLES[name];
 const variablePath = (name) => `f/talent/${name}`;

@@ -2059,6 +2059,121 @@ a:hover > svg {
   gap: 10px;
 }
 
+/* A job opening (/jobs/open/<slug>-<code>, docs/job-postings.md): the facts
+   as a ruled list under the lede (label left, value right, one rule between
+   rows, none boxed), a plain heading over the form, and the "Open now" list
+   on hubs: each opening a large link with its place, pay and date below. */
+.opening-facts {
+  margin-top: 4px;
+  max-width: 520px;
+  border-top: 2px solid var(--foreground);
+}
+.opening-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 20px;
+  padding-block: 11px;
+}
+.opening-facts > div + div {
+  border-top: 1px solid var(--border);
+}
+.opening-facts dt {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+.opening-facts dd {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.opening-facts > div:first-child dd {
+  font-family: var(--stack-display);
+  font-size: 20px;
+  font-weight: 500;
+}
+.opening-apply-heading {
+  margin-bottom: 18px;
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+.opening-body {
+  display: grid;
+  gap: 32px;
+}
+.opening-details {
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.opening-employer {
+  max-width: 62ch;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.opening-employer > span {
+  margin-right: 6px;
+  color: var(--foreground);
+  font-weight: 600;
+}
+.open-now {
+  margin-bottom: 40px;
+}
+.open-now-label {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+.open-now ul {
+  margin-top: 12px;
+  border-top: 2px solid var(--foreground);
+}
+.open-now li + li {
+  border-top: 1px solid var(--border);
+}
+.open-now-link {
+  display: grid;
+  gap: 4px;
+  padding-block: 16px;
+}
+.open-now-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+.open-now-title svg {
+  color: var(--gold-700);
+}
+.open-now-link:hover .open-now-title,
+.open-now-link:focus-visible .open-now-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.open-now-meta {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.45;
+}
+@media (min-width: 1024px) {
+  .opening-facts {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .opening-facts > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+  .open-now-title {
+    font-size: 19px;
+  }
+}
+
 /* Related role links on role pages. /jobs/haridwar goes from the form
    straight to a three-step strip of what happens after you apply. */
 .jobs-related-row {

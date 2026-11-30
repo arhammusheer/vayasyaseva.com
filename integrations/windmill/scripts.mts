@@ -14,7 +14,7 @@ export interface ScriptSpec {
   /** File name in <folder>/scripts and f/<folder>; the Windmill path is f/<folder>/<name>. */
   name: string;
   /** Windmill folder (and source directory). Default talent. */
-  folder?: "talent" | "leads" | "platform" | "notify";
+  folder?: "talent" | "leads" | "platform" | "notify" | "jobs";
   summary: string;
   description: string;
   /** JSON Schema of main's arguments (Windmill shows and validates it). */
@@ -35,6 +35,8 @@ export interface ScriptSpec {
   notifySchedule?: true;
   /** A schedule that sends WhatsApp messages to workers: turned on only with --enable-crew. */
   messagesWorkers?: true;
+  /** A schedule that publishes job postings to the website and Google: turned on only with --enable-jobs. */
+  publishesJobs?: true;
 }
 
 const noArgs = { $schema: "https://json-schema.org/draft/2020-12/schema", type: "object", properties: {}, required: [] };
@@ -329,6 +331,16 @@ export const SCRIPTS: ScriptSpec[] = [
     },
     hasPreprocessor: true,
     route: { path: "internal/vspl-alertmanager", method: "post", secretHeader: "authorization" },
+  },
+  {
+    name: "publish",
+    folder: "jobs",
+    summary: "Jobs · publish",
+    description:
+      "Job postings in Twenty → the public feed on cdn.vayasyaseva.com → the website's /jobs/open pages, checked live → Google's Indexing API and IndexNow → the outcome back in Twenty (docs/job-postings.md).",
+    schema: noArgs,
+    schedule: { cron: "20 * * * * *", summary: "Every minute: job postings to the website and Google" },
+    publishesJobs: true,
   },
 ];
 

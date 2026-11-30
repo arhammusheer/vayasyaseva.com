@@ -63,6 +63,23 @@ export const VARIABLES = {
   lead_staff_email_from: { secret: false },
   lead_buyer_email_from: { secret: false },
   lead_inbox_email: { secret: false },
+  /**
+   * Job postings (jobs/, docs/job-postings.md). The public feed goes to the
+   * cdn-vspl bucket (cdn.vayasyaseva.com) with the R2 key the compliance
+   * monitor already holds for that bucket (growth/compliance-monitor
+   * R2_ARCHIVE_*); the bucket's name; the website the feed is for.
+   */
+  cdn_r2_key_id: { secret: true },
+  cdn_r2_secret: { secret: true },
+  cdn_r2_bucket: { secret: false },
+  site_base_url: { secret: false },
+  /**
+   * Google's Indexing API, keyless (jobs/lib/google.ts): the workload identity
+   * provider the worker's projected token is for, and the service account it
+   * impersonates. "-" until set up.
+   */
+  google_wif_audience: { secret: false },
+  google_indexing_account: { secret: false },
 } as const;
 
 export type ConfigName = keyof typeof VARIABLES;

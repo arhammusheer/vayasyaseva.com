@@ -20,6 +20,8 @@
  *                  (+ what workers are told: offer and reporting fields)
  *   crewMember     a worker offered a place on a crew request; its status
  *                  drives the WhatsApp messages (Windmill f/talent/crew)
+ *   jobPosting     a real opening on a crew request, published on the website
+ *                  while Open (Windmill f/jobs/publish, docs/job-postings.md)
  */
 import { ANSWER_OPTIONS } from "../windmill/talent/lib/crm.ts";
 import { applyLayout } from "./layout.mts";
@@ -161,7 +163,11 @@ const MODEL: ObjectSpec[] = [
       { name: "pagePath", label: "Page", type: "TEXT", icon: "IconLink" },
       { name: "talentSubmissionId", label: "Talent DB id", type: "TEXT", icon: "IconDatabase", isUnique: true, description: "submissions.id in the talent database (the sync key)." },
     ],
-    relations: [{ name: "person", label: "Person", target: "person", inverseName: "applications", inverseLabel: "Applications", icon: "IconUser", inverseIcon: "IconFileText" }],
+    relations: [
+      { name: "person", label: "Person", target: "person", inverseName: "applications", inverseLabel: "Applications", icon: "IconUser", inverseIcon: "IconFileText" },
+      // Set by f/talent/sync_crm when the application came from a job posting's page (/jobs/open/<slug>-<code>).
+      { name: "jobPosting", label: "Job posting", target: "jobPosting", inverseName: "applications", inverseLabel: "Applications", icon: "IconSpeakerphone", inverseIcon: "IconFileText" },
+    ],
   },
   {
     nameSingular: "communication",
@@ -268,6 +274,88 @@ const MODEL: ObjectSpec[] = [
     ],
   },
 ];
+
+// A job posting: one real opening on a crew request, published on the website (docs/job-postings.md).
+// Staff fill the first group (the "Post job" form, or the record itself); f/jobs/publish fills the rest.
+MODEL.push({
+  nameSingular: "jobPosting",
+  namePlural: "jobPostings",
+  labelSingular: "Job posting",
+  labelPlural: "Job postings",
+  icon: "IconSpeakerphone",
+  description: "A real opening on a crew request, published on vayasyaseva.com/jobs/open while Open. Name = the job title workers read (docs/job-postings.md).",
+  custom: true,
+  fields: [
+    {
+      name: "status",
+      label: "Status",
+      type: "SELECT",
+      icon: "IconProgressCheck",
+      description: "Open puts it on the website. Filled or Closed takes it down at once and tells Google. Expired is set when Apply by has passed.",
+      options: options([["OPEN", "Open"], ["FILLED", "Filled"], ["CLOSED", "Closed"], ["EXPIRED", "Expired"]], ["green", "purple", "gray", "orange"]),
+    },
+    { name: "jobRole", label: "Role", type: "SELECT", icon: "IconTool", options: ROLES.filter((o) => o.value !== "ANY"), description: "Which kind of work: the page links the role's own page and its duties." },
+    { name: "cluster", label: "Cluster", type: "SELECT", icon: "IconMapPin", options: CLUSTERS, description: "Empty: the crew request's." },
+    { name: "locality", label: "Place (for workers)", type: "TEXT", icon: "IconMapPin", description: "Town or industrial area as workers know it: \"SIDCUL, Haridwar\". Never the client's name. Empty: the crew request's Place (for workers)." },
+    { name: "pincode", label: "Pincode", type: "TEXT", icon: "IconMailbox", description: "Six digits, for Google's job search (optional)." },
+    { name: "openings", label: "Openings", type: "NUMBER", icon: "IconUsers", description: "How many people. Empty: the crew request's crew size." },
+    { name: "payFrom", label: "Pay from (₹)", type: "NUMBER", icon: "IconCurrencyRupee", description: "Rupees per day or month, as Pay per says. Empty: no pay shown." },
+    { name: "payTo", label: "Pay up to (₹)", type: "NUMBER", icon: "IconCurrencyRupee", description: "Only for a range. Empty: \"from\" pay." },
+    { name: "payPer", label: "Pay per", type: "SELECT", icon: "IconCalendar", options: options([["DAY", "Day"], ["MONTH", "Month"]], ["sky", "blue"]) },
+    {
+      name: "payBasis",
+      label: "Pay basis",
+      type: "SELECT",
+      icon: "IconReceipt",
+      description: "What the figure counts. Needed whenever pay is given.",
+      options: options([["IN_HAND", "In hand (after PF and ESI)"], ["GROSS", "Gross (before PF and ESI)"], ["WITH_EMPLOYER_PF_ESI", "Including employer's PF and ESI"]], ["green", "blue", "yellow"]),
+    },
+    { name: "shift", label: "Shift", type: "SELECT", icon: "IconClock", options: options([["DAY", "Day"], ["NIGHT", "Night"], ["ROTATING", "Rotating"]], ["yellow", "purple", "sky"]) },
+    { name: "hoursPerDay", label: "Hours a day", type: "NUMBER", icon: "IconClockHour8" },
+    { name: "education", label: "Qualification", type: "SELECT", icon: "IconSchool", options: answerOptions("education", ["gray", "sky", "blue", "purple", "green"]), description: "The least needed. Empty: none." },
+    { name: "experience", label: "Experience", type: "SELECT", icon: "IconBriefcase", options: answerOptions("experience", ["gray", "sky", "blue", "green"]), description: "The least needed. Empty or Fresher: freshers welcome." },
+    {
+      name: "gender",
+      label: "Gender",
+      type: "SELECT",
+      icon: "IconGenderBigender",
+      description: "Leave empty. Set only when the law allows it for this work and the client has said why (docs/job-postings.md).",
+      options: options([["WOMEN", "Women only"], ["MEN", "Men only"]], ["pink", "blue"]),
+    },
+    {
+      name: "stayAndFood",
+      label: "Stay and food",
+      type: "SELECT",
+      icon: "IconHome",
+      description: "What is given. Empty: the crew request's.",
+      options: options([["ROOM", "Room given"], ["FOOD", "Food given"], ["ROOM_AND_FOOD", "Room and food given"]], ["sky", "yellow", "green"]),
+    },
+    { name: "employmentType", label: "Work type", type: "SELECT", icon: "IconBriefcase", options: options([["FULL_TIME", "Full time"], ["TEMPORARY", "Temporary"]], ["green", "orange"]), description: "Empty: full time." },
+    { name: "startDate", label: "Start", type: "DATE", icon: "IconCalendarEvent", description: "Empty: the crew request's." },
+    { name: "applyBy", label: "Apply by", type: "DATE", icon: "IconCalendarDue", description: "Last day to apply (Google's validThrough). Empty: 30 days after it goes up. It comes down after this day." },
+    { name: "detailsEn", label: "Details (English)", type: "TEXT", icon: "IconAlignLeft", description: "Anything else workers should know, in plain words. Never the client's name or a phone number." },
+    { name: "detailsHi", label: "Details (Hindi)", type: "TEXT", icon: "IconAlignLeft", description: "The same in Hindi (optional)." },
+    { name: "detailsHiLatn", label: "Details (Hinglish)", type: "TEXT", icon: "IconAlignLeft", description: "The same in Hinglish (optional)." },
+    // Set by f/jobs/publish.
+    { name: "code", label: "Reference", type: "TEXT", icon: "IconHash", isUnique: true, description: "VS-O-XXXXXX, set when it first goes up; the last six characters are in its web address." },
+    {
+      name: "siteStatus",
+      label: "On the website",
+      type: "SELECT",
+      icon: "IconWorld",
+      description: "Set by the automation: Live, Not published (see Publish note) or Taken down.",
+      options: options([["PENDING", "Going up"], ["LIVE", "Live"], ["HELD", "Not published"], ["REMOVED", "Taken down"]], ["sky", "green", "red", "gray"]),
+    },
+    { name: "publishNote", label: "Publish note", type: "TEXT", icon: "IconAlertTriangle", description: "What to fix before it can go up, or what went wrong (set by the automation)." },
+    { name: "pageUrl", label: "Page", type: "TEXT", icon: "IconLink", description: "The English page on the website." },
+    { name: "publishedAt", label: "Went up", type: "DATE_TIME", icon: "IconSend" },
+    { name: "removedAt", label: "Taken down", type: "DATE_TIME", icon: "IconSendOff" },
+    { name: "googleNotifiedAt", label: "Google told", type: "DATE_TIME", icon: "IconBrandGoogle", description: "When Google's Indexing API last accepted every page of it." },
+  ],
+  relations: [
+    { name: "opportunity", label: "Crew request", target: "opportunity", inverseName: "jobPostings", inverseLabel: "Job postings", icon: "IconUsersGroup", inverseIcon: "IconSpeakerphone" },
+  ],
+});
 
 /**
  * Fields taken out of the model: deactivated, then deleted with their data.

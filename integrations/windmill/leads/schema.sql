@@ -122,5 +122,57 @@ BEGIN
     sent_at       timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (subscriber_id, state, revision)
   );
+
+  -- Job postings published on the website (f/jobs/publish, docs/job-postings.md).
+  -- Twenty holds what staff wrote; this holds what was published from it.
+  -- `opening` is the public entry as it is in the feed (no client data);
+  -- `content_hash` is what the page shows now, `verified_hash` the version
+  -- whose live page was checked and announced to Google and IndexNow.
+  CREATE TABLE IF NOT EXISTS job_postings (
+    twenty_id     uuid PRIMARY KEY,
+    code          text NOT NULL UNIQUE,
+    slug          text,
+    state         text NOT NULL DEFAULT 'new' CHECK (state IN ('new', 'held', 'live', 'removed')),
+    opening       jsonb,
+    content_hash  text,
+    verified_hash text,
+    urls          text[] NOT NULL DEFAULT '{}',
+    removed_urls  text[] NOT NULL DEFAULT '{}',
+    date_posted   timestamptz,
+    removed_at    timestamptz,
+    crm_written   text,
+    last_error    text,
+    created_at    timestamptz NOT NULL DEFAULT now(),
+    updated_at    timestamptz NOT NULL DEFAULT now()
+  );
+  -- The feed last uploaded to the CDN and revalidated on the site.
+  CREATE TABLE IF NOT EXISTS job_feed (
+    id             int PRIMARY KEY CHECK (id = 1),
+    hash           text NOT NULL,
+    published_at   timestamptz NOT NULL DEFAULT now()
+  );
+  -- Notices to search engines, one per URL and kind: Google's Indexing API
+  -- (URL_UPDATED, URL_DELETED) and IndexNow. A newer notice for the same URL
+  -- replaces a pending one. 'held' waits for Google access without spending attempts.
+  CREATE TABLE IF NOT EXISTS job_notices (
+    id              bigserial PRIMARY KEY,
+    twenty_id       uuid NOT NULL,
+    url             text NOT NULL,
+    kind            text NOT NULL CHECK (kind IN ('google_updated', 'google_deleted', 'indexnow')),
+    status          text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done', 'dead', 'superseded')),
+    attempts        int NOT NULL DEFAULT 0,
+    next_attempt_at timestamptz NOT NULL DEFAULT now(),
+    last_error      text,
+    done_at         timestamptz,
+    created_at      timestamptz NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS job_notices_due_idx ON job_notices (kind, next_attempt_at) WHERE status = 'pending';
+  CREATE INDEX IF NOT EXISTS job_notices_posting_idx ON job_notices (twenty_id);
+  -- Conditions the hub has been told about (firing until resolved): google_denied.
+  CREATE TABLE IF NOT EXISTS job_alerts (
+    key    text PRIMARY KEY,
+    firing boolean NOT NULL,
+    at     timestamptz NOT NULL DEFAULT now()
+  );
 END
 $$;

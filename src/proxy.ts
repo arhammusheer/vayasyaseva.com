@@ -7,6 +7,8 @@ import { LANGUAGE_COOKIE, isRankSegment, rankSegmentFor, visitorCity, visitorReg
 import { parsePicksCookie } from "@/context/collect";
 import { geoCookieValue, requestGeo } from "@/context/geo";
 import { GEO_COOKIE, PICKS_COOKIE } from "@/context/keys";
+import { isOpeningPath } from "@/content/registry";
+import { CLOSED_PAGE, OPENING_PAGE, openingRoute } from "@/lib/openings-proxy";
 
 /**
  * First-party proxy for our self-hosted Umami: /_t/s.js (tracker) and /_t/e
@@ -275,7 +277,46 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
   if (countDataFetch(request, event)) return NextResponse.next();
   countAiFetch(request, event);
   if (isAiReadFile(request.nextUrl.pathname)) return NextResponse.next();
+  // Only a job opening's URL waits (on the openings feed); every other answer stays synchronous.
+  const opening = openingOf(request);
+  if (opening) return routeOpening(request, opening).then((response) => withGeo(request, response));
   return withGeo(request, routeLocale(request));
+}
+
+/**
+ * A job opening's URL in a jobs language (/hi-in/jobs/open/<slug>-<code>,
+ * docs/job-postings.md), by the openings feed (src/lib/openings-proxy.ts):
+ * open is rewritten to the opening page (?code=), a wrong slug 308s to the
+ * opening's one URL, closed answers
+ * 410 from the closed page in the same language, unknown is the jobs 404.
+ * Anything else (another spelling of the locale, a language without the
+ * jobs pages) goes through routeLocale as usual.
+ */
+function openingOf(request: NextRequest): { locale: Locale; path: string } | null {
+  const { pathname } = request.nextUrl;
+  const { locale, path } = splitLocalePath(pathname);
+  if (!locale || !isOpeningPath(path) || pathname !== localePath(path, locale) || !localesOf("/jobs").includes(locale)) return null;
+  return { locale, path };
+}
+
+async function routeOpening(request: NextRequest, { locale, path }: { locale: Locale; path: string }): Promise<NextResponse> {
+  const route = await openingRoute(path);
+  const url = request.nextUrl.clone();
+  switch (route.kind) {
+    case "page":
+      url.pathname = localePath(OPENING_PAGE, locale);
+      url.search = `?code=${route.code}`;
+      return NextResponse.rewrite(url);
+    case "redirect":
+      url.pathname = localePath(route.path, locale);
+      return NextResponse.redirect(url, 308);
+    case "closed":
+      url.pathname = localePath(CLOSED_PAGE, locale);
+      url.search = `?code=${route.code}`;
+      return NextResponse.rewrite(url, { status: 410 });
+    case "gone":
+      return gone(url, path, locale);
+  }
 }
 
 export const config = {

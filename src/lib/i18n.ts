@@ -9,7 +9,7 @@
  * entry or header link from published pages. Flip `published` once a native
  * speaker has reviewed the copy.
  */
-import { builtLocales, builtPages, isNoindex, isPaused, pageEntry, publishedLocales, redirectTarget } from "@/content/registry";
+import { builtLocales, builtPages, isNoindex, isOpeningPath, isPaused, pageEntry, publishedLocales, redirectTarget } from "@/content/registry";
 import { quickSwitchFor } from "@/markets/index";
 import type { LocaleTag } from "@/content/registry/identifiers";
 
@@ -136,7 +136,10 @@ const ENGLISH_ONLY: PageLocales = { locales: [FALLBACK_LOCALE] };
 const NOT_BUILT: PageLocales = { locales: [] };
 
 function pageConfig(path: string) {
-  return pages[path] ?? (pageEntry(path) ? NOT_BUILT : ENGLISH_ONLY);
+  if (pages[path]) return pages[path];
+  // A job opening's page (registry isOpeningPath) is built wherever /jobs is.
+  if (isOpeningPath(path)) return { locales: builtLocales(path) as Locale[] };
+  return pageEntry(path) ? NOT_BUILT : ENGLISH_ONLY;
 }
 
 /** Languages a page exists in (is built in), given its neutral path ("/jobs"). */

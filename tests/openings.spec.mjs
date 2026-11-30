@@ -58,3 +58,22 @@ test("a feed that cannot be read leaves the decision to the page", async () => {
   // The last good copy is kept when the CDN fails.
   assert.deepEqual(route, { kind: "page", code: "7k2m9q" });
 });
+
+test("the job markup's address: the market's town as the locality, the place as the street line, the PIN when given", async () => {
+  const { jobAddress } = await importTs("src/lib/openings.ts");
+  const base = { region: "Uttarakhand", postalCode: null, cluster: "haridwar" };
+  assert.deepEqual(jobAddress({ ...base, locality: "SIDCUL Haridwar, Uttarakhand", postalCode: "249403" }), {
+    "@type": "PostalAddress", streetAddress: "SIDCUL Haridwar", addressLocality: "Haridwar", addressRegion: "Uttarakhand", postalCode: "249403", addressCountry: "IN",
+  });
+  assert.equal(jobAddress({ ...base, locality: "SIDCUL, Haridwar" }).streetAddress, "SIDCUL, Haridwar");
+  // The place is just the town: no street line.
+  const town = jobAddress({ ...base, locality: "Haridwar" });
+  assert.equal(town.addressLocality, "Haridwar");
+  assert.equal("streetAddress" in town, false);
+  // A place that does not name the market's town keeps its own name.
+  assert.equal(jobAddress({ ...base, locality: "Roorkee, Uttarakhand" }).addressLocality, "Roorkee");
+  // A state-wide market: the place without the state.
+  assert.equal(jobAddress({ ...base, cluster: "uttarakhand", locality: "Selaqui, Uttarakhand" }).addressLocality, "Selaqui");
+  // "Haridwar" inside another word is not the town.
+  assert.equal(jobAddress({ ...base, locality: "Haridwarpur" }).addressLocality, "Haridwarpur");
+});

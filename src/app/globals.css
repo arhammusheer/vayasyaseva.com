@@ -2862,6 +2862,46 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .quick-pill svg {
   color: var(--gold-700);
 }
+/* How an answer is picked, visible before a tap: a circle (one answer) or a box (several). */
+.quick-pill-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--muted-foreground);
+  border-radius: 50%;
+  background: var(--background);
+}
+.quick-pill-mark.is-box {
+  border-radius: 5px;
+}
+.quick-pill.is-selected .quick-pill-mark {
+  border-color: var(--gold-700);
+}
+.quick-pill.is-selected .quick-pill-mark.is-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-700);
+}
+.quick-pill.is-selected .quick-pill-mark.is-box {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+}
+.quick-pill.is-selected .quick-pill-mark.is-box svg {
+  color: var(--neutral-900);
+}
+.quick-pill:hover:not(:disabled) .quick-pill-mark {
+  border-color: var(--gold-700);
+}
+/* A multi-choice step's Next: bottom right, under the answers. */
+.quick-next {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
 .quick-pills.is-small .quick-pill {
   min-height: 44px;
   padding: 8px 14px;

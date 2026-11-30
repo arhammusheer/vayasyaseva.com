@@ -83,11 +83,11 @@ try {
   await tick();
   const saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('vayasya-quick-apply')));
   assert.equal(saved.name,'Form Test');assert.equal(saved.phone,'9999900001');assert.equal('consent' in saved,false);assert.equal('agreed' in saved,false);
-  await page.reload();await page.locator('[data-draft-notice]').waitFor();
+  // Restored silently (owner, 1 Dec 2026): no notice, no Resume or Clear draft.
+  await page.reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Form Test');
+  assert.equal(await page.locator('[data-draft-notice]').count(),0);
   assert.equal(await page.locator('#quick-name').inputValue(),'Form Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');assert.equal(await page.locator('[name=agree]').isChecked(),false);
-  await page.locator('[data-draft-notice]').getByRole('button',{name:'Resume',exact:true}).click();await visible('#quick-q-details');
-  await page.locator('[data-draft-notice]').getByRole('button',{name:'Clear draft',exact:true}).click();await visible('#quick-q-work');await tick();
-  assert.equal(await page.evaluate(()=>sessionStorage.getItem('vayasya-quick-apply')),null);
+  await page.evaluate(()=>sessionStorage.removeItem('vayasya-quick-apply'));await page.reload();await visible('#quick-q-work');
   console.log('Inline errors clear without stealing focus; drafts restore all text and require fresh consent');
   // A response is lost after the application was accepted: the retry must
   // use the exact frozen payload, even after reloading the browser tab.
@@ -128,7 +128,7 @@ try {
   // In the same tab, Back to Apply returns to a restored draft.
   await page.goto(origin+'/en-in/jobs/privacy');await page.locator('h1').waitFor();
   assert.equal(await page.locator('main a[href="/en-in/privacy#job-seekers"]').count(),1);
-  await page.locator('main a.jobs-submit').click();await page.waitForURL('**/en-in/jobs/apply**');await page.locator('[data-draft-notice]').waitFor();
+  await page.locator('main a.jobs-submit').click();await page.waitForURL('**/en-in/jobs/apply**');await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Draft Test');
   assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
   assert.equal(await page.locator('[name=agree]').isChecked(),false);
   // One no-fee line in the page (the form's footer), with no link off the form; the done screen says only what we do if the work fits.
@@ -144,7 +144,7 @@ try {
   assert.equal(await page.locator('[data-step=work] .is-selected').textContent(),'आईटीआई ट्रेड');
   assert.ok(await page.locator('[data-step=trade] .is-selected').count());
   for(const locale of ['hi-in','hi-latn-in']) {
-    await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/apply'+complete);await page.locator('#quick-name').fill('Draft Test');await page.locator('#quick-phone').fill('9999900001');await tick();await page.reload();await page.locator('[data-draft-notice]').waitFor();assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');
+    await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/apply'+complete);await page.locator('#quick-name').fill('Draft Test');await page.locator('#quick-phone').fill('9999900001');await tick();await page.reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Draft Test');assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');
   }
   // Route props prefill category answers and preserve intake tagging.
   for (const [slug, step, label] of [['freshers','experience','fresher'],['10th-pass','education','10th'],['12th-pass','education','12th']]) {
@@ -237,11 +237,10 @@ try {
     assert.equal(await pill('roles','Packing').getAttribute('aria-pressed'),'true');
     await pill('roles','Packing').click();
     await requirement();await tick();
-    await page.reload();await page.locator('[data-draft-notice]').waitFor();
+    await page.reload();await page.waitForFunction(()=>document.querySelector('#siteCity')?.value==='SIDCUL Haridwar');
+    assert.equal(await page.locator('[data-draft-notice]').count(),0,'restored silently');
     assert.equal(await page.locator('#siteCity').inputValue(),'SIDCUL Haridwar');assert.equal(await pill('roles','Packing').getAttribute('aria-pressed'),'true');
-    await page.locator('[data-draft-notice]').getByRole('button',{name:'Clear draft',exact:true}).click();await tick();
-    assert.equal(await page.locator('#siteCity').inputValue(),'');
-    assert.equal(await page.evaluate(key=>sessionStorage.getItem(key),query?'vayasya-assessment-draft':'vayasya-contact-draft'),null);
+    await page.evaluate(key=>sessionStorage.removeItem(key),query?'vayasya-assessment-draft':'vayasya-contact-draft');await page.reload();await page.locator('#siteCity').waitFor();
     await requirement();await page.locator('.crew-form button[type=submit]').click();await page.locator('#name').waitFor();
     assert.ok((await page.locator('.crew-recap').textContent()).includes('Work: Packing'));
     await page.locator('.crew-form button[type=submit]').click();await visible('#name');

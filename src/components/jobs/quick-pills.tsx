@@ -3,7 +3,12 @@
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Answers as large buttons: a radio group, or toggles when `multi`. */
+/**
+ * Answers as large buttons: a radio group, or toggles when `multi`. Each
+ * carries a mark that says how it is picked before anyone taps (owner, 1 Dec
+ * 2026: people did not see the options as choices): an empty circle that
+ * fills for one answer, an empty box that ticks for several.
+ */
 export function Pills({
   options,
   labels,
@@ -36,7 +41,9 @@ export function Pills({
           className={cn("quick-pill", selected(value) && "is-selected")}
           onClick={() => onPick(value)}
         >
-          {selected(value) && <Check size={16} aria-hidden="true" />}
+          <span className={cn("quick-pill-mark", multi ? "is-box" : "is-dot")} aria-hidden="true">
+            {multi && selected(value) && <Check size={14} strokeWidth={3} />}
+          </span>
           {labels[value] ?? value}
         </button>
       ))}

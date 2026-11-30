@@ -476,7 +476,8 @@ export function QuickApply({
   // changed in place; each new one appears below the last.
   return (
     <div ref={root} className="quick-apply">
-      {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} restored={draft.restored} missingFiles={missingFiles && files.length === 0} disabled={sending} onClear={clearDraft} onResume={() => revealFormTarget(root.current?.querySelector<HTMLElement>(`#quick-q-${detailsUnlocked ? "details" : visible[visible.length - 1]?.id}`) ?? null)} />}
+      {/* Restored silently; only files picked before need adding again. */}
+      {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} missingFiles={missingFiles && files.length === 0} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
       <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onError={onVerificationError} />
       <p className="quick-shifts">{t.shifts}</p>

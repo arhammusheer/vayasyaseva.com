@@ -9,19 +9,17 @@ const COPY = {
   "pa-IN": { saved: "ਇਸ ਟੈਬ ਵਿੱਚ ਸੇਵ ਹੈ।", restored: "ਤੁਹਾਡਾ ਅਧੂਰਾ ਫ਼ਾਰਮ ਵਾਪਸ ਆ ਗਿਆ ਹੈ।", resume: "ਜਾਰੀ ਰੱਖੋ", clear: "ਸਾਰਾ ਮਿਟਾਓ", files: "ਫ਼ਾਈਲਾਂ ਦੁਬਾਰਾ ਜੋੜੋ।" },
 };
 
-export function FormDraftNotice({ locale = "en-IN", restored, missingFiles = false, disabled = false, onResume, onClear }: {
-  locale?: Locale; restored: boolean; missingFiles?: boolean; disabled?: boolean;
-  onResume: () => void; onClear: () => void;
-}) {
-  const t = COPY[locale];
+/**
+ * Restoring a form is silent (owner, 1 Dec 2026: an unfinished form simply
+ * comes back where it was, a built-in "magic", never a notice to read or a
+ * choice to make). The one thing said is what the browser could not keep:
+ * files picked before, which must be added again.
+ */
+export function FormDraftNotice({ locale = "en-IN", missingFiles = false }: { locale?: Locale; missingFiles?: boolean }) {
+  if (!missingFiles) return null;
   return (
-    <div className="mb-6 border-y py-3 text-sm text-muted-foreground" data-draft-notice>
-      <p role="status">{restored ? t.restored : t.saved}</p>
-      {missingFiles && <p className="mt-1">{t.files}</p>}
-      <div className="flex flex-wrap gap-x-6">
-        {restored && <button type="button" className="text-link mt-1 min-h-11" disabled={disabled} onClick={onResume}>{t.resume}</button>}
-        <button type="button" className="text-link mt-1 min-h-11" disabled={disabled} onClick={onClear}>{t.clear}</button>
-      </div>
-    </div>
+    <p role="status" className="mb-6 text-sm text-muted-foreground" data-draft-notice>
+      {COPY[locale].files}
+    </p>
   );
 }

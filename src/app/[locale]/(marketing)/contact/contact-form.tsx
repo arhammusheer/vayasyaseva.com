@@ -12,7 +12,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { useTurnstile } from "@/lib/use-turnstile";
 import { useSessionDraft } from "@/lib/use-session-draft";
 import { forgetIdempotencyKey, idempotencyKeyFor } from "@/lib/idempotency-key";
-import { FormDraftNotice } from "@/components/form-draft-notice";
 import { revealFormTarget } from "@/lib/form-navigation";
 import { cn } from "@/lib/utils";
 import { localePath } from "@/lib/i18n";
@@ -515,18 +514,7 @@ export function ContactForm() {
     }
   }
 
-  function clearDraft() {
-    draft.clear();
-    setValues(initial());
-    setErrors({});
-    setTriedStep(0);
-    setMoreAsked(false);
-    setError(null);
-    setSendFailure(null);
-    resetTurnstile();
-    movedStep.current = true;
-    setStep(1);
-  }
+
 
   useEffect(() => {
     if (submitted) return revealFormTarget(doneHeading.current, { instant: true });
@@ -595,14 +583,6 @@ export function ContactForm() {
       noValidate
       className="crew-form"
     >
-      {hasDraft && draft.restored && (
-        <FormDraftNotice
-          restored={draft.restored}
-          disabled={submitting}
-          onClear={clearDraft}
-          onResume={() => revealFormTarget(stepHeading.current)}
-        />
-      )}
       {/* onLoad as well: the call-back form on this page asks for the same
           script, and next/script calls only onLoad on the one that waited. */}
       <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onLoad={onVerificationReady} />

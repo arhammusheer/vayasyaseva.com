@@ -12,6 +12,9 @@ import { jobRolePath } from "@/components/pages/job-role";
 import { localePath, locales, nearestLocalePath, type Locale, jobsLocale } from "@/lib/i18n";
 import { orderedJobMarkets } from "@/context/surfaces";
 import { DecidedApplyLink, MarketList, type MarketItem } from "@/components/sections/market-list";
+import { OpenNowList } from "@/components/pages/job-opening";
+import { openingsFeedOrEmpty } from "@/lib/openings";
+import { openNow } from "@vspl/contracts/openings";
 
 const PATH = "/jobs";
 
@@ -33,7 +36,7 @@ export function jobsMetadata(locale: Locale) {
  * each a #id the jobs menu links to) or your qualification. No FAQ: the form
  * pages carry the rest.
  */
-export function JobsPage({ locale }: { locale: Locale }) {
+export async function JobsPage({ locale }: { locale: Locale }) {
   const t = jobsCopy[jobsLocale(locale)];
   const url = localePath(PATH, locale);
   // Every market's hub in MARKET_ORDER; the visitor context's CSS orders them before paint.
@@ -43,6 +46,8 @@ export function JobsPage({ locale }: { locale: Locale }) {
   });
   const hubs = Object.fromEntries(markets.map((m) => [m.cluster, m.href]));
   const title = (role: string) => t.work.find((w) => w.role === role)?.title ?? role;
+  // Real openings (docs/job-postings.md), newest first, when there are any.
+  const openings = openNow(await openingsFeedOrEmpty()).slice(0, 8);
   return (
     <>
       <JsonLd
@@ -65,6 +70,11 @@ export function JobsPage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+      {openings.length > 0 && (
+        <div className="site-shell pb-12">
+          <OpenNowList openings={openings} locale={locale} />
+        </div>
+      )}
       <Section variant="subtle">
         <div>
           {JOB_GROUPS[locale].map((group) => (

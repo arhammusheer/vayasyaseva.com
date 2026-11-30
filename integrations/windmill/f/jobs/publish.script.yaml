@@ -1,0 +1,13 @@
+{
+  "summary": "Jobs · publish",
+  "description": "Job postings in Twenty → the public feed on cdn.vayasyaseva.com → the website's /jobs/open pages, checked live → Google's Indexing API and IndexNow → the outcome back in Twenty (docs/job-postings.md).",
+  "lock": "",
+  "kind": "script",
+  "language": "bun",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": []
+  }
+}

@@ -15,7 +15,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://www.vayasyaseva.com/sitemap.xml",
+    // The page registry's pages, and the open jobs (from the openings feed, docs/job-postings.md).
+    sitemap: ["https://www.vayasyaseva.com/sitemap.xml", "https://www.vayasyaseva.com/sitemap-jobs.xml"],
     host: "https://www.vayasyaseva.com",
   };
 }

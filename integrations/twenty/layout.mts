@@ -95,7 +95,7 @@ export const VIEWS: ViewSpec[] = [
     name: "Application Record Page Fields",
     type: "FIELDS_WIDGET",
     columns: [
-      "submittedAt", "person", "phone", "jobRole", "workWanted", "area", "experience", "education", "canStart", "shifts", "skills", "message",
+      "submittedAt", "person", "phone", "jobRole", "jobPosting", "workWanted", "area", "experience", "education", "canStart", "shifts", "skills", "message",
       "source", "cluster", "pagePath", "communications",
     ],
   },
@@ -181,7 +181,39 @@ export const VIEWS: ViewSpec[] = [
     columns: [
       "company", "pointOfContact", "crewSize", "services", "cluster", "siteLocation",
       "offerJob", "offerPlace", "stayAndFood", "startDate", "reportAddress", "reportAt", "siteContact", "mapLink",
-      "crewMembers", "leadSource", "enquiry", "communications", "caseId", "createdAt",
+      "jobPostings", "crewMembers", "leadSource", "enquiry", "communications", "caseId", "createdAt",
+    ],
+  },
+
+  // Job postings: openings published on the website (docs/job-postings.md).
+  {
+    object: "jobPosting",
+    index: true,
+    name: "All Job postings",
+    type: "TABLE",
+    columns: [
+      ["name", 200], ["opportunity", 200], "status", "siteStatus", ["publishNote", 280], "jobRole", "cluster", ["locality", 170], "openings",
+      "payFrom", "payPer", "applyBy", ["applications", 160], "code", ["pageUrl", 240], ["publishedAt", 150], ["createdAt", 150],
+    ],
+    sort: ["createdAt", "DESC"],
+  },
+  {
+    object: "jobPosting",
+    name: "Open",
+    type: "TABLE",
+    icon: "IconSpeakerphone",
+    columns: [["name", 200], ["opportunity", 200], "siteStatus", ["publishNote", 280], ["locality", 170], "openings", "applyBy", ["applications", 160], ["pageUrl", 240]],
+    sort: ["applyBy", "ASC"],
+    filters: [{ field: "status", operand: "IS", values: ["OPEN"] }],
+  },
+  {
+    object: "jobPosting",
+    name: "Job posting Record Page Fields",
+    type: "FIELDS_WIDGET",
+    columns: [
+      "status", "siteStatus", "publishNote", "pageUrl", "opportunity", "jobRole", "cluster", "locality", "pincode", "openings",
+      "payFrom", "payTo", "payPer", "payBasis", "shift", "hoursPerDay", "education", "experience", "gender", "stayAndFood", "employmentType",
+      "startDate", "applyBy", "detailsEn", "detailsHi", "detailsHiLatn", "applications", "code", "publishedAt", "removedAt", "googleNotifiedAt", "createdAt",
     ],
   },
 
@@ -587,6 +619,7 @@ const SIDEBAR: ({ dashboard: true } | { view: [string, string] } | { object: str
   { object: "application" },
   { object: "person" },
   { object: "opportunity" },
+  { object: "jobPosting" },
   { object: "crewMember" },
   { object: "communication" },
   { object: "company" },

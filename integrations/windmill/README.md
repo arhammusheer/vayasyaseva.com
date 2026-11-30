@@ -32,6 +32,10 @@ crew offers       f/talent/crew         every minute (on only with --enable-crew
                                         whatsapp_inbound: crew members in Twenty → WhatsApp offer,
                                         confirmation, reminder, crew full; replies and delivery back
                                         into Twenty (docs/crew-offers.md)
+job postings      f/jobs/publish        every minute (on only with --enable-jobs): Job postings in
+                                        Twenty → the feed on cdn.vayasyaseva.com → the site's
+                                        /jobs/open pages, checked live → Google Indexing API and
+                                        IndexNow → back into Twenty (docs/job-postings.md)
 Fast2SMS WhatsApp, incoming ──POST──► hooks.vayasyaseva.com/api/r/webhook/fast2sms-whatsapp-in
                   f/talent/whatsapp_inbound  checks x-vspl-wa-secret (or ?key=), saves a reply to a
                                         crew message, starts f/talent/crew; ignores the rest
@@ -71,6 +75,7 @@ The Sarvam transcribe workflow is not ported (voice notes ended 16 October 2026)
 | `talent/lib/crew*.ts`, `run-crew.ts` | Crew offers (docs/crew-offers.md): the templates and their Fast2SMS ids (`crew-templates.ts`), the decisions (`crew.ts`), the incoming webhook (`crew-inbound.ts`), the queries (`crew-sql.ts`) and the run. |
 | `talent/lib/run-files.ts` | The files step: an application's R2 files into Twenty as attachments on its Application (`twenty.ts` `twentyFilesClient` for the upload). |
 | `platform/scripts/*.ts`, `platform/lib/*.ts` | The signed envelope route, the Idempotency-Key store and health. `signed.ts` checks `packages/contracts/src/signing.ts`'s HMAC over the raw body. |
+| `jobs/scripts/publish.ts`, `jobs/lib/*` | Job postings (docs/job-postings.md): a Twenty record as the public opening (`posting.ts`), the run (`run-publish.ts`), Google's Indexing API keyless and IndexNow (`google.ts`), the CDN feed (`cdn.ts`) and the site's revalidate route (`site.ts`). Its tables are in `leads/schema.sql` (`job_*`). |
 | `notify/` | The notification hub (ntfy pushes, Resend email, daily digest): `docs/notification-hub.md`. Other scripts raise notifications with `notify/lib/emit.ts`. |
 | `test-db.mts` | PGlite (Postgres in WebAssembly) for the tests that run the schemas and queries as SQL. |
 | `scripts.mts` | The scripts: summary, argument schema, schedule, HTTP route. Shared by build and deploy. |
@@ -108,6 +113,9 @@ Scripts read `f/talent/<name>` with `wmill.getVariable` (`talent/lib/config.ts`)
 | `submission_signing_secret` | yes | `SUBMISSION_SIGNING_SECRET` in `growth/windmill-submission`; Vercel has the same value. Until that Secret exists, deploy sets a random value nobody knows, so the signed routes refuse everything |
 | `fast2sms_dlr_secret` | yes | `FAST2SMS_DLR_SECRET` in `growth/windmill-fast2sms`; the `x-vspl-dlr-secret` header of the Fast2SMS webhook |
 | `fast2sms_whatsapp_secret` | yes | `FAST2SMS_WA_SECRET` in `growth/windmill-fast2sms`, else `FAST2SMS_DLR_SECRET`; the `x-vspl-wa-secret` header (or `?key=`) of the WhatsApp webhook into f/talent/whatsapp_inbound |
+| `cdn_r2_key_id`, `cdn_r2_secret` | yes | `R2_ARCHIVE_ACCESS_KEY_ID` / `_SECRET_ACCESS_KEY` in `growth/compliance-monitor`: the compliance monitor's key, scoped to bucket cdn-vspl; f/jobs/publish writes the openings feed with it |
+| `cdn_r2_bucket`, `site_base_url` | no | Constants in `deploy.mts`: `cdn-vspl` and `https://www.vayasyaseva.com` |
+| `google_wif_audience`, `google_indexing_account` | no | Constants in `deploy.mts`: the `vayasya-cluster` workload identity provider and `jobs-indexing@vayasya-ads` (docs/job-postings.md, "Google access") |
 
 The `TALENT_*` and `FAST2SMS_*` keys are read from `growth/windmill-talent` (vayasya-infra `apps/windmill/overlays/growth/secrets-talent.sops.yaml`); `--secrets-from=<secret>` reads another Secret in `growth` with the same keys. The hand-run `whatsapp-templates.mts` and `fast2sms-webhook.mts` read the Fast2SMS key from the same Secret. The `chatwoot_*` variables went with Chatwoot (24 October 2026); deploy deletes them (`RETIRED` in `deploy.mts`). The API token is `SUPERADMIN_SECRET` in `growth/windmill-env`.
 
@@ -123,7 +131,7 @@ The `TALENT_*` and `FAST2SMS_*` keys are read from `growth/windmill-talent` (vay
 6. creates or updates the schedules and the route `/api/r/webhook/vspl-talent-intake` (sync, no Windmill auth: the script checks the secret);
 7. warms the route with a wrong secret and expects 403 (the first call after a new version installs dependencies, ~7.5 s).
 
-**Schedules are created disabled.** `--enable-schedules` turns on `f/talent/dispatch` and `f/leads/sync_crm`; `--enable-crew` turns on `f/talent/crew`, which messages workers (never with `--enable-schedules`); `--enable-retention` turns on retention (after a hand-run check, as with n8n). A later deploy without the flags leaves each schedule as it is. The schedules the dispatcher replaced (acknowledge, sync_crm, delivery_check) are turned off by every deploy; if any of them was on, the dispatcher and the lead sync are turned on in the same deploy, so deliveries never stop in between. Retired scripts (`RETIRED` in `deploy.mts`: the WhatsApp apply chat, and Chatwoot's `f/talent/deliver`) lose their schedule, route, script and variables.
+**Schedules are created disabled.** `--enable-schedules` turns on `f/talent/dispatch` and `f/leads/sync_crm`; `--enable-crew` turns on `f/talent/crew`, which messages workers (never with `--enable-schedules`); `--enable-jobs` turns on `f/jobs/publish`, which publishes job postings and tells Google; `--enable-retention` turns on retention (after a hand-run check, as with n8n). A later deploy without the flags leaves each schedule as it is. The schedules the dispatcher replaced (acknowledge, sync_crm, delivery_check) are turned off by every deploy; if any of them was on, the dispatcher and the lead sync are turned on in the same deploy, so deliveries never stop in between. Retired scripts (`RETIRED` in `deploy.mts`: the WhatsApp apply chat, and Chatwoot's `f/talent/deliver`) lose their schedule, route, script and variables.
 
 Cron is Windmill's six-field form (seconds first), timezone Asia/Kolkata: dispatch (and acknowledge, before it) `0 * * * * *`, sync_crm `30 * * * * *`, delivery_check `0 */15 * * * *`, retention `0 0 * * * *`.
 

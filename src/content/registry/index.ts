@@ -25,7 +25,27 @@ const BUILT: ReadonlySet<PageStatus> = new Set<PageStatus>(
   showDrafts ? ["draft", "review", "published", "paused"] : ["review", "published", "paused"],
 );
 
-const byPath = new Map(pageEntries.map((entry) => [entry.path, entry]));
+const entries = new Map(pageEntries.map((entry) => [entry.path, entry]));
+
+/**
+ * Job openings (/jobs/open/<slug>-<code>, docs/job-postings.md) are not in
+ * the registry: they come and go with the openings feed. Each reads as a
+ * page in every jobs language, like /jobs, under /jobs; which of those are
+ * indexed, and whether the code is open at all, the page and the proxy
+ * decide from the feed.
+ */
+const OPENING_PATH = /^\/jobs\/open\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const byPath = {
+  get(path: string): PageEntry | undefined {
+    const hit = entries.get(path);
+    if (hit || !OPENING_PATH.test(path)) return hit;
+    const jobs = entries.get("/jobs");
+    return jobs && { ...jobs, path, parent: "/jobs", neutral: undefined };
+  },
+};
+
+/** Whether a neutral path is a job opening's page (its code may still be unknown). */
+export const isOpeningPath = (path: string) => OPENING_PATH.test(path);
 
 export function pageEntry(path: string): PageEntry | undefined {
   return byPath.get(path);

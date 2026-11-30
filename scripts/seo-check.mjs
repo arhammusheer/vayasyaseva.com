@@ -73,6 +73,10 @@ if (sitemap.status !== 200) {
 }
 const urls = [...new Set([...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]))];
 const sitemapPaths = new Set(urls.map((url) => trim(url.slice(SITE.length)) || "/"));
+// Open jobs have their own sitemap (docs/job-postings.md): published pages too, for C11.
+const jobsSitemap = await get(`${base}/sitemap-jobs.xml`);
+if (jobsSitemap.status !== 200) fail("/sitemap-jobs.xml", `status ${jobsSitemap.status}`);
+for (const [, loc] of jobsSitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)) sitemapPaths.add(trim(loc.slice(SITE.length)));
 const LOCALE_LINK = /href="(\/(?:en-in|hi-in|hi-latn-in|pa-in|kn-in)(?:\/[^"?#]*)?)(?:[?#][^"]*)?"/g;
 
 // Published but noindex (src/content/registry noindex): linkable, out of search.

@@ -3,7 +3,7 @@
  * `vspl`), over its API through a kubectl port-forward.
  *
  *   pnpm windmill:build && pnpm windmill:deploy [--dry-run] [--enable-schedules] [--enable-retention]
- *                                               [--enable-notify] [--reset-notify-policy] [--enable-crew]
+ *                                               [--enable-notify] [--reset-notify-policy] [--enable-crew] [--enable-jobs]
  *
  * Needs kubectl access to the cluster (WARP on). Idempotent; a re-run
  * updates in place. Nothing secret is printed or written locally: secrets
@@ -34,7 +34,8 @@
  *    digest and f/platform/health (every 15 minutes, into the hub) on (after
  *    the owner has set NTFY_TOKEN and RESEND_NOTIFY_API_KEY;
  *    --enable-schedules never turns them on), --enable-crew turns f/talent/crew
- *    on (it sends WhatsApp messages to workers). A re-run without the flags
+ *    on (it sends WhatsApp messages to workers), --enable-jobs turns
+ *    f/jobs/publish on (it publishes job postings and tells Google). A re-run without the flags
  *    leaves them as they are. The schedules the dispatcher replaced
  *    (acknowledge, sync_crm, delivery_check) are turned off; the
  *    scripts stay, for hand runs. RETIRED's schedules, routes, scripts and
@@ -78,6 +79,8 @@ const ENABLE_RETENTION = args.includes("--enable-retention");
 const ENABLE_NOTIFY = args.includes("--enable-notify");
 /** f/talent/crew messages workers: its schedule goes on only when asked for by name, never with --enable-schedules. */
 const ENABLE_CREW = args.includes("--enable-crew");
+/** f/jobs/publish puts job postings on the website and tells Google: on only when asked for by name (docs/job-postings.md). */
+const ENABLE_JOBS = args.includes("--enable-jobs");
 const RESET_NOTIFY_POLICY = args.includes("--reset-notify-policy");
 const SECRETS_FROM = args.find((a) => a.startsWith("--secrets-from="))?.split("=")[1] ?? "windmill-talent";
 const BASE_URL_ARG = args.find((a) => a.startsWith("--base-url="))?.split("=")[1];
@@ -95,6 +98,11 @@ const ALERTS_REPLY_TO = "help@vayasyaseva.com";
 const LEAD_STAFF_EMAIL_FROM = "Vayasya Seva website <website@notify.vayasyaseva.com>";
 const LEAD_BUYER_EMAIL_FROM = "Vayasya Seva <enquiries@notify.vayasyaseva.com>";
 const LEAD_INBOX_EMAIL = "help@vayasyaseva.com";
+// Job postings (docs/job-postings.md): the CDN bucket and the website the feed is for, and Google's keyless access.
+const CDN_BUCKET = "cdn-vspl";
+const SITE_BASE_URL = "https://www.vayasyaseva.com";
+const GOOGLE_WIF_AUDIENCE = "//iam.googleapis.com/projects/327384568608/locations/global/workloadIdentityPools/vayasya-cluster/providers/kubernetes";
+const GOOGLE_INDEXING_ACCOUNT = "jobs-indexing@vayasya-ads.iam.gserviceaccount.com";
 
 function step(message: string) {
   console.log(`${DRY_RUN ? "[dry run] " : ""}- ${message}`);
@@ -156,6 +164,13 @@ function readValues(): Record<ConfigName, string> {
     lead_staff_email_from: LEAD_STAFF_EMAIL_FROM,
     lead_buyer_email_from: LEAD_BUYER_EMAIL_FROM,
     lead_inbox_email: LEAD_INBOX_EMAIL,
+    // The compliance monitor's R2 key, scoped to cdn-vspl (vayasya-infra RUNBOOK "Compliance monitor archive").
+    cdn_r2_key_id: secretValue("growth", "compliance-monitor", "R2_ARCHIVE_ACCESS_KEY_ID"),
+    cdn_r2_secret: secretValue("growth", "compliance-monitor", "R2_ARCHIVE_SECRET_ACCESS_KEY"),
+    cdn_r2_bucket: CDN_BUCKET,
+    site_base_url: SITE_BASE_URL,
+    google_wif_audience: GOOGLE_WIF_AUDIENCE,
+    google_indexing_account: GOOGLE_INDEXING_ACCOUNT,
   };
 }
 
@@ -488,7 +503,9 @@ async function schedule(w: Api, exists: (path: string) => Promise<boolean>, spec
       ? ENABLE_NOTIFY
       : spec.messagesWorkers
         ? ENABLE_CREW
-        : spec.name === "retention" || (spec.folder === "leads" && spec.name === "erase")
+        : spec.publishesJobs
+          ? ENABLE_JOBS
+          : spec.name === "retention" || (spec.folder === "leads" && spec.name === "erase")
           ? ENABLE_RETENTION
           : ENABLE_SCHEDULES || (replacedWereOn && REPLACEMENTS.has(`${spec.folder ?? FOLDER}/${spec.name}`));
   const body = { schedule: spec.schedule.cron, timezone: TIMEZONE, args: {}, summary: spec.schedule.summary };

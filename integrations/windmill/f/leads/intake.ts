@@ -33,6 +33,12 @@ const VARIABLES = {
     lead_staff_email_from: { secret: false },
     lead_buyer_email_from: { secret: false },
     lead_inbox_email: { secret: false },
+    cdn_r2_key_id: { secret: true },
+    cdn_r2_secret: { secret: true },
+    cdn_r2_bucket: { secret: false },
+    site_base_url: { secret: false },
+    google_wif_audience: { secret: false },
+    google_indexing_account: { secret: false },
 };
 const isKept = (name) => "kept" in VARIABLES[name];
 const variablePath = (name) => `f/talent/${name}`;
@@ -585,8 +591,171 @@ function normaliseIndianMobile(input) {
   return { REF_PATTERN, INTAKE_SOURCES, WEB_SOURCE, WHATSAPP_SOURCE, isSubmissionSource, INTAKE_LOCALES, isIntakeLocale, LEGACY_SOURCE_LOCALES, INTAKE_CLUSTERS, isIntakeCluster, PAGE_PATH_PATTERN, MAX_PAGE_PATH_LENGTH, isPagePath, INTAKE_CHANNELS, AGENT_LANGUAGE_SOURCES, MAX_AGENT_NAME_LENGTH, JOB_ROLES, JOB_ROLE_SLUGS, isJobRole, JOB_HUBS, JOB_HUB_SLUGS, isJobHub, INTAKE_FORMS, INTAKE_FORM_KEYS, MAX_APPLICANT_NAME_LENGTH, HOME_STATES, HOME_CITIES, homeStateOf, QUICK_ANSWERS, AREA_CLUSTERS, FORMLESS_AREAS, submissionCluster, QUICK_QUESTIONS, cleanQuickAnswers, ATTACHMENT_KINDS, ATTACHMENT_MIME, INTAKE_LIMITS, attachmentKeyPrefix, isAttachmentKeyFor, normaliseIndianMobile };
 })();
 
+// packages/contracts/src/openings.ts
+const { OPENINGS_FEED_KEY, OPENINGS_FEED_URL, OPENINGS_TAG, OPENINGS_PATH, CLOSED_KEEP_DAYS, PAY_PER, PAY_BASIS, SHIFTS, GENDERS, STAY_AND_FOOD, EMPLOYMENT_TYPES, EDUCATION_LEVELS, EXPERIENCE_LEVELS, DETAIL_LOCALES, emptyFeed, CODE_ALPHABET, CODE_PATTERN, codeFromBytes, openingReference, slugify, openingSegment, openingPath, codeOfSegment, codeOfPagePath, closesAt, isPastValidThrough, indiaDate, validThroughIso, parseOpening, parseFeed, lookupOpening, openNow } = (() => {
+const OPENINGS_FEED_KEY = "jobs/openings.v1.json";
+const OPENINGS_FEED_URL = `https://cdn.vayasyaseva.com/${OPENINGS_FEED_KEY}`;
+const OPENINGS_TAG = "openings";
+const OPENINGS_PATH = "/jobs/open";
+const CLOSED_KEEP_DAYS = 180;
+const PAY_PER = ["day", "month"];
+const PAY_BASIS = ["in-hand", "gross", "with-employer-pf-esi"];
+const SHIFTS = ["day", "night", "rotating"];
+const GENDERS = ["women", "men"];
+const STAY_AND_FOOD = ["room", "food", "room-and-food"];
+const EMPLOYMENT_TYPES = ["full-time", "temporary"];
+const EDUCATION_LEVELS = Object.keys(QUICK_ANSWERS.education);
+const EXPERIENCE_LEVELS = Object.keys(QUICK_ANSWERS.experience);
+const DETAIL_LOCALES = ["en-IN", "hi-IN", "hi-Latn-IN"];
+const emptyFeed = () => ({ version: 1, generatedAt: new Date(0).toISOString(), openings: [], closed: [] });
+const CODE_ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz";
+const CODE_PATTERN = /^[2-9a-hjkmnp-z]{6}$/;
+function codeFromBytes(bytes) {
+    let out = "";
+    for (let i = 0; i < 6; i++)
+        out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+    return out;
+}
+const openingReference = (code) => `VS-O-${code.toUpperCase()}`;
+function slugify(text) {
+    const words = text
+        .normalize("NFKD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .replace(/&/g, " and ")
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+    let slug = "";
+    for (const w of words) {
+        const next = slug ? `${slug}-${w}` : w;
+        if (next.length > 60)
+            break;
+        slug = next;
+    }
+    return slug || "job";
+}
+const openingSegment = (o) => `${o.slug}-${o.code}`;
+const openingPath = (o) => `${OPENINGS_PATH}/${openingSegment(o)}`;
+function codeOfSegment(segment) {
+    const m = /^(?:[a-z0-9]+(?:-[a-z0-9]+)*-)?([a-z0-9]{6})$/.exec(segment);
+    return m && CODE_PATTERN.test(m[1]) ? m[1] : null;
+}
+function codeOfPagePath(pagePath) {
+    if (!pagePath?.startsWith(`${OPENINGS_PATH}/`))
+        return null;
+    const rest = pagePath.slice(OPENINGS_PATH.length + 1);
+    return rest.includes("/") ? null : codeOfSegment(rest);
+}
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const closesAt = (validThrough) => new Date(`${validThrough}T23:59:59.999+05:30`);
+const isPastValidThrough = (validThrough, now = new Date()) => now.getTime() > closesAt(validThrough).getTime();
+const indiaDate = (at = new Date()) => new Date(at.getTime() + 330 * 60_000).toISOString().slice(0, 10);
+const validThroughIso = (validThrough) => `${validThrough}T23:59:59+05:30`;
+const isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+const oneOf = (list, v) => typeof v === "string" && list.includes(v);
+const strOrNull = (v, max) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+const numOrNull = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? Math.round(v) : null);
+const dateOrNull = (v) => (typeof v === "string" && DATE.test(v) ? v : null);
+const isoOrNull = (v) => (typeof v === "string" && !Number.isNaN(Date.parse(v)) ? v : null);
+function parsePay(v) {
+    if (!isObj(v))
+        return null;
+    const from = numOrNull(v.from);
+    if (!from || !oneOf(PAY_PER, v.per) || !oneOf(PAY_BASIS, v.basis))
+        return null;
+    const to = numOrNull(v.to);
+    return { from, to: to && to > from ? to : null, per: v.per, basis: v.basis };
+}
+function parseOpening(v) {
+    if (!isObj(v))
+        return null;
+    const { code, slug, role, cluster } = v;
+    if (typeof code !== "string" || !CODE_PATTERN.test(code))
+        return null;
+    if (typeof slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
+        return null;
+    if (!oneOf(JOB_ROLE_SLUGS, role) || !oneOf(INTAKE_CLUSTERS, cluster))
+        return null;
+    const title = strOrNull(v.title, 80);
+    const locality = strOrNull(v.locality, 80);
+    const region = strOrNull(v.region, 40);
+    const validThrough = dateOrNull(v.validThrough);
+    const datePosted = isoOrNull(v.datePosted);
+    if (!title || !locality || !region || !validThrough || !datePosted)
+        return null;
+    const details = {};
+    if (isObj(v.details)) {
+        for (const l of DETAIL_LOCALES) {
+            const text = strOrNull(v.details[l], 2000);
+            if (text)
+                details[l] = text;
+        }
+    }
+    const postalCode = typeof v.postalCode === "string" && /^\d{6}$/.test(v.postalCode) ? v.postalCode : null;
+    return {
+        code,
+        slug,
+        role,
+        cluster,
+        title,
+        locality,
+        postalCode,
+        region,
+        openings: numOrNull(v.openings),
+        pay: parsePay(v.pay),
+        shift: oneOf(SHIFTS, v.shift) ? v.shift : null,
+        hoursPerDay: numOrNull(v.hoursPerDay),
+        education: oneOf(EDUCATION_LEVELS, v.education) ? v.education : null,
+        experience: oneOf(EXPERIENCE_LEVELS, v.experience) ? v.experience : null,
+        gender: oneOf(GENDERS, v.gender) ? v.gender : null,
+        stayAndFood: oneOf(STAY_AND_FOOD, v.stayAndFood) ? v.stayAndFood : null,
+        employmentType: oneOf(EMPLOYMENT_TYPES, v.employmentType) ? v.employmentType : "full-time",
+        startDate: dateOrNull(v.startDate),
+        datePosted,
+        validThrough,
+        updatedAt: isoOrNull(v.updatedAt) ?? datePosted,
+        details,
+    };
+}
+function parseClosed(v) {
+    if (!isObj(v))
+        return null;
+    const { code, slug, role, cluster, closedAt } = v;
+    if (typeof code !== "string" || !CODE_PATTERN.test(code))
+        return null;
+    if (typeof slug !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
+        return null;
+    if (!oneOf(JOB_ROLE_SLUGS, role) || !oneOf(INTAKE_CLUSTERS, cluster) || !isoOrNull(closedAt))
+        return null;
+    return { code, slug, role, cluster, closedAt: closedAt };
+}
+function parseFeed(json) {
+    if (!isObj(json) || json.version !== 1 || !Array.isArray(json.openings) || !Array.isArray(json.closed))
+        return null;
+    return {
+        version: 1,
+        generatedAt: isoOrNull(json.generatedAt) ?? new Date(0).toISOString(),
+        openings: json.openings.map(parseOpening).filter((o) => o !== null),
+        closed: json.closed.map(parseClosed).filter((o) => o !== null),
+    };
+}
+function lookupOpening(feed, code, now = new Date()) {
+    const opening = feed.openings.find((o) => o.code === code);
+    if (opening && !isPastValidThrough(opening.validThrough, now))
+        return { state: "open", opening };
+    if (opening)
+        return { state: "closed", closed: { code, slug: opening.slug, role: opening.role, cluster: opening.cluster, closedAt: closesAt(opening.validThrough).toISOString() } };
+    const closed = feed.closed.find((c) => c.code === code);
+    if (closed && now.getTime() - Date.parse(closed.closedAt) <= CLOSED_KEEP_DAYS * 864e5)
+        return { state: "closed", closed };
+    return { state: "unknown" };
+}
+const openNow = (feed, now = new Date()) => feed.openings.filter((o) => !isPastValidThrough(o.validThrough, now)).sort((a, b) => b.datePosted.localeCompare(a.datePosted));
+  return { OPENINGS_FEED_KEY, OPENINGS_FEED_URL, OPENINGS_TAG, OPENINGS_PATH, CLOSED_KEEP_DAYS, PAY_PER, PAY_BASIS, SHIFTS, GENDERS, STAY_AND_FOOD, EMPLOYMENT_TYPES, EDUCATION_LEVELS, EXPERIENCE_LEVELS, DETAIL_LOCALES, emptyFeed, CODE_ALPHABET, CODE_PATTERN, codeFromBytes, openingReference, slugify, openingSegment, openingPath, codeOfSegment, codeOfPagePath, closesAt, isPastValidThrough, indiaDate, validThroughIso, parseOpening, parseFeed, lookupOpening, openNow };
+})();
+
 // integrations/windmill/talent/lib/crm.ts
-const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, upsertAcknowledgement, findAll, removeAttachments, erasePerson } = (() => {
+const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson } = (() => {
 const CLUSTER_VALUES = new Set(["HARIDWAR", "UTTARAKHAND", "DELHI_NCR", "BENGALURU", "JALANDHAR", "SAHARANPUR", "OTHER", "PUNJAB", "DEHRADUN", "KAPURTHALA", "VISAKHAPATNAM", "ANDHRA_PRADESH", "HYDERABAD", "TELANGANA"]);
 const ROLE_VALUES = new Set([
     "FACTORY_HELPER", "PACKING", "MACHINE_OPERATOR", "WAREHOUSE", "FORKLIFT_OPERATOR", "DATA_ENTRY_OPERATOR",
@@ -924,7 +1093,20 @@ async function ensureApplication(crm, c, personId) {
     const [existing] = await crm.find("applications", eq("talentSubmissionId", c.id));
     if (existing)
         return existing.id;
-    return (await crm.create("applications", "Application", applicationFields(c, personId))).id;
+    const jobPostingId = await postingOfPage(crm, c.page_path);
+    return (await crm.create("applications", "Application", { ...applicationFields(c, personId), ...(jobPostingId ? { jobPostingId } : {}) })).id;
+}
+async function postingOfPage(crm, pagePath) {
+    const code = codeOfPagePath(pagePath);
+    if (!code)
+        return null;
+    try {
+        const [posting] = await crm.find("jobPostings", eq("code", openingReference(code)));
+        return posting?.id ?? null;
+    }
+    catch {
+        return null;
+    }
 }
 async function upsertAcknowledgement(crm, c, personId, applicationId) {
     const records = [];
@@ -999,7 +1181,7 @@ async function erasePerson(crm, phone) {
     }
     return { people: people.length, files };
 }
-  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, upsertAcknowledgement, findAll, removeAttachments, erasePerson };
+  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson };
 })();
 
 // integrations/windmill/contracts/validate.ts

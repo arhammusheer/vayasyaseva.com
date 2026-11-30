@@ -13,6 +13,7 @@
     "./rate-alert": "./src/rate-alert.v1.ts",
     "./upload-ticket": "./src/upload-ticket.ts",
     "./signing": "./src/signing.ts",
+    "./openings": "./src/openings.ts",
     "./generated/*": "./generated/*",
     "./fixtures/*": "./fixtures/*"
   },

@@ -6,6 +6,7 @@
  */
 import { eq, type Twenty, type TwentyRecord } from "./twenty.ts";
 import { QUICK_ANSWERS } from "../../../../packages/contracts/src/rules.ts";
+import { codeOfPagePath, openingReference } from "../../../../packages/contracts/src/openings.ts";
 
 /** One submission joined with its people row, SMS acknowledgement and sync state (SYNC_CANDIDATES). */
 export interface SyncCandidate {
@@ -437,7 +438,24 @@ export async function upsertPerson(crm: Twenty, c: SyncCandidate): Promise<strin
 export async function ensureApplication(crm: Twenty, c: SyncCandidate, personId: string): Promise<string> {
   const [existing] = await crm.find("applications", eq("talentSubmissionId", c.id));
   if (existing) return existing.id;
-  return (await crm.create("applications", "Application", applicationFields(c, personId))).id;
+  const jobPostingId = await postingOfPage(crm, c.page_path);
+  return (await crm.create("applications", "Application", { ...applicationFields(c, personId), ...(jobPostingId ? { jobPostingId } : {}) })).id;
+}
+
+/**
+ * The Job posting an application was sent from, by its page (/jobs/open/<slug>-<code>,
+ * docs/job-postings.md), or null. Never stops the sync: a posting deleted since, or a
+ * Twenty without the object yet, leaves the application unlinked.
+ */
+export async function postingOfPage(crm: Twenty, pagePath: string | null | undefined): Promise<string | null> {
+  const code = codeOfPagePath(pagePath);
+  if (!code) return null;
+  try {
+    const [posting] = await crm.find("jobPostings", eq("code", openingReference(code)));
+    return posting?.id ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /** The acknowledgement's Communications: the WhatsApp message and the SMS, each once it was sent. */

@@ -12,7 +12,10 @@
 //     group cluster's service account tokens (issuer and keys as in
 //     vayasya-infra google/cluster-jwks.json), admitting only the SEO watch
 //     CronJob (growth/seo-watch), which may read Search Console as the same
-//     service account. Pass the infra repo path as the first argument.
+//     service account, and the Windmill workers (growth/windmill), which
+//     publish job postings. Pass the infra repo path as the first argument;
+//   - service account jobs-indexing (no project roles), which the Windmill
+//     workers may act as, and the Indexing API (docs/job-postings.md).
 //
 // Runs with your Application Default Credentials:
 //   gcloud auth application-default print-access-token   (must work)
@@ -29,7 +32,7 @@ const REPO = "arhammusheer/vayasyaseva.com";
 const POOL = "github";
 const PROVIDER = "vayasyaseva-com";
 const SA_ID = "search-console-submit";
-const APIS = ["searchconsole.googleapis.com", "iam.googleapis.com", "iamcredentials.googleapis.com", "sts.googleapis.com"];
+const APIS = ["searchconsole.googleapis.com", "indexing.googleapis.com", "iam.googleapis.com", "iamcredentials.googleapis.com", "sts.googleapis.com"];
 
 const token = execFileSync("gcloud", ["auth", "application-default", "print-access-token"], { encoding: "utf8" }).trim();
 async function call(method, url, body, { allow404 = false, allow409 = false } = {}) {
@@ -110,6 +113,8 @@ for (let i = 0; i < 10; i++) {
 const CLUSTER_POOL = "vayasya-cluster";
 const CLUSTER_PROVIDER = "kubernetes";
 const CLUSTER_SUBJECT = "system:serviceaccount:growth:seo-watch";
+// Windmill's workers (vayasya-infra apps/windmill): f/jobs/publish tells Google about job postings.
+const WINDMILL_SUBJECT = "system:serviceaccount:growth:windmill";
 const infra = process.argv[2] ?? `${process.env.HOME}/Development/arhammusheer/vayasya-infra`;
 const jwks = readFileSync(resolve(infra, "google/cluster-jwks.json"), "utf8");
 if (!(await call("GET", `${iamBase}/${CLUSTER_POOL}`, null, { allow404: true }))) {
@@ -119,11 +124,11 @@ if (!(await call("GET", `${iamBase}/${CLUSTER_POOL}`, null, { allow404: true }))
 const clusterProvider = {
   displayName: "Kubernetes service accounts",
   attributeMapping: { "google.subject": "assertion.sub" },
-  attributeCondition: `assertion.sub == '${CLUSTER_SUBJECT}'`,
+  attributeCondition: `assertion.sub in ['${CLUSTER_SUBJECT}', '${WINDMILL_SUBJECT}']`,
   oidc: { issuerUri: "https://kubernetes.default.svc.cluster.local", jwksJson: jwks },
 };
 if (!(await call("GET", `${iamBase}/${CLUSTER_POOL}/providers/${CLUSTER_PROVIDER}`, null, { allow404: true }))) {
-  console.log(`- creating provider ${CLUSTER_PROVIDER} (only ${CLUSTER_SUBJECT})`);
+  console.log(`- creating provider ${CLUSTER_PROVIDER} (only ${CLUSTER_SUBJECT} and ${WINDMILL_SUBJECT})`);
   await waitOp(await call("POST", `${iamBase}/${CLUSTER_POOL}/providers?workloadIdentityPoolProviderId=${CLUSTER_PROVIDER}`, clusterProvider), "https://iam.googleapis.com/v1");
 } else {
   console.log(`- updating provider ${CLUSTER_PROVIDER} (keys and condition)`);
@@ -143,7 +148,39 @@ const clusterMember = `principal://iam.googleapis.com/projects/${number}/locatio
 }
 console.log(`  cluster token audience = //iam.googleapis.com/projects/${number}/locations/global/workloadIdentityPools/${CLUSTER_POOL}/providers/${CLUSTER_PROVIDER}`);
 
+// Job postings (docs/job-postings.md): a service account of its own for Google's Indexing API,
+// which the Windmill workers act as. It needs no project role; Search Console must list it as an Owner.
+const JOBS_SA_ID = "jobs-indexing";
+const jobsSaEmail = `${JOBS_SA_ID}@${PROJECT}.iam.gserviceaccount.com`;
+if (!(await call("GET", `https://iam.googleapis.com/v1/projects/${PROJECT}/serviceAccounts/${jobsSaEmail}`, null, { allow404: true }))) {
+  console.log(`- creating service account ${jobsSaEmail}`);
+  await call("POST", `https://iam.googleapis.com/v1/projects/${PROJECT}/serviceAccounts`, {
+    accountId: JOBS_SA_ID,
+    serviceAccount: { displayName: "Job postings: Indexing API (Windmill f/jobs/publish)", description: "Tells Google when a job posting on vayasyaseva.com goes up, changes or comes down. No project roles." },
+  });
+} else console.log(`- service account ${jobsSaEmail} exists`);
+const windmillMember = `principal://iam.googleapis.com/projects/${number}/locations/global/workloadIdentityPools/${CLUSTER_POOL}/subject/${WINDMILL_SUBJECT}`;
+const jobsSaResource = `https://iam.googleapis.com/v1/projects/${PROJECT}/serviceAccounts/${jobsSaEmail}`;
+for (let i = 0; i < 10; i++) {
+  try {
+    const policy = await call("POST", `${jobsSaResource}:getIamPolicy`, {});
+    const bindings = policy.bindings ?? [];
+    const role = "roles/iam.workloadIdentityUser";
+    const b = bindings.find((x) => x.role === role) ?? (bindings.push({ role, members: [] }), bindings.at(-1));
+    if (!b.members.includes(windmillMember)) {
+      b.members.push(windmillMember);
+      await call("POST", `${jobsSaResource}:setIamPolicy`, { policy: { ...policy, bindings } });
+      console.log(`- granted ${role} on ${jobsSaEmail} to ${WINDMILL_SUBJECT}`);
+    } else console.log(`- ${WINDMILL_SUBJECT} can already use ${jobsSaEmail}`);
+    break;
+  } catch (error) {
+    if (i === 9) throw error;
+    await wait(5000); // a new service account takes a moment to appear
+  }
+}
+
 console.log(`\nWorkflow values (not secrets):`);
 console.log(`  GCP_WORKLOAD_IDENTITY_PROVIDER = projects/${number}/locations/global/workloadIdentityPools/${POOL}/providers/${PROVIDER}`);
 console.log(`  GCP_SEARCH_CONSOLE_SA          = ${saEmail}`);
 console.log(`\nThen in Search Console (sc-domain:vayasyaseva.com): Settings -> Users and permissions -> Add user -> ${saEmail}, permission Full.`);
+console.log(`And for job postings: Settings -> Users and permissions -> Add user -> ${jobsSaEmail}, permission Owner (the Indexing API answers 403 to anything less).`);

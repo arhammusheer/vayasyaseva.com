@@ -60,8 +60,9 @@ export function JobRolePage({ slug, locale }: { slug: string; locale: Locale }) 
           </div>
           {/* #apply: the header's Apply scrolls here instead of leaving the role. */}
           <div id="apply" className="quick-anchor">
-            <JobsInRow locale={locale} />
             <QuickApply key={role.slug} locale={locale} role={role.slug} />
+            {/* The places come after the form (owner, 1 Dec 2026): above it they were exits before the first question. */}
+            <JobsInRow locale={locale} />
           </div>
         </div>
       </section>

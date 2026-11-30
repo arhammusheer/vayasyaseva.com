@@ -2255,12 +2255,16 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 }
 @media (min-width: 1024px) {
   .jobs-hero {
-    padding-block: 72px 88px;
+    padding-block: 48px 40px;
   }
 }
-/* The job rows' second line: the place, then the pay and the date. One
-   line on wide screens; on a phone the place and the pay stack. */
-.open-now-place + .open-now-detail::before {
+/* A job row (src/components/jobs/opening-row.tsx): the pay first and heavier,
+   then the place; one line on wide screens, stacked on a phone. */
+.open-now-pay strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.open-now-pay + .open-now-place::before {
   content: " · ";
 }
 /* Phone folds (/jobs): the summary row shows on a phone only. */
@@ -2336,15 +2340,12 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   .open-now-title {
     font-size: 20px;
   }
-  .open-now-place,
-  .open-now-detail {
+  .open-now-pay,
+  .open-now-place {
     display: block;
   }
-  .open-now-place + .open-now-detail::before {
+  .open-now-pay + .open-now-place::before {
     content: none;
-  }
-  .open-now-place {
-    color: var(--foreground);
   }
   /* Nothing fits: a full-width outline button, the one way on. */
   .openings-apply {
@@ -2790,6 +2791,23 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .quick-progress span.is-done {
   background: var(--gold-500);
 }
+/* The step the visitor is on: lit, so the bar reads as a start, not as empty. */
+.quick-progress span.is-current {
+  background: color-mix(in srgb, var(--gold-500) 45%, var(--border));
+}
+.quick-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quick-progress-row .quick-progress {
+  flex: 1;
+}
+.quick-progress-count {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
 .quick-section + .quick-section {
   margin-top: 40px;
 }
@@ -2805,7 +2823,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
     transform: translateY(12px);
   }
 }
-.quick-progress + .quick-section .quick-question {
+.quick-progress-row + .quick-section .quick-question {
   margin-top: 22px;
 }
 .quick-question {
@@ -2896,11 +2914,66 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .quick-pill:hover:not(:disabled) .quick-pill-mark {
   border-color: var(--gold-700);
 }
-/* A multi-choice step's Next: bottom right, under the answers. */
+/* A multi-choice step's Next: bottom right, under the answers; plainly
+   "not yet" until an answer is picked, gold once it is. Phones: full width. */
 .quick-next {
   display: flex;
   width: fit-content;
   margin-left: auto;
+}
+.quick-next:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  opacity: 1;
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .quick-next {
+    justify-content: center;
+    width: 100%;
+  }
+}
+/* The header's Apply on a page with the form on it (#apply): quiet, no arrow;
+   it scrolls to the form (header.tsx), which is the page's one action. */
+html:has(#apply) .ctx-apply .header-contact {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--foreground);
+}
+html:has(#apply) .ctx-apply .header-contact svg {
+  display: none;
+}
+/* On a job's page the key line already gives the shift and hours: no second note. */
+.quick-top[data-opening-version] .quick-shifts {
+  display: none;
+}
+/* On a job's page the work is the job's: "change" stays, quieter. */
+.quick-top[data-opening-version] .quick-answered-change {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  text-decoration-color: var(--border);
+}
+/* The jobs footer: its list of places folds into one row on a phone. */
+.footer-fold-links {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .footer-jobs-fold {
+    width: 100%;
+  }
+  .site-footer .phone-fold-summary {
+    min-height: 52px;
+    border-color: color-mix(in srgb, var(--neutral-0) 18%, transparent);
+    color: var(--neutral-0);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .site-footer .phone-fold-summary svg {
+    color: var(--gold-400);
+  }
 }
 .quick-pills.is-small .quick-pill {
   min-height: 44px;
@@ -3086,14 +3159,20 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
     display: flex;
     flex-direction: column;
   }
+  /* The 8-hour note and "No fee to apply" come before the first question
+     (owner, 1 Dec 2026: read before the first tap, not after the last). */
   .quick-shifts {
-    order: 1;
-    margin: 28px 0 0;
+    order: -2;
+    margin: 0 0 8px;
+    font-size: 15px;
   }
   .quick-note {
-    order: 2;
+    order: -1;
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 600;
   }
-  .quick-progress + .quick-section .quick-question {
+  .quick-progress-row + .quick-section .quick-question {
     margin-top: 16px;
   }
 }

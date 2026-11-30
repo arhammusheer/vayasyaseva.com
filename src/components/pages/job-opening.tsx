@@ -5,6 +5,7 @@ import { Section } from "@/components/layout/section";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { QuickApply } from "@/components/jobs/quick-apply";
 import { PhoneFold } from "@/components/jobs/phone-fold";
+import { OpeningRowContent } from "@/components/jobs/opening-row";
 import { JsonLd } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/metadata";
 import { getJobRole } from "@/content/pages/job-roles";
@@ -20,6 +21,7 @@ import {
   openingFacts,
   openingHref,
   openingLocales,
+  payParts,
   payText,
   placeOf,
   titleIn,
@@ -193,12 +195,7 @@ export function OpenNowList({ openings, locale, heading }: { openings: Opening[]
         {openings.map((o) => (
           <li key={o.code}>
             <Link href={openingHref(o, locale)} className="open-now-link">
-              <span className="open-now-title">
-                {titleIn(o, jl)} <ArrowUpRight size={18} aria-hidden="true" />
-              </span>
-              <span className="open-now-meta">
-                {[placeOf(o), o.pay ? payText(o.pay, t) : null, t.openNowApplyBy(dateText(o.validThrough, t))].filter(Boolean).join(" · ")}
-              </span>
+              <OpeningRowContent title={titleIn(o, jl)} pay={o.pay ? payParts(o.pay, t) : null} place={placeOf(o)} />
             </Link>
           </li>
         ))}

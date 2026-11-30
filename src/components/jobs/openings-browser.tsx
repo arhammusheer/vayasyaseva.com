@@ -2,7 +2,8 @@
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import NextLink from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { OpeningRowContent } from "@/components/jobs/opening-row";
 import { subscribe } from "@/context/runtime";
 import { usePhone } from "@/lib/use-phone";
 
@@ -23,7 +24,7 @@ import { usePhone } from "@/lib/use-phone";
  * further down the visitor's order fold under "Show all" after hydration
  * (five on a phone, eight wider).
  */
-export type OpeningItem = { code: string; href: string; title: string; place: string; detail: string; market: string; role: string };
+export type OpeningItem = { code: string; href: string; title: string; place: string; pay: { figure: string; basis: string } | null; market: string; role: string };
 type Option = { id: string; label: string };
 
 /** Rows before "Show all": five on a phone (a first screen holds three), eight wider. */
@@ -89,13 +90,7 @@ export function OpeningsBrowser({
                 .map((i) => (
                   <li key={i.code} data-w={i.role} data-code={i.code} hidden={!visible(i)}>
                     <NextLink href={i.href} className="open-now-link">
-                      <span className="open-now-title">
-                        {i.title} <ArrowUpRight size={18} aria-hidden="true" />
-                      </span>
-                      <span className="open-now-meta">
-                        <span className="open-now-place">{i.place}</span>
-                        <span className="open-now-detail">{i.detail}</span>
-                      </span>
+                      <OpeningRowContent title={i.title} pay={i.pay} place={i.place} />
                     </NextLink>
                   </li>
                 ))}

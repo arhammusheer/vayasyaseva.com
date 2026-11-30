@@ -481,10 +481,16 @@ export function QuickApply({
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
       <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onError={onVerificationError} />
       <p className="quick-shifts">{t.shifts}</p>
-      <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }} aria-hidden="true">
-        {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={cn(i < doneCount && "is-done")} />
-        ))}
+      {/* The current step is lit, with its number (owner, 1 Dec 2026: empty bars read as long). */}
+      <div className="quick-progress-row" aria-hidden="true">
+        <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }}>
+          {Array.from({ length: total }, (_, i) => (
+            <span key={i} className={cn(i < doneCount && "is-done", i === doneCount && "is-current")} />
+          ))}
+        </div>
+        <span className="quick-progress-count font-data">
+          {Math.min(doneCount + 1, total)}/{total}
+        </span>
       </div>
 
       {visible.map((step) => {

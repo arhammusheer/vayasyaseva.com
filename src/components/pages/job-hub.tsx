@@ -55,8 +55,8 @@ export function JobHubPage({ slug, locale }: { slug: string; locale: Locale }) {
             <p className="quick-lede">{hub.lede}</p>
           </div>
           <div id="apply" className="quick-anchor">
-            <JobsInRow locale={locale} />
             <QuickApply key={hub.slug} locale={locale} hub={hub.slug} />
+            <JobsInRow locale={locale} />
           </div>
         </div>
       </section>

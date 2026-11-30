@@ -13,7 +13,7 @@ import { orderedJobMarkets } from "@/context/surfaces";
 import { DecidedApplyLink, MarketList, type MarketItem } from "@/components/sections/market-list";
 import { OpeningsBrowser, type OpeningItem } from "@/components/jobs/openings-browser";
 import { PhoneFold } from "@/components/jobs/phone-fold";
-import { openingsFeedOrEmpty, openingHref, payText, dateText, placeOf, titleIn } from "@/lib/openings";
+import { openingsFeedOrEmpty, openingHref, payParts, placeOf, titleIn } from "@/lib/openings";
 import { openingCopy } from "@/content/pages/job-openings";
 import { STATE_NAMES, jobsIndexCopy } from "@/content/pages/jobs-index";
 import { NO_FEE } from "@/content/pages/jobs";
@@ -92,7 +92,7 @@ export async function JobsPage({ locale }: { locale: Locale }) {
     href: openingHref(x, locale),
     title: titleIn(x, jl),
     place: placeOf(x),
-    detail: [x.pay ? payText(x.pay, o) : null, o.openNowApplyBy(dateText(x.validThrough, o))].filter(Boolean).join(" · "),
+    pay: x.pay ? payParts(x.pay, o) : null,
     market: isMarketId(x.cluster) ? x.cluster : "",
     role: x.role,
   }));
@@ -129,9 +129,6 @@ export async function JobsPage({ locale }: { locale: Locale }) {
                   <span className="jobs-wide-only">{t.lede} </span>
                   <span className="jobs-hero-fee">{NO_FEE[jl]}</span>
                 </p>
-                <a href="#open" className="jobs-submit jobs-top-apply jobs-wide-only">
-                  {c.seeOpen} <ArrowRight size={20} aria-hidden="true" className="rotate-90" />
-                </a>
               </div>
               {/* Apply first: the visitor's place has none (APPLY_FIRST_CSS), a market we are building a list for. */}
               <div className="jobs-lead-apply">

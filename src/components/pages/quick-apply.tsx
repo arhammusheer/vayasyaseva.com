@@ -49,10 +49,11 @@ export function QuickApplyPage({ locale, prefillKey = "", cluster }: { locale: L
             <h1 className="quick-title">{heading}</h1>
             <p className="quick-lede">{t.lede}</p>
           </div>
-          <div>
-            {/* A link for one market (?cluster=) already says where; the row is for everyone else. */}
-            {!cluster && <JobsInRow locale={locale} />}
+          {/* #apply: the header's Apply scrolls here (and goes quiet: the form is the page). */}
+          <div id="apply" className="quick-anchor">
             <QuickApply key={prefillKey} locale={locale} />
+            {/* A link for one market (?cluster=) already says where; the row is for everyone else, after the form. */}
+            {!cluster && <JobsInRow locale={locale} />}
           </div>
         </div>
       </section>

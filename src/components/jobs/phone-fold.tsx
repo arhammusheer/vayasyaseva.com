@@ -1,7 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+import { usePhone } from "@/lib/use-phone";
 
 /**
  * A section that is one tappable row on a phone and plain on wider screens
@@ -11,12 +12,18 @@ import { ChevronDown } from "lucide-react";
  * closes it on load. Wider screens never show the summary row.
  */
 export function PhoneFold({ summary, children }: { summary: string; children: ReactNode }) {
-  const [open, setOpen] = useState(true);
-  useLayoutEffect(() => {
-    if (window.matchMedia("(max-width: 640px)").matches) setOpen(false);
-  }, []);
+  // Closed on a phone until tapped; open everywhere else (and in the server HTML).
+  const phone = usePhone();
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const open = toggled ?? !phone;
   return (
-    <details className="phone-fold" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
+    <details
+      className="phone-fold"
+      open={open}
+      onToggle={(e) => {
+        if (e.currentTarget.open !== open) setToggled(e.currentTarget.open);
+      }}
+    >
       <summary className="phone-fold-summary">
         {summary} <ChevronDown size={22} aria-hidden="true" />
       </summary>

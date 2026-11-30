@@ -4,6 +4,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import NextLink from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { subscribe } from "@/context/runtime";
+import { usePhone } from "@/lib/use-phone";
 
 /**
  * The open jobs on /jobs (docs/job-postings.md), ordered by the visitor
@@ -46,7 +47,7 @@ export function OpeningsBrowser({
   const [expanded, setExpanded] = useState(false);
   /** The codes in the visitor's order (null before hydration: everything shows). */
   const [order, setOrder] = useState<string[] | null>(null);
-  const [limit, setLimit] = useState(LIMIT.wide);
+  const limit = usePhone() ? LIMIT.phone : LIMIT.wide;
   const list = useRef<HTMLOListElement>(null);
 
   const measure = useCallback(() => {
@@ -60,7 +61,6 @@ export function OpeningsBrowser({
     setOrder(items.map((li) => (li as HTMLElement).dataset.code ?? ""));
   }, []);
   useLayoutEffect(() => {
-    setLimit(window.matchMedia("(max-width: 640px)").matches ? LIMIT.phone : LIMIT.wide);
     measure();
     const stop = subscribe(measure);
     return () => {

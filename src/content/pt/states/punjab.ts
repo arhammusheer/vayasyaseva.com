@@ -9,11 +9,18 @@ import type { PtStateDetail } from "../types";
  * and 14, and the Taxation Department's PSDT calendar. A flat tax, so no
  * slabs and no calculator.
  *
- * Left out: the 2025 amending Act (₹2,200 lump sum, a new section 19 on
- * penalties), whose commencement was not confirmed, and with it the s.19
- * penalties of 2018 it replaces; the monthly payment date (s.10(2) says only
- * "every month within the prescribed time"); and which income-tax
- * exemption limit s.4(3) means.
+ * The monthly deposit date is rule 14(3), from the 2021 amendment (the last
+ * day of the next month). The lump sum (checked 1 Dec 2026, cross-checked
+ * against TeamLease RegTech and the Tribune): the 2025 amending Act adds
+ * Schedule entry 3, ₹2,200 a year for those who opt, and s.6(4), due by
+ * 30 April; the First Amendment Rules 2025 (G.S.R.174, in force on
+ * publication, 7 Nov 2025) add rule 14(4) and rules 22 and 23 (opt in or
+ * out in Form PSDT-17 or PSDT-18 by 31 March). Both are on the department's
+ * portal in one file.
+ *
+ * Left out: the 2025 Act's new section 19 on penalties, whose commencement
+ * was not confirmed, and with it the s.19 penalties of 2018; and which
+ * income-tax exemption limit s.4(3) means.
  */
 export const ptState: PtStateDetail = {
   slug: "punjab",
@@ -28,6 +35,7 @@ export const ptState: PtStateDetail = {
   glance: [
     { label: "Each month", note: "income-tax payers", value: "₹200", key: true },
     { label: "A year", value: "₹2,400" },
+    { label: "Or once a year", note: "by 30 April, if opted", value: "₹2,200" },
     { label: "Annual return", note: "Form PSDT-6", value: "30 April" },
   ],
   updatedFrom: "Punjab's Act and the Department of Excise and Taxation",
@@ -50,6 +58,7 @@ export const ptState: PtStateDetail = {
       rows: [
         { label: "Register", text: "Apply for a registration certificate in Form PSDT-1 within 30 days of starting. One application covers every place of work in Punjab, filed online or through an authorised agency." },
         { label: "Deduct and pay", text: "Deduct the tax from salary before paying it, and deposit each month's tax by the last day of the next month. The employer owes it whether or not it was deducted." },
+        { label: "Or once a year", text: "An employer or enrolled person can opt to pay ₹2,200 for the year instead of ₹200 a month. Apply in Form PSDT-17 by 31 March, before the year starts, and pay by 30 April by challan in Form PSDT-8. Opting out is Form PSDT-18, also by 31 March." },
         { label: "Annual return", text: "File Form PSDT-6 for the financial year by 30 April of the next year." },
       ],
     },
@@ -63,7 +72,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Punjab?",
-      answer: "There are no slabs. Punjab levies the State Development Tax: ₹200 a month, ₹2,400 a year, on anyone who pays income tax on a salary. Workers below the income-tax threshold pay nothing.",
+      answer: "There are no slabs. Punjab levies the State Development Tax: ₹200 a month, ₹2,400 a year, on anyone who pays income tax on a salary, or ₹2,200 once a year by 30 April for those who opt for the lump sum. Workers below the income-tax threshold pay nothing.",
     },
     {
       question: "Is the development tax deducted from every worker in Punjab?",
@@ -74,8 +83,16 @@ export const ptState: PtStateDetail = {
       answer: "The employer files the annual return in Form PSDT-6 by 30 April, for the financial year just ended.",
     },
   ],
-  sourceIds: ["pb-psdt-act", "pb-pt-psdt-rules-2018", "pb-psdt-rules-2021", "pb-pt-psdt-calendar", "constitution-276"],
+  sourceIds: ["pb-psdt-act", "pb-pt-psdt-2025", "pb-pt-psdt-rules-2018", "pb-psdt-rules-2021", "pb-pt-psdt-calendar", "constitution-276"],
   sources: [
+    {
+      id: "pb-pt-psdt-2025",
+      title: "Punjab State Development Tax (Amendment) Act, 2025 (the ₹2,200 lump sum, Schedule entry 3, and s.6(4): due by 30 April) and the First Amendment Rules, 2025 (rules 14(4), 22 and 23: opting in or out in Forms PSDT-17 and PSDT-18 by 31 March), as the department publishes them together",
+      number: "G.S.R.174/P.A.11/2018/S.23/Amd.(3)/2025",
+      date: "2025-11-07",
+      authority: "Department of Excise and Taxation, Punjab",
+      url: "https://psdt.punjab.gov.in/docs/Form17Document.pdf",
+    },
     {
       id: "pb-pt-psdt-rules-2018",
       title: "Punjab State Development Tax Rules, 2018 (rule 3: Form PSDT-1, one application for all places of work; rule 10: annual return in Form PSDT-6 by 30 April)",

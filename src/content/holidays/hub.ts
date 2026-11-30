@@ -9,13 +9,13 @@ export const holidayHubTopic: TopicPage = {
   path: "/holidays",
   title: "Holiday List 2027: Central and State Lists, Factories",
   description:
-    "The 2027 holiday lists of the central government, Tamil Nadu and Odisha, with the factory and shop holidays law in each state: how many paid holidays, which days.",
+    "The 2027 holiday lists of the central government, Uttar Pradesh, Tamil Nadu and Odisha, and each state's factory and shop holidays law: how many paid days.",
   breadcrumb: "Holidays",
   heading: "Holidays in 2027.",
   lede: "Each government notifies its own list of holidays for its offices. Factories and shops follow a different rule: the state's Holidays Act gives every worker a fixed number of paid national and festival holidays.",
   glance: [
     { label: "Central government offices", note: "public holidays in 2027", value: "17", key: true },
-    { label: "Lists out for 2027", note: "of the governments here", value: "3" },
+    { label: "Lists out for 2027", note: "of the governments here", value: "4" },
     { label: "Most states notify", note: "their list for the next year", value: "Dec" },
     { label: "Every state's factories", note: "the fixed national days", value: "26 Jan, 15 Aug, 2 Oct" },
   ],
@@ -35,7 +35,7 @@ export const holidayHubTopic: TopicPage = {
       answer: "Most states notify the next year's list between October and December. Each state's page here shows when its 2026 list came out, and the 2027 list goes up when the government publishes it.",
     },
   ],
-  sources: ["cg-hol-2027", "tn-hol-2027", "od-hol-2027", "osh-code-2020"],
+  sources: ["cg-hol-2027", "up-hol-2027", "tn-hol-2027", "od-hol-2027", "osh-code-2020"],
   links: [
     { href: "/minimum-wages", label: "Minimum wages by state" },
     { href: "/professional-tax", label: "Professional Tax by state" },

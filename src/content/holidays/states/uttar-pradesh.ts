@@ -9,10 +9,14 @@ import type { HolidayStateDetail } from "../types";
  * proviso: twice the wages, or wages and a substitute holiday in the next
  * month) is cited from India Code.
  *
- * The 2027 list (G.A.D. No. 705/तीन-2026-39(2)/2016, 17 Nov 2026) was seen
- * only as a scan hosted by a newspaper; shasanadesh.up.gov.in needs a
- * captcha and up.gov.in still carries 2026. Its dates are left out until the
- * government's own copy is found.
+ * The 2027 list (G.A.D. No. 705/तीन-2026-39(2)/2016, 17 Nov 2026) is read
+ * from the signed notification as Amar Ujala published it (an 8-page scan;
+ * up.gov.in still carried only 2026 on 1 Dec 2026). Owner decision, 1 Dec
+ * 2026: publish it, as every date also matches two independent
+ * reproductions (ETV Bharat, 17 Nov 2026; KollegeApply, 18 Nov 2026). They
+ * differ only on the name of the 25 July restricted holiday; the scan reads
+ * चेहल्लुम (Chehallum). Replace the source with the government's copy once
+ * it is online.
  *
  * Left out: rule 50(11) of the UP OSH Rules, 2026 (the State may notify
  * eight paid holidays), as no notification under it was found.
@@ -20,10 +24,69 @@ import type { HolidayStateDetail } from "../types";
 export const holidayState: HolidayStateDetail = {
   slug: "uttar-pradesh",
   name: "Uttar Pradesh",
-  expected: {
-    lastYear: 2027,
-    lastNotified: "17 November 2026",
-    note: "Uttar Pradesh notified its 2027 list on 17 November 2026 (G.A.D. No. 705); the dates will appear here from the government's own copy.",
+  list: {
+    sourceId: "up-hol-2027",
+    notified: "General Administration Department notification No. 705/तीन-2026-39(2)/2016, 17 November 2026",
+    restrictedNote: "26 public holidays under the Negotiable Instruments Act, Maharshi Valmiki Jayanti besides, and Guru Gobind Singh Jayanti and Guru Tegh Bahadur Shaheed Diwas under executive orders; 27 restricted holidays; each District Magistrate may add up to three local holidays. Dates of Islamic festivals depend on the moon.",
+    holidays: [
+      { date: "2027-01-01", name: "New Year's Day", kind: "restricted" },
+      { date: "2027-01-14", name: "Makar Sankranti", kind: "public" },
+      { date: "2027-01-15", name: "Guru Gobind Singh Jayanti", kind: "public" },
+      { date: "2027-01-24", name: "Shab-e-Barat / Jannayak Karpoori Thakur Jayanti", kind: "restricted" },
+      { date: "2027-01-26", name: "Republic Day", kind: "public" },
+      { date: "2027-02-11", name: "Basant Panchami", kind: "restricted" },
+      { date: "2027-02-20", name: "Sant Ravidas Jayanti", kind: "public" },
+      { date: "2027-03-05", name: "Jamat-ul-Vida (Alvida)", kind: "restricted" },
+      { date: "2027-03-06", name: "Mahashivratri", kind: "public" },
+      { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+      { date: "2027-03-11", name: "Id-ul-Fitr (second day)", kind: "restricted" },
+      { date: "2027-03-22", name: "Holika Dahan", kind: "public" },
+      { date: "2027-03-23", name: "Holi", kind: "public" },
+      { date: "2027-03-24", name: "Holi (second day)", kind: "restricted" },
+      { date: "2027-03-26", name: "Good Friday", kind: "public" },
+      { date: "2027-03-27", name: "Easter Saturday", kind: "restricted" },
+      { date: "2027-03-29", name: "Easter Monday", kind: "restricted" },
+      { date: "2027-04-01", name: "Annual closing of bank accounts (banks and treasuries only)", kind: "bank" },
+      { date: "2027-04-05", name: "Maharshi Kashyap & Maharaja Nishadraj Guhya Jayanti", kind: "restricted" },
+      { date: "2027-04-07", name: "Cheti Chand", kind: "restricted" },
+      { date: "2027-04-14", name: "Dr Bhimrao Ambedkar Jayanti", kind: "public" },
+      { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+      { date: "2027-04-17", name: "Chandrashekhar (Azad) Jayanti", kind: "restricted" },
+      { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
+      { date: "2027-05-08", name: "Parshuram Jayanti", kind: "restricted" },
+      { date: "2027-05-09", name: "Lok Nayak Maharana Pratap Jayanti", kind: "restricted" },
+      { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+      { date: "2027-05-18", name: "Id-ul-Zuha (second day)", kind: "restricted" },
+      { date: "2027-05-20", name: "Buddha Purnima", kind: "public" },
+      { date: "2027-06-15", name: "Muharram (preceding day)", kind: "restricted" },
+      { date: "2027-06-16", name: "Muharram", kind: "public" },
+      { date: "2027-07-25", name: "Chehallum", kind: "restricted" },
+      { date: "2027-08-15", name: "Independence Day / Id-e-Milad / Barawafat", kind: "public" },
+      { date: "2027-08-17", name: "Raksha Bandhan", kind: "public" },
+      { date: "2027-08-24", name: "Janmashtami", kind: "public" },
+      { date: "2027-09-14", name: "Anant Chaturdashi", kind: "restricted" },
+      { date: "2027-09-17", name: "Vishwakarma Puja", kind: "restricted" },
+      { date: "2027-09-30", name: "Maharaja Agrasen Jayanti", kind: "restricted" },
+      { date: "2027-10-02", name: "Mahatma Gandhi Jayanti", kind: "public" },
+      { date: "2027-10-07", name: "Dussehra (Mahashtami)", kind: "restricted" },
+      { date: "2027-10-08", name: "Dussehra Mahanavami", kind: "public" },
+      { date: "2027-10-09", name: "Vijayadashami", kind: "public" },
+      { date: "2027-10-15", name: "Maharshi Valmiki Jayanti", kind: "public" },
+      { date: "2027-10-28", name: "Narak Chaturdashi", kind: "restricted" },
+      { date: "2027-10-29", name: "Deepawali", kind: "public" },
+      { date: "2027-10-30", name: "Govardhan Puja", kind: "public" },
+      { date: "2027-10-31", name: "Bhaiya Dooj / Chitragupta Jayanti", kind: "public" },
+      { date: "2027-10-31", name: "Sardar Vallabhbhai Patel & Acharya Narendra Dev Jayanti", kind: "restricted" },
+      { date: "2027-11-04", name: "Chhath Puja", kind: "restricted" },
+      { date: "2027-11-14", name: "Guru Nanak Jayanti / Kartik Purnima", kind: "public" },
+      { date: "2027-11-16", name: "Veerangana Uda Devi Shaheed Diwas", kind: "restricted" },
+      { date: "2027-11-24", name: "Guru Tegh Bahadur Shaheed Diwas", kind: "public" },
+      { date: "2027-12-05", name: "Urs of Hazrat Khwaja Moinuddin Chishti", kind: "restricted" },
+      { date: "2027-12-12", name: "Hazrat Ali's Birthday", kind: "public" },
+      { date: "2027-12-23", name: "Chaudhary Charan Singh's Birthday", kind: "restricted" },
+      { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
+      { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+    ],
   },
   factory: {
     act: "UP Industrial Establishments (National Holidays) Act, 1961",
@@ -33,18 +96,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: ["26 January", "15 August", "2 October"],
     workRule: "double-or-substitute",
   },
-  title: "Uttar Pradesh Holidays 2027: Factory and Shop Rules",
+  title: "UP Holiday List 2027: 29 Holidays, Factory Rules",
   description:
-    "Uttar Pradesh factories give 3 paid national holidays, 26 Jan, 15 Aug and 2 Oct, and double pay for working one; shops observe 8 public holidays a year.",
+    "Uttar Pradesh's 2027 holiday list: 29 public and 27 restricted holidays. Factories give 3 paid national holidays and double pay for working one; shops give 8.",
   heading: "Holidays in Uttar Pradesh, 2027.",
-  lede: "Factories give three paid national holidays a year: 26 January, 15 August and 2 October. Shops and commercial establishments observe eight public holidays. The state notified its 2027 list for its offices on 17 November 2026.",
+  lede: "The state's 2027 list closes its offices on 29 days and has 27 restricted holidays. Factories give three paid national holidays a year, 26 January, 15 August and 2 October, and shops observe eight public holidays.",
   glance: [
-    { label: "Factory holidays", note: "a year, with wages", value: "3", key: true },
+    { label: "Public holidays in 2027", note: "state offices", value: "29", key: true },
+    { label: "Factory holidays", note: "a year, with wages", value: "3" },
     { label: "Fixed days", note: "Republic Day, Independence Day, Gandhi Jayanti", value: "26 Jan, 15 Aug, 2 Oct" },
     { label: "Shop public holidays", note: "under the Shops Rules", value: "8" },
-    { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Uttar Pradesh's National Holidays Act and Rules and its Shops Rules",
+  updatedFrom: "Uttar Pradesh's 2027 notification, its National Holidays Act and Rules and its Shops Rules",
   rules: [
     {
       heading: "Factories",
@@ -84,12 +147,20 @@ export const holidayState: HolidayStateDetail = {
       answer: "The worker chooses: twice the day's wages, or the day's wages and a paid substitute holiday. The employer gives three days' notice and tells the Inspector in Form I.",
     },
     {
-      question: "Is Uttar Pradesh's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 17 November 2026 (G.A.D. No. 705). It closes state government offices; the factory and shop holidays above apply whatever the list says.",
+      question: "How many public holidays are there in Uttar Pradesh in 2027?",
+      answer: "29: 26 under the Negotiable Instruments Act, Maharshi Valmiki Jayanti, and two under executive orders, with 27 restricted holidays besides. The General Administration Department notified the list on 17 November 2026. It closes state government offices; factories and shops follow the holidays above.",
     },
   ],
-  sourceIds: ["up-hol-act-1961", "up-hol-rules-1965", "up-hol-shops-rules-1963", "osh-code-2020"],
+  sourceIds: ["up-hol-2027", "up-hol-act-1961", "up-hol-rules-1965", "up-hol-shops-rules-1963", "osh-code-2020"],
   sources: [
+    {
+      id: "up-hol-2027",
+      title: "List of public, restricted and other holidays for 2027 (the signed notification, as Amar Ujala published it; the government had not posted it online on 1 December 2026)",
+      number: "No. 705/तीन-2026-39(2)/2016",
+      date: "2026-11-17",
+      authority: "General Administration Department, Government of Uttar Pradesh",
+      url: "https://staticimg.amarujala.com/assets/applications/2026/11/17/list-of-holidays-in-year-2027_6afc500c823fe.pdf",
+    },
     {
       id: "up-hol-act-1961",
       title: "U.P. Industrial Establishments (National Holidays) Act, 1961 (section 3: three national holidays with wages; twice the wages, or wages and a substitute holiday, for working one)",
@@ -115,6 +186,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2025/04/202504141511261401.pdf",
     },
   ],
-  hub: { list: "Notified 17 Nov 2026; dates to follow", factory: "3 a year: national days only" },
+  hub: { list: "29 holidays, notified 17 Nov 2026", factory: "3 a year: national days only" },
   checked: "2026-12-01",
 };

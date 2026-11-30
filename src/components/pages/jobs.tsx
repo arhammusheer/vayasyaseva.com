@@ -20,7 +20,6 @@ import { clusterById } from "@/content/registry";
 import { isMarketId } from "@/markets/index";
 import { marketName } from "@/markets/labels";
 import { openNow } from "@vspl/contracts/openings";
-import type { JobGroupId } from "@/content/pages/jobs";
 
 const PATH = "/jobs";
 
@@ -38,7 +37,7 @@ export function jobsMetadata(locale: Locale) {
  * The jobs front door (owner, 1 Dec 2026: rebuilt for real openings and a
  * dozen markets; the "quiet" hero). One headline, one line saying where work
  * is open now, one button. Then the open jobs, in the visitor's order (their
- * place, then their work: src/context) with place and work filters; then
+ * place, then their work: src/context) with a place filter; then
  * every market under its state, the visitor's first; then the kinds of work,
  * theirs first, and the qualification pages. No counts, no form: the form
  * lives on the hubs and /jobs/apply.
@@ -64,7 +63,6 @@ export async function JobsPage({ locale }: { locale: Locale }) {
   const states = [...new Set(markets.map((m) => m.state))].sort((a, b) => (STATE_NAMES[a]?.["en-IN"] ?? a).localeCompare(STATE_NAMES[b]?.["en-IN"] ?? b));
   const hubs = Object.fromEntries(markets.map((m) => [m.cluster, m.href]));
   const title = (role: string) => t.work.find((w) => w.role === role)?.title ?? role;
-  const groupOf = (role: string) => (Object.entries(JOB_GROUP_ROLES) as [JobGroupId, string[]][]).find(([, roles]) => roles.includes(role))?.[0] ?? "helper";
 
   // Real openings (docs/job-postings.md).
   const openings = openNow(await openingsFeedOrEmpty());
@@ -75,7 +73,6 @@ export async function JobsPage({ locale }: { locale: Locale }) {
     meta: [placeOf(x), x.pay ? payText(x.pay, o) : null, o.openNowApplyBy(dateText(x.validThrough, o))].filter(Boolean).join(" · "),
     market: isMarketId(x.cluster) ? x.cluster : "",
     role: x.role,
-    group: groupOf(x.role),
   }));
   const openMarkets = [...new Set(items.map((i) => i.market).filter(Boolean))].sort((a, b) => marketLabel(a).localeCompare(marketLabel(b)));
   const placeList = (() => {
@@ -83,7 +80,6 @@ export async function JobsPage({ locale }: { locale: Locale }) {
     if (names.length > 3) return `${names.slice(0, 3).join(", ")} ${c.and} ${c.morePlaces(names.length - 3)}`;
     return names.length > 1 ? `${names.slice(0, -1).join(", ")} ${c.and} ${names.at(-1)}` : (names[0] ?? "");
   })();
-  const groups = JOB_GROUPS[locale].filter((g) => items.some((i) => i.group === g.id)).map((g) => ({ id: g.id, label: g.label }));
 
   return (
     <>
@@ -123,8 +119,7 @@ export async function JobsPage({ locale }: { locale: Locale }) {
               <OpeningsBrowser
                 items={items}
                 places={openMarkets.map((m) => ({ id: m, label: marketLabel(m) }))}
-                groups={groups}
-                labels={{ where: c.where, work: c.work, allPlaces: c.allPlaces, anyWork: c.anyWork, showAll: c.showAll, showFewer: c.showFewer, noMatch: c.noMatch }}
+                labels={{ where: c.where, allPlaces: c.allPlaces, showAll: c.showAll, showFewer: c.showFewer, noMatch: c.noMatch }}
               />
               <p className="openings-apply">
                 {c.nothingFits}{" "}

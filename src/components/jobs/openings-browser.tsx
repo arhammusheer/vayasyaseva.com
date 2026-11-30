@@ -7,21 +7,21 @@ import { subscribe } from "@/context/runtime";
 
 /**
  * The open jobs on /jobs (docs/job-postings.md), ordered by the visitor
- * context before paint, with place and work filters.
+ * context before paint, with a place filter (owner, 1 Dec 2026: place only;
+ * the visitor's work still orders the list).
  *
  * Order is CSS only (src/context/css.ts), so nothing re-renders or moves
  * when the context decides: the jobs sit in groups by market inside a
  * `.ctx-j` list (the visitor's markets, then nearby ones, first), and inside
  * each group in a `.ctx-w` list (the visitor's work first, model 12). With
  * no place decided the groups step aside (display: contents), so the
- * visitor's work leads the whole list. The
- * place chips are a `.ctx-j` list too and the work chips a `.ctx-wg` list,
- * so the filters a visitor most likely wants come first. Filters only hide.
+ * visitor's work leads the whole list. The place chips are a `.ctx-j` list
+ * too, the visitor's place first. The filter only hides.
  *
  * Every job is in the server HTML (crawlable links); past LIMIT, the ones
  * further down the visitor's order fold under "Show all" after hydration.
  */
-export type OpeningItem = { code: string; href: string; title: string; meta: string; market: string; role: string; group: string };
+export type OpeningItem = { code: string; href: string; title: string; meta: string; market: string; role: string };
 type Option = { id: string; label: string };
 
 const LIMIT = 8;
@@ -34,16 +34,13 @@ const byOrder = (els: Element[]) =>
 export function OpeningsBrowser({
   items,
   places,
-  groups,
   labels,
 }: {
   items: OpeningItem[];
   places: Option[];
-  groups: Option[];
-  labels: { where: string; work: string; allPlaces: string; anyWork: string; showAll: string; showFewer: string; noMatch: string };
+  labels: { where: string; allPlaces: string; showAll: string; showFewer: string; noMatch: string };
 }) {
   const [where, setWhere] = useState("all");
-  const [work, setWork] = useState("all");
   const [expanded, setExpanded] = useState(false);
   /** The codes in the visitor's order (null before hydration: everything shows). */
   const [order, setOrder] = useState<string[] | null>(null);
@@ -67,7 +64,7 @@ export function OpeningsBrowser({
     };
   }, [measure]);
 
-  const matches = (i: OpeningItem) => (where === "all" || i.market === where) && (work === "all" || i.group === work);
+  const matches = (i: OpeningItem) => where === "all" || i.market === where;
   const shown = items.filter(matches);
   const ranked = order ? order.filter((c) => shown.some((i) => i.code === c)) : shown.map((i) => i.code);
   const folded = !expanded && ranked.length > LIMIT ? new Set(ranked.slice(LIMIT)) : new Set<string>();
@@ -79,7 +76,6 @@ export function OpeningsBrowser({
       {places.length > 1 && (
         <Chips label={labels.where} all={labels.allPlaces} value={where} onChange={setWhere} options={places} className="ctx-j" attr="data-m" />
       )}
-      {groups.length > 1 && <Chips label={labels.work} all={labels.anyWork} value={work} onChange={setWork} options={groups} className="ctx-wg" attr="data-wg" />}
       <ol ref={list} className="ctx-j open-now-list">
         {markets.map((m) => (
           <li key={m || "other"} data-m={m} hidden={!items.some((i) => i.market === m && visible(i))}>
@@ -125,7 +121,7 @@ function Chips({
   onChange: (v: string) => void;
   options: Option[];
   className: string;
-  attr: "data-m" | "data-wg";
+  attr: "data-m";
 }) {
   return (
     <div className="openings-filter" role="group" aria-label={label}>

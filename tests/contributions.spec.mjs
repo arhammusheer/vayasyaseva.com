@@ -35,6 +35,32 @@ test('Karnataka PT starts at ₹25,000: ₹200 a month, ₹300 in February, ₹2
   assert.deepEqual(c.karnatakaPt(25000), { due: true, month: 200, february: 300, year: 2500 });
 });
 
+test('Professional tax: monthly bands with Maharashtra\'s February, annual twelfths (Madhya Pradesh Rule 13), half-yearly local-body bands', () => {
+  const mh = {
+    frame: 'monthly',
+    slabs: [
+      { from: 0, to: 7500, tax: 0, gender: 'men' }, { from: 7501, to: 10000, tax: 175, gender: 'men' }, { from: 10001, tax: 200, gender: 'men' },
+      { from: 0, to: 25000, tax: 0, gender: 'women' }, { from: 25001, tax: 200, gender: 'women' },
+    ],
+    february: { month: 'February', tax: 300, whenTax: 200 },
+  };
+  assert.deepEqual([c.ptTax(mh, 9000, 'men').month, c.ptTax(mh, 9000, 'men').year, c.ptTax(mh, 9000, 'men').special], [175, 2100, undefined]);
+  assert.deepEqual([c.ptTax(mh, 18000, 'men').month, c.ptTax(mh, 18000, 'men').special, c.ptTax(mh, 18000, 'men').year], [200, { month: 'February', tax: 300 }, 2500]);
+  assert.equal(c.ptTax(mh, 18000, 'women').year, 0);
+  assert.equal(c.ptTax(mh, 25001, 'women').year, 2500);
+  // Bands are inclusive at both ends: ₹15,000 is in the nil band, ₹15,001 is taxed (Andhra Pradesh, Telangana).
+  const ap = { frame: 'monthly', slabs: [{ from: 0, to: 15000, tax: 0 }, { from: 15001, to: 20000, tax: 150 }, { from: 20001, tax: 200 }] };
+  assert.deepEqual([c.ptTax(ap, 15000).month, c.ptTax(ap, 15001).month, c.ptTax(ap, 20001).year], [0, 150, 2400]);
+  const mp = { frame: 'annual', slabs: [{ from: 0, to: 225000, tax: 0 }, { from: 225001, to: 300000, tax: 1500 }, { from: 300001, to: 400000, tax: 2000 }, { from: 400001, tax: 2500 }], annualSplit: { kind: 'twelfths', lastMonth: 'March' } };
+  const top = c.ptTax(mp, 40000);
+  assert.deepEqual([top.base, top.year, top.month, top.special], [480000, 2500, 208, { month: 'March', tax: 212 }]);
+  const mid = c.ptTax(mp, 30000);
+  assert.deepEqual([mid.year, mid.month, mid.special], [2000, 166, { month: 'March', tax: 174 }]);
+  assert.deepEqual([c.ptTax(mp, 20000).year, c.ptTax(mp, 20000).month, c.ptTax(mp, 20000).special], [1500, 125, undefined]);
+  const tn = { frame: 'half-yearly', slabs: [{ from: 0, to: 21000, tax: 0 }, { from: 21001, to: 30000, tax: 135 }, { from: 30001, to: 45000, tax: 315 }, { from: 45001, to: 60000, tax: 690 }, { from: 60001, to: 75000, tax: 1025 }, { from: 75001, tax: 1250 }] };
+  assert.deepEqual([c.ptTax(tn, 12000).base, c.ptTax(tn, 12000).period, c.ptTax(tn, 12000).year], [72000, 1025, 2050]);
+});
+
 test('Statutory bonus: ₹7,000 or the minimum wage, whichever is higher; 8⅓% to 20%; nothing above ₹21,000', () => {
   // Haryana unskilled: the minimum wage is the base.
   const hr = c.bonus(15220.71, 15220.71);

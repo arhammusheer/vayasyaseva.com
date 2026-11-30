@@ -24,6 +24,12 @@ import {
   WAGE_VDA_PATH,
   LWF_PATH,
   LWF_STATE_SLUGS,
+  PT_PATH,
+  PT_STATE_SLUGS,
+  ptStatePath,
+  HOLIDAYS_PATH,
+  HOLIDAY_STATE_SLUGS,
+  holidayStatePath,
   lwfStatePath,
   WAGE_STATE_CODES,
   guidePath,
@@ -52,6 +58,8 @@ export const PAGE_KINDS = [
   "wage-hub",
   "wage-state",
   "lwf-state",
+  "pt-state",
+  "holiday-state",
   "guide",
   "legal",
 ] as const;
@@ -444,8 +452,23 @@ export const pageEntries: readonly PageEntry[] = [
   { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: "/gratuity", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/professional-tax", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.5 },
+  { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.5 },
   { path: "/professional-tax/karnataka", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/professional-tax", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  // Every other state that levies it (1 Dec 2026, src/content/pt): "professional
+  // tax west bengal" and "… karnataka" ~12,100 a month, Maharashtra 9,900,
+  // Andhra Pradesh 5,400, Telangana 4,400, Kerala 2,400 (Keyword Planner).
+  ...PT_STATE_SLUGS.map(
+    (state) =>
+      ({ path: ptStatePath(state), kind: "pt-state", audience: "mixed", locales: { "en-IN": "published" }, parent: PT_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+  ),
+  // Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays):
+  // "holiday list 2026" peaked at 110,000 a month in October 2025, "holiday list
+  // 2027" is rising (2,400 → 12,100); one page per government, the year in the title.
+  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 },
+  ...HOLIDAY_STATE_SLUGS.map(
+    (state) =>
+      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": "published" }, parent: HOLIDAYS_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+  ),
   { path: WAGE_METHOD_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: WAGE_HUB_PATH, updated: EDITORIAL_POLICY, changeFrequency: "yearly", priority: 0.5 },
   // Guides sit in the reference section beside the wage pages (its header),
   // so their trail runs through the wage hub, not /compliance.

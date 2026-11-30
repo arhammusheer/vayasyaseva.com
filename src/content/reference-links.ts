@@ -1,5 +1,5 @@
 import { linkable } from "@/content/registry";
-import { LWF_PATH, LWF_STATE_SLUGS, lwfStatePath, type LwfStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
+import { LWF_PATH, LWF_STATE_SLUGS, PT_STATE_SLUGS, lwfStatePath, ptStatePath, type LwfStateSlug, type PtStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
 import type { ReferenceTopic } from "@/content/statutory";
 
 /**
@@ -22,7 +22,8 @@ export function referenceHref(topic: ReferenceTopic, state?: WageStateSlug): str
     case "gratuity":
       return first("/gratuity");
     case "pt":
-      return state === "karnataka" ? first("/professional-tax/karnataka", "/professional-tax") : first("/professional-tax");
+      if (state === "karnataka") return first("/professional-tax/karnataka", "/professional-tax");
+      return state && (PT_STATE_SLUGS as readonly string[]).includes(state) ? first(ptStatePath(state as PtStateSlug), "/professional-tax") : first("/professional-tax");
     case "lwf": {
       const own = state && (LWF_STATE_SLUGS as readonly string[]).includes(state) ? lwfStatePath(state as LwfStateSlug) : undefined;
       return first(...(own ? [own] : []), state ? `${LWF_PATH}#${state}` : LWF_PATH);

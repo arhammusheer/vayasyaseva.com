@@ -280,3 +280,126 @@ export function GratuityStairs({ wage, label }: { wage: number; label: string })
     </figure>
   );
 }
+
+/** A salary band's label: "Up to ₹15,000", "₹15,001 to ₹20,000", "Above ₹20,000". */
+export function ptBandLabel(slab: { from: number; to?: number }, isFirst: boolean) {
+  if (isFirst && slab.from <= 1 && slab.to !== undefined) return `Up to ${inr(slab.to)}`;
+  if (slab.to === undefined) return `${inr(slab.from)} or more`;
+  return `${inr(slab.from)} to ${inr(slab.to)}`;
+}
+
+const PT_UNIT = { monthly: "a month", annual: "a year", "half-yearly": "a half-year" } as const;
+
+/**
+ * Professional tax: the state's bands as a ladder, one row per salary band
+ * with the tax beside it, drawn to scale (one ladder per gender where the
+ * Schedule splits them). Server-rendered from the state's own slabs.
+ */
+export function PtLadder({
+  name,
+  frame,
+  slabs,
+  february,
+  note,
+}: {
+  name: string;
+  frame: "monthly" | "annual" | "half-yearly";
+  slabs: { from: number; to?: number; tax: number; gender?: "men" | "women" }[];
+  february?: { month: string; tax: number; whenTax: number };
+  note?: string;
+}) {
+  const groups = slabs.some((s) => s.gender)
+    ? (["men", "women"] as const).map((g) => ({ label: g === "men" ? "Men" : "Women", rows: slabs.filter((s) => s.gender === g) }))
+    : [{ label: "", rows: slabs }];
+  const max = Math.max(...slabs.map((s) => s.tax), 1);
+  const unit = PT_UNIT[frame];
+  const summary = groups
+    .map((g) => `${g.label ? `${g.label}: ` : ""}${g.rows.map((s, i) => `${ptBandLabel(s, i === 0)}, ${s.tax ? inr(s.tax) : "nothing"}`).join("; ")}`)
+    .join(". ");
+  return (
+    <figure className="ref-figure">
+      {groups.map((g) => (
+        <div key={g.label || "all"} className="pt-ladder-group">
+          {g.label && <p className="pt-ladder-title">{g.label}</p>}
+          <div className="pt-ladder" role="img" aria-label={`Professional tax in ${name} by salary ${unit}: ${summary}.`}>
+            {g.rows.map((s, i) => (
+              <div key={`${s.from}-${s.to ?? "up"}`} className={s.tax === 0 ? "is-nil" : s.tax === max ? "is-top" : undefined}>
+                <span className="band">{ptBandLabel(s, i === 0)}</span>
+                <span className="track" aria-hidden="true">
+                  <span className="bar" style={{ width: `${Math.max((s.tax / max) * 100, s.tax ? 4 : 0)}%` }} />
+                </span>
+                <span className="tax">{s.tax ? inr(s.tax) : "Nil"}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <figcaption>
+        Salary {unit}, and the tax on it {unit}.
+        {february ? ` On the ${inr(february.whenTax)} band, ${february.month} is ${inr(february.tax)}, which brings the year to ${inr(february.whenTax * 11 + february.tax)}.` : ""}
+        {note ? ` ${note}` : ""}
+      </figcaption>
+    </figure>
+  );
+}
+
+const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTH_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/**
+ * The year's public holidays by month, drawn to scale: one column a month,
+ * its height the number of public holidays in it. Restricted and bank-only
+ * days are left out of the count.
+ */
+export function HolidayYear({ name, year, dates }: { name: string; year: number; dates: string[] }) {
+  const counts = MONTH_SHORT.map((_, m) => dates.filter((d) => Number(d.slice(5, 7)) === m + 1).length);
+  const max = Math.max(...counts, 1);
+  const busiest = counts.indexOf(max);
+  return (
+    <figure className="ref-figure">
+      <div className="ref-months" style={{ alignItems: "end" }} role="img" aria-label={`Public holidays in ${name} in ${year} by month: ${MONTH_SHORT.map((m, i) => `${m} ${counts[i]}`).join(", ")}; ${dates.length} in all.`}>
+        {MONTH_SHORT.map((m, i) => (
+          <div key={m}>
+            <span className="val">{counts[i] || ""}</span>
+            <div className={`bar ${i === busiest ? "is-gold" : counts[i] ? "is-on" : ""}`} style={{ height: counts[i] ? (counts[i] / max) * 96 : 2 }} />
+            <span className="mon">{m}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>
+        {dates.length} public holidays in {year}. {MONTH_LONG[busiest]} has the most, {max}.
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * The factory year's holidays as the Act builds them: the fixed national
+ * days, then the festival days the employer or the Inspector chooses.
+ */
+export function HolidayMix({ national, festival, compulsory }: { national: number; festival: number; compulsory: string[] }) {
+  return (
+    <figure className="ref-figure">
+      <div className="ref-split-amount">
+        <div>
+          <strong>{national}</strong>
+          <span>{compulsory.length ? compulsory.join(", ") : "national holidays"}</span>
+        </div>
+        {festival > 0 && (
+          <>
+            <span className="op" aria-hidden="true">+</span>
+            <div>
+              <strong>{festival}</strong>
+              <span>festival holidays, chosen each year</span>
+            </div>
+          </>
+        )}
+        <span className="op" aria-hidden="true">=</span>
+        <div className="is-gold">
+          <strong>{national + festival}</strong>
+          <span>paid holidays a year</span>
+        </div>
+      </div>
+    </figure>
+  );
+}

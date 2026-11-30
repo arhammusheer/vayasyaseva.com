@@ -1,4 +1,4 @@
-import type { TableCell, TopicPage } from "./types";
+import type { TopicPage } from "./types";
 
 /**
  * /professional-tax and /professional-tax/karnataka. Read against the
@@ -88,49 +88,44 @@ export const karnatakaPtTopic: TopicPage = {
   checked: "2026-10-18",
 };
 
-/** The nine states we cover, in the hub's table. */
-export const ptStates: { state: TableCell; levied: boolean; amount: string; who: string }[] = [
-  { state: { text: "Karnataka", href: "/professional-tax/karnataka" }, levied: true, amount: "₹200 a month, ₹300 in February", who: "Salary of ₹25,000 or more in the month" },
-  { state: "Andhra Pradesh", levied: true, amount: "₹150 or ₹200 a month", who: "Salary above ₹15,000 in the month" },
-  { state: "Telangana", levied: true, amount: "₹150 or ₹200 a month", who: "Salary above ₹15,000 in the month" },
-  { state: "Gujarat", levied: true, amount: "₹200 a month", who: "Salary above ₹12,000 in the month" },
-  { state: "Punjab", levied: true, amount: "₹200 a month, as a development tax", who: "Income-tax payers only" },
-  { state: "Delhi", levied: false, amount: "None", who: "" },
-  { state: "Haryana", levied: false, amount: "None", who: "" },
-  { state: "Uttar Pradesh", levied: false, amount: "None", who: "" },
-  { state: "Uttarakhand", levied: false, amount: "None", who: "" },
-];
-
 export const professionalTaxTopic: TopicPage = {
   path: "/professional-tax",
-  title: "Professional Tax by State 2026: Who Levies It",
+  title: "Professional Tax by State 2026: Slabs for Every State",
   description:
-    "Professional tax by state: Karnataka, Andhra Pradesh, Telangana and Gujarat levy it, Punjab has a development tax; Uttarakhand, UP, Delhi and Haryana do not.",
+    "Professional tax slabs in every state that levies it, from Maharashtra and West Bengal to Kerala and Assam, with due dates; which states levy none. Up to ₹2,500 a year.",
   breadcrumb: "Professional Tax",
   heading: "Professional Tax by state.",
-  lede: "Each state decides whether to levy it, up to ₹2,500 a person a year. Of the nine states we cover, Karnataka, Andhra Pradesh, Telangana, Gujarat and Punjab levy one; the other four do not.",
+  lede: "Each state decides whether to levy it, up to ₹2,500 a person a year. Twenty states and union territories levy one; Delhi, Haryana, Uttar Pradesh, Uttarakhand and a few others levy none, and Odisha repealed its tax from 1 April 2026.",
   glance: [
     { label: "Most a person pays", note: "a year, Article 276(2)", value: "₹2,500", key: true },
-    { label: "States that levy it", note: "of the nine we cover", value: "5" },
-    { label: "Karnataka", note: "on ₹25,000 or more", value: "₹200" },
-    { label: "Punjab", note: "income-tax payers", value: "₹200" },
+    { label: "States that levy it", note: "with union territories", value: "20" },
+    { label: "Maharashtra, top band", note: "₹300 in February", value: "₹200" },
+    { label: "Repealed", note: "from 1 April 2026", value: "Odisha" },
   ],
-  updatedFrom: "the Constitution and the states' Acts",
+  updatedFrom: "the Constitution and each state's Acts and notifications",
   rules: [],
   faqs: [
     {
       question: "What is the most professional tax anyone can pay?",
-      answer: "₹2,500 a year. Article 276(2) of the Constitution caps the tax on professions, trades, callings and employments at that amount per person.",
+      answer: "₹2,500 a year. Article 276(2) of the Constitution caps the tax on professions, trades, callings and employments at that amount per person. States that charge ₹200 a month take ₹300, or ₹212, in one month to reach it.",
+    },
+    {
+      question: "Which states do not have professional tax?",
+      answer: "Delhi, Haryana, Uttar Pradesh, Uttarakhand, Himachal Pradesh, Jammu and Kashmir, Goa and Chandigarh levy none. Chhattisgarh has exempted everyone since April 2011, and Odisha repealed its tax from 1 April 2026.",
     },
     {
       question: "Does Punjab have professional tax?",
       answer: "It levies the Punjab State Development Tax instead: ₹200 a month for people assessable to income tax on their salary, deducted by the employer. Workers below the income-tax threshold pay nothing.",
     },
+    {
+      question: "Which state's tax applies to a worker?",
+      answer: "The state where the worker is employed. A contractor with crews in two states deducts each state's tax on its own bands, and registers as an employer in each state that levies one.",
+    },
   ],
-  sources: ["constitution-276", "ka-pt-act", "ka-pt-2025", "ap-pt-act", "ap-pt-schedule", "ap-pt-2013", "tg-pt-employer", "tg-pt-schedule", "gj-pt-2022", "gj-pt-authorities", "pb-psdt-act", "pb-psdt-rules-2021"],
+  sources: ["constitution-276", "ka-pt-act", "ka-pt-2025", "pb-psdt-act", "br-pt-act-2011", "py-pt-2017", "ml-pt-2022", "nl-pt-act", "sk-pt-act", "jk-pt-2021", "od-pt-repeal-2026", "cg-pt-2011"],
   links: [
     { href: "/professional-tax/karnataka", label: "Professional Tax in Karnataka" },
     { href: "/labour-welfare-fund", label: "Labour Welfare Fund by state" },
   ],
-  checked: "2026-10-18",
+  checked: "2026-12-01",
 };

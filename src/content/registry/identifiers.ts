@@ -140,6 +140,54 @@ export const LWF_PATH = "/labour-welfare-fund";
 export const LWF_STATE_SLUGS = ["haryana", "delhi"] as const;
 export type LwfStateSlug = (typeof LWF_STATE_SLUGS)[number];
 export const lwfStatePath = (state: LwfStateSlug) => `${LWF_PATH}/${state}`;
+/** Professional Tax by state (18 Oct 2026; every levying state from 1 Dec 2026). */
+export const PT_PATH = "/professional-tax";
+/**
+ * States with a Professional Tax page of their own on the shared template
+ * (1 Dec 2026), from src/content/pt/states. Karnataka has its own page at
+ * /professional-tax/karnataka and is not in this list. Append-only.
+ */
+export const PT_STATE_SLUGS = [
+  "maharashtra",
+  "west-bengal",
+  "andhra-pradesh",
+  "telangana",
+  "gujarat",
+  "kerala",
+  "tamil-nadu",
+  "madhya-pradesh",
+  "punjab",
+  "assam",
+  "jharkhand",
+  "tripura",
+  "manipur",
+  "mizoram",
+] as const;
+export type PtStateSlug = (typeof PT_STATE_SLUGS)[number];
+export const ptStatePath = (state: PtStateSlug) => `${PT_PATH}/${state}`;
+/** Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays). */
+export const HOLIDAYS_PATH = "/holidays";
+/**
+ * Jurisdictions with a holiday page of their own: the year's list where it
+ * has been notified, and the factory and shop holidays law in every case.
+ * Evergreen slugs: the year lives in the title and the data. Append-only.
+ */
+export const HOLIDAY_STATE_SLUGS = [
+  "central",
+  "tamil-nadu",
+  "odisha",
+  "uttar-pradesh",
+  "uttarakhand",
+  "delhi",
+  "haryana",
+  "punjab",
+  "karnataka",
+  "telangana",
+  "andhra-pradesh",
+  "maharashtra",
+] as const;
+export type HolidayStateSlug = (typeof HOLIDAY_STATE_SLUGS)[number];
+export const holidayStatePath = (state: HolidayStateSlug) => `${HOLIDAYS_PATH}/${state}`;
 /** The VDA and DA revision tracker (18 Oct 2026), built from the same wage dataset. */
 export const WAGE_VDA_PATH = `${WAGE_HUB_PATH}/vda`;
 

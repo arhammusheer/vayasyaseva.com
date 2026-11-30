@@ -1,5 +1,5 @@
 {
-  "$comment": "Primary sources the daily compliance monitor watches (PLAN section 11; owner direction 16 Oct 2026). Per state: the wage pages' cited documents come from src/content/wages/<state>.json automatically; list here the department pages where a new wage notification would first appear (topic wages, the default) and the sources for that state's Professional Tax (pt), Labour Welfare Fund (lwf) and contract labour licence (licence). `national` holds EPF (epf), ESIC (esic) and the labour codes (codes). Listings are compared by the documents they link (`match`, a case-insensitive regex on the link text or path, keeps only relevant links); pages are compared by the lines of text that match `match`; documents by their SHA-256. Every document src/content/statutory.ts cites must be watched here (coverageProblems). See docs/wage-monitor.md. `plainUserAgentHosts` get a browser user agent (they refuse ours); `legacyTlsHosts` need legacy TLS renegotiation, which Node refuses by default. `relayHosts` drop the cluster's connections and are fetched through the relay Worker (relay/worker.mjs) when FETCH_RELAY_URL and FETCH_RELAY_SECRET are set. `notApplicable` on a state names a state topic that has no source of its own, with the reason (the central sphere levies no Professional Tax or Labour Welfare Fund: they follow the state where the work is done); the coverage check accepts it instead of a source. Location page sources (src/content/locations) are checked for loading only, on the first three days of each month (topic locations).",
+  "$comment": "Primary sources the daily compliance monitor watches (PLAN section 11; owner direction 16 Oct 2026). Per state: the wage pages' cited documents come from src/content/wages/<state>.json automatically; list here the department pages where a new wage notification would first appear (topic wages, the default) and the sources for that state's Professional Tax (pt), Labour Welfare Fund (lwf) and contract labour licence (licence). `national` holds EPF (epf), ESIC (esic) and the labour codes (codes). `reference` holds the documents cited by the Professional Tax pages of states without a wage page and by the holiday pages (topics pt and holidays; 1 Dec 2026). Listings are compared by the documents they link (`match`, a case-insensitive regex on the link text or path, keeps only relevant links); pages are compared by the lines of text that match `match`; documents by their SHA-256. Every document src/content/statutory.ts cites must be watched here (coverageProblems). See docs/wage-monitor.md. `plainUserAgentHosts` get a browser user agent (they refuse ours); `legacyTlsHosts` need legacy TLS renegotiation, which Node refuses by default. `relayHosts` drop the cluster's connections and are fetched through the relay Worker (relay/worker.mjs) when FETCH_RELAY_URL and FETCH_RELAY_SECRET are set. `notApplicable` on a state names a state topic that has no source of its own, with the reason (the central sphere levies no Professional Tax or Labour Welfare Fund: they follow the state where the work is done); the coverage check accepts it instead of a source. Location page sources (src/content/locations) are checked for loading only, on the first three days of each month (topic locations).",
   "plainUserAgentHosts": [
     "www.labour.gov.in",
     "ascent-hr.com",
@@ -1006,6 +1006,501 @@
         "url": "https://egazette.gov.in/WriteReadData/2018/184299.pdf",
         "name": "Gratuity ceiling of ₹20 lakh, S.O. 1420(E) (kept by the Code's savings clause)",
         "topic": "codes"
+      }
+    ]
+  },
+  "reference": {
+    "documents": [
+      {
+        "url": "https://www.mahagst.gov.in/public/uploads/mvatservices/1760346808Maharashtra%20Profession%20Tax%20Act%201975.pdf",
+        "name": "Maharashtra State Tax on Professions, Trades, Callings and Employments Act, 1975, as amended up to Mah. 19 of 2023 (section 4: the employer deducts; section 5: registration; section 6: returns and late fee; section 10: penalty; section 27A: exemptions; Schedule I entry 1: salary slabs)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://www.mahagst.gov.in/public/uploads/mvatservices/1760521417PT%20Amendment%20Act,%202023_English.pdf",
+        "name": "Maharashtra State Tax on Professions, Trades, Callings and Employments (Amendment) Act, 2023: Schedule I entry 1 replaced (women nil up to ₹25,000), from 1 April 2023 (English translation)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/maharashtra/2024/Act32of2024MH.pdf",
+        "name": "Maharashtra Tax Laws (Amendment) Act, 2024 (section 5: section 27A(h), armed members of the central armed police forces exempt) (PRS copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://www.mahagst.gov.in/public/uploads/mvatservices/1760342379Maharashtra%20Profession%20Tax%20Rules,%201975%20_OCR.pdf",
+        "name": "Maharashtra State Tax on Professions, Trades, Callings and Employments Rules, 1975, as amended up to 15 March 2024 (rule 11: returns and payment; rule 11A: first year; rule 11C-1: interest)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://www.mahagst.gov.in/public/uploads/mvatservices/1772710759_PT%20Notification%2028.2.2026.pdf",
+        "name": "Maharashtra State Tax on Professions, Trades, Callings and Employments (Amendment) Rules, 2026: rule 11(3), annual return by 15 March, monthly return by the 15th",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/Act_Rule_Schedule_Form/PT_Act.pdf",
+        "name": "West Bengal State Tax on Professions, Trades, Callings and Employments Act, 1979 (section 4: the employer deducts; section 5: registration within 90 days; section 9: interest; section 10: penalty; section 26: armed forces exempt)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/Act_Rule_Schedule_Form/PT_Rule.pdf",
+        "name": "West Bengal State Tax on Professions, Trades, Callings and Employments Rules, 1979, as amended up to 2007 (rule 3: Form I; rule 12: Form III returns, each month's tax within 21 days)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/756L_20260820.pdf",
+        "name": "West Bengal Finance Act, 2026 (section 2: employees of employers based outside the State covered; returns to show manpower hired or supplied; a new Schedule under section 3(2A))",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/1406-FT_20260820.pdf",
+        "name": "Commencement of the West Bengal Finance Act, 2026: section 2(1), 2(2)(a) and 2(4) from 1 October 2026",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/pdf/SAR-470_Finance%20Dept(Rev)_1407-FT.pdf",
+        "name": "New Schedule under section 3(2A): salary bands from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/Ptax-Schedule-New_(w.e.f._1-4-2014).pdf",
+        "name": "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the bands before 1 October 2026)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/gujarat/1976/Act%20No.%2011%20of%201976%20Gujarat.pdf",
+        "name": "Gujarat State Tax on Professions, Trades, Callings and Employments Act, 1976, with its amending Acts to 2021 (section 4: the employer deducts; section 5: registration; section 6: monthly return within 15 days; section 9: interest) (PRS copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://go.lsgkerala.gov.in/files/go20240627_37169.pdf",
+        "name": "Order revising profession tax in grama panchayats and municipalities on the Sixth State Finance Commission's recommendation: ₹320 to ₹1,250 a half-year, from 1 October 2024 (Malayalam, with the rate table)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tnurbantree.tn.gov.in/sivagangai/wp-content/uploads/sites/38/2023/07/2023-Service-Rules-404-pages.pdf",
+        "name": "Tamil Nadu Urban Local Bodies Rules, 2023, rules 274 to 288: the half-yearly Table (rule 275), deduction from August and January pay with Form 14 (rule 277), payment by 30 September and 31 March (rule 284) and 1% interest a month (rule 286) (gazette copy hosted by Sivaganga municipality)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tnsfc.tn.gov.in/assets/pdf/TN-ULB-Act-1998.pdf",
+        "name": "Tamil Nadu Urban Local Bodies Act, 1998, Chapter VI-A: the five-yearly revision (section 117-B(13)), the employer deducts and pays (117-C), returns (117-D), penalty and interest (117-F) and exemptions (117-H) (State Finance Commission copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://www.tnurbantree.tn.gov.in/dindigul/wp-content/uploads/sites/30/2023/04/ULB-ACT-2022_1998.pdf",
+        "name": "Tamil Nadu Urban Local Bodies (Amendment) Act, 2022, sections 60 and 61: section 117-B(2) substituted, with the tax at most ₹2,500 an employee a year, and the benchmark-disability exemption (Tamil; copy hosted by Dindigul)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/madhya-pradesh/1995/1995MP16.pdf",
+        "name": "Madhya Pradesh Vritti Kar Adhiniyam, 1995 (section 2: casual earners left out; section 4: the employer deducts monthly; section 8: registration; section 9: returns; section 12(2): payment within 10 days; section 13: penalty) (PRS copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://mptax.mp.gov.in/mpvatweb/download/act/pdf/PT-Amendment-Act-2018.pdf",
+        "name": "Madhya Pradesh Vritti Kar (Sanshodhan) Adhiniyam, 2018: the Schedule replaced, salary bands on the year's salary, from 1 April 2018 (Madhya Pradesh Gazette)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://mptax.mp.gov.in/mpvatweb/download/act/pdf/PTACTRules.pdf",
+        "name": "Madhya Pradesh Vritti Kar Adhiniyam and Rules, 1995 (rule 3: Form 1; rule 13: a twelfth of the year's tax each month)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://taxation.punjab.gov.in/attachments/attachment0015538141020201602663938_Punjab%20State%20Development%20Rules.pdf",
+        "name": "Punjab State Development Tax Rules, 2018 (rule 3: Form PSDT-1, one application for all places of work; rule 10: annual return in Form PSDT-6 by 30 April)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://taxation.punjab.gov.in/attachments/attachment0111313311020201604166193_PSDTCALENDER.pdf",
+        "name": "Punjab State Development Tax due dates: the employer's annual return in Form PSDT-6 by 30 April of the next year",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tax.assam.gov.in/AssamTimsInfo/GST/FORMATS/No.%20139%20169350-124%20Dated%2001-04-25.pdf",
+        "name": "Modification of Rate of Tax: Schedule entry 1 substituted (up to ₹15,000 nil; ₹15,001 to below ₹25,000 ₹180 a month; ₹25,000 and more ₹208 a month), Assam Gazette Extraordinary No. 139",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tax.assam.gov.in/circular/circular/apt/act/ch1.pdf",
+        "name": "Assam Professions, Trades, Callings and Employments Taxation Act, 1947, Chapter I (section 3: liability and exemptions; section 3A: licences; section 5: the employer deducts and pays; section 5A: registration) (Commissioner of Taxes copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tax.assam.gov.in/circular/circular/apt/act/ch3.pdf",
+        "name": "Assam Professions, Trades, Callings and Employments Taxation Act, 1947, Chapter III (section 7: returns with proof of payment) (Commissioner of Taxes copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tax.assam.gov.in/circular/circular/apt/act/ch5.pdf",
+        "name": "Assam Professions, Trades, Callings and Employments Taxation Act, 1947, Chapter V (section 12A: interest at 2% a month; section 12B: penalty for non-payment) (Commissioner of Taxes copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tax.assam.gov.in/AssamTimsInfo/GST/FORMATS/APTC%20(Amendment)%20Act,%202021.pdf",
+        "name": "Assam Professions, Trades, Callings and Employments Taxation (Amendment) Act, 2021 (armed forces defined; section 5B: deemed registration for GST and VAT registrants; section 7(3): ₹100 a day, at most ₹5,000, for a late return), Assam Gazette Extraordinary No. 419",
+        "topic": "pt"
+      },
+      {
+        "url": "https://tax.assam.gov.in/circular/circular/apt/rules/apt.pdf",
+        "name": "Assam Professions, Trades, Callings and Employments Taxation Rules, 1947 (rule 12: monthly Form III return by the last day of the next month; Form IIIA for longer periods) (Commissioner of Taxes copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://taxes.tripura.gov.in/sites/default/files/2024-04/PTAX_NOTF_2_up.pdf",
+        "name": "Notification revising the rates of professions tax (entry 1: up to ₹7,500 nil, then ₹150 and ₹208 a month; entry 4: manpower and private security service providers ₹2,500 a year), Tripura Gazette Extraordinary No. 443",
+        "topic": "pt"
+      },
+      {
+        "url": "https://taxes.tripura.gov.in/sites/default/files/2024-04/PTAX_NOTF_3_up.pdf",
+        "name": "Corrigendum to the notification of 25 July 2018 (band (ii) to read ₹7,501 to ₹15,000), Tripura Gazette Extraordinary No. 1031",
+        "topic": "pt"
+      },
+      {
+        "url": "https://taxes.tripura.gov.in/sites/default/files/2024-04/The%20Tripura%20Professions%20Act.pdf",
+        "name": "Tripura Professions, Trades, Callings and Employments Taxation Act, 1997 (section 4: the employer deducts and pays; section 5: registration; section 9: interest; section 10: penalty; section 27: exemption)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://www.thc.nic.in/Tripura%20State%20Lagislation%20Rules/Professions,%20Trades,%20Callings%20and%20Employments%20Taxation%20Rules,%20Tripura,%201998.pdf",
+        "name": "Tripura Professions, Trades, Callings and Employments Taxation Rules, 1998, as amended to 11 January 2021 (rule 3: registration in Form I) (High Court of Tripura copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://taxes.tripura.gov.in/sites/default/files/2024-04/2_1.pdf",
+        "name": "Tripura Professions, Trades, Callings and Employments Taxation (Amendment) Rules, 2021 (rule 12: annual return in Form VII by 30 April, the tax paid before filing), Tripura Gazette Extraordinary No. 88",
+        "topic": "pt"
+      },
+      {
+        "url": "https://ptax.tripura.gov.in/Files/FAQ_PTax_08032019.pdf",
+        "name": "FAQs on Professions Tax (payment by 30 September for enrolled persons; interest at 2% a month; penalty up to 200%; offences)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://manipurgovtpress.nic.in/media/gazzete/EOG_431_06-03-2020.pdf",
+        "name": "Manipur Professions, Trades, Callings and Employments Taxation (Ninth Amendment) Act, 2020 (casual wage earners defined; section 3A: the employer deducts and pays; sections 19A and 19B: interest and penalty; section 20(4): licences; the Schedule: ₹1,800 and ₹2,500 a year), Manipur Gazette Extraordinary No. 431",
+        "topic": "pt"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/manipur/1981/Manipur%20Act%205%20of%201981.pdf",
+        "name": "Manipur Professions, Trades, Callings and Employments Taxation Act, 1981 (section 5: exemption; section 6A: registration; section 11: equal monthly instalments; section 19: payment within 30 days of deduction) (PRS copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://manipurgovtpress.nic.in/media/gazzete/EG-326.pdf",
+        "name": "Manipur Professions, Trades, Callings and Employments Taxation (Second Amendment) Rules, 2022 (rule 3A: registration in Form XI; Form XII: monthly return by the last day of the next month), Manipur Gazette Extraordinary No. 326",
+        "topic": "pt"
+      },
+      {
+        "url": "https://zotax.nic.in/files/tax_schedules/Final%20Profession%20Tax%20Slab%202024.pdf",
+        "name": "Notification modifying the Schedule (entry 1: seven bands on total gross monthly income, nil up to ₹5,000 to ₹208 a month above ₹20,000, or a yearly lump sum; entry 5: contractors 2% up to ₹2,500)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://zotax.nic.in/files/tax_schedules/PT%20Schedule%20w.e.f.%202013-14.pdf",
+        "name": "Notification revising the Schedule with effect from assessment year 2013-14 (the salary bands re-issued in 2024)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://zotax.nic.in/files/act/TheMizoramProfessionsTradesCallingsandEmploymentsTaxationAct1995.pdf",
+        "name": "Mizoram Professions, Trades, Callings and Employments Taxation Act, 1995 (section 1(2): extent; section 11: deduction at source; section 18(3): payment within 30 days; section 19: default and penalty; section 21: offences) (Taxation Department copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://mizoramassembly.in/storage/Assembly/Gazette/EO/GZEO26_ISS061.pdf",
+        "name": "Mizoram Professions, Trades, Callings and Employments Taxation (First Amendment) Act, 1997 (section 5 proviso: armed forces and co-operative societies left out), Mizoram Gazette Extraordinary Ex-61/97",
+        "topic": "pt"
+      },
+      {
+        "url": "https://mizoramassembly.in/storage/Assembly/Gazette/EO/GZEO31_ISS203.pdf",
+        "name": "Mizoram Professions, Trades, Callings and Employments Taxation (Second Amendment) Act, 2002 (section 4 proviso: the Schedule changed by notification; ₹2,500 a year in all across entries), Mizoram Gazette Extraordinary Ex-203/2002",
+        "topic": "pt"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/sikkim/2006/2006SK5.pdf",
+        "name": "Sikkim Tax on Professions, Trades, Callings and Employments Act, 2006 (section 6: the employer deducts and pays; section 7: registration; section 9: quarterly returns; sections 14 and 15: interest and penalty; section 32: clearance certificate; the Schedule), Sikkim Government Gazette Extraordinary No. 95 (PRS copy)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/bihar/2011/2011Bihar10.pdf",
+        "name": "Bihar Tax on Professions, Trades, Callings and Employments Act, 2011, with its Schedule (PRS copy of the Bihar Gazette)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://www.kklmun.in/images/act-and-rules/Puducherry%20Municipality%20(Amendment)%20Act%202017.pdf",
+        "name": "Puducherry Municipalities (Amendment) Act, 2017, substituting Schedule IV: the profession tax classes and their half-yearly limits",
+        "topic": "pt"
+      },
+      {
+        "url": "https://meggst.gov.in/ActsRules/Meghalaya%20professional%20amendment%20act%202022.pdf",
+        "name": "Meghalaya Professions, Trades, Callings and Employments Taxation (Amendment) Act, 2022: the tax at rates the government notifies, the Schedule omitted",
+        "topic": "pt"
+      },
+      {
+        "url": "https://nagaland.gov.in/storage/PostFiles/The-Nagaland-Professions,-Trades,-Callings-and-Employments-Taxation-Act,-1968.pdf",
+        "name": "Nagaland Professions, Trades, Callings and Employments Taxation Act, 1968, with its amending Acts to 2001",
+        "topic": "pt"
+      },
+      {
+        "url": "https://jkcomtax.gov.in/pdf/propertytax.pdf",
+        "name": "Certificate that no taxes on professions, trades, callings and employments are charged in the Union Territory of Jammu and Kashmir",
+        "topic": "pt"
+      },
+      {
+        "url": "https://finance.odisha.gov.in/sites/default/files/2026-11/PT%20Repeal%20Act%202026.pdf",
+        "name": "Odisha State Tax on Professions, Trades, Callings and Employments (Repeal) Act, 2026: the 2000 Act repealed from 1 April 2026, tax due for earlier periods still recoverable",
+        "topic": "pt"
+      },
+      {
+        "url": "https://comtax.cg.nic.in/pages/74.pdf",
+        "name": "Notification exempting everyone from all provisions of the Chhattisgarh Vritti Kar Adhiniyam, 1995 (professional tax), from 1 April 2011",
+        "topic": "pt"
+      },
+      {
+        "url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=15435",
+        "name": "Holidays to be observed in Central Government Offices during the year 2027 (Annexure I: 17 holidays; Annexure II: restricted holidays), in the copy the Department of Posts forwarded on 8 September 2026",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://cms.tn.gov.in/cms_migrated/document/GO/public_e_613_2026.pdf",
+        "name": "Public holidays under the Negotiable Instruments Act, 1881 for State Government offices and all commercial and co-operative banks in Tamil Nadu for 2027",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://dish.tn.gov.in/assets/pdf/Citizen%20Charter%20DISH.pdf",
+        "name": "Directorate of Industrial Safety and Health: citizen charter (Tamil Nadu Industrial Establishments (National and Festival Holidays) Act, 1958: sections 3 and 5, Forms I, II, IV and V-A)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://stationeryprinting.tn.gov.in/gazette/2019/11_III_1a.pdf",
+        "name": "Amendments to the Tamil Nadu Industrial Establishments (National and Festival Holidays) Rules, 1959, made under the Tamil Nadu Industrial Establishments (National, Festival and Special Holidays) Act, 1958 (Tamil Nadu Government Gazette No. 11, Part III, Section 1(a))",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://revenue.odisha.gov.in/sites/default/files/2026-10/44027_1.pdf",
+        "name": "List of holidays for State Government offices and Revenue and Magisterial Courts (Executive) for 2027, with optional holidays (Annexures I to III)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://revenue.odisha.gov.in/sites/default/files/2026-10/44019_1.pdf",
+        "name": "Holidays for banks under section 25 of the Negotiable Instruments Act, 1881, for 2027",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labourdirectorate.odisha.gov.in/sites/default/files/2022-03/The%20OIE%20%28N%26F%29%20Holidays%20Act%2C%201969.pdf",
+        "name": "Orissa Industrial Establishments (National and Festival) Holidays Act, 1969 (section 2(e): industrial establishment; section 3: holidays; section 5: wages)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labourdirectorate.odisha.gov.in/sites/default/files/2022-03/The%20OIE%20%28N%26F%29%20Holidays%20Rules%2C%201972.pdf",
+        "name": "Orissa Industrial Establishments (National and Festival) Holidays Rules, 1972 (rules 3 to 9: festival list, approval, display, annual return, muster roll)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.indiacode.nic.in/bitstream/123456789/17127/3/english_18_of_1961.pdf",
+        "name": "U.P. Industrial Establishments (National Holidays) Act, 1961 (section 3: three national holidays with wages; twice the wages, or wages and a substitute holiday, for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2025/04/20250414584549547.pdf",
+        "name": "U.P. Industrial Establishments (National Holidays) Rules, 1965 (rule 3: daily average wage; rule 4: notice and Form I; rule 5: register in Form II)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2025/04/202504141511261401.pdf",
+        "name": "U.P. Dookan Aur Vanijya Adhishthan Niyamavali, 1963 (rule 5, as substituted on 28 November 1995: eight public holidays)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/uttarakhand/2017/Act3of2017UK.pdf",
+        "name": "Uttarakhand Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017, Hindi text in the Uttarakhand Gazette (section 11(6): eight paid festival holidays), with Act 6 of 2026 (PRS Legislative Research's copy of the Gazette)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/uttarakhand/2018/Act%203%20of%202018%20UKD.pdf",
+        "name": "Uttarakhand Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017, English text (section 11(6): festival holidays) (PRS Legislative Research's copy)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2025/268064.pdf",
+        "name": "Exemption of all shops and commercial establishments except liquor shops from sections 15 and 16 of the Delhi Shops and Establishments Act, 1954 (Delhi Gazette Extraordinary No. 359)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://edudel.nic.in/upload/upload_2025_26/344_349_dt_10122025.PDF",
+        "name": "Declaration of holidays in the National Capital Territory of Delhi during 2026 (the General Administration Department's notification, forwarded by the Directorate of Education)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://hrylabour.gov.in/staticdocs/labourActpdfdocs/THE%20PUNJAB%20INDUSTRIAL%20ESTABLISHMENTS.pdf",
+        "name": "The Punjab Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Act, 1965 in Haryana: three national holidays and five festival holidays a year, for factories",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://hrylabour.gov.in/staticdocs/labourActpdfdocs/The_Punjab_Shops_and_Commercial_Establishments_Act_and_Rules.doc",
+        "name": "Punjab Shops and Commercial Establishments Act, 1958 and Rules, as applicable in Haryana (section 12: three national and five festival holidays; Notification No. 9046-3 Lab-70 of 23 November 1970: the festivals)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://csharyana.gov.in/WriteReadData/Notifications-%26-Orders/Human-Resources-I/15669.pdf",
+        "name": "Public holidays in Haryana Government offices during 2026 (Schedule I: gazetted; II: restricted; III: Negotiable Instruments Act)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/eb9fedcd-f805-43d6-ae94-efda9694cf61_punjab_industrial_establishments_national_and_festival_holiday.pdf",
+        "name": "Punjab Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Act, 1965 (section 3: three national and four festival holidays; section 5: wages, and twice the wage or a substitute holiday for working one; Schedule: festivals)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/730f1aff-e0b1-4604-8cc2-7388a0937d1d_punjab_industrial_establishments_national_and_festival_hol_1.pdf",
+        "name": "Punjab Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Rules, 1966 (rule 3: festivals fixed before 30 November and displayed; rule 4: workers' representatives; rule 7: Form A to the Inspector)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/c1399003-2f18-47f7-aa68-40816537d97c_punjab_shops_and_commercial_establishments_act_1958.pdf",
+        "name": "Punjab Shops and Commercial Establishments Act, 1958 (section 12: three national and three festival holidays, double pay for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://punjab.gov.in/wp-content/uploads/2025/12/Calender-2026.pdf",
+        "name": "Holidays for the calendar year 2026 (Punjabi)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://karmikaspandana.karnataka.gov.in/storage/pdf-files/circulars/festivalact.pdf",
+        "name": "Karnataka Industrial Establishments (National and Festival Holidays) Act, 1963, as amended up to Act 28 of 1997 (section 3: ten holidays; section 3-A: polling day; section 5: wages; Schedule: list of festivals)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://karmikaspandana.karnataka.gov.in/storage/pdf-files/circulars/festivalrules.pdf",
+        "name": "Karnataka Industrial Establishments (National and Festival Holidays) Rules, 1964, as amended by GSR 8 of 1998 (rule 4: consultation; rule 5: display in Kannada and English; rule 9: daily average wage)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.telangana.gov.in/content/ActsRules/Act_32_of_1974.pdf",
+        "name": "Telangana Factories and Establishments (National, Festival and Other Holidays) Act, 1974, adapted by G.O.Ms.No.8 of 2016 (section 3: holidays; section 4: statement; section 5: wages and work on a holiday)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.telangana.gov.in/content/ActsRules/TS_National_Festivals_other_holidays_rules_1974.pdf",
+        "name": "Telangana Factories and Establishments (National, Festival and Other Holidays) Rules, 1974 (rule 3: festivals notified by 10 December; rules 4 to 6: statement, notice, register; rule 6-A: factories)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.telangana.gov.in/content/cos/CamScanner%2012-17-2020%2013.41.30.pdf",
+        "name": "Telangana Shops and Establishments Act, 1988, section 31: national, festival and other holidays notified by the Joint Commissioners of Labour for 2021",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-download/bucket/documents.socialwlfare.apcfss.in/labour/1755842434800_TheAndhraPradeshFactoriesAndEstablishmnets(National,FestivalAndOtherHolidays)Act.pdf",
+        "name": "Andhra Pradesh Factories and Establishments (National, Festival and Other Holidays) Act, 1974: the Labour Department's text (holidays, wages, work on a holiday)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-download/bucket/documents.socialwlfare.apcfss.in/labour/1755842389577_THEANDHRAPRADESHFACTORIESANDESTABLISHMENTS(NATIONAL,FESTIVALANDOTHERHOLIDAYS)RULES1974.pdf",
+        "name": "Andhra Pradesh Factories and Establishments (National, Festival and Other Holidays) Rules, 1974 (rule 3: festivals notified by 10 December; rules 4 to 6: statement, notice, register)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-download/bucket/documents.socialwlfare.apcfss.in/labour/1756998117186_FACTORIESHOLIDAYSLIST2025zone3.pdf",
+        "name": "National and festival holidays for 2025 for factories in Guntur zone, under section 3(1) of the Act of 1974",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-download/bucket/documents.socialwlfare.apcfss.in/labour/1756998134928_SHOPSHOLIDAYSLIST2025zone3.pdf",
+        "name": "National and festival holidays for 2025 for shops and establishments in Guntur zone, under section 31(1) of the Andhra Pradesh Shops and Establishments Act, 1988",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/202502111130271647.pdf",
+        "name": "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017 (section 1(3): 10 or more workers; section 2(4): establishment; section 18(7): eight paid festival holidays) (English translation, Maharashtra Government Gazette)",
+        "topic": "holidays"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://tgct.gov.in/tgportal/AllActs/APPT/APPTRules.aspx",
+        "name": "Professional Tax Rules, 1987, as printed by the Commercial Taxes Department: rule 3 (registration in Form I, for each assessing authority), rule 10 (the worker's certificate in Form III or IV), rule 20 (the register of deductions) and rule 24 (interest of ₹2 for every ₹100 a month)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://panchayatwiki.lsgkerala.gov.in/Panchayat:Repo18/Law_Manual_Page0258",
+        "name": "Kerala Panchayat Raj Act, 1994, section 204: profession tax every half-year on anyone employed in the area for 60 days or more; house rent and travel allowances left out of income; tax paid to another local body credited (law manual)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://panchayatwiki.lsgkerala.gov.in/Panchayat:Repo18/Law_Manual_Page0264",
+        "name": "Kerala Panchayat Raj Act, 1994, sections 205 to 205C: the employer recovers the tax from salaries and pays the panchayat, arrears are recovered from the employer, and lists of employees and contractors on requisition (law manual)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://panchayatwiki.lsgkerala.gov.in/Panchayat:Repo18/Law_Manual_Page0265",
+        "name": "Kerala Panchayat Raj Act, 1994, sections 205D to 205I: the April register of offices, and payment with the list of employees before the end of August and February (law manual)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://panchayatwiki.lsgkerala.gov.in/Panchayat:Repo18/Law_Manual_Page0266",
+        "name": "Kerala Panchayat Raj Act, 1994, sections 205J and 205K: penal action against an employer that does not pay in time; the employer is whoever draws and disburses the wages (law manual)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://panchayatwiki.lsgkerala.gov.in/Panchayat:Repo18/Law_Manual_Page0528",
+        "name": "Kerala Panchayat Raj (Profession Tax) Rules, 1996, rules 20 to 24: deduction from that month's salary, payment within 10 days, and the ₹100 fine (law manual)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://chennaicorporation.gov.in/gcc/department/revenue/",
+        "name": "Greater Chennai Corporation, Revenue Department: profession tax bands, the half-yearly rates from the second half of 2024-25, and online payment",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://tnrd.tn.gov.in/pract/chapter_IXA.htm",
+        "name": "Tamil Nadu Panchayats Act, 1994, Chapter IX-A: tax on professions, trades, callings and employments in village panchayats (sections 198-A to 198-I)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://ctax.jharkhand.gov.in/documents/10231/16291/Other+Acts+and+Rules/4191b34f-315c-43c9-9ceb-628d3c2cb46a?version=1.2",
+        "name": "Jharkhand Tax on Professions, Trades, Callings and Employments Act, 2011: who pays and the ₹3 lakh threshold (section 3), the employer deducts and pays within 15 days of the quarter (sections 5 and 6), registration, returns and penalties (sections 7, 8 and 12) and the Schedule (the Commercial Taxes Department's copy, headed Bill, 2011)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://ctax.jharkhand.gov.in/documents/10231/104268700/S.O.+No.+79++dated+22nd+September,+2020+PT+RULES+AMENDMENT/e54be38b-0789-408c-8801-8d937f670354?version=1.0",
+        "name": "Professional Tax (Amendment) Rules, 2020: online registration in Form JPT-01 (rule 3), quarterly payment in Form JPT-03 with the Form JPT-04 return generated on payment (rule 13), interest of 2% a month (rule 18)",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://ctax.jharkhand.gov.in/documents/10231/188350/JPT+Registration+Fee/5c34e408-763a-424f-81dc-e70cd361ec09?version=1.0",
+        "name": "Letter: no fee for professional tax registration",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://ptax.tripura.gov.in/TaxDetails.aspx",
+        "name": "Profession Tax portal, Tax Details: the salary bands and the ₹2,500 a year for manpower and private security providers, as listed on 1 December 2026",
+        "topic": "pt",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://labour.delhi.gov.in/labour/punjab-industrial-establishment-act-1965-0",
+        "name": "The Punjab Industrial Establishments Act, 1965 in Delhi: in force with its Rules from 1 January 1974, for factories; three national and at least four festival holidays",
+        "topic": "holidays",
+        "match": "[a-z]"
+      },
+      {
+        "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
+        "name": "Delhi Shops and Establishments Act, 1954 (section 16(2): closed on three national holidays a year)",
+        "topic": "holidays",
+        "match": "[a-z]"
       }
     ]
   }

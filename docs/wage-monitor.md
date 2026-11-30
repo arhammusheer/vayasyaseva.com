@@ -440,6 +440,15 @@ Government portals move, replace and drop files, so we keep our own.
    and check each source finds what you expect. After merge, the next
    morning's run records the new listings as a baseline.
 
+The reference pages beyond the wage states (1 Dec 2026): Professional Tax
+in every state that levies it (`src/content/pt`) and the holiday pages
+(`src/content/holidays`) cite documents of states with no wage dataset.
+Those sit under the registry's `reference` key, by topic (`pt`,
+`holidays`): files as `documents`, HTML pages as `pages` matching all text.
+A new PT or holiday source goes there; the coverage check fails until it
+does, and it must be https (Sikkim's rate schedule is http only, so Sikkim
+is a hub row without a page).
+
 Sources are public government pages, and the leads public pages of
 compliance firms. The registry and the messages hold URLs, document titles
 and the text of public orders only.

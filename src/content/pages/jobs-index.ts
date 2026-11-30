@@ -19,6 +19,8 @@ export interface JobsIndexCopy {
   /** The word joining the last two places. */
   and: string;
   seeOpen: string;
+  /** The hero when the visitor's place has no opening (a market we are building a list for): apply once. */
+  applyLead: string;
   openHeading: string;
   openIntro: string;
   where: string;
@@ -42,6 +44,7 @@ export const jobsIndexCopy: Record<JobsLocale, JobsIndexCopy> = {
     morePlaces: (n) => `${n} more places`,
     and: "and",
     seeOpen: "See open jobs",
+    applyLead: "Nothing open near you today. Apply once and we keep your application for work near you.",
     openHeading: "Open now.",
     openIntro: "Jobs our recruiters are filling now, with the pay and the last day to apply.",
     where: "Where",
@@ -61,6 +64,7 @@ export const jobsIndexCopy: Record<JobsLocale, JobsIndexCopy> = {
     morePlaces: (n) => `${n} और जगहों`,
     and: "और",
     seeOpen: "नौकरियाँ देखें",
+    applyLead: "आज आपके पास कोई नौकरी खाली नहीं है। एक बार अप्लाई करें, हम आपकी अर्ज़ी आपके पास के काम के लिए रखते हैं।",
     openHeading: "अभी की नौकरियाँ।",
     openIntro: "हमारे रिक्रूटर अभी इन नौकरियों के लिए भर्ती कर रहे हैं, वेतन और अप्लाई की आख़िरी तारीख़ के साथ।",
     where: "कहाँ",
@@ -80,6 +84,7 @@ export const jobsIndexCopy: Record<JobsLocale, JobsIndexCopy> = {
     morePlaces: (n) => `${n} aur jagahon`,
     and: "aur",
     seeOpen: "Naukriyan dekhein",
+    applyLead: "Aaj aapke paas koi naukri nahi hai. Ek baar apply karein, hum aapki application aapke paas ke kaam ke liye rakhte hain.",
     openHeading: "Abhi ki naukriyan.",
     openIntro: "Hamare recruiter abhi in naukriyon ke liye bharti kar rahe hain, salary aur apply ki aakhri tareekh ke saath.",
     where: "Kahan",
@@ -99,6 +104,7 @@ export const jobsIndexCopy: Record<JobsLocale, JobsIndexCopy> = {
     morePlaces: (n) => `${n} ਹੋਰ ਥਾਵਾਂ`,
     and: "ਅਤੇ",
     seeOpen: "ਨੌਕਰੀਆਂ ਵੇਖੋ",
+    applyLead: "ਅੱਜ ਤੁਹਾਡੇ ਨੇੜੇ ਕੋਈ ਨੌਕਰੀ ਨਹੀਂ। ਇੱਕ ਵਾਰ ਅਪਲਾਈ ਕਰੋ, ਅਸੀਂ ਤੁਹਾਡੀ ਅਰਜ਼ੀ ਤੁਹਾਡੇ ਨੇੜੇ ਦੇ ਕੰਮ ਲਈ ਰੱਖਦੇ ਹਾਂ।",
     openHeading: "ਹੁਣ ਦੀਆਂ ਨੌਕਰੀਆਂ।",
     openIntro: "ਸਾਡੇ ਰਿਕਰੂਟਰ ਹੁਣ ਇਨ੍ਹਾਂ ਨੌਕਰੀਆਂ ਲਈ ਭਰਤੀ ਕਰ ਰਹੇ ਹਨ, ਤਨਖ਼ਾਹ ਅਤੇ ਅਪਲਾਈ ਦੀ ਆਖ਼ਰੀ ਤਾਰੀਖ਼ ਨਾਲ।",
     where: "ਕਿੱਥੇ",
@@ -118,6 +124,7 @@ export const jobsIndexCopy: Record<JobsLocale, JobsIndexCopy> = {
     morePlaces: (n) => `ಇನ್ನೂ ${n} ಸ್ಥಳಗಳು`,
     and: "ಮತ್ತು",
     seeOpen: "ಖಾಲಿ ಹುದ್ದೆಗಳನ್ನು ನೋಡಿ",
+    applyLead: "ಇಂದು ನಿಮ್ಮ ಹತ್ತಿರ ಯಾವುದೇ ಹುದ್ದೆ ಖಾಲಿ ಇಲ್ಲ. ಒಮ್ಮೆ ಅರ್ಜಿ ಹಾಕಿ, ನಿಮ್ಮ ಹತ್ತಿರದ ಕೆಲಸಕ್ಕಾಗಿ ನಿಮ್ಮ ಅರ್ಜಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇವೆ.",
     openHeading: "ಈಗ ಖಾಲಿ ಇರುವ ಹುದ್ದೆಗಳು.",
     openIntro: "ನಮ್ಮ ರಿಕ್ರೂಟರ್‌ಗಳು ಈಗ ತುಂಬುತ್ತಿರುವ ಹುದ್ದೆಗಳು, ಸಂಬಳ ಮತ್ತು ಅರ್ಜಿಯ ಕೊನೆಯ ದಿನದೊಂದಿಗೆ.",
     where: "ಎಲ್ಲಿ",

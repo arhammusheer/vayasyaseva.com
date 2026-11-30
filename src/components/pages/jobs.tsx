@@ -24,6 +24,26 @@ import { openNow } from "@vspl/contracts/openings";
 
 const PATH = "/jobs";
 
+/**
+ * Apply first or jobs first (owner, 1 Dec 2026). The visitor context's
+ * jobs side (data-ctx-j1/-j2, set before paint) names the visitor's places;
+ * when it names one and neither of them has an opening, the hero leads with
+ * Apply (their place is a market we are building a list for) instead of
+ * the jobs elsewhere. Unknown place, or a place with openings: jobs first.
+ * Built per render from the feed, so it follows the openings.
+ */
+function applyFirstCss(markets: readonly string[], open: readonly string[]): string {
+  const q = (v: string) => JSON.stringify(v);
+  const quiet = markets.filter((m) => !open.includes(m));
+  if (!quiet.length) return ".jobs-lead-apply{display:none}";
+  const when = quiet.map((m) => `html[data-ctx-j1=${q(m)}]${open.map((o) => `:not([data-ctx-j2=${q(o)}])`).join("")}`);
+  return [
+    ".jobs-lead-apply{display:none}",
+    `${when.map((w) => `${w} .jobs-lead-apply`).join(",")}{display:block}`,
+    `${when.map((w) => `${w} .jobs-lead-jobs`).join(",")}{display:none}`,
+  ].join("\n");
+}
+
 export function jobsMetadata(locale: Locale) {
   const t = jobsCopy[jobsLocale(locale)];
   return pageMetadata({
@@ -100,17 +120,35 @@ export async function JobsPage({ locale }: { locale: Locale }) {
       <section className={items.length ? "jobs-hero has-open" : "jobs-hero"}>
         <div className="site-shell">
           <h1 className="jobs-title">{t.heading}</h1>
-          <p className="jobs-hero-lede">
-            {placeList && <strong className="jobs-wide-only">{c.openIn(placeList)} </strong>}
-            <span className="jobs-wide-only">{t.lede} </span>
-            <span className="jobs-hero-fee">{NO_FEE[jl]}</span>
-          </p>
           {items.length ? (
-            <a href="#open" className="jobs-submit jobs-top-apply jobs-wide-only">
-              {c.seeOpen} <ArrowRight size={20} aria-hidden="true" className="rotate-90" />
-            </a>
+            <>
+              {/* Jobs first: the visitor's place has an opening, or their place is not known. */}
+              <div className="jobs-lead-jobs">
+                <p className="jobs-hero-lede">
+                  {placeList && <strong className="jobs-wide-only">{c.openIn(placeList)} </strong>}
+                  <span className="jobs-wide-only">{t.lede} </span>
+                  <span className="jobs-hero-fee">{NO_FEE[jl]}</span>
+                </p>
+                <a href="#open" className="jobs-submit jobs-top-apply jobs-wide-only">
+                  {c.seeOpen} <ArrowRight size={20} aria-hidden="true" className="rotate-90" />
+                </a>
+              </div>
+              {/* Apply first: the visitor's place has none (APPLY_FIRST_CSS), a market we are building a list for. */}
+              <div className="jobs-lead-apply">
+                <p className="jobs-hero-lede">
+                  <strong>{c.applyLead}</strong> <span className="jobs-hero-fee">{NO_FEE[jl]}</span>
+                </p>
+                <DecidedApplyLink hubs={hubs} fallback={localePath("/jobs/apply", locale)} label={t.apply} className="jobs-submit jobs-top-apply" />
+              </div>
+              <style>{applyFirstCss(markets.map((m) => m.cluster), openMarkets)}</style>
+            </>
           ) : (
-            <DecidedApplyLink hubs={hubs} fallback={localePath("/jobs/apply", locale)} label={t.apply} className="jobs-submit jobs-top-apply" />
+            <>
+              <p className="jobs-hero-lede">
+                {t.lede} <span className="jobs-hero-fee">{NO_FEE[jl]}</span>
+              </p>
+              <DecidedApplyLink hubs={hubs} fallback={localePath("/jobs/apply", locale)} label={t.apply} className="jobs-submit jobs-top-apply" />
+            </>
           )}
         </div>
       </section>

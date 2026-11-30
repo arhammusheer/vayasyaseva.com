@@ -87,6 +87,12 @@ export const titleIn = (o: Pick<Opening, "title" | "role">, locale: JobsLocale) 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 /** "₹600+ a day, including the employer's PF and ESI": the figure always with its basis. */
+/** The pay in two parts for a job row: the figure (bold) and what it counts. */
+export function payParts(pay: OpeningPay, t: OpeningCopy): { figure: string; basis: string } {
+  const figure = pay.to ? `${rupees(pay.from)}–${rupees(pay.to)}` : `${rupees(pay.from)}+`;
+  return { figure: `${figure} ${t.per[pay.per]}`, basis: t.basis[pay.basis] };
+}
+
 export function payText(pay: OpeningPay, t: OpeningCopy): string {
   const figure = pay.to ? `${rupees(pay.from)}–${rupees(pay.to)}` : `${rupees(pay.from)}+`;
   return `${figure} ${t.per[pay.per]}, ${t.basis[pay.basis]}`;

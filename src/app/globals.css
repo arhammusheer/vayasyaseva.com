@@ -2059,6 +2059,376 @@ a:hover > svg {
   gap: 10px;
 }
 
+/* /jobs (1 Dec 2026): the quiet hero, then sections on the list-page
+   skeleton (heading and intro left, the list right). Orders come from the
+   visitor context's CSS (.ctx-j, .ctx-w, .ctx-wg), so every ordered list is
+   a flex column or row. Rows are ruled by a top rule each, the first visual
+   one clipped (the wrapper's -1px), so the list never shows two rules. */
+.jobs-hero {
+  padding-block: 40px 56px;
+}
+.jobs-hero-lede {
+  margin-top: 16px;
+  max-width: 56ch;
+  color: var(--muted-foreground);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.jobs-hero-lede strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.jobs-index-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px 48px;
+}
+.jobs-index-heading {
+  font-family: var(--stack-display);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.jobs-index-intro {
+  margin-top: 10px;
+  max-width: 34ch;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.openings-filter {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.openings-filter-label {
+  flex: none;
+  width: 52px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+.openings-filter ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.openings-chip {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.openings-chip:hover {
+  border-color: var(--foreground);
+}
+.openings-chip[aria-pressed="true"] {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+.openings-browser {
+  overflow: hidden;
+}
+.open-now-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  margin-bottom: -1px;
+}
+.open-now-list,
+.open-now-list ul {
+  list-style: none;
+  padding: 0;
+}
+.open-now-list ul {
+  display: flex;
+  flex-direction: column;
+}
+/* No place decided for the visitor (no jobs side, no nearby markets): the
+   place groups step aside, so the visitor's work leads the whole list. */
+html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li,
+html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
+  display: contents;
+}
+.open-now-list ul > li {
+  margin-top: -1px;
+  border-top: 1px solid var(--border);
+}
+.open-now-list ul > li .open-now-link {
+  padding-block: 18px;
+}
+.openings-none {
+  padding-block: 18px;
+  color: var(--muted-foreground);
+}
+.openings-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.openings-apply {
+  margin-top: 28px;
+  color: var(--muted-foreground);
+}
+.openings-apply .ctx-apply {
+  display: inline;
+}
+.jobs-states {
+  display: grid;
+}
+.jobs-state {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 32px;
+  padding-block: 20px;
+}
+.jobs-state + .jobs-state {
+  border-top: 1px solid var(--border);
+}
+.jobs-state:first-child {
+  padding-top: 0;
+}
+.jobs-state h3 {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 600;
+}
+.jobs-state-markets {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jobs-state-markets strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+.jobs-state-markets svg,
+.jobs-groups .jobs-work-link svg {
+  color: var(--gold-700);
+}
+.jobs-state-markets a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jobs-groups {
+  display: flex;
+  flex-direction: column;
+}
+.jobs-groups {
+  overflow: hidden;
+}
+/* Reordered by the visitor's work: every group gets a top rule, the first visual one clipped. */
+.jobs-groups .jobs-group,
+.jobs-groups .jobs-group:first-child {
+  margin-top: -1px;
+  padding-block: 20px;
+  border-top: 1px solid var(--border);
+}
+.jobs-groups .jobs-group ul {
+  display: flex;
+}
+@media (min-width: 900px) {
+  .jobs-index-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .jobs-state {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    align-items: baseline;
+  }
+}
+@media (min-width: 1024px) {
+  .jobs-hero {
+    padding-block: 48px 40px;
+  }
+}
+/* A job row (src/components/jobs/opening-row.tsx): the pay first and heavier,
+   then the place; one line on wide screens, stacked on a phone. */
+.open-now-pay strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.open-now-pay + .open-now-place::before {
+  content: " · ";
+}
+/* Phone folds (/jobs): the summary row shows on a phone only. */
+.phone-fold-summary {
+  display: none;
+}
+/* Shown on a phone only (the job page's key line and its facts inside the fold). */
+.phone-only {
+  display: none;
+}
+@media (max-width: 640px) {
+  .jobs-wide-only {
+    display: none;
+  }
+  .phone-only {
+    display: block;
+  }
+  /* A job's page: pay, shift and the last day in one line above the form. */
+  .opening-keyline {
+    display: grid;
+    gap: 2px;
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .opening-keyline-pay {
+    font-weight: 600;
+  }
+  .opening-body .opening-facts {
+    margin-top: 0;
+    border-top: 0;
+  }
+  .opening-body .opening-facts > div:first-child {
+    padding-top: 0;
+  }
+  .jobs-hero {
+    padding-block: 20px 28px;
+  }
+  .jobs-hero.has-open {
+    padding-bottom: 8px;
+  }
+  .jobs-hero .jobs-title {
+    font-size: 32px;
+  }
+  .jobs-hero-lede {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .jobs-hero-fee {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  /* The jobs follow the hero on the same ground, with a small label for a heading. */
+  .jobs-open-section.section-subtle {
+    background: var(--background);
+  }
+  .jobs-open-section {
+    padding-block: 16px 36px;
+  }
+  .jobs-open-section .jobs-index-grid {
+    gap: 10px;
+  }
+  .jobs-open-section .jobs-index-heading {
+    color: var(--muted-foreground);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .open-now-list ul > li .open-now-link {
+    padding-block: 14px;
+  }
+  .open-now-title {
+    font-size: 20px;
+  }
+  .open-now-pay,
+  .open-now-place {
+    display: block;
+  }
+  .open-now-pay + .open-now-place::before {
+    content: none;
+  }
+  /* Nothing fits: a full-width outline button, the one way on. */
+  .openings-apply {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .openings-apply .ctx-apply a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 10px 16px;
+    line-height: 1.3;
+    border: 1px solid var(--foreground);
+    border-radius: 8px;
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  /* Where we hire and Kinds of work: one ruled row each, on the same ground. */
+  .jobs-fold-section,
+  .jobs-fold-section.section-subtle {
+    padding-block: 0;
+    background: var(--background);
+  }
+  .jobs-fold-section .jobs-index-grid {
+    gap: 0;
+  }
+  .jobs-fold-section + .jobs-fold-section .phone-fold-summary {
+    border-top: 0;
+  }
+  .phone-fold-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--stack-display);
+    font-size: 20px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+  .phone-fold-summary::-webkit-details-marker {
+    display: none;
+  }
+  .phone-fold-summary svg {
+    color: var(--gold-700);
+    transition: transform 0.15s ease;
+  }
+  .phone-fold[open] .phone-fold-summary svg {
+    transform: rotate(180deg);
+  }
+  .phone-fold[open] > :not(summary) {
+    padding-block: 16px 24px;
+  }
+  .jobs-fold-section:last-of-type {
+    padding-bottom: 40px;
+  }
+  .openings-filter {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  /* The chips are places; under "Abhi ki naukriyan" they need no label of their own. */
+  .openings-filter-label {
+    display: none;
+  }
+  .openings-filter ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .jobs-state-markets strong {
+    font-size: 20px;
+  }
+}
+
 /* A job opening (/jobs/open/<slug>-<code>, docs/job-postings.md): the facts
    as a ruled list under the lede (label left, value right, one rule between
    rows, none boxed), a plain heading over the form, and the "Open now" list
@@ -2421,6 +2791,23 @@ a:hover > svg {
 .quick-progress span.is-done {
   background: var(--gold-500);
 }
+/* The step the visitor is on: lit, so the bar reads as a start, not as empty. */
+.quick-progress span.is-current {
+  background: color-mix(in srgb, var(--gold-500) 45%, var(--border));
+}
+.quick-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.quick-progress-row .quick-progress {
+  flex: 1;
+}
+.quick-progress-count {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
 .quick-section + .quick-section {
   margin-top: 40px;
 }
@@ -2436,7 +2823,7 @@ a:hover > svg {
     transform: translateY(12px);
   }
 }
-.quick-progress + .quick-section .quick-question {
+.quick-progress-row + .quick-section .quick-question {
   margin-top: 22px;
 }
 .quick-question {
@@ -2492,6 +2879,97 @@ a:hover > svg {
 }
 .quick-pill svg {
   color: var(--gold-700);
+}
+/* How an answer is picked, visible before a tap: a circle (one answer) or a box (several). */
+.quick-pill-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--muted-foreground);
+  border-radius: 50%;
+  background: var(--background);
+}
+.quick-pill-mark.is-box {
+  border-radius: 5px;
+}
+.quick-pill.is-selected .quick-pill-mark {
+  border-color: var(--gold-700);
+}
+.quick-pill.is-selected .quick-pill-mark.is-dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-700);
+}
+.quick-pill.is-selected .quick-pill-mark.is-box {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+}
+.quick-pill.is-selected .quick-pill-mark.is-box svg {
+  color: var(--neutral-900);
+}
+.quick-pill:hover:not(:disabled) .quick-pill-mark {
+  border-color: var(--gold-700);
+}
+/* A multi-choice step's Next: bottom right, under the answers; plainly
+   "not yet" until an answer is picked, gold once it is. Phones: full width. */
+.quick-next {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
+.quick-next:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  opacity: 1;
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .quick-next {
+    justify-content: center;
+    width: 100%;
+  }
+}
+/* The header's Apply on a page with the form on it (#apply): quiet, no arrow;
+   it scrolls to the form (header.tsx), which is the page's one action. */
+html:has(#apply) .ctx-apply .header-contact {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--foreground);
+}
+html:has(#apply) .ctx-apply .header-contact svg {
+  display: none;
+}
+/* On a job's page the work is the job's: "change" stays, quieter. */
+.quick-top[data-opening-version] .quick-answered-change {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  text-decoration-color: var(--border);
+}
+/* The jobs footer: its list of places folds into one row on a phone. */
+.footer-fold-links {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .footer-jobs-fold {
+    width: 100%;
+  }
+  .site-footer .phone-fold-summary {
+    min-height: 52px;
+    border-color: color-mix(in srgb, var(--neutral-0) 18%, transparent);
+    color: var(--neutral-0);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .site-footer .phone-fold-summary svg {
+    color: var(--gold-400);
+  }
 }
 .quick-pills.is-small .quick-pill {
   min-height: 44px;
@@ -2568,16 +3046,6 @@ a:hover > svg {
   outline-offset: 2px;
 }
 /* One calm line above the jobs form: shift-wise work only. */
-.quick-shifts {
-  margin-bottom: 20px;
-  padding-left: 14px;
-  border-left: 2px solid var(--gold-500);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.quick-shifts:lang(hi):not(:lang(hi-Latn)) {
-  line-height: 1.7;
-}
 /* The fee-fraud line: the main trust line, so body size and colour. */
 .quick-note {
   margin-top: 28px;
@@ -2677,14 +3145,15 @@ a:hover > svg {
     display: flex;
     flex-direction: column;
   }
-  .quick-shifts {
-    order: 1;
-    margin: 28px 0 0;
-  }
+  /* "No fee to apply" comes before the first question (owner, 1 Dec 2026:
+     read before the first tap, not after the last). */
   .quick-note {
-    order: 2;
+    order: -1;
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 600;
   }
-  .quick-progress + .quick-section .quick-question {
+  .quick-progress-row + .quick-section .quick-question {
     margin-top: 16px;
   }
 }

@@ -19,7 +19,7 @@ import { pickOutcome } from "@/context/report";
 import { readPrefill } from "@/lib/prefill";
 import { localePath, splitLocalePath, type Locale, jobsLocale } from "@/lib/i18n";
 import { clusterById } from "@/content/registry/clusters";
-import { noteAudience, notePick } from "@/context/runtime";
+import { noteAudience, notePick, noteWork } from "@/context/runtime";
 import { useVisitorContext } from "@/context/use-context";
 import { isMarketId } from "@/markets/index";
 import { AREA_CLUSTERS, submissionCluster, type QuickAnswers, MAX_APPLICANT_NAME_LENGTH, WEB_SOURCE, cleanQuickAnswers, isJobRole, isJobHub, isPagePath, normaliseIndianMobile, type IntakeCluster, type JobHub, type JobRole } from "@/lib/talent-intake/rules";
@@ -290,6 +290,8 @@ export function QuickApply({
         const c = AREA_CLUSTERS[value as keyof typeof AREA_CLUSTERS];
         if (isMarketId(c)) notePick("answer", c);
       }
+      // The work they want (model 12): orders the jobs lists for them, kept 30 days.
+      if (step.id === "work" && isJobRole(value)) noteWork(value);
       const params: PropsOf<"job_form_step"> = { step: step.id, answer: value };
       if (before && before !== value) params.changed = "yes";
       // A reopened answer closes again on the pick, changed or not.
@@ -474,14 +476,20 @@ export function QuickApply({
   // changed in place; each new one appears below the last.
   return (
     <div ref={root} className="quick-apply">
-      {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} restored={draft.restored} missingFiles={missingFiles && files.length === 0} disabled={sending} onClear={clearDraft} onResume={() => revealFormTarget(root.current?.querySelector<HTMLElement>(`#quick-q-${detailsUnlocked ? "details" : visible[visible.length - 1]?.id}`) ?? null)} />}
+      {/* Restored silently; only files picked before need adding again. */}
+      {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} missingFiles={missingFiles && files.length === 0} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
       <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onError={onVerificationError} />
-      <p className="quick-shifts">{t.shifts}</p>
-      <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }} aria-hidden="true">
-        {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={cn(i < doneCount && "is-done")} />
-        ))}
+      {/* The current step is lit, with its number (owner, 1 Dec 2026: empty bars read as long). */}
+      <div className="quick-progress-row" aria-hidden="true">
+        <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }}>
+          {Array.from({ length: total }, (_, i) => (
+            <span key={i} className={cn(i < doneCount && "is-done", i === doneCount && "is-current")} />
+          ))}
+        </div>
+        <span className="quick-progress-count font-data">
+          {Math.min(doneCount + 1, total)}/{total}
+        </span>
       </div>
 
       {visible.map((step) => {

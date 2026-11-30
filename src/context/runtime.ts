@@ -32,7 +32,7 @@ let geoAsked = false;
 // What the visitor picked since this page loaded, kept here first: the
 // vs_ctx cookie only carries it to later loads, and a blocked cookie
 // (written without error, read back empty) must not undo the pick.
-const made: { picks: Pick[]; audience?: ContextSignals["audiencePick"] } = { picks: [] };
+const made: { picks: Pick[]; audience?: ContextSignals["audiencePick"]; work?: ContextSignals["workPick"] } = { picks: [] };
 
 /** The signals with this page's picks over the cookie's (the newer of each kind). */
 function withMade(s: ContextSignals): ContextSignals {
@@ -43,7 +43,8 @@ function withMade(s: ContextSignals): ContextSignals {
     else if (picks[i].at < p.at) picks[i] = p;
   }
   const audiencePick = made.audience && !(s.audiencePick && s.audiencePick.at >= made.audience.at) ? made.audience : s.audiencePick;
-  return { ...s, picks, audiencePick };
+  const workPick = made.work && !(s.workPick && s.workPick.at >= made.work.at) ? made.work : s.workPick;
+  return { ...s, picks, audiencePick, workPick };
 }
 
 const read = <T,>(storage: () => Storage, key: string): T | null => {
@@ -105,8 +106,10 @@ function migrate(picks: readonly Pick[]) {
 }
 
 function writePicks(picks: readonly Pick[], audience: ContextSignals["audiencePick"]) {
+  // The work pick rides along: every write keeps it.
+  const work = made.work ?? state?.signals.workPick ?? window.__vsctx?.signals.workPick;
   try {
-    document.cookie = `${PICKS_COOKIE}=${encodeURIComponent(picksCookie(picks, audience))}; Max-Age=${PICKS_COOKIE_MAX_AGE}; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    document.cookie = `${PICKS_COOKIE}=${encodeURIComponent(picksCookie(picks, audience, work))}; Max-Age=${PICKS_COOKIE_MAX_AGE}; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
   } catch {
     // Cookies blocked: picks last for this page only.
   }
@@ -172,6 +175,14 @@ export function notePick(kind: Pick["kind"], market: string) {
   const pick = { kind, market, at: Date.now() };
   made.picks = [...made.picks.filter((p) => p.kind !== kind), pick];
   writePicks([...(signals?.picks ?? []).filter((p) => p.kind !== kind), pick], signals?.audiencePick);
+  refresh();
+}
+
+/** The jobs form's work answer (model 12): orders the jobs lists, the visitor's work first; kept 30 days. */
+export function noteWork(role: string) {
+  const signals = state?.signals ?? window.__vsctx?.signals;
+  made.work = { role, at: Date.now() };
+  writePicks(signals?.picks ?? [], made.audience ?? signals?.audiencePick);
   refresh();
 }
 

@@ -15,6 +15,7 @@
  *   data-ctx-jd         the header's jobs door: none | one (the hub, unlabelled) | labelled
  *   data-ctx-apply      the market whose hub Apply opens
  *   data-ctx-lr-<code>  each other language's rank in the header switch
+ *   data-ctx-w1/-w2     the work the visitor wants (role slugs), theirs first
  */
 import type { VisitorContext } from "./core";
 
@@ -32,6 +33,7 @@ export function contextAttributes(ctx: VisitorContext, page: { locale: string; m
   const jobs = ctx.sides.jobs;
   a["data-ctx-jd"] = !jobs.length ? "none" : jobs.length === 1 && (sure || jobs[0] === page.market) ? "one" : "labelled";
   if (jobs[0] && (jobs[0] === page.market || (sure && jobs.length === 1))) a["data-ctx-apply"] = jobs[0];
+  slots("w", ctx.work?.roles ?? [], 2);
   // The header switch: the page's other languages in the visitor's order;
   // on a non-English page English stays among the first two (it is always visible).
   const others = ctx.language.order.filter((l) => l !== page.locale);

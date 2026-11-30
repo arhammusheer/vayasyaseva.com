@@ -1,3 +1,4 @@
+import { PhoneFold } from "@/components/jobs/phone-fold";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
 import { siteConfig } from "@/content/site";
@@ -108,16 +109,27 @@ export function Footer({
               </>
             )}
           </div>
-          {shown.map((c) => (
-            <nav key={c.label} aria-label={c.label}>
-              <p className="footer-label">{c.label}</p>
-              {c.links.map(({ href, label }) => (
-                <Link key={href} href={href}>
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          ))}
+          {shown.map((c, i) => {
+            const links = c.links.map(({ href, label }) => (
+              <Link key={href} href={href}>
+                {label}
+              </Link>
+            ));
+            // The jobs footer's long list of places folds into one row on a phone (owner, 1 Dec 2026).
+            return isJobs && i === 0 ? (
+              <nav key={c.label} aria-label={c.label} className="footer-jobs-fold">
+                <p className="footer-label jobs-wide-only">{c.label}</p>
+                <PhoneFold summary={c.label}>
+                  <div className="footer-fold-links">{links}</div>
+                </PhoneFold>
+              </nav>
+            ) : (
+              <nav key={c.label} aria-label={c.label}>
+                <p className="footer-label">{c.label}</p>
+                {links}
+              </nav>
+            );
+          })}
         </div>
         <div className="footer-bottom">
           <div className="footer-legal" lang="en-IN">

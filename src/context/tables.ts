@@ -11,7 +11,8 @@ import { FALLBACK_LOCALE, allLocales, locales, localesOf, type Locale } from "@/
 import { LANGUAGE_COOKIE } from "@/lib/language-cookie";
 import type { ContextTables, Side } from "./core";
 import type { CollectData } from "./collect";
-import { BANDS, CONTEXT_VERSION, HOLDOUT_SHARE, PICK_DAYS, WEIGHTS } from "./weights";
+import { BANDS, CONTEXT_VERSION, HOLDOUT_SHARE, PICK_DAYS, WEIGHTS, WORK } from "./weights";
+import { JOB_ROLE_SLUGS } from "@/lib/talent-intake/rules";
 
 /** How many languages the picker shows as large choices; English is always one of them. */
 export const PICKER_TOP = 3;
@@ -46,6 +47,8 @@ export function contextTables(): ContextTables {
     audience: WEIGHTS.audience,
     bands: BANDS,
     days: PICK_DAYS,
+    roles: JOB_ROLE_SLUGS,
+    work: WORK,
     languages: {
       market: Object.fromEntries(MARKET_IDS.map((id) => [id, LANGUAGE_SETS[MARKETS[id].languageSet]])),
       state: Object.fromEntries(Object.entries(STATE_LANGUAGE_SETS).map(([state, set]) => [state, LANGUAGE_SETS[set]])),
@@ -58,6 +61,20 @@ export function contextTables(): ContextTables {
   };
   return cached;
 }
+
+/**
+ * Words in campaign tags that name a kind of work (model 12), for ads that
+ * carry no ?work=. Single words, as in the Google Ads ad groups' names.
+ */
+export const ROLE_WORDS: readonly (readonly [string, string])[] = [
+  ["packing", "packing"], ["packer", "packing"],
+  ["forklift", "forklift-operator"],
+  ["warehouse", "warehouse"], ["loading", "warehouse"], ["unloading", "warehouse"], ["godown", "warehouse"],
+  ["helper", "factory-helper"], ["production", "factory-helper"],
+  ["machine", "machine-operator"], ["cnc", "machine-operator"],
+  ["electrician", "electrician"], ["welder", "welder"], ["welding", "welder"], ["fitter", "fitter"],
+  ["iti", "iti-trades"], ["housekeeping", "housekeeping"], ["computer", "data-entry-operator"], ["typing", "data-entry-operator"],
+];
 
 /** Locale tag → the two-letter code in the boot data (and the picker's order keys). */
 export const LOCALE_CODES = { "en-IN": "en", "hi-IN": "hi", "hi-Latn-IN": "hl", "pa-IN": "pa", "kn-IN": "kn", "te-IN": "te" } as const satisfies Record<Locale, string>;
@@ -91,6 +108,8 @@ export function collectData(): CollectData {
       business: ["crew", "crews", "manpower", "contractor", "contractors", "staffing", "outsourcing", "b2b"],
     },
     jobsParams: ["work", "hub", "role"],
+    roles: JOB_ROLE_SLUGS,
+    roleWords: ROLE_WORDS,
     arrivalParams: ["gclid", "gbraid", "wbraid", "utm_campaign", "utm_source", "cluster"],
     idleMs: SESSION_IDLE_MS,
     holdoutShare: HOLDOUT_SHARE,

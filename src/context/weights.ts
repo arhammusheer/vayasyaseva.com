@@ -23,10 +23,12 @@
  * (Visakhapatnam, Hyderabad); weights unchanged. Compare lift from 10 only.
  * 11 (24 Nov 2026): a page's own regional language ranks above Hindi in the
  * picker; weights unchanged. Compare lift from 11 only.
+ * 12 (1 Dec 2026): what work: the visitor's roles (WORK) order the jobs
+ * lists; the market weights are unchanged.
  */
 import type { AudienceWeights, ContextTables, RegionWeights } from "./core";
 
-export const CONTEXT_VERSION = 11;
+export const CONTEXT_VERSION = 12;
 
 /**
  * Job seekers: where they live decides, so the IP (roughly where the phone
@@ -105,7 +107,16 @@ export const PICK_DAYS: ContextTables["days"] = {
   answer: 30,
   site: 90,
   audience: 90,
+  // The work someone wants changes faster than where they live.
+  work: 30,
 };
+
+/**
+ * What work (model 12): the jobs form's work answer decides this session;
+ * an older answer, an arrival naming a role and role pages viewed add up.
+ * A role counts from `min` points: one role page view is not enough alone.
+ */
+export const WORK: ContextTables["work"] = { pickOld: 6, arrival: 8, view: 3, viewCap: 9, min: 6 };
 
 /** Share of sessions that get no inferred market, whatever was inferred (owner decision, 18 Oct 2026). */
 export const HOLDOUT_SHARE = 0.1;

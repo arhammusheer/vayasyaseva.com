@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { QuickApply } from "@/components/jobs/quick-apply";
+import { PhoneFold } from "@/components/jobs/phone-fold";
+import { OpeningRowContent } from "@/components/jobs/opening-row";
 import { JsonLd } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/metadata";
 import { getJobRole } from "@/content/pages/job-roles";
@@ -19,6 +21,7 @@ import {
   openingFacts,
   openingHref,
   openingLocales,
+  payParts,
   payText,
   placeOf,
   titleIn,
@@ -78,39 +81,52 @@ export function JobOpeningPage({ opening: o, locale, feed }: { opening: Opening;
   const hubLabel = hubLinkLabel(o.cluster, locale);
   const role = getJobRole(o.role, locale) ?? getJobRole(o.role, "en-IN");
   const others = openNow(feed).filter((x) => x.code !== o.code && x.cluster === o.cluster).slice(0, 4);
+  const facts = (
+    <>
+      {openingFacts(o, jl).map((f) => (
+        <div key={f.label}>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </>
+  );
+  // Phones: what people weigh before applying, in one line above the form.
+  const keyPay = o.pay ? payText(o.pay, t) : null;
+  const keyRest = [[o.shift && t.shift[o.shift], o.hoursPerDay && t.hours(o.hoursPerDay)].filter(Boolean).join(", "), t.openNowApplyBy(dateText(o.validThrough, t))].filter(Boolean).join(" · ");
   return (
     <>
       {indexed && <JsonLd data={jobPostingSchema(o, locale, work)} />}
       {/* data-opening-version: the version on the page, which f/jobs/publish checks before telling Google. */}
       <section className="quick-top" data-opening-version={o.updatedAt}>
-        {/* Phones: title, the form, then the facts, so the form is on the first
-            screen. Desktop: title and facts on the left, the form beside them. */}
+        {/* Phones (owner, 1 Dec 2026: one focus, the application): title, place,
+            one key line, then the form; the facts, duties and the rest wait in
+            one folded row below it, and nothing else links away. Desktop: title
+            and facts on the left, the form beside them. */}
         <div className="site-shell grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-x-16 lg:gap-y-0">
           <div className="lg:col-start-1 lg:row-start-1">
-            <Breadcrumbs path={path} locale={locale} name={title} />
+            <Breadcrumbs path={path} locale={locale} name={title} className="jobs-wide-only" />
             <h1 className="quick-title">{title}</h1>
             <p className="quick-lede">{t.lede({ title, place: placeOf(o), openings: o.openings })}</p>
+            <div className="opening-keyline phone-only">
+              {keyPay && <p className="opening-keyline-pay">{keyPay}</p>}
+              <p>{keyRest}</p>
+            </div>
           </div>
           {/* #apply: the header's Apply scrolls here instead of leaving the job. */}
           <div id="apply" className="quick-anchor lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <h2 className="opening-apply-heading">{t.applyHeading}</h2>
+            <h2 className="opening-apply-heading jobs-wide-only">{t.applyHeading}</h2>
             <QuickApply key={o.code} locale={locale} role={o.role} {...(hub ? { cluster: o.cluster as IntakeCluster } : {})} />
           </div>
-          <dl className="opening-facts lg:col-start-1 lg:row-start-2 lg:self-start">
-            {openingFacts(o, jl).map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <dl className="opening-facts jobs-wide-only lg:col-start-1 lg:row-start-2 lg:self-start">{facts}</dl>
         </div>
       </section>
-      {(work.length > 0 || details) && (
-        <Section variant="subtle">
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
-            <h2 className="text-4xl font-medium">{details ? t.detailsHeading : t.workHeading}</h2>
+      <Section variant="subtle" className="jobs-fold-section">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+          <h2 className="text-4xl font-medium jobs-wide-only">{details ? t.detailsHeading : t.workHeading}</h2>
+          <PhoneFold summary={t.detailsFold}>
             <div className="opening-body">
+              <dl className="opening-facts phone-only">{facts}</dl>
               {details && <p className="opening-details">{details}</p>}
               {work.length > 0 && (
                 <ol className="jobs-steps">
@@ -128,10 +144,11 @@ export function JobOpeningPage({ opening: o, locale, feed }: { opening: Opening;
                 <span>{t.facts.employer}</span> {t.employer}
               </p>
             </div>
-          </div>
-        </Section>
-      )}
-      <Section variant="subtle" className="py-10 sm:py-12 lg:py-12">
+          </PhoneFold>
+        </div>
+      </Section>
+      {/* Other jobs and the ways on: wider screens only, so a phone stays on the application. */}
+      <Section variant="subtle" className="jobs-wide-only py-10 sm:py-12 lg:py-12">
         {others.length > 0 && <OpenNowList openings={others} locale={locale} heading={t.openNow} />}
         <nav aria-label={t.related} className="jobs-related-row">
           <p>{t.related}</p>
@@ -178,12 +195,7 @@ export function OpenNowList({ openings, locale, heading }: { openings: Opening[]
         {openings.map((o) => (
           <li key={o.code}>
             <Link href={openingHref(o, locale)} className="open-now-link">
-              <span className="open-now-title">
-                {titleIn(o, jl)} <ArrowUpRight size={18} aria-hidden="true" />
-              </span>
-              <span className="open-now-meta">
-                {[placeOf(o), o.pay ? payText(o.pay, t) : null, t.openNowApplyBy(dateText(o.validThrough, t))].filter(Boolean).join(" · ")}
-              </span>
+              <OpeningRowContent title={titleIn(o, jl)} pay={o.pay ? payParts(o.pay, t) : null} place={placeOf(o)} />
             </Link>
           </li>
         ))}

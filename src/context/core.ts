@@ -23,6 +23,10 @@
  *   and the page's own market still apply. Audience and language are
  *   inferred for everyone.
  * - Guesses order things; they never become form answers.
+ * - What work (model 12, 1 Dec 2026): the kind of work a job seeker wants,
+ *   from the jobs form's work answer (stated this session, 30 days after),
+ *   an arrival's ?work=/?role= or role words in its UTM tags, and role pages
+ *   viewed. It orders job lists (the visitor's work first); it never filters.
  */
 
 export type Audience = "jobs" | "business" | "unknown";
@@ -69,6 +73,10 @@ export type ContextSignals = {
   /** The vspl_lang cookie: a language picked on the picker. */
   languagePick?: string;
   holdout?: boolean;
+  /** Work this session: role pages viewed (by role) and the roles the arrival named (?work=, ?role=, UTM words). */
+  work?: { views?: Readonly<Record<string, number>>; arrival?: readonly string[] };
+  /** The jobs form's work answer (vs_ctx cookie). */
+  workPick?: { role: string; at: number };
 };
 
 export type RegionWeights = {
@@ -122,7 +130,11 @@ export type ContextTables = {
   audience: AudienceWeights;
   bands: { clearWin: number; confidentShare: number; confidentPoints: number; leaningPoints: number };
   /** How long picks count, in days. */
-  days: { link: number; answer: number; site: number; audience: number };
+  days: { link: number; answer: number; site: number; audience: number; work: number };
+  /** Every role (job role pages, src/lib/talent-intake/rules.ts JOB_ROLES). */
+  roles: readonly string[];
+  /** What work: points per signal, and the least a role needs to count. */
+  work: { pickOld: number; arrival: number; view: number; viewCap: number; min: number };
   /** Each market's language order, each state's (ISO 3166-2:IN, Indian visitors), and the default. */
   languages: {
     market: Readonly<Record<string, readonly string[]>>;
@@ -161,6 +173,8 @@ export type VisitorContext = {
   /** What each side shows: the page's own market first, then the visitor's (stand-ins where a market has no page). Empty when nothing is decided. */
   sides: { business: string[]; jobs: string[] };
   language: { order: string[]; top: string[]; basis: "stated" | "device" | "region" | "page" | "default" };
+  /** The work the visitor wants, at most two roles, theirs first; empty when nothing says. */
+  work: { roles: string[]; stated: boolean };
 };
 
 export function resolveContext(s: ContextSignals, t: ContextTables): VisitorContext {
@@ -370,6 +384,26 @@ export function resolveContext(s: ContextSignals, t: ContextTables): VisitorCont
             ? "page"
             : "default";
 
+  /* ---------- What work ---------- */
+  const ww = t.work;
+  const isRole = (r: string | undefined): r is string => typeof r === "string" && t.roles.indexOf(r) >= 0;
+  const workScores: Record<string, number> = {};
+  const addW = (r: string | undefined, n: number) => {
+    if (isRole(r) && n > 0) workScores[r] = (workScores[r] ?? 0) + n;
+  };
+  let workStated: string | undefined;
+  if (s.workPick && isRole(s.workPick.role) && within(s.workPick.at, t.days.work)) {
+    if (fresh(s.workPick.at)) workStated = s.workPick.role;
+    else addW(s.workPick.role, ww.pickOld);
+  }
+  for (const r of s.work?.arrival ?? []) addW(r, ww.arrival);
+  for (const r of Object.keys(s.work?.views ?? {})) addW(r, Math.min((s.work?.views?.[r] ?? 0) * ww.view, ww.viewCap));
+  const workInferred = Object.keys(workScores)
+    .filter((r) => r !== workStated && workScores[r] >= ww.min)
+    .sort((a, b) => workScores[b] - workScores[a] || t.roles.indexOf(a) - t.roles.indexOf(b));
+  // The holdout gets no inferred work, like no inferred market; a stated answer still applies.
+  const workRoles = (workStated ? [workStated] : []).concat(s.holdout ? [] : workInferred).slice(0, 2);
+
   return {
     v: t.version,
     holdout: Boolean(s.holdout),
@@ -387,5 +421,6 @@ export function resolveContext(s: ContextSignals, t: ContextTables): VisitorCont
     },
     sides: { business: side("business"), jobs: side("jobs") },
     language: { order, top, basis: langBasis },
+    work: { roles: workRoles, stated: Boolean(workStated) },
   };
 }

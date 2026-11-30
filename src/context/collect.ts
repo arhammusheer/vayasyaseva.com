@@ -39,6 +39,10 @@ export type Session = {
   /** Pages viewed this session by audience, the current one included. */
   pages: { jobs?: number; business?: number };
   holdout: boolean;
+  /** Role pages viewed this session, by role (model 12). */
+  work?: Record<string, number>;
+  /** Roles the arrival named: ?work=, ?role=, role words in UTM tags. */
+  workArrival?: string[];
 };
 
 export type CollectData = {
@@ -55,6 +59,9 @@ export type CollectData = {
   audienceWords: { jobs: readonly string[]; business: readonly string[] };
   /** URL parameters that preset the jobs form (an applicant's link). */
   jobsParams: readonly string[];
+  /** Every role, and the words in campaign tags that name one ("packing", "forklift"). */
+  roles: readonly string[];
+  roleWords: readonly (readonly [string, string])[];
   arrivalParams: readonly string[];
   idleMs: number;
   holdoutShare: number;
@@ -126,7 +133,7 @@ export function collectSignals(input: CollectInput, d: CollectData): { signals: 
   if (!s || s.v !== 1 || input.now - (s.lastSeen || 0) > d.idleMs || (arrivalKey && arrivalKey !== s.arrival)) {
     s = { v: 1, startedAt: input.now, lastSeen: input.now, arrival: arrivalKey, seen: [], views: {}, wageViews: {}, pages: {}, holdout: input.random < d.holdoutShare };
   }
-  s = { ...s, lastSeen: input.now, views: { ...s.views }, wageViews: { ...s.wageViews }, pages: { ...s.pages }, seen: [...s.seen] };
+  s = { ...s, lastSeen: input.now, views: { ...s.views }, wageViews: { ...s.wageViews }, pages: { ...s.pages }, seen: [...s.seen], work: { ...(s.work || {}) } };
   const firstView = s.seen.indexOf(path) < 0;
   if (firstView) {
     s.seen = [...s.seen, path].slice(-30);
@@ -134,6 +141,9 @@ export function collectSignals(input: CollectInput, d: CollectData): { signals: 
     const wage = entry && isMarket(entry[3]) ? entry[3] : undefined;
     if (wage) s.wageViews[wage] = (s.wageViews[wage] || 0) + 1;
     if (pageAudience !== "mixed") s.pages[pageAudience] = (s.pages[pageAudience] || 0) + 1;
+    // A role page (/jobs/packing) says what work the visitor is looking at.
+    const role = path.indexOf("/jobs/") === 0 ? path.slice(6) : "";
+    if (d.roles.indexOf(role) >= 0 && s.work) s.work[role] = (s.work[role] || 0) + 1;
   }
   if (s.landing === undefined) s.landing = pageMarket || "";
 
@@ -148,15 +158,22 @@ export function collectSignals(input: CollectInput, d: CollectData): { signals: 
   const jobsAd = says(d.audienceWords.jobs) || d.jobsParams.some((k) => params.has(k));
   const businessAd = says(d.audienceWords.business);
   if (jobsAd !== businessAd) s.arrivalAudience = jobsAd ? "jobs" : "business";
+  // The work an arrival names: ?work= / ?role= (role slugs, comma separated), and role words in its tags.
+  const roles: string[] = [];
+  for (const k of ["work", "role"]) for (const v of (params.get(k) || "").split(",")) if (d.roles.indexOf(v) >= 0 && roles.indexOf(v) < 0) roles.push(v);
+  for (const tag of tags) for (const [word, role] of d.roleWords) if (hasWord(tag, word) && d.roles.indexOf(role) >= 0 && roles.indexOf(role) < 0) roles.push(role);
+  if (roles.length) s.workArrival = [...new Set([...(s.workArrival || []), ...roles])];
 
   // Picks from the vs_ctx cookie (and model 3's localStorage pick, once).
   const picks: Pick[] = [];
   let audiencePick: ContextSignals["audiencePick"];
+  let workPick: ContextSignals["workPick"];
   for (const item of decode(cookies.vs_ctx).split("~")) {
     const [kind, value, at] = item.split(".");
     const when = Number(at) * 1000;
     if (!Number.isFinite(when) || when <= 0) continue;
     if (kind === "u" && (value === "jobs" || value === "business")) audiencePick = { audience: value, at: when };
+    if (kind === "w" && d.roles.indexOf(value) >= 0) workPick = { role: value, at: when };
     const k = kind === "l" ? "link" : kind === "a" ? "answer" : kind === "s" ? "site" : undefined;
     if (k && isMarket(value)) picks.push({ kind: k, market: value, at: when });
   }
@@ -208,17 +225,20 @@ export function collectSignals(input: CollectInput, d: CollectData): { signals: 
     deviceLocales: device,
     languagePick,
     holdout: s.holdout,
+    work: { views: s.work, arrival: s.workArrival },
+    workPick,
   };
   return { signals, session: s, path, locale: pageLocale, picks };
 }
 
 /** The vs_ctx cookie's value for a set of picks and an audience pick (one of each kind, newest kept). */
-export function picksCookie(picks: readonly Pick[], audience?: { audience: string; at: number }): string {
+export function picksCookie(picks: readonly Pick[], audience?: { audience: string; at: number }, work?: { role: string; at: number }): string {
   const code = { link: "l", answer: "a", site: "s" } as const;
   const newest: Record<string, Pick> = {};
   for (const p of picks) if (!newest[p.kind] || newest[p.kind].at < p.at) newest[p.kind] = p;
   const items = Object.values(newest).map((p) => `${code[p.kind]}.${p.market}.${Math.floor(p.at / 1000)}`);
   if (audience) items.push(`u.${audience.audience}.${Math.floor(audience.at / 1000)}`);
+  if (work) items.push(`w.${work.role}.${Math.floor(work.at / 1000)}`);
   return items.join("~");
 }
 

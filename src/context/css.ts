@@ -25,7 +25,7 @@
 
 const LANG_CODES = ["en", "hi", "hl", "pa", "kn"] as const;
 
-export function contextCss(markets: readonly string[]): string {
+export function contextCss(markets: readonly string[], work?: { roles: readonly string[]; groups: Readonly<Record<string, string>> }): string {
   const r: string[] = [];
   const q = (v: string) => JSON.stringify(v);
   const not = (attr: string, values: readonly string[]) => values.map((v) => `:not([${attr}=${q(v)}])`).join("");
@@ -81,6 +81,17 @@ export function contextCss(markets: readonly string[]): string {
     }
   }
   for (const c of LANG_CODES) for (const n of [0, 1, 2, 3, 4]) r.push(`html[data-ctx-lr-${c}="${n}"] .ctx-lang-bar>[data-l=${q(c)}],html[data-ctx-lr-${c}="${n}"] .ctx-lang-more [data-l=${q(c)}]{order:${n}}`);
+
+  // Work lists (model 12): .ctx-w>[data-w=<role>] puts the visitor's work first;
+  // .ctx-wg>[data-wg=<group>] puts the group holding it first (the jobs filters).
+  if (work) {
+    r.push(`.ctx-w>[data-w],.ctx-wg>[data-wg]{order:10}`);
+    for (const role of work.roles) {
+      [1, 2].forEach((n) => r.push(`html[data-ctx-w${n}=${q(role)}] .ctx-w>[data-w=${q(role)}]{order:${n}}`));
+      const g = work.groups[role];
+      if (g) [1, 2].forEach((n) => r.push(`html[data-ctx-w${n}=${q(role)}] .ctx-wg>[data-wg=${q(g)}]{order:${n}}`));
+    }
+  }
 
   // Mixed pages (location pages): the jobs-first actions for a visitor read as a job seeker.
   r.push(`html:not([data-ctx-aud="jobs"]) .ctx-aud-jobs,html[data-ctx-aud="jobs"] .ctx-aud-default{display:none}`);

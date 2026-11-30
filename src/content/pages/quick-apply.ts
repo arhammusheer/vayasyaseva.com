@@ -1,7 +1,7 @@
 import type { JobsLocale } from "@/lib/i18n";
 import { QUICK_ANSWERS, type JobRole, type QuickQuestion } from "@/lib/talent-intake/rules";
 import { areaFilesUnder, formAreas, marketAreaAnswers, type JobsMarketId } from "@/markets/index";
-import { NO_FEE, SHIFTS_LINE } from "@/content/pages/jobs";
+import { NO_FEE } from "@/content/pages/jobs";
 
 /**
  * The guided jobs page (/jobs/apply): tap answers, with follow-up questions
@@ -148,8 +148,6 @@ export interface QuickApplyCopy {
   };
   /** The form's footer: the page's one no-fee line. */
   noFee: string;
-  /** One calm line above the form: full 8-hour shifts, no part-time work. */
-  shifts: string;
 }
 
 
@@ -200,7 +198,7 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       "packing-machine": "Packing machines", moulding: "Injection moulding", press: "Press / sheet metal", "cnc-vmc": "CNC / VMC",
       "other-machine": "Other machines", "licence-experience": "Licence and experience", "experience-only": "Experience, no licence",
       "want-to-learn": "No, I want to learn", typing: "Typing", excel: "Excel", tally: "Tally", "sap-erp": "SAP / ERP",
-      fresher: "None, I'm a fresher", "under-1": "Less than 1 year", "1-3": "1 to 3 years", "3-plus": "More than 3 years",
+      fresher: "No experience (fresher)", "under-1": "Less than 1 year", "1-3": "1 to 3 years", "3-plus": "More than 3 years",
       "below-10th": "Below 10th", "10th": "10th pass", "12th": "12th pass", "iti-diploma": "ITI / diploma", graduate: "Graduate",
       day: "Day", night: "Night", rotating: "Rotating, any shift", now: "Right away", week: "Within a week", month: "Within a month",
       "sidcul-bahadrabad": "SIDCUL / Bahadrabad", "haridwar-jwalapur": "Haridwar city / Jwalapur", "roorkee-bhagwanpur": "Roorkee / Bhagwanpur",
@@ -262,7 +260,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `Elsewhere in ${state}`,
     },
     noFee: NO_FEE["en-IN"],
-    shifts: SHIFTS_LINE["en-IN"],
   },
   "hi-IN": {
     title: "फ़ैक्टरी और वेयरहाउस के काम के लिए अप्लाई करें: छोटा फ़ॉर्म",
@@ -372,7 +369,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} में कहीं और`,
     },
     noFee: NO_FEE["hi-IN"],
-    shifts: SHIFTS_LINE["hi-IN"],
   },
   "hi-Latn-IN": {
     title: "Factory, Warehouse Job: Apply Karein, Chhota Form",
@@ -420,7 +416,7 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       "packing-machine": "Packing machines", moulding: "Injection moulding", press: "Press / sheet metal", "cnc-vmc": "CNC / VMC",
       "other-machine": "Dusri machines", "licence-experience": "Licence aur experience dono", "experience-only": "Experience hai, licence nahi",
       "want-to-learn": "Nahi, seekhna chahte hain", typing: "Typing", excel: "Excel", tally: "Tally", "sap-erp": "SAP / ERP",
-      fresher: "Nahi, main fresher hoon", "under-1": "1 saal se kam", "1-3": "1 se 3 saal", "3-plus": "3 saal se zyada",
+      fresher: "Koi experience nahi (fresher)", "under-1": "1 saal se kam", "1-3": "1 se 3 saal", "3-plus": "3 saal se zyada",
       "below-10th": "10th se kam", "10th": "10th pass", "12th": "12th pass", "iti-diploma": "ITI / diploma", graduate: "Graduate",
       day: "Din", night: "Raat", rotating: "Badalti shift, koi bhi", now: "Turant", week: "Ek hafte mein", month: "Ek mahine mein",
       "sidcul-bahadrabad": "SIDCUL / Bahadrabad", "haridwar-jwalapur": "Haridwar shehar / Jwalapur", "roorkee-bhagwanpur": "Roorkee / Bhagwanpur",
@@ -482,7 +478,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} mein kahin aur`,
     },
     noFee: NO_FEE["hi-Latn-IN"],
-    shifts: SHIFTS_LINE["hi-Latn-IN"],
   },
   "pa-IN": {
     title: "ਫ਼ੈਕਟਰੀ ਅਤੇ ਵੇਅਰਹਾਊਸ ਦੇ ਕੰਮ ਲਈ ਅਪਲਾਈ ਕਰੋ: ਛੋਟਾ ਫ਼ਾਰਮ",
@@ -530,7 +525,7 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       "packing-machine": "ਪੈਕਿੰਗ ਮਸ਼ੀਨਾਂ", moulding: "ਇੰਜੈਕਸ਼ਨ ਮੋਲਡਿੰਗ", press: "ਪ੍ਰੈੱਸ / ਸ਼ੀਟ ਮੈਟਲ", "cnc-vmc": "CNC / VMC",
       "other-machine": "ਹੋਰ ਮਸ਼ੀਨਾਂ", "licence-experience": "ਲਾਇਸੈਂਸ ਅਤੇ ਤਜਰਬਾ ਦੋਵੇਂ", "experience-only": "ਤਜਰਬਾ ਹੈ, ਲਾਇਸੈਂਸ ਨਹੀਂ",
       "want-to-learn": "ਨਹੀਂ, ਸਿੱਖਣਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ", typing: "ਟਾਈਪਿੰਗ", excel: "Excel", tally: "Tally", "sap-erp": "SAP / ERP",
-      fresher: "ਨਹੀਂ, ਮੈਂ ਫ਼ਰੈਸ਼ਰ ਹਾਂ", "under-1": "1 ਸਾਲ ਤੋਂ ਘੱਟ", "1-3": "1 ਤੋਂ 3 ਸਾਲ", "3-plus": "3 ਸਾਲ ਤੋਂ ਵੱਧ",
+      fresher: "ਕੋਈ ਤਜਰਬਾ ਨਹੀਂ (ਫ਼ਰੈਸ਼ਰ)", "under-1": "1 ਸਾਲ ਤੋਂ ਘੱਟ", "1-3": "1 ਤੋਂ 3 ਸਾਲ", "3-plus": "3 ਸਾਲ ਤੋਂ ਵੱਧ",
       "below-10th": "10ਵੀਂ ਤੋਂ ਘੱਟ", "10th": "10ਵੀਂ ਪਾਸ", "12th": "12ਵੀਂ ਪਾਸ", "iti-diploma": "ਆਈਟੀਆਈ / ਡਿਪਲੋਮਾ", graduate: "ਗ੍ਰੈਜੂਏਟ",
       day: "ਦਿਨ", night: "ਰਾਤ", rotating: "ਬਦਲਦੀ ਸ਼ਿਫ਼ਟ, ਕੋਈ ਵੀ", now: "ਤੁਰੰਤ", week: "ਇੱਕ ਹਫ਼ਤੇ ਵਿੱਚ", month: "ਇੱਕ ਮਹੀਨੇ ਵਿੱਚ",
       "sidcul-bahadrabad": "ਸਿਡਕੁਲ / ਬਹਾਦਰਾਬਾਦ", "haridwar-jwalapur": "ਹਰਿਦੁਆਰ ਸ਼ਹਿਰ / ਜਵਾਲਾਪੁਰ", "roorkee-bhagwanpur": "ਰੁੜਕੀ / ਭਗਵਾਨਪੁਰ",
@@ -592,7 +587,6 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} ਵਿੱਚ ਕਿਤੇ ਹੋਰ`,
     },
     noFee: NO_FEE["pa-IN"],
-    shifts: SHIFTS_LINE["pa-IN"],
   },
   "kn-IN": {
     title: "ಫ್ಯಾಕ್ಟರಿ ಮತ್ತು ವೇರ್‌ಹೌಸ್ ಕೆಲಸಕ್ಕೆ ಅರ್ಜಿ: ಚಿಕ್ಕ ಫಾರ್ಮ್",
@@ -640,7 +634,7 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       "packing-machine": "ಪ್ಯಾಕಿಂಗ್ ಮೆಷಿನ್‌ಗಳು", moulding: "ಇಂಜೆಕ್ಷನ್ ಮೋಲ್ಡಿಂಗ್", press: "ಪ್ರೆಸ್ / ಶೀಟ್ ಮೆಟಲ್", "cnc-vmc": "CNC / VMC",
       "other-machine": "ಇತರ ಮೆಷಿನ್‌ಗಳು", "licence-experience": "ಲೈಸೆನ್ಸ್ ಮತ್ತು ಅನುಭವ ಎರಡೂ", "experience-only": "ಅನುಭವವಿದೆ, ಲೈಸೆನ್ಸ್ ಇಲ್ಲ",
       "want-to-learn": "ಇಲ್ಲ, ಆದರೆ ಕಲಿಯುತ್ತೇನೆ", typing: "ಟೈಪಿಂಗ್", excel: "Excel", tally: "Tally", "sap-erp": "SAP / ERP",
-      fresher: "ಇಲ್ಲ, ನಾನು ಫ್ರೆಷರ್", "under-1": "1 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ", "1-3": "1 ರಿಂದ 3 ವರ್ಷ", "3-plus": "3 ವರ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು",
+      fresher: "ಯಾವುದೇ ಅನುಭವ ಇಲ್ಲ (ಫ್ರೆಷರ್)", "under-1": "1 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ", "1-3": "1 ರಿಂದ 3 ವರ್ಷ", "3-plus": "3 ವರ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು",
       "below-10th": "SSLC ಗಿಂತ ಕಡಿಮೆ", "10th": "SSLC (10ನೇ) ಪಾಸ್", "12th": "PUC (12ನೇ) ಪಾಸ್", "iti-diploma": "ITI / ಡಿಪ್ಲೊಮಾ", graduate: "ಡಿಗ್ರಿ",
       day: "ಹಗಲು", night: "ರಾತ್ರಿ", rotating: "ರೊಟೇಷನ್, ಯಾವ ಶಿಫ್ಟ್ ಆದರೂ ಸರಿ", now: "ತಕ್ಷಣ", week: "ಒಂದು ವಾರದಲ್ಲಿ", month: "ಒಂದು ತಿಂಗಳಲ್ಲಿ",
       "sidcul-bahadrabad": "ಸಿಡ್ಕುಲ್ / ಬಹಾದ್ರಾಬಾದ್", "haridwar-jwalapur": "ಹರಿದ್ವಾರ ನಗರ / ಜ್ವಾಲಾಪುರ", "roorkee-bhagwanpur": "ರೂರ್ಕಿ / ಭಗವಾನ್‌ಪುರ",
@@ -702,6 +696,5 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
       elsewhereIn: (state) => `${state} – ಬೇರೆ ಊರು`,
     },
     noFee: NO_FEE["kn-IN"],
-    shifts: SHIFTS_LINE["kn-IN"],
   },
 };

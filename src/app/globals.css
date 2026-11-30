@@ -3499,8 +3499,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .header-phone {
   margin-left: 0;
 }
-/* The menu: the section's pages as large ruled rows, a rule, then the
-   doors and smaller lines. */
+/* The menu: its one action, the section's pages as large ruled rows,
+   labelled blocks, then the doors and smaller lines. */
 .sheet-nav {
   display: flex;
   flex-direction: column;
@@ -3537,12 +3537,62 @@ html:has(#apply) .ctx-apply .header-contact svg {
   text-decoration-color: var(--gold-500);
   text-underline-offset: 5px;
 }
-.sheet-phone {
-  display: inline-flex;
+/* The menu's one action: Request a crew or Apply, gold, at the top. */
+.sheet-cta {
+  display: flex;
   align-items: center;
-  min-height: 48px;
-  margin-top: 12px;
-  font-size: 15px;
+  justify-content: center;
+  min-height: 52px;
+  margin-top: 20px;
+  border-radius: 8px;
+  background: var(--gold-500);
+  color: #111111;
+  font-size: 17px;
+  font-weight: 600;
+}
+.sheet-cta:focus-visible {
+  outline: 2px solid var(--gold-700);
+  outline-offset: 3px;
+}
+/* Labelled blocks: the jobs places (two columns), qualifications, and how to
+   talk to us. */
+.sheet-label {
+  margin: 24px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.sheet-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.sheet-grid a,
+.sheet-line a,
+.sheet-talk a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+}
+.sheet-grid a[aria-current],
+.sheet-line a[aria-current] {
+  color: var(--gold-700);
+}
+.sheet-talk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sheet-talk a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-500);
+  text-underline-offset: 5px;
 }
 @media (max-width: 900px) {
   /* Phones and tablets: business pages keep the button and the menu,

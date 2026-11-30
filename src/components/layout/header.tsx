@@ -18,16 +18,15 @@ import {
   BUSINESS_LINKS,
   JOB_HUB_LINKS,
   JOBS_NAV,
-  SETU_LOGIN,
   WORK_DOOR,
-  jobGroupLinks,
   jobsDoorHref,
   referenceBarLinks,
   referenceLinks,
   type NavLink,
 } from "@/components/layout/nav-links";
-import { clusterById } from "@/content/registry";
-import { LOCATIONS_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { clusterById, linkable } from "@/content/registry";
+import { LOCATIONS_PATH, WAGE_HUB_PATH, WAGE_METHOD_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { siteConfig } from "@/content/site";
 import { track } from "@/lib/measurement/gateway";
 import { useVisitorContext } from "@/context/use-context";
 import { currentContext, noteAudience, notePick } from "@/context/runtime";
@@ -96,6 +95,13 @@ export type HeaderPhone = { display: string; href: string };
 
 /** A menu row: one link, or several on one line, with an optional lead-in. */
 type SheetRow = { links: AreaLink[]; lead?: string; lang?: string };
+/** A labelled block in the menu: the jobs places (two columns) and qualifications. */
+type SheetGroup = { label: string; links: AreaLink[]; grid?: boolean };
+/** The menu's way to talk to us (business and reference): a label, links, and the phone where the layout passes it. */
+type SheetTalk = { label: string; links: AreaLink[]; email?: boolean };
+
+/** Reference topics that share one menu row ("EPF · ESIC"): first topic → its partner. */
+const REFERENCE_PAIRS: Record<string, string> = { "/epf": "/esic", "/bonus": "/gratuity" };
 
 export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?: HeaderPhone }) {
   const pathname = usePathname();
@@ -280,9 +286,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const sheetAreaLinks: AreaLink[] = (ctx?.sides.business ?? []).filter((id) => clusterById(id)?.buyerHub).map((id, i) => buyerFor(id, i ? "2" : "1"));
   const sheetBusinessLinks: AreaLink[] = BUSINESS_LINKS.flatMap((l) => (l.href === LOCATIONS_PATH && sheetAreaLinks.length ? sheetAreaLinks : [l]));
   // Every market's jobs hub in the jobs menu: decided first, then nearby.
+  // Under the "Places" label, so the place name alone (two columns on a phone).
   const jobsHubs = orderedJobMarkets(decidedJobs, ctx?.region.nearby).map((id, i) => ({
     href: nearestLocalePath(jobsHubPath(id as Exclude<ClusterId, "other">), pageLocale),
-    label: JOBS_AREA_LABEL[pageLocale][id] ?? marketName(id, pageLocale) ?? id,
+    label: marketName(id, pageLocale) ?? JOBS_AREA_LABEL[pageLocale][id] ?? id,
     cluster: id,
     surface: "jobs" as const,
     pick: true,
@@ -294,19 +301,51 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const applyHub = (id: string) => nearestLocalePath(jobsHubPath(id as Exclude<ClusterId, "other">), pageLocale);
   const businessDoor: AreaLink = { href: "/", label: JOBS_NAV[doorLocale].business, lang: doorLang, audience: "business" };
   const jobsHome = nearestLocalePath("/jobs", pageLocale);
-  const nav: { bar: AreaLink[]; doors: AreaLink[]; sheet: SheetRow[]; more: SheetRow[]; cta?: NavLink } =
+  // The menu (phones), one per section, by what its visitor came to do
+  // (owner, 1 Dec 2026). Business: Request a crew first, the pages and
+  // Contact, then how to talk to us; labour law and jobs are doors at the
+  // bottom (Setu login is in the footer and on the Setu page). Reference:
+  // the topics, then help with compliance. Jobs: Apply first, the open
+  // jobs, the places (the visitor's first) and qualifications; never the
+  // business phone, the email or a contact link.
+  const referenceRows: SheetRow[] = [];
+  const partners = new Set(Object.values(REFERENCE_PAIRS));
+  // The method page is one tap from the wage hub; the menu keeps to topics.
+  const topics = referenceLinks().filter((l) => l.href !== WAGE_METHOD_PATH);
+  for (const l of topics) {
+    if (partners.has(l.href)) continue;
+    const partner = REFERENCE_PAIRS[l.href] && topics.find((p) => p.href === REFERENCE_PAIRS[l.href]);
+    referenceRows.push({ links: partner ? [l, partner] : [l] });
+  }
+  const contactLink: AreaLink = { href: "/contact", label: "Contact", audience: "business" };
+  const nav: {
+    bar: AreaLink[];
+    doors: AreaLink[];
+    title: string;
+    sheet: SheetRow[];
+    groups: SheetGroup[];
+    talk?: SheetTalk;
+    more: SheetRow[];
+    cta?: NavLink;
+  } =
     view === "jobs"
       ? {
           // "All jobs" is the logo.
           bar: [],
           doors: [businessDoor],
-          sheet: [
-            { links: jobsHubs },
-            ...jobGroupLinks(pageLocale).map((g) => ({ links: [g] })),
-            { links: JOB_HUB_LINKS[pageLocale].map((h) => ({ href: nearestLocalePath(`/jobs/${h.slug}`, pageLocale), label: h.label })) },
+          title: t.menu,
+          sheet: [{ links: [{ href: `${jobsHome}#open`, label: t.openNow, neutral: true, audience: "jobs" }] }],
+          groups: [
+            { label: t.places, grid: true, links: jobsHubs },
+            { label: t.forWhom, links: JOB_HUB_LINKS[pageLocale].map((h) => ({ href: nearestLocalePath(`/jobs/${h.slug}`, pageLocale), label: h.label, neutral: true })) },
           ],
           more: [
-            { links: [businessDoor] },
+            {
+              links: [
+                ...(linkable("/jobs/privacy", pageLocale) ? [{ href: nearestLocalePath("/jobs/privacy", pageLocale), label: t.details, neutral: true }] : []),
+                businessDoor,
+              ],
+            },
           ],
           cta: { href: applyFallback, label: t.apply },
         }
@@ -314,18 +353,23 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         ? {
             bar: referenceBarLinks(),
             doors: [businessDoor, ...jobsDoorSlots],
-            sheet: referenceLinks().map((l) => ({ links: [l] })),
-            more: [{ links: [businessDoor] }, { links: jobsDoors }],
+            title: "Labour law",
+            sheet: referenceRows,
+            groups: [],
+            talk: { label: "Need help with compliance?", links: [{ ...contactLink, label: "Contact us" }] },
+            more: [{ links: [businessDoor] }, { lead: work.lead, lang: doorLang, links: jobsDoors }],
           }
         : {
             bar: BUSINESS_LINKS.flatMap((l) => (l.href === LOCATIONS_PATH ? areaSlot : [l])),
             doors: jobsDoorSlots,
-            sheet: sheetBusinessLinks.map((l) => ({ links: [l] })),
-            // Setu login stays here for returning clients: the Setu page's
-            // traffic is mostly people looking for it.
+            title: "Vayasya Seva",
+            sheet: [...sheetBusinessLinks, contactLink].map((l) => ({ links: [l] })),
+            groups: [],
+            // The contact page has its own phone, email and form.
+            talk: onContact ? undefined : { label: "Talk to us", links: [], email: true },
             more: [
+              { links: [{ href: WAGE_HUB_PATH, label: "Minimum wages and labour law" }] },
               { lead: work.lead, lang: doorLang, links: jobsDoors },
-              { links: [{ href: SETU_LOGIN, label: "Setu login ↗" }] },
             ],
             cta: { href: "/contact", label: CREW_LABEL[pageLocale], lang: pageLang },
           };
@@ -508,8 +552,23 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
             <SheetTrigger className="mobile-menu" aria-label={isJobs ? t.openMenu : "Open navigation"}>
               <Menu size={24} />
             </SheetTrigger>
-            <SheetContent className="w-[min(360px,90vw)] p-7" lang={isJobs ? pageLang : "en-IN"}>
-              <SheetTitle className="mt-8 text-2xl">{isJobs ? t.menu : "Vayasya Seva"}</SheetTitle>
+            <SheetContent className="w-[min(360px,90vw)] overflow-y-auto p-7" lang={isJobs ? pageLang : "en-IN"}>
+              <SheetTitle className="mt-8 text-2xl">{nav.title}</SheetTitle>
+              {nav.cta && isJobs && (
+                // Apply: the same candidates as the bar's; the context's CSS shows one.
+                <span className="ctx-apply">
+                  {[{ id: "", href: applyFallback }, ...jobIds.map((id) => ({ id, href: applyHub(id) }))].map(({ id, href }) => (
+                    <Link key={href} href={href} className="sheet-cta" data-m={id} onClick={(e) => { applyHere(e); close(); }}>
+                      {nav.cta!.label}
+                    </Link>
+                  ))}
+                </span>
+              )}
+              {nav.cta && !isJobs && !onContact && (
+                <Link href={nav.cta.href} className="sheet-cta" lang={nav.cta.lang} onClick={() => { noteAudience("business"); close(); }}>
+                  {nav.cta.label}
+                </Link>
+              )}
               <nav aria-label={isJobs ? t.menu : "Mobile navigation"} className="sheet-nav">
                 {nav.sheet.map((row) => (
                   <p key={row.links[0].href} className="sheet-row">
@@ -517,14 +576,24 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
                   </p>
                 ))}
               </nav>
-              <nav aria-label={isJobs ? t.more : "More"} className="sheet-more">
-                {nav.more.map((row) => (
-                  <p key={row.links[0].href} lang={row.lang}>
-                    {row.lead && <span>{row.lead} </span>}
-                    {row.links.map((item) => navLink(item, { onClick: close }))}
-                  </p>
-                ))}
-              </nav>
+              {nav.groups.map((group) => (
+                <nav key={group.label} aria-label={group.label} className="sheet-group">
+                  <p className="sheet-label">{group.label}</p>
+                  <div className={group.grid ? "sheet-grid" : "sheet-line"}>{group.links.map((item) => navLink(item, { onClick: close }))}</div>
+                </nav>
+              ))}
+              {nav.talk && (
+                <div className="sheet-talk">
+                  <p className="sheet-label">{nav.talk.label}</p>
+                  {nav.talk.links.map((item) => navLink(item, { onClick: close }))}
+                  {showPhone && (
+                    <a href={phone.href} className="font-data">
+                      {phone.display}
+                    </a>
+                  )}
+                  {nav.talk.email && <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>}
+                </div>
+              )}
               {/* Every language, jobs pages included: on the smallest phones the
                   jobs bar drops its "More" list (globals.css), so this is the full one. */}
               {languages.length > 0 && (
@@ -536,11 +605,19 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
                   ))}
                 </nav>
               )}
-              {showPhone && (
-                <a href={phone.href} className="sheet-phone font-data">
-                  {phone.display}
-                </a>
-              )}
+              <nav aria-label={isJobs ? t.more : "More"} className="sheet-more">
+                {nav.more.map((row) => (
+                  <p key={row.links[0].href} lang={row.lang}>
+                    {row.lead && <span>{row.lead} </span>}
+                    {row.links.map((item, i) => (
+                      <span key={item.href}>
+                        {i > 0 && " · "}
+                        {navLink(item, { onClick: close })}
+                      </span>
+                    ))}
+                  </p>
+                ))}
+              </nav>
             </SheetContent>
           </Sheet>
         </div>

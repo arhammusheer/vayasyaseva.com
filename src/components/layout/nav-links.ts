@@ -76,43 +76,52 @@ export const JOBS_NAV: Record<
   {
     business: string; enquiries: string; apply: string; menu: string; sections: string; more: string; openMenu: string; language: string;
     logo: string; haridwar: string; details: string; privacy: string; terms: string; english: string;
+    /** The jobs menu: the open jobs on /jobs, the places list and the qualification hubs. */
+    openNow: string; places: string; forWhom: string;
   }
 > = {
   "en-IN": {
     business: "For businesses", enquiries: "Business enquiries", apply: "Apply", menu: "Jobs", sections: "Site sections", more: "More",
     openMenu: "Open navigation", language: "Language", logo: "Vayasya Seva jobs",
     haridwar: "Jobs in Haridwar", details: "Your details", privacy: "Privacy", terms: "Terms", english: "",
+    openNow: "Open jobs now", places: "Places", forWhom: "Jobs for",
   },
   "hi-IN": {
     business: "कंपनियों के लिए", enquiries: "पूछताछ", apply: "अप्लाई करें", menu: "नौकरी", sections: "साइट के हिस्से", more: "और",
     openMenu: "मेन्यू खोलें", language: "भाषा", logo: "Vayasya Seva नौकरी",
     haridwar: "हरिद्वार में नौकरी", details: "आपकी जानकारी", privacy: "गोपनीयता", terms: "नियम", english: " (अंग्रेज़ी में)",
+    openNow: "अभी की नौकरियाँ", places: "जगह", forWhom: "किसके लिए",
   },
   "hi-Latn-IN": {
     business: "Companies ke liye", enquiries: "Enquiry", apply: "Apply karein", menu: "Jobs", sections: "Site ke hisse", more: "Aur",
     openMenu: "Menu kholein", language: "Bhasha", logo: "Vayasya Seva jobs",
     haridwar: "Haridwar mein job", details: "Aapki jaankari", privacy: "Privacy", terms: "Terms", english: " (English)",
+    openNow: "Abhi ki naukriyan", places: "Jagah", forWhom: "Kiske liye",
   },
   "pa-IN": {
     business: "ਕੰਪਨੀਆਂ ਲਈ", enquiries: "ਪੁੱਛਗਿੱਛ", apply: "ਅਪਲਾਈ ਕਰੋ", menu: "ਨੌਕਰੀਆਂ", sections: "ਸਾਈਟ ਦੇ ਹਿੱਸੇ", more: "ਹੋਰ",
     openMenu: "ਮੀਨੂ ਖੋਲ੍ਹੋ", language: "ਭਾਸ਼ਾ", logo: "Vayasya Seva ਨੌਕਰੀਆਂ",
     haridwar: "ਹਰਿਦੁਆਰ ਵਿੱਚ ਨੌਕਰੀ", details: "ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ", privacy: "ਪ੍ਰਾਈਵੇਸੀ", terms: "ਨਿਯਮ", english: " (English)",
+    openNow: "ਹੁਣ ਦੀਆਂ ਨੌਕਰੀਆਂ", places: "ਥਾਂ", forWhom: "ਕਿਸ ਲਈ",
   },
   "kn-IN": {
     business: "ಕಂಪನಿಗಳಿಗೆ", enquiries: "ಬಿಸಿನೆಸ್ ಎನ್‌ಕ್ವೈರಿ", apply: "ಅರ್ಜಿ ಹಾಕಿ", menu: "ಉದ್ಯೋಗಗಳು", sections: "ಸೈಟ್‌ನ ವಿಭಾಗಗಳು", more: "ಇನ್ನಷ್ಟು",
     openMenu: "ಮೆನು ತೆರೆಯಿರಿ", language: "ಭಾಷೆ", logo: "Vayasya Seva ಉದ್ಯೋಗಗಳು",
     haridwar: "ಹರಿದ್ವಾರದಲ್ಲಿ ಉದ್ಯೋಗ", details: "ನಿಮ್ಮ ಮಾಹಿತಿ", privacy: "ಗೌಪ್ಯತೆ", terms: "ನಿಯಮಗಳು", english: " (English)",
+    openNow: "ಈಗ ಖಾಲಿ ಇರುವ ಹುದ್ದೆಗಳು", places: "ಸ್ಥಳಗಳು", forWhom: "ಯಾರಿಗೆ",
   },
   "te-IN": {
     business: "కంపెనీల కోసం", enquiries: "ఎంక్వైరీలు", apply: "దరఖాస్తు చేయండి", menu: "ఉద్యోగాలు", sections: "సైట్ విభాగాలు", more: "మరిన్ని",
     openMenu: "మెనూ తెరవండి", language: "భాష", logo: "Vayasya Seva ఉద్యోగాలు",
     haridwar: "హరిద్వార్‌లో ఉద్యోగాలు", details: "మీ వివరాలు", privacy: "గోప్యత", terms: "నిబంధనలు", english: " (English)",
+    openNow: "ఇప్పుడు ఉన్న ఉద్యోగాలు", places: "ప్రాంతాలు", forWhom: "ఎవరికి",
   },
 };
 
 /**
  * The four work groups on /jobs (each a #id on that page, listing the roles
- * in JOB_GROUP_ROLES) and the qualification hubs, in the jobs menu.
+ * in JOB_GROUP_ROLES). The jobs menu leaves them out (owner, 1 Dec 2026: the
+ * place decides, work only orders); the qualification hubs stay in it.
  */
 export const JOB_GROUPS: Record<Locale, { id: JobGroupId; label: string }[]> = {
   "en-IN": [
@@ -153,7 +162,7 @@ export const JOB_GROUPS: Record<Locale, { id: JobGroupId; label: string }[]> = {
   ],
 };
 
-/** The jobs menu's group links; seo:check fails if a group's #id is missing from /jobs. */
+/** The group links; seo:check fails if a group's #id is missing from /jobs. */
 export const jobGroupLinks = (locale: Locale): NavLink[] =>
   JOB_GROUPS[locale].map((g) => ({ href: `${nearestLocalePath("/jobs", locale)}#${g.id}`, label: g.label }));
 

@@ -2065,7 +2065,7 @@ async function runPublish(deps) {
                     row.last_error = check;
                     continue;
                 }
-                await queueNotices(query, row, urls);
+                await queueNotices(query, row, urls, now);
                 await query("UPDATE job_postings SET verified_hash = content_hash, last_error = NULL WHERE twenty_id = $1", [row.twenty_id]);
                 row.verified_hash = row.content_hash;
                 row.last_error = null;
@@ -2171,11 +2171,11 @@ async function checkPage(deps, row, url) {
         return "ok";
     return `${url} still answers ${page.status}${hasMarkup ? " with JobPosting markup" : ""}`;
 }
-async function queueNotices(query, row, urls) {
+async function queueNotices(query, row, urls, now) {
     const google = row.state === "live" ? "google_updated" : "google_deleted";
     await query(`UPDATE job_notices SET status = 'superseded' WHERE status = 'pending' AND url = ANY($1)`, [urls]);
     for (const url of urls) {
-        await query("INSERT INTO job_notices (twenty_id, url, kind) VALUES ($1, $2, $3), ($1, $2, 'indexnow')", [row.twenty_id, url, google]);
+        await query("INSERT INTO job_notices (twenty_id, url, kind, next_attempt_at) VALUES ($1, $2, $3, $4), ($1, $2, 'indexnow', $4)", [row.twenty_id, url, google, now.toISOString()]);
     }
 }
 async function sendGoogle(deps, result, now) {

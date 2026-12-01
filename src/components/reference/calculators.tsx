@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, ptTax, type GratuityExit, type PtRule } from "@/content/contributions";
+import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
 
 /**
  * The reference pages' calculators: one amount in, the shares out, worked
@@ -379,6 +379,40 @@ export function HolidayPayCalculator({ rule, presets }: { rule: "double" | "doub
     <div className="ref-calc">
       <AmountField label="Wages for one day" value={wage} onChange={setWage} presets={presets} />
       <Result rows={rows} total={["Twice the day's wages", inr(r.twice ?? 0)]} note={rule === "double-or-substitute" ? "The worker chooses: twice the wages, or the day's wages and another day off." : undefined} />
+    </div>
+  );
+}
+
+const LWF_EACH = { month: "Each month", "half-year": "Each half-year", year: "Each year" } as const;
+
+/**
+ * A fixed-amount Labour Welfare Fund (/labour-welfare-fund/<state>): the
+ * headcount in, each share and the deposit for the period out, and the
+ * year; a wage field only where the state sets wage bands.
+ */
+export function LwfFixedCalculator({ scheme, dueLabel }: { scheme: LwfFixed; dueLabel: string }) {
+  const [workers, setWorkers] = useState(40);
+  const banded = scheme.bands.length > 1;
+  const [wage, setWage] = useState(banded ? (scheme.bands[0].upTo ?? 0) + 1000 : 0);
+  const r = lwfFixed(scheme, workers, wage);
+  const each = LWF_EACH[scheme.period];
+  const rows: [string, string][] = [
+    [`Workers' share, ${each.toLowerCase()}`, inr(r.worker)],
+    [`Employer's share, ${each.toLowerCase()}`, inr(r.employer)],
+    [`Deposit, ${each.toLowerCase()}`, inr(r.deposit)],
+    ...(r.government ? ([["The government adds", inr(r.government)]] as [string, string][]) : []),
+  ];
+  return (
+    <div className="ref-calc">
+      <div>
+        <AmountField label="Workers on the register" prefix="" value={workers} onChange={setWorkers} presets={[10, 40, 120]} format={(n) => `${n} workers`} />
+        {banded && (
+          <div className="mt-5">
+            <AmountField label="Wages a month" value={wage} onChange={setWage} presets={[scheme.bands[0].upTo ?? 0, (scheme.bands[0].upTo ?? 0) + 1, 25000]} />
+          </div>
+        )}
+      </div>
+      <Result rows={rows} total={["In a year", inr(r.year)]} note={`Paid ${dueLabel}. The employer deducts the workers' share from wages and deposits both.`} />
     </div>
   );
 }

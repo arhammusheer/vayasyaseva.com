@@ -5,10 +5,10 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { Doors, Faqs, HERO_TIGHT } from "@/components/pages/minimum-wages";
 import { COMPLIANCE_HELP } from "@/content/compliance";
-import { lwfCopy as l, lwfStamp, stateFunds, type StateFund } from "@/content/pages/labour-welfare-fund";
+import { lwfCopy as l, lwfNoFundList, lwfStamp, stateFunds, type StateFund } from "@/content/pages/labour-welfare-fund";
 import { wageDoors, wageUi } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
-import { LWF_PATH, LWF_STATE_SLUGS, WAGE_HUB_PATH, lwfStatePath, wageStatePath, type LwfStateSlug } from "@/content/registry/identifiers";
+import { LWF_PATH, LWF_STATE_SLUGS, WAGE_HUB_PATH, WAGE_STATE_SLUGS, lwfStatePath, wageStatePath, type LwfStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
 import { formatDate } from "@/content/wages";
 import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { localePath } from "@/lib/i18n";
@@ -48,7 +48,7 @@ function statePage(slug: string) {
  */
 function StateSection({ fund }: { fund: StateFund }) {
   const { row, due } = fund;
-  const wagePage = wageStatePath(fund.slug);
+  const wagePage = (WAGE_STATE_SLUGS as readonly string[]).includes(fund.slug) ? wageStatePath(fund.slug as WageStateSlug) : undefined;
   const full = statePage(fund.slug);
   // "When" is in the table's due column where the state has a due date.
   const extras = row.explain?.filter(([label]) => !(due && label === "When")) ?? [];
@@ -85,7 +85,7 @@ function StateSection({ fund }: { fund: StateFund }) {
               {l.state.full(fund.name)} <ArrowRight size={18} aria-hidden="true" />
             </Link>
           )}
-          {linkable(wagePage, "en-IN") && (
+          {wagePage && linkable(wagePage, "en-IN") && (
             <Link href={wagePage} className="text-link">
               {l.state.wages(fund.name)} <ArrowRight size={18} aria-hidden="true" />
             </Link>
@@ -142,14 +142,14 @@ export function LabourWelfareFundPage() {
                   </td>
                   <td>{f.row.employer}</td>
                   <td className="col-split">{f.row.applies}</td>
-                  <td className="col-split">{f.due ? `${f.due.when}, ${f.due.detail}` : ""}</td>
+                  <td className="col-split">{f.due ? (f.due.detail ? `${f.due.when}, ${f.due.detail}` : f.due.when) : ""}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="wage-note">
-          {lwfStamp()} from each state&apos;s Act and its Labour Welfare Board&apos;s notices.{" "}
+          No Labour Welfare Fund contribution in {lwfNoFundList()}. {lwfStamp()} from each state&apos;s Act and its Labour Welfare Board&apos;s notices.{" "}
           <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
             {l.links.compliance} <ArrowRight size={16} aria-hidden="true" />
           </Link>

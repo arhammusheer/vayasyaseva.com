@@ -113,6 +113,31 @@ export function holidayWorkPay(dayWage: number, rule: "double" | "double-or-subs
   return { rule, twice, single: wage, dayOff: true };
 }
 
+/** A fixed-amount Labour Welfare Fund (src/content/lwf-states.ts LwfScheme), as the calculator needs it. */
+export type LwfFixed = {
+  period: "month" | "half-year" | "year";
+  bands: { upTo?: number; worker: number; employer: number }[];
+  government?: number;
+  employerMinimum?: number;
+};
+const LWF_PERIODS = { month: 12, "half-year": 2, year: 1 } as const;
+
+/**
+ * A fixed-amount Labour Welfare Fund for a headcount on one monthly wage:
+ * the band the wage falls in (inclusive), then each share for the period,
+ * the deposit (worker and employer together), and the year.
+ */
+export function lwfFixed(scheme: LwfFixed, workers: number, monthlyWage = 0) {
+  const n = Math.max(0, Math.floor(workers));
+  const band = scheme.bands.find((b) => b.upTo === undefined || monthlyWage <= b.upTo) ?? scheme.bands[scheme.bands.length - 1];
+  const periods = LWF_PERIODS[scheme.period];
+  const worker = band.worker * n;
+  const employer = n > 0 ? Math.max(band.employer * n, scheme.employerMinimum ?? 0) : 0;
+  const government = (scheme.government ?? 0) * n;
+  const deposit = worker + employer;
+  return { band, worker, employer, government, deposit, periods, year: deposit * periods, yearEmployer: employer * periods };
+}
+
 export const BONUS_ELIGIBLE_UP_TO = 21_000;
 export const BONUS_CALCULATION_CEILING = 7_000;
 /**

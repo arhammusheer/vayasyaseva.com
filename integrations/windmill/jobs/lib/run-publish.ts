@@ -205,7 +205,7 @@ export async function runPublish(deps: PublishDeps): Promise<PublishResult> {
           row.last_error = check;
           continue;
         }
-        await queueNotices(query, row, urls);
+        await queueNotices(query, row, urls, now);
         await query("UPDATE job_postings SET verified_hash = content_hash, last_error = NULL WHERE twenty_id = $1", [row.twenty_id]);
         row.verified_hash = row.content_hash;
         row.last_error = null;
@@ -328,12 +328,13 @@ async function checkPage(deps: PublishDeps, row: Row, url: string): Promise<"ok"
   return `${url} still answers ${page.status}${hasMarkup ? " with JobPosting markup" : ""}`;
 }
 
-async function queueNotices(query: Query, row: Row, urls: string[]) {
+/** Notices are due from the run's own clock (deps.now), which sendGoogle compares against, not the database's. */
+async function queueNotices(query: Query, row: Row, urls: string[], now: Date) {
   const google = row.state === "live" ? "google_updated" : "google_deleted";
   // A newer notice for the same URL replaces any still waiting.
   await query(`UPDATE job_notices SET status = 'superseded' WHERE status = 'pending' AND url = ANY($1)`, [urls]);
   for (const url of urls) {
-    await query("INSERT INTO job_notices (twenty_id, url, kind) VALUES ($1, $2, $3), ($1, $2, 'indexnow')", [row.twenty_id, url, google]);
+    await query("INSERT INTO job_notices (twenty_id, url, kind, next_attempt_at) VALUES ($1, $2, $3, $4), ($1, $2, 'indexnow', $4)", [row.twenty_id, url, google, now.toISOString()]);
   }
 }
 

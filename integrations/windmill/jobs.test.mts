@@ -325,13 +325,13 @@ test("without Google access the notices wait; a 403 tells the hub once", async (
   const [{ pending }] = await query<{ pending: number }>("SELECT count(*)::int AS pending FROM job_notices WHERE status = 'pending' AND attempts = 0");
   assert.equal(pending, 3);
 
-  await query("UPDATE job_notices SET next_attempt_at = now() - interval '1 minute'");
+  await query("UPDATE job_notices SET next_attempt_at = $1", [new Date(NOW.getTime() - 60_000).toISOString()]);
   const denied = harness({ google: "denied" });
   await runPublish(denied.deps(query, twenty.crm));
   assert.equal(denied.events.length, 1);
   assert.equal(denied.events[0].type, "platform.jobs_google_denied");
   assert.equal(denied.events[0].status, "firing");
-  await query("UPDATE job_notices SET next_attempt_at = now() - interval '1 minute'");
+  await query("UPDATE job_notices SET next_attempt_at = $1", [new Date(NOW.getTime() - 60_000).toISOString()]);
   await runPublish(denied.deps(query, twenty.crm));
   assert.equal(denied.events.length, 1, "still firing: not sent again");
 });

@@ -24,6 +24,7 @@ import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, PT_STATE_SLUGS, HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, wageStatePath } from "@/content/registry/identifiers";
 import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
 import { ptStates } from "@/content/pt";
+import { lwfStates } from "@/content/lwf";
 import { CENTRAL_SPHERE, MONTH_RULES, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
@@ -90,7 +91,7 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
         ? [`- [VDA and DA tracker](${baseUrl}/en-in${WAGE_VDA_PATH}): The variable dearness allowance or DA in force in each state above, when it last changed, each state's revision dates, and which revisions are due but not yet published`]
         : []),
       ...(linkable(LWF_PATH, "en-IN")
-        ? [`- [Labour Welfare Fund by state](${baseUrl}/en-in${LWF_PATH}): Who each state's Labour Welfare Fund covers, the worker's and the employer's share, and when it is due, from each state's Act and Labour Welfare Board notices`, ...LWF_STATE_SLUGS.filter((s) => linkable(lwfStatePath(s), "en-IN")).map((s) => `- [Labour Welfare Fund in ${s === "delhi" ? "Delhi" : "Haryana"}](${baseUrl}/en-in${lwfStatePath(s)}): Who counts, both shares, a worked example, how to pay online, and late payment and penalties, from the state's Act and notices`)]
+        ? [`- [Labour Welfare Fund by state](${baseUrl}/en-in${LWF_PATH}): Who each state's Labour Welfare Fund covers, the worker's and the employer's share, and when it is due, from each state's Act and Labour Welfare Board notices`, ...LWF_STATE_SLUGS.filter((s) => linkable(lwfStatePath(s), "en-IN")).map((s) => `- [Labour Welfare Fund in ${lwfStates[s].name}](${baseUrl}/en-in${lwfStatePath(s)}): Who counts, both shares, a calculator, when and how to pay, and late payment, from the state's Act and notices`)]
         : []),
       ...[
         ["/epf", "EPF for employers", "The ₹25,000 wage ceiling from 17 September 2026, the 12% split into EPS and EPF, EDLI and admin charges, due dates, damages and contract workers"],

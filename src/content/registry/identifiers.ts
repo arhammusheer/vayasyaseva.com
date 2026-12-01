@@ -136,8 +136,28 @@ export const wageStatePath = (state: WageStateSlug) => `${WAGE_HUB_PATH}/${state
 export const WAGE_METHOD_PATH = `${WAGE_HUB_PATH}/how-we-check`;
 /** Labour Welfare Fund by state (18 Oct 2026), from the employer dues in src/content/statutory.ts. */
 export const LWF_PATH = "/labour-welfare-fund";
-/** States with a Labour Welfare Fund page of their own (18 Oct 2026: the two with real search demand). Append-only. */
-export const LWF_STATE_SLUGS = ["haryana", "delhi"] as const;
+/**
+ * States with a Labour Welfare Fund page of their own: Haryana and Delhi
+ * (18 Oct 2026, their own figures), then every other state with a fund
+ * (1 Dec 2026, the shared template, src/content/lwf/states). Append-only.
+ */
+export const LWF_STATE_SLUGS = [
+  "haryana",
+  "delhi",
+  "maharashtra",
+  "karnataka",
+  "tamil-nadu",
+  "west-bengal",
+  "gujarat",
+  "andhra-pradesh",
+  "telangana",
+  "kerala",
+  "madhya-pradesh",
+  "punjab",
+  "goa",
+  "odisha",
+  "chandigarh",
+] as const;
 export type LwfStateSlug = (typeof LWF_STATE_SLUGS)[number];
 export const lwfStatePath = (state: LwfStateSlug) => `${LWF_PATH}/${state}`;
 /** Professional Tax by state (18 Oct 2026; every levying state from 1 Dec 2026). */

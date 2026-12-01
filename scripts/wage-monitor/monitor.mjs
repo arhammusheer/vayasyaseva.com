@@ -377,7 +377,7 @@ export function registryProblems(wageStates, registry) {
     for (const l of [...(entry?.listings ?? []), ...(entry?.pages ?? []), ...(entry?.documents ?? [])]) {
       if (!/^https:\/\//.test(l.url)) problems.push(`${label}: ${l.url} is not https`);
       if (!l.name) problems.push(`${label}: ${l.url} has no name`);
-      if (label === "reference" && !["pt", "holidays"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt or holidays`);
+      if (label === "reference" && !["pt", "holidays", "lwf"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt, holidays or lwf`);
       for (const key of ["match", "ignore"]) {
         if (!l[key]) continue;
         try {

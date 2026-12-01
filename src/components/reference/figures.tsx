@@ -403,3 +403,48 @@ export function HolidayMix({ national, festival, compulsory }: { national: numbe
     </figure>
   );
 }
+
+/**
+ * A fixed-amount Labour Welfare Fund's year: the deposit for one worker
+ * (worker and employer together) in each month it falls due, January to
+ * December.
+ */
+const EACH_PERIOD = { month: "each month", "half-year": "each half-year", year: "each year" } as const;
+
+export function LwfYear({ name, period, dueMonths, worker, employer }: { name: string; period: "month" | "half-year" | "year"; dueMonths: number[]; worker: number; employer: number }) {
+  const deposit = worker + employer;
+  const due = new Set(period === "month" ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : dueMonths);
+  const year = deposit * { month: 12, "half-year": 2, year: 1 }[period];
+  // A yearly amount with two due dates and no split in the rules (Odisha): mark the dates, name no amount on either.
+  const label = (m: number) => (due.has(m) && !(period === "year" && due.size > 1) ? inr(deposit) : "");
+  return (
+    <figure className="ref-figure">
+      <div className="ref-months" style={{ alignItems: "end" }} role="img" aria-label={`Labour Welfare Fund in ${name} for one worker: ${inr(year)} in the year, due in ${MONTH_LONG.filter((_, i) => due.has(i + 1)).join(" and ")}.`}>
+        {MONTH_SHORT.map((m, i) => (
+          <div key={m}>
+            <span className="val">{label(i + 1)}</span>
+            <div className={`bar ${due.has(i + 1) ? "is-gold" : ""}`} style={{ height: due.has(i + 1) ? 64 : 2 }} />
+            <span className="mon">{m}</span>
+          </div>
+        ))}
+      </div>
+      <div className="ref-split-amount">
+        <div>
+          <strong>{inr(worker)}</strong>
+          <span>from the worker, {EACH_PERIOD[period]}</span>
+        </div>
+        <span className="op" aria-hidden="true">+</span>
+        <div>
+          <strong>{inr(employer)}</strong>
+          <span>from the employer</span>
+        </div>
+        <span className="op" aria-hidden="true">=</span>
+        <div className="is-gold">
+          <strong>{inr(deposit)}</strong>
+          <span>{EACH_PERIOD[period]} for each worker</span>
+        </div>
+      </div>
+      <figcaption>{period === "year" ? `${inr(year)} a year for each worker.` : `${inr(year)} a year for each worker, in ${period === "month" ? "twelve monthly" : "two half-yearly"} amounts.`}</figcaption>
+    </figure>
+  );
+}

@@ -8,6 +8,7 @@
  * no agency words, nothing that implies we supply crews in a
  * state outside our markets.
  */
+import { lwfNoFund, lwfStates } from "@/content/lwf";
 import type { WageStateSlug } from "@/content/registry/identifiers";
 import { STATUTORY_CHECKED, employerDues, statutorySources, type Deadline, type DueRow } from "@/content/statutory";
 import { formatShortMonth, getWageState } from "@/content/wages";
@@ -15,7 +16,8 @@ import { formatShortMonth, getWageState } from "@/content/wages";
 const LWF = "Labour Welfare Fund";
 
 export type StateFund = {
-  slug: WageStateSlug;
+  /** A wage state's slug, or (1 Dec 2026) a state with only a Labour Welfare Fund page. */
+  slug: string;
   name: string;
   row: DueRow;
   /** The due date from the state's strip; undefined if the strip has none. */
@@ -44,18 +46,49 @@ export function stateFunds(): StateFund[] {
       };
     })
     .filter((f): f is StateFund => f !== null)
+    .concat(pageOnlyFunds())
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+/**
+ * States with no wage page, so no employer dues row (1 Dec 2026): their
+ * row comes from the state's own Labour Welfare Fund page (`hub`), with the
+ * same shape, so the table and the sections treat every state alike.
+ */
+function pageOnlyFunds(): StateFund[] {
+  return Object.values(lwfStates)
+    .filter((d) => d.hub && !(d.slug in employerDues))
+    .map((d) => {
+      const ids = new Set(d.sources);
+      return {
+        slug: d.slug,
+        name: d.name,
+        row: { name: LWF, topic: "lwf" as const, applies: d.hub!.covers, worker: d.hub!.worker, employer: d.hub!.employer, sources: d.sources },
+        due: { when: d.hub!.due, detail: "", what: LWF, sources: d.sources },
+        noContribution: false,
+        sources: statutorySources.filter((x) => ids.has(x.id)),
+      };
+    });
+}
+
+/** "Rajasthan, Bihar … and Puducherry": the states with no fund, for the hub's note. */
+export const lwfNoFundList = () => list(lwfNoFund);
 
 const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? ""));
 
 /** "Updated Oct 2026": the date the dues were checked against the documents. */
-export const lwfStamp = () => `Updated ${formatShortMonth(STATUTORY_CHECKED)}`;
+export const lwfStamp = () => {
+  // The latest check: the dues rows (STATUTORY_CHECKED) or a state page's own (1 Dec 2026).
+  const latest = [STATUTORY_CHECKED, ...Object.values(lwfStates).map((d) => d.checked ?? "")].sort().at(-1)!;
+  return `Updated ${formatShortMonth(latest)}`;
+};
 
 export const lwfCopy = {
   /** Before " | Vayasya Seva": at most 55 characters. */
   title: "Labour Welfare Fund (LWF) 2026: Contribution by State",
   description: (names: string[]) => {
+    // Every state with a fund (1 Dec 2026): too many to name in 160 characters.
+    if (names.length > 10) return `Labour Welfare Fund in all ${names.length} states that have one: the worker's and employer's share, who it covers and when it is due. ${lwfStamp()}.`;
     const states = list(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP" } as Record<string, string>)[n] ?? n));
     // Nine states (Gujarat, 29 Nov 2026) run past 160 characters with the longer frame.
     return names.length > 8 ? `LWF in ${states}: worker and employer shares, coverage and due dates. ${lwfStamp()}.` : `LWF in ${states}: worker and employer shares, who it covers and the due date. ${lwfStamp()}.`;

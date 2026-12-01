@@ -1,5 +1,6 @@
 import type { WageStateSlug } from "@/content/registry/identifiers";
 import { holidaySources } from "@/content/holidays";
+import { lwfSources } from "@/content/lwf";
 import { ptSources } from "@/content/pt";
 
 /**
@@ -641,7 +642,7 @@ const baseSources: StatutorySource[] = [
 ];
 
 /** The documents every reference page cites, the Professional Tax state pages' (src/content/pt) and the holiday pages' (src/content/holidays) included. */
-export const statutorySources: StatutorySource[] = [...baseSources, ...ptSources, ...holidaySources];
+export const statutorySources: StatutorySource[] = [...baseSources, ...ptSources, ...holidaySources, ...lwfSources];
 
 const wages: Deadline = { when: "7th", detail: "of the next month", what: "Wages, in full", sources: ["cow-2019"] };
 const epfEsic: Deadline = {
@@ -779,7 +780,7 @@ export const employerDues: Partial<Record<WageStateSlug, StateDues>> = {
       epf,
       esic,
       { name: "Professional Tax", topic: "pt", applies: "Wages of ₹25,000 a month or more", worker: "₹200 a month, ₹300 in February", employer: "Deducts and pays it", sources: ["ka-pt-act", "ka-pt-2025"] },
-      { name: "Labour Welfare Fund", topic: "lwf", applies: "Factories with 10+ workers, 20+ contract workers, shops with 50+", worker: "₹50 a year", employer: "₹100 a year", sources: ["ka-lwf-2025"] },
+      { name: "Labour Welfare Fund", topic: "lwf", applies: "Factories, 20+ contract workers, shops with more than 50", worker: "₹50 a year", employer: "₹100 a year", sources: ["ka-lwf-2025"] },
       bonusRow,
       gratuityRow,
     ],
@@ -810,7 +811,7 @@ export const employerDues: Partial<Record<WageStateSlug, StateDues>> = {
       wages,
       epfEsic,
       { when: "Month end", detail: "of the next month", what: "Development tax, deducted the month before", sources: ["pb-psdt-act", "pb-psdt-rules-2021"] },
-      { when: "Half-yearly", detail: "before 15 Oct and 15 Apr", what: "Labour Welfare Fund, for factories and other units with more than 20 persons", sources: ["pb-lwf-act", "pb-lwf-2014"] },
+      { when: "Half-yearly", detail: "before 15 Oct and 15 Apr", what: "Labour Welfare Fund, for every factory, and other establishments with more than 20 persons", sources: ["pb-lwf-act", "pb-lwf-2014"] },
       licence("Punjab's rules are still in draft; ask the Labour Department how to apply."),
     ],
     rows: [

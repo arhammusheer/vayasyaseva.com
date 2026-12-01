@@ -1,4 +1,5 @@
 import type { LwfStateSlug } from "@/content/registry/identifiers";
+import type { StatutorySource } from "@/content/statutory";
 
 /**
  * The Labour Welfare Fund in detail for the states with a page of their own
@@ -27,6 +28,26 @@ import type { LwfStateSlug } from "@/content/registry/identifiers";
  *   online portal was checked live.
  */
 
+/**
+ * A fixed-amount fund (every state but Haryana, 1 Dec 2026): so much per
+ * worker per period, by monthly wage band where the state sets bands. The
+ * figure and the calculator on the shared template read only this, so the
+ * page's numbers have one home.
+ */
+export type LwfScheme = {
+  period: "month" | "half-year" | "year";
+  /** Monthly wage bands, inclusive; one band with no `upTo` where the amount is the same for everyone. */
+  bands: { upTo?: number; worker: number; employer: number }[];
+  /** The months the deposit is due in (1 to 12), for the year strip. */
+  dueMonths: number[];
+  /** "by 15 July and 15 January": completes "Paid …". */
+  dueLabel: string;
+  /** What the government adds per worker per period, where it does. */
+  government?: number;
+  /** The least the employer's share can be in a period, whatever the headcount (Madhya Pradesh: ₹2,500 a half-year from 30 Jan 2026). */
+  employerMinimum?: number;
+};
+
 export type LwfStateDetail = {
   slug: LwfStateSlug;
   name: string;
@@ -41,13 +62,27 @@ export type LwfStateDetail = {
   /** The signature figure's heading and line. */
   figure: { heading: string; intro: string };
   calculator: { intro: string };
+  /** The shared template's figure and calculator read this; Haryana and Delhi keep their own. */
+  scheme?: LwfScheme;
   rules: { heading: string; rows: { label: string; text: string }[] }[];
-  pay: { text: string; link: { href: string; label: string } };
+  /** How to pay online, where the board has a portal. */
+  pay?: { text: string; link: { href: string; label: string } };
   faqs: { question: string; answer: string }[];
+  /** statutorySources ids, in the order listed. */
   sources: string[];
+  /** New documents this page cites (ids unique across statutory.ts), merged into statutorySources. */
+  documents?: StatutorySource[];
+  /**
+   * The hub table's cells, for a state with no wage page (and so no employer
+   * dues row in statutory.ts to read them from).
+   */
+  hub?: { covers: string; worker: string; employer: string; due: string };
+  /** ISO date checked against the documents; Haryana and Delhi 18 Oct 2026. */
+  checked?: string;
 };
 
-export const lwfStates: Record<LwfStateSlug, LwfStateDetail> = {
+/** Haryana and Delhi, each with its own figure and calculator (18 Oct 2026). */
+export const lwfBespoke: Record<"haryana" | "delhi", LwfStateDetail> = {
   haryana: {
     slug: "haryana",
     name: "Haryana",

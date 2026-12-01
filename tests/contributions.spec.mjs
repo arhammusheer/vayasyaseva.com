@@ -61,6 +61,18 @@ test('Professional tax: monthly bands with Maharashtra\'s February, annual twelf
   assert.deepEqual([c.ptTax(tn, 12000).base, c.ptTax(tn, 12000).period, c.ptTax(tn, 12000).year], [72000, 1025, 2050]);
 });
 
+test('Labour Welfare Fund, fixed amounts: shares per period by headcount, wage bands, the employer minimum, the year', () => {
+  // Maharashtra from June 2024: ₹25 and ₹75 a half-year.
+  assert.deepEqual(c.lwfFixed({ period: 'half-year', bands: [{ worker: 25, employer: 75 }] }, 40), { band: { worker: 25, employer: 75 }, worker: 1000, employer: 3000, government: 0, deposit: 4000, periods: 2, year: 8000, yearEmployer: 6000 });
+  // Madhya Pradesh from 30 Jan 2026: ₹10 and ₹50, the employer at least ₹2,500 a half-year.
+  const mp = { period: 'half-year', bands: [{ worker: 10, employer: 50 }], employerMinimum: 2500 };
+  assert.deepEqual([c.lwfFixed(mp, 10).employer, c.lwfFixed(mp, 60).employer, c.lwfFixed(mp, 0).employer], [2500, 3000, 0]);
+  // Punjab: ₹5 and ₹20 a month; wage bands pick by monthly wage, inclusive.
+  assert.equal(c.lwfFixed({ period: 'month', bands: [{ worker: 5, employer: 20 }] }, 3).year, 900);
+  const banded = { period: 'year', bands: [{ upTo: 3000, worker: 6, employer: 18 }, { worker: 12, employer: 36 }], government: 10 };
+  assert.deepEqual([c.lwfFixed(banded, 1, 3000).worker, c.lwfFixed(banded, 1, 3001).worker, c.lwfFixed(banded, 2, 3001).government], [6, 12, 20]);
+});
+
 test('Statutory bonus: ₹7,000 or the minimum wage, whichever is higher; 8⅓% to 20%; nothing above ₹21,000', () => {
   // Haryana unskilled: the minimum wage is the base.
   const hr = c.bonus(15220.71, 15220.71);

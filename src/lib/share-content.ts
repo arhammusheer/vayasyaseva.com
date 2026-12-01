@@ -9,8 +9,9 @@ import { JOB_ROLE_SLUGS, JOB_HUB_SLUGS, isJobRole, type JobRole } from "./talent
 import { locationCopyIn, locationPages } from "@/content/locations";
 import { servicePages } from "@/content/service-pages";
 import { ptStates } from "@/content/pt";
+import { lwfStates } from "@/content/lwf";
 import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
-import { HOLIDAY_STATE_SLUGS, PT_STATE_SLUGS, holidayStatePath, ptStatePath } from "@/content/registry/identifiers";
+import { HOLIDAY_STATE_SLUGS, LWF_STATE_SLUGS, PT_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath } from "@/content/registry/identifiers";
 
 export type ShareContent = { key: string; path: string; locale: Locale; variant: string; heading: string; description: string; eyebrow: string };
 export const shareKey = (path: string, locale: Locale, variant = "") => `${locale}:${path}:${variant}`;
@@ -55,6 +56,10 @@ const COMMON: Record<string, { heading: string; description: string }> = {
 for (const slug of PT_STATE_SLUGS) {
   const d = ptStates[slug];
   COMMON[ptStatePath(slug)] = { heading: `Professional Tax\nin ${d.name}.`, description: `${d.hub.amount}. ${d.hub.who}.` };
+}
+for (const slug of LWF_STATE_SLUGS) {
+  const d = lwfStates[slug];
+  if (d.scheme && !COMMON[lwfStatePath(slug)]) COMMON[lwfStatePath(slug)] = { heading: `Labour Welfare Fund\nin ${d.name}.`, description: d.lede.split(". ")[0].replace(/\.$/, "") + "." };
 }
 for (const slug of HOLIDAY_STATE_SLUGS) {
   const d = holidayStates[slug];

@@ -1,6 +1,3 @@
-import { OpenNowList } from "@/components/pages/job-opening";
-import { openingsFeedOrEmpty } from "@/lib/openings";
-import { openNow } from "@vspl/contracts/openings";
 import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { FaqSection } from "@/components/sections/faq-section";
@@ -46,15 +43,15 @@ export function jobClusterMetadata(slug: string, locale: Locale) {
  * The Haridwar jobs landing (PLAN §5.3), the one form page every Apply link
  * opens: the form on the first screen, what happens after you apply and
  * three questions. Role links live on /jobs, not under the role chips. No
- * phone anywhere: this is a jobs page.
+ * phone anywhere: this is a jobs page. No list of open jobs either (owner,
+ * 1 Dec 2026: a short list reads as "only these", and puts people off
+ * applying); the openings are on /jobs and their own pages.
  */
-export async function JobClusterPage({ slug, locale }: { slug: string; locale: Locale }) {
+export function JobClusterPage({ slug, locale }: { slug: string; locale: Locale }) {
   const c = clusterOrThrow(slug, locale);
   const jobs = jobsCopy[jobsLocale(locale)];
   const url = localePath(clusterPath(c.slug), locale);
   const paused = isPaused(clusterPath(c.slug), locale);
-  // This cluster's real openings (docs/job-postings.md), newest first; none on a paused hub.
-  const openings = paused ? [] : openNow(await openingsFeedOrEmpty()).filter((o) => o.cluster === c.slug);
   return (
     <>
       <JsonLd
@@ -85,12 +82,6 @@ export async function JobClusterPage({ slug, locale }: { slug: string; locale: L
           </div>
         </div>
       </section>
-
-      {openings.length > 0 && (
-        <div className="site-shell pb-12">
-          <OpenNowList openings={openings} locale={locale} />
-        </div>
-      )}
 
       <section className="jobs-after" aria-label={c.after.label}>
         <div className="site-shell">

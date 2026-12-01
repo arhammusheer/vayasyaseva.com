@@ -9,6 +9,7 @@ import { importTs, root } from '../scripts/lib/register-ts.mjs';
 import { describeDocument, diffLines, documentLinks, htmlText, sha256, spaBundleLinks, spaLinkId, spaScript, wpDocumentLinks } from '../scripts/wage-monitor/extract.mjs';
 import { ARCHIVED, buildTargets, coverageProblems, fetchSource, fingerprint, istDate, locationTargets, pageLines, registryProblems, relayFetch, runMonitor, targetKey, tshcCaseLines } from '../scripts/wage-monitor/monitor.mjs';
 import { extractPdfText, parseCMap } from '../scripts/wage-monitor/pdf-text.mjs';
+import { recheckEvent, referenceDue } from '../scripts/lib/reference-freshness.mjs';
 import { CHECKS_KEY, checksDocument, checksNote, listingChecks } from '../scripts/wage-monitor/checks.mjs';
 import { issueTitle, monitorFailedEvent, renderTopicMessage, reportEvents, reportToHub, safe } from '../scripts/wage-monitor/report.mjs';
 import { hubClient, hubFromEnv, parseNotify } from '../scripts/lib/notify-hub.mjs';
@@ -978,4 +979,20 @@ test("Gujarat's News page: the Gujarati circulars are kept, the other notices dr
   // Every cited circular's listing is a wages listing in the registry, and Gujarat's PT, LWF and licence are watched.
   assert.deepEqual(registryProblems(wageStates, registry).filter((p) => p.startsWith('gujarat')), []);
   assert.deepEqual(coverageProblems(wageStates, registry).filter((p) => p.startsWith('gujarat')), []);
+});
+
+test('reference pages: stale after 180 days, a missing holiday list once the year begins, next year from October; one digest event', () => {
+  const data = { year: 2027, pages: [
+    { path: '/professional-tax/kerala', name: 'Professional Tax in Kerala', checked: '2026-12-01' },
+    { path: '/holidays/punjab', name: 'Holidays in Punjab', checked: '2026-12-01', holidayList: false },
+    { path: '/holidays/odisha', name: 'Holidays in Odisha', checked: '2026-12-01', holidayList: true },
+  ] };
+  assert.deepEqual(referenceDue(data, '2026-12-07'), []);
+  assert.deepEqual(referenceDue(data, '2027-01-04').map((d) => `${d.kind} ${d.path}`), ['no-list /holidays/punjab']);
+  assert.deepEqual(referenceDue(data, '2027-06-07').map((d) => d.kind), ['stale', 'stale', 'no-list', 'stale']);
+  assert.ok(referenceDue(data, '2027-10-04').some((d) => d.kind === 'next-year'));
+  assert.equal(recheckEvent([], '2027-01-04'), null);
+  const e = recheckEvent(referenceDue(data, '2027-01-04'), '2027-01-04');
+  assert.deepEqual([e.type, e.severity, e.dedupeKey], ['compliance.recheck_due', 'info', 'compliance:recheck:2027-01-04']);
+  assert.match(e.body, /https:\/\/www\.vayasyaseva\.com\/en-in\/holidays\/punjab/);
 });

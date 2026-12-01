@@ -9,7 +9,10 @@
   ],
   "legacyTlsHosts": [
     "siidcul.com",
-    "punjabassembly.gov.in"
+    "punjabassembly.gov.in",
+    "comtax.wb.gov.in",
+    "punjab.gov.in",
+    "www.punjab.gov.in"
   ],
   "relayHosts": [
     "pblabour.gov.in",
@@ -243,6 +246,12 @@
           "name": "Labour Department, Haryana: news and notifications (OSH Code and contract labour)",
           "topic": "licence",
           "match": "occupational safety|\\bOSH\\b|contract labour|ठेका"
+        },
+        {
+          "url": "https://hrylabour.gov.in/home/readmore?cat_id=67&status=1",
+          "name": "Haryana Labour Welfare Board: notices (the yearly contribution-limit notice under section 9A is posted here, not in cat_id=46)",
+          "topic": "lwf",
+          "match": "contribution|अंशदान|9A|welfare fund"
         }
       ],
       "documents": [
@@ -275,6 +284,12 @@
           "match": "haryana",
           "ignore": "^(?:[^,]{1,40} , )*haryana(?: , [^,]{1,40})*$",
           "allowEmpty": true
+        },
+        {
+          "url": "https://hrylabour.gov.in/content/cms/MTU",
+          "name": "Haryana Labour Welfare Board: about page, section 9-A contribution table (employee 0.2% subject to a limit, employer twice; a new year's row appears here)",
+          "topic": "lwf",
+          "match": "limit of rs|\\(per month\\)|effective date"
         }
       ]
     },
@@ -302,6 +317,12 @@
           "name": "Labour Department, Punjab: acts and rules (OSH Code and contract labour)",
           "topic": "licence",
           "match": "contract labour|occupational|safety|\\bOSH\\b"
+        },
+        {
+          "url": "https://pblabour.gov.in/Profile/PunjabWelfareBoard",
+          "name": "Punjab Labour Welfare Board page: board notifications and schemes (a gazette notification of the 2025 Act raising contributions would be added here or to Acts and Rules)",
+          "topic": "lwf",
+          "match": "PunjabWalfare"
         }
       ],
       "pages": [
@@ -385,11 +406,6 @@
           "match": "professional tax|profession tax|ವೃತ್ತಿ ತೆರಿಗೆ"
         },
         {
-          "url": "https://klwb.karnataka.gov.in/en",
-          "name": "Karnataka Labour Welfare Board: notices",
-          "topic": "lwf"
-        },
-        {
           "url": "https://gst.karnataka.gov.in/Profession_tax.aspx",
           "name": "Commercial Taxes Department, Karnataka: Professional Tax acts, rules and notifications",
           "topic": "pt"
@@ -440,6 +456,13 @@
           "match": "karnataka",
           "ignore": "^(?:[^,]{1,40} , )*karnataka(?: , [^,]{1,40})*$",
           "allowEmpty": true
+        },
+        {
+          "url": "https://klwb.karnataka.gov.in/en",
+          "name": "Karnataka Labour Welfare Board: home page announcements (gazette and contribution notices are posted as announcement pages, which a document listing cannot see)",
+          "topic": "lwf",
+          "match": "gazet|notification|contribut|amend|commence|ಅಧಿಸೂಚನೆ|ವಂತಿಗೆ",
+          "ignore": "\\bago\\b"
         }
       ]
     },
@@ -1006,6 +1029,11 @@
         "url": "https://egazette.gov.in/WriteReadData/2018/184299.pdf",
         "name": "Gratuity ceiling of ₹20 lakh, S.O. 1420(E) (kept by the Code's savings clause)",
         "topic": "codes"
+      },
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2026/278125.pdf",
+        "name": "ESI (General) Regulations, 2026 (in force 21 Nov 2026): the due date (reg 19) and damages (reg 22)",
+        "topic": "esic"
       }
     ]
   },
@@ -1477,7 +1505,7 @@
         "topic": "lwf"
       },
       {
-        "url": "https://www.labour.wb.gov.in/sites/default/files/upload/notice/Labr-576641%20Dated-19-11-2024.pdf",
+        "url": "https://labour.wb.gov.in/labour_main_api/storage/CMS/Notice/Labr-576641%20Dated-19-11-2024.pdf",
         "name": "Labour Welfare Fund: ₹30 from the employer and ₹3 from the worker every six months, from 1 January 2024 (Kolkata Gazette Extraordinary, 2 December 2024)",
         "topic": "lwf"
       },
@@ -1529,6 +1557,11 @@
       {
         "url": "https://olwboard.labdirodisha.gov.in/sites/default/files/acts/Odisha%20Labour%20Welfare%20Fund%20Rules.pdf",
         "name": "Odisha Labour Welfare Fund Rules, 2015 (rule 6: ₹20 from the worker and ₹40 from the employer a year, before 15 January and 15 July, with Form F)",
+        "topic": "lwf"
+      },
+      {
+        "url": "https://mlwb.in/workers-welfare",
+        "name": "Maharashtra Labour Welfare Board: workers welfare page (rendered in the browser, so its file is compared as a whole; the board's notices cannot be read as a list)",
         "topic": "lwf"
       }
     ],
@@ -1618,12 +1651,6 @@
         "match": "[a-z]"
       },
       {
-        "url": "https://mlwb.in/workers-welfare",
-        "name": "Labours' Welfare Fund: the revised half-yearly rates from June 2024 (₹25 worker, ₹75 employer, ₹50 government)",
-        "topic": "lwf",
-        "match": "[a-z]"
-      },
-      {
         "url": "https://labourwelfarefund.in/fund_act",
         "name": "Kerala Labour Welfare Fund Act, 1975, with its 1986 and 1994 amendments (section 2: who it covers; section 14: interest; section 15: contributions; section 28A: penalty) (amounts before 2020)",
         "topic": "lwf",
@@ -1658,6 +1685,239 @@
         "name": "Odisha Labour Welfare Board: contributions before 15 January and 15 July, deposited through SB Collect or NEFT/RTGS",
         "topic": "lwf",
         "match": "[a-z]"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/vatnotifications.htm",
+        "name": "Directorate of Commercial Taxes, West Bengal: Notifications table (every Finance Department FT notification; link text is only the number, so the subject column is watched for profession tax lines)",
+        "topic": "pt",
+        "match": "Profession"
+      },
+      {
+        "url": "https://www.tn.gov.in/go.php?dep_id=MjE=",
+        "name": "Government of Tamil Nadu: Municipal Administration and Water Supply Department G.O.s, all years (a statewide profession tax G.O. or rule change would be listed with its subject)",
+        "topic": "pt",
+        "match": "profession|தொழில் ?வரி",
+        "allowEmpty": true
+      },
+      {
+        "url": "https://go.lsgkerala.gov.in/pages/orderGlance.php?select=go",
+        "name": "LSGD Kerala: latest Government Orders (the 2024 profession tax revision, go20240627_37169, was issued here; a new revision appears in the first page of 20)",
+        "topic": "pt",
+        "match": "profession|തൊഴിൽ ?നികുതി|തൊഴില്‍ ?നികുതി",
+        "allowEmpty": true
+      },
+      {
+        "url": "https://go.lsgkerala.gov.in/pages/orderGlance.php?select=circular",
+        "name": "LSGD Kerala: latest circulars (profession tax collection and procedure circulars)",
+        "topic": "pt",
+        "match": "profession|തൊഴിൽ ?നികുതി|തൊഴില്‍ ?നികുതി",
+        "allowEmpty": true
+      },
+      {
+        "url": "https://ctax.jharkhand.gov.in/",
+        "name": "Commercial Taxes Department, Jharkhand: home page (Professional Tax notices and menu entries; its documents are Liferay /documents/ links the listing parser does not read, so text lines are watched)",
+        "topic": "pt",
+        "match": "profession|JPT|व्यवसाय कर"
+      },
+      {
+        "url": "https://lwb.tn.gov.in/",
+        "name": "Tamil Nadu Labour Welfare Board: home page Act / G.O menu (G.O. and Gazette for the LWF rate of contribution; a new rate G.O. is added to this menu)",
+        "topic": "lwf",
+        "match": "G\\.O|Gazette|contribution"
+      },
+      {
+        "url": "https://labour.goa.gov.in/",
+        "name": "Commissioner, Labour and Employment, Goa: home page notifications, orders and circulars (posts such as 'Notification: Ammendment of GLWB' appear here first)",
+        "topic": "lwf",
+        "match": "^(Notification|Order|Circular)\\b|welfare fund|GLWB"
+      },
+      {
+        "url": "https://cag.gov.in/en/pages/single/page-defence-new-delhi-holidaylist",
+        "name": "Comptroller and Auditor General (Defence, New Delhi office): gazetted and restricted holidays page (reproduces the DoPT list for central offices each year; a lagging fallback for the DoPT order)",
+        "topic": "holidays",
+        "match": "holidays during the year 20\\d\\d"
+      },
+      {
+        "url": "https://www.telangana.gov.in/downloads/",
+        "name": "Telangana State Portal: downloads (one 'Calendar - YYYY' post a year carrying the General and Optional Holidays list)",
+        "topic": "holidays",
+        "match": "^calendar ?- ?20\\d\\d$"
+      },
+      {
+        "url": "https://www.tn.gov.in/go.php?dep_id=MjQ=&year=MjAyNw==",
+        "name": "Government of Tamil Nadu: Public Department G.O.s for 2027 (subject lines starting 'Holidays'; the 2028 list will be a 2027 G.O.)",
+        "topic": "holidays",
+        "match": "^holidays\\s*[-–—]",
+        "allowEmpty": true
+      }
+    ],
+    "listings": [
+      {
+        "url": "https://www.mahagst.gov.in/en/profession-tax-and-allied-acts-notifications",
+        "name": "Maharashtra GST Department: Profession Tax and allied Acts notifications (every PT Act amendment, rate and rule notification is added here; the 28 Feb 2026 notification is item 1)",
+        "topic": "pt",
+        "match": "uploads/mvatservices"
+      },
+      {
+        "url": "https://www.mahagst.gov.in/en/profession-tax-and-allied-acts-trade-circulars",
+        "name": "Maharashtra GST Department: Profession Tax trade circulars (late fee waivers, due-date extensions, procedure changes)",
+        "topic": "pt",
+        "match": "uploads/mvatservices"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/Circulars/t_circular.htm",
+        "name": "Directorate of Commercial Taxes, West Bengal: Trade circulars and orders (PT circulars on returns, late fees, enrolment)",
+        "topic": "pt",
+        "match": "profession|PT[ _/0-9]|_PT|P\\.? ?Tax"
+      },
+      {
+        "url": "https://chennaicorporation.gov.in/gcc/",
+        "name": "Greater Chennai Corporation home page (profession tax press releases and notices appear here; the half-yearly rate is on the Revenue page already watched)",
+        "topic": "pt",
+        "match": "profession|/PT_"
+      },
+      {
+        "url": "https://tax.assam.gov.in/AssamTimsInfo/content/assam_professional_tax.html",
+        "name": "Commissionerate of Taxes, Assam: Assam Professional Tax notifications (rate modifications, amendment Acts and rules; the 1 April 2025 Modification of Rate of Tax is listed)",
+        "topic": "pt",
+        "match": "FORMATS/|/apt/"
+      },
+      {
+        "url": "https://taxes.tripura.gov.in/profession_notification",
+        "name": "Taxes Organisation, Tripura: Profession Tax notifications (rate revisions, corrigenda and amendment rules)",
+        "topic": "pt",
+        "match": "profession|ptax|/2_1"
+      },
+      {
+        "url": "https://zotax.nic.in/download.html",
+        "name": "Taxation Department, Mizoram: downloads (the PT Act, Rules and the tax schedules folder where the 2024 PT slab notification sits)",
+        "topic": "pt",
+        "match": "profession|tax_schedules"
+      },
+      {
+        "url": "https://betastate.bihar.gov.in/biharcommercialtax/DyPageView.aspx?PageTitleID=1901",
+        "name": "Commercial Taxes Department, Bihar: Notifications (a PT schedule or rule notification would be listed with its subject)",
+        "topic": "pt",
+        "match": "profession|P\\.? ?Tax|पेशा|वृत्ति"
+      },
+      {
+        "url": "https://betastate.bihar.gov.in/biharcommercialtax/DyPageView.aspx?PageTitleID=1031",
+        "name": "Commercial Taxes Department, Bihar: Professional Tax Schedule (one PDF; a revised schedule replaces it)",
+        "topic": "pt",
+        "match": "."
+      },
+      {
+        "url": "https://meggst.gov.in/acts_1.html",
+        "name": "Taxation Department, Meghalaya: Taxation Acts and Rules (the PT Amendment Act 2022 and PT rules; a new amendment would be added)",
+        "topic": "pt",
+        "match": "profession"
+      },
+      {
+        "url": "https://meggst.gov.in/",
+        "name": "Taxation Department, Meghalaya: home page Latest Notifications and news (a PT rate notification would appear here)",
+        "topic": "pt",
+        "match": "profession|ptax"
+      },
+      {
+        "url": "https://nagaland.gov.in/act-rules",
+        "name": "Government of Nagaland state portal: Acts and Rules (the PT Act 1968 and its amendments; a new amendment would be added)",
+        "topic": "pt",
+        "match": "profession"
+      },
+      {
+        "url": "https://kklmun.in/",
+        "name": "Karaikal Municipality: Act and Rules menu (the Puducherry Municipalities (Amendment) Act 2017, Schedule IV rates; a new amendment would be added)",
+        "topic": "pt",
+        "match": "municipalit|profession"
+      },
+      {
+        "url": "https://mahakamgar.maharashtra.gov.in/Site/ViewPDFList?doctype=Umya9jhHxkxXV80dVTPY5emC_vUMpffk9fNuhPOL68TkL24GWY3HNWTc4Gz51gFyXJZcuG10iJr7bzIMo1CdMZE8a7i3sWpcLqpAmQ6hskQ=",
+        "name": "Labour Commissioner, Maharashtra: circulars and notifications (a lead: the Labour Welfare Fund contribution notifications are issued by the Industries, Energy and Labour Department)",
+        "topic": "lwf",
+        "match": "कल्याण निधी|welfare fund|LWF|MLWB"
+      },
+      {
+        "url": "https://labourwelfarefund.in/index.php/Malayalam/govtorders",
+        "name": "Kerala Labour Welfare Fund Board: Government Orders (stale: newest 2018; the 2020 and 2021 rate ordinances are not listed)",
+        "topic": "lwf",
+        "match": "downloads/"
+      },
+      {
+        "url": "https://shramkalyanmandal.mponline.gov.in/",
+        "name": "MP Shram Kalyan Mandal: home page notices and menu documents (a new contribution notice would be linked here; the rate itself is in the MP Gazette)",
+        "topic": "lwf",
+        "match": "Docs_Shramkalyanmandal"
+      },
+      {
+        "url": "https://labour.goa.gov.in/act-rules-lc/",
+        "name": "Commissioner, Labour and Employment, Goa: Acts and Rules (the Goa LWF Act 1986 and Rules 1990; an amendment would be added)",
+        "topic": "lwf",
+        "match": "welfare"
+      },
+      {
+        "url": "https://labour.odisha.gov.in/en/notification/gazette-notification",
+        "name": "Labour and ESI Department, Odisha: gazette notifications (a revision of the LWF contribution under section 10 would be notified here)",
+        "topic": "lwf",
+        "match": "welfare fund|LWF|labour welfare"
+      },
+      {
+        "url": "https://up.gov.in/en/page/holiday-calendar",
+        "name": "State Portal, Uttar Pradesh: holiday calendar page (the government's own copy of the year's list; a new year's PDF replaces the link)",
+        "topic": "holidays",
+        "match": "holiday|अवकाश"
+      },
+      {
+        "url": "https://delhi.gov.in/centralized-cos?title=holiday",
+        "name": "Government of NCT of Delhi: centralised circulars, orders and notifications, title search 'holiday' (every department's holiday orders, including GAD's yearly declaration of holidays)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://csharyana.gov.in/public-information/?publicinfo=4",
+        "name": "Chief Secretary, Haryana: notifications and orders (Human Resources-I posts the yearly declaration of holidays here)",
+        "topic": "holidays",
+        "match": "(calend[ae]r|claender) year"
+      },
+      {
+        "url": "https://punjab.gov.in/",
+        "name": "Government of Punjab portal: home page 'List of Holidays' link (points at the current year's calendar PDF)",
+        "topic": "holidays",
+        "match": "holiday|calend|ਛੁੱਟੀ"
+      },
+      {
+        "url": "https://tggazette.cgg.gov.in/homeAllGazetteSearch?type=1",
+        "name": "Telangana e-Gazette: every extraordinary gazette (holiday pattern: GAD's general and optional holidays and the Negotiable Instruments Act holidays)",
+        "topic": "holidays",
+        "match": "general holidays|optional holidays|negotiable instruments"
+      },
+      {
+        "url": "https://www.tn.gov.in/holiday.php",
+        "name": "Government of Tamil Nadu: Holidays page (one 'List Of State Government Holidays YYYY' G.O. link a year)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://revenue.odisha.gov.in/en/communication/declaration-holidays",
+        "name": "Revenue and Disaster Management Department, Odisha: Declaration of Holidays (yearly lists for State Government offices and for banks, plus single-day holidays)",
+        "topic": "holidays",
+        "match": "list of holidays|calendar year"
+      },
+      {
+        "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/gst_acts_rules.html",
+        "name": "Directorate of Commercial Taxes, West Bengal: Acts and Rules page (where the Finance Act, 2026 and its commencement notification 1406-F.T. were posted; the PT Schedule notification may follow)",
+        "topic": "pt"
+      },
+      {
+        "url": "https://mptax.mp.gov.in/mpvatweb/",
+        "name": "Commercial Tax Department, Madhya Pradesh: home page notices (the Acts and Notifications menus are POST forms, so the home notices are the only static list)",
+        "topic": "pt",
+        "match": "vritti|profession|वृत्ति|व्यवसाय कर|PT[-_ ]"
+      },
+      {
+        "url": "https://chandigarh.gov.in/orders-notifications",
+        "name": "Chandigarh Administration: Orders and Notifications, all departments (a Labour Department notification extending or changing the Punjab LWF Act in the UT would be listed)",
+        "topic": "lwf",
+        "match": "labour|welfare"
       }
     ]
   }

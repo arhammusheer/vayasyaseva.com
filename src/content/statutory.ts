@@ -8,14 +8,14 @@ import { ptSources } from "@/content/pt";
  * dues" table on each wage state page (owner direction, 16 Oct 2026). Every
  * row cites primary sources (`sources`, listed under "Documents used").
  *
- * Checked against the documents on `checked`. Re-check by `reviewBy`:
- * the ESIC due date rests on the old ESI regulations, saved by Code on
- * Social Security s.164(2)(b) for one year from 21 Nov 2025, and the
- * Uttarakhand and Delhi OSH rules are still drafts. content:check warns once
- * the date passes.
+ * Checked against the documents on `checked`. Re-check by `reviewBy`: the
+ * Uttarakhand and Delhi OSH rules were still drafts on 1 Dec 2026 (each state
+ * finalised its other code rules within weeks of the drafts). The ESIC due
+ * date rests on the ESI (General) Regulations, 2026 since 21 Nov 2026.
+ * content:check warns once the date passes.
  */
-export const STATUTORY_CHECKED = "2026-10-16";
-export const STATUTORY_REVIEW_BY = "2026-11-21";
+export const STATUTORY_CHECKED = "2026-12-01";
+export const STATUTORY_REVIEW_BY = "2027-02-01";
 
 /** Topics with a reference page of their own. */
 export type ReferenceTopic = "epf" | "esic" | "pt" | "lwf" | "bonus" | "gratuity";
@@ -179,14 +179,6 @@ const baseSources: StatutorySource[] = [
     url: "https://egazette.gov.in/WriteReadData/2026/273951.pdf",
   },
   {
-    id: "esi-regs-1950",
-    title: "Employees' State Insurance (General) Regulations, 1950 (regulations 4, 31 and 31C: contribution periods, due date, damages), kept in force by section 164(2)(b) of the Code until November 2026",
-    number: "ESIC copy",
-    date: "1950-07-01",
-    authority: "Employees' State Insurance Corporation",
-    url: "https://www.esic.gov.in/attachments/actfile/04423ea7329d664985893d3b2822ea72.pdf",
-  },
-  {
     id: "esi-period-2026",
     title: "A worker whose wages pass the ESI limit during a contribution period stays covered to its end",
     number: "S.O. 2351(E)",
@@ -211,13 +203,14 @@ const baseSources: StatutorySource[] = [
     url: "https://esic.gov.in/attachments/circularfile/New_wage_definition_u_s_2_88_of_The_Code_on_Social_Security_2020_1765902209.pdf",
   },
   {
-    id: "esi-draft-regs-2026",
-    title: "Employees' State Insurance (General) Regulations, 2026: draft (regulations 16, 19 and 22)",
-    number: "Draft, Gazette of 22 July 2026",
-    date: "2026-07-22",
+    id: "esi-regs-2026",
+    title: "Employees' State Insurance (General) Regulations, 2026 (regulation 19: contributions within 15 days of the month's end; regulation 22: damages of 1% of the arrears a month, up to the arrears), in force from publication on 21 November 2026, replacing the 1950 regulations",
+    number: "ESIC Notification No. N-12011/1/2026-P&D, Gazette of India Extraordinary Part III Section 4 No. 690",
+    date: "2026-11-21",
     authority: "Employees' State Insurance Corporation",
-    url: "https://egazette.gov.in/WriteReadData/2026/274902.pdf",
+    url: "https://egazette.gov.in/WriteReadData/2026/278125.pdf",
   },
+
   {
     id: "ss-central-rules-2026",
     title: "Code on Social Security (Central) Rules, 2026 (rule 19: ESIC contribution rates)",
@@ -649,7 +642,7 @@ const epfEsic: Deadline = {
   when: "15th",
   detail: "of the next month",
   what: "EPF (with the ECR) and ESIC",
-  sources: ["epf-faq-2026", "esic-contribution"],
+  sources: ["epf-faq-2026", "esic-contribution", "esi-regs-2026"],
 };
 const licence = (rules: string): Deadline => ({
   when: "Upfront",
@@ -678,7 +671,7 @@ const esic: DueRow = {
   applies: "10+ employees; wages up to ₹21,000 a month",
   worker: "0.75%",
   employer: "3.25%",
-  sources: ["css-2020", "ss-central-rules-2026", "esic-contribution"],
+  sources: ["css-2020", "ss-central-rules-2026", "esic-contribution", "esi-regs-2026"],
 };
 /**
  * The U.P. Labour Welfare Fund Act, 1965 (in force in Uttarakhand as

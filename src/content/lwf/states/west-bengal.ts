@@ -95,7 +95,7 @@ export const lwfState: LwfStateDetail = {
       number: "Labr/576641/2024/(LC-LW/MW)",
       date: "2024-11-19",
       authority: "Labour Department, Government of West Bengal",
-      url: "https://www.labour.wb.gov.in/sites/default/files/upload/notice/Labr-576641%20Dated-19-11-2024.pdf",
+      url: "https://labour.wb.gov.in/labour_main_api/storage/CMS/Notice/Labr-576641%20Dated-19-11-2024.pdf",
     },
   ],
   hub: { covers: "Factories, transport, shops with 10+ persons", worker: "₹3 a half-year", employer: "₹30 a half-year", due: "15 July and 15 January" },

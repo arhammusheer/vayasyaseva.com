@@ -31,6 +31,7 @@ import { parseArgs } from "node:util";
 import { importTs, root } from "../lib/register-ts.mjs";
 import { archiveNote, archivingFetcher } from "./archive.mjs";
 import { CHECKS_KEY, checksDocument, checksNote, listingChecks } from "./checks.mjs";
+import { recheckEvent, referenceDue, referencePages } from "../lib/reference-freshness.mjs";
 import { LOCATION_CHECK_DAYS, buildTargets, fetchSource, istDate, legacyTlsFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
 import { r2FromEnv } from "./r2.mjs";
 import { githubClient, monitorFailedEvent, renderSummary, reportEvents, reportToHub } from "./report.mjs";
@@ -138,6 +139,15 @@ async function main() {
   nextState.checks = listingChecks({ wageStates: states, targets, snapshot: nextState, today, previous: previous?.checks ?? {} });
   const actions = [];
   if (notify.includes("hub")) actions.push(...(await reportToHub(run.events, { hub, state: nextState, today })));
+  // Mondays: the reference pages a person should re-check (scripts/lib/reference-freshness.mjs), one digest email.
+  if (notify.includes("hub") && !values.only && new Date(`${today}T00:00:00Z`).getUTCDay() === 1) {
+    const due = referenceDue(await referencePages(), today);
+    const event = recheckEvent(due, today);
+    if (event) {
+      if (hub) await hub.send([event]);
+      actions.push({ state: "reference", stateName: "Reference pages", action: hub ? "hub" : "hub (dry run)", title: event.title, ...(hub ? {} : { body: event.body }) });
+    }
+  }
   if (notify.includes("github")) actions.push(...(await reportEvents(run.events, { github, today })));
   const save = !dryRun || values["save-state"];
   if (save) writeState(statePath, nextState);

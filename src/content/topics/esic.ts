@@ -5,18 +5,17 @@ import type { TopicPage } from "./types";
  * the Code on Social Security, 2020 (First Schedule, Chapter IV; s.1(8),
  * 2(26), 2(27), 2(88), 29(4), 31, 128, 164(2)(b)), the Social Security
  * (Central) Rules, 2026 (rules 18 and 19), S.O. 2351(E) (crossing the limit
- * mid-period), S.O. 2698(E) (12% interest), the ESI (General) Regulations,
- * 1950 (regs 4, 31, 31C, kept by s.164(2)(b) for a year from 21 Nov 2025),
- * the Ministry's FAQs of 16 Mar 2026 (Q12), ESIC's contribution page and
- * its circular of 11 Dec 2025, and the draft 2026 regulations.
+ * mid-period), S.O. 2698(E) (12% interest), the Ministry's FAQs of 16 Mar
+ * 2026 (Q12), ESIC's contribution page and its circular of 11 Dec 2025, and
+ * (1 Dec 2026) the ESI (General) Regulations, 2026, in force from 21 Nov 2026
+ * (reg 19: within 15 days of the month's end; reg 22: damages of 1% a month,
+ * up to the arrears), which replaced the 1950 regulations.
  *
  * Stated with whose word it is, because no notification under the Code was
  * found: the ₹21,000 limit (the Ministry's FAQs) and the ₹176 a day
  * exemption (ESIC's contribution page). Left out: a disability wage limit
  * (no current primary source).
  *
- * Re-check by 21 Nov 2026, when the 1950 regulations' saving ends and the
- * draft 2026 regulations (flat 1% a month damages) may replace them.
  */
 export const esicTopic: TopicPage = {
   path: "/esic",
@@ -55,7 +54,7 @@ export const esicTopic: TopicPage = {
       rows: [
         { label: "Registering workers", text: "On or before the day each worker joins, through the ESIC portal with Aadhaar; the insurance number lapses if the declaration is not finished within 30 days." },
         { label: "Payment", text: "Within 15 days of the end of the month the wages are for: by the 15th." },
-        { label: "Paid late", text: "Interest of 12% a year, plus damages of up to 5% a year for under two months, 10% for two to four, 15% for four to six and 25% beyond, up to the arrears themselves. These rates come from the 1950 regulations, kept in force until November 2026; draft regulations propose a flat 1% a month." },
+        { label: "Paid late", text: "Interest of 12% a year, plus damages of 1% of the arrears for each month of delay, up to the arrears themselves, under the 2026 regulations in force from 21 November 2026. Damages are levied only after the employer is heard." },
       ],
     },
     {
@@ -80,10 +79,10 @@ export const esicTopic: TopicPage = {
       answer: "The principal employer is responsible for both shares for workers employed through a contractor, and can recover them from the contractor. In practice the contractor pays, and the principal employer checks that it has.",
     },
   ],
-  sources: ["css-2020", "ss-central-rules-2026", "esi-period-2026", "mole-faq-2026", "esic-contribution", "esic-wages-circular-2025", "esi-regs-1950", "interest-2026", "esi-draft-regs-2026"],
+  sources: ["css-2020", "ss-central-rules-2026", "esi-period-2026", "mole-faq-2026", "esic-contribution", "esic-wages-circular-2025", "esi-regs-2026", "interest-2026"],
   links: [
     { href: "/epf", label: "EPF for employers" },
     { href: "/minimum-wages", label: "Minimum wages by state" },
   ],
-  checked: "2026-10-18",
+  checked: "2026-12-01",
 };

@@ -294,7 +294,7 @@ for (const state of wageStates) {
     for (const row of [...dues.deadlines, ...dues.rows]) for (const id of row.sources) if (!ids.has(id)) fail(`C8 dues ${slug}: "${row.name ?? row.what}" cites unknown source "${id}"`);
   }
   for (const state of wageStates) if (isPublished(wageStatePath(state.state)) && !employerDues[state.state]) fail(`C8 dues: ${state.state} is published with no employer dues in src/content/statutory.ts`);
-  if (new Date().toISOString().slice(0, 10) > STATUTORY_REVIEW_BY) warn(`C8 dues: review date ${STATUTORY_REVIEW_BY} has passed; re-check the ESIC due date and the Uttarakhand and Delhi OSH rules`);
+  if (new Date().toISOString().slice(0, 10) > STATUTORY_REVIEW_BY) warn(`C8 dues: review date ${STATUTORY_REVIEW_BY} has passed; re-check whether Uttarakhand and Delhi have finalised their OSH Code rules (contract labour licence)`);
 }
 for (const slug of WAGE_STATE_SLUGS) {
   if (builtLocales(wageStatePath(slug)).length && !wageStates.some((s) => s.state === slug)) fail(`C8 ${wageStatePath(slug)} is built but src/content/wages/${slug}.json does not exist`);
@@ -315,6 +315,15 @@ for (const slug of WAGE_STATE_SLUGS) {
   ]) {
     for (const slug of slugs) if (reserved.has(slug)) fail(`C8 "${slug}" in ${source} is reserved for the static page ${WAGE_HUB_PATH}/${slug}`);
   }
+}
+
+// ── C15: reference pages kept fresh (1 Dec 2026) ────────────────────────────
+// Professional Tax, Labour Welfare Fund and holiday pages: unchecked for too
+// long, or a holiday page with no list once the year has begun
+// (scripts/lib/reference-freshness.mjs; the monitor emails the same weekly).
+{
+  const { referencePages, referenceDue } = await import("./lib/reference-freshness.mjs");
+  for (const d of referenceDue(await referencePages(), new Date().toISOString().slice(0, 10))) (d.kind === "no-date" ? fail : warn)(`C15 ${d.path}: ${d.text}`);
 }
 
 // ── C13: the Hindi wage hub in step with the datasets (PLAN §6.6) ───────────

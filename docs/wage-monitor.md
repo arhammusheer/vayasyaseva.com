@@ -378,7 +378,10 @@ monitor trusts the two Let's Encrypt certificates in
 by ISRG Root X1), and pblabour.gov.in and psdt.punjab.gov.in omit their
 intermediates, so it also trusts Sectigo Public Server Authentication CA DV
 R36 and GeoTrust TLS RSA CA G1 from the same folder, and
-commercialtax.gujarat.gov.in omits Entrust OV TLS Issuing RSA CA 2. www.labour.gov.in refuses descriptive user agents and ascent-hr.com
+commercialtax.gujarat.gov.in omits Entrust OV TLS Issuing RSA CA 2;
+mptax.mp.gov.in omits GeoTrust EV RSA CA G2 and manipurgovtpress.nic.in
+SSL.com TLS Issuing RSA CA R1 (1 Dec 2026), both from the issuers' own AIA
+addresses. www.labour.gov.in refuses descriptive user agents and ascent-hr.com
 answers them with an empty page (since 18 October 2026), so both get a plain
 one (`plainUserAgentHosts`).
 
@@ -441,13 +444,30 @@ Government portals move, replace and drop files, so we keep our own.
    morning's run records the new listings as a baseline.
 
 The reference pages beyond the wage states (1 Dec 2026): Professional Tax
-in every state that levies it (`src/content/pt`) and the holiday pages
-(`src/content/holidays`) cite documents of states with no wage dataset.
-Those sit under the registry's `reference` key, by topic (`pt`,
-`holidays`): files as `documents`, HTML pages as `pages` matching all text.
-A new PT or holiday source goes there; the coverage check fails until it
-does, and it must be https (Sikkim's rate schedule is http only, so Sikkim
-is a hub row without a page).
+in every state that levies it (`src/content/pt`), the Labour Welfare Fund
+pages (`src/content/lwf`) and the holiday pages (`src/content/holidays`) cite
+documents of states with no wage dataset. Those sit under the registry's
+`reference` key, by topic (`pt`, `lwf`, `holidays`):
+
+- `documents`: every file those pages cite (the coverage check fails until a
+  new one is here, and it must be https);
+- `listings` and `pages`: where a NEW notification would first appear: each
+  state's tax or welfare board notifications page, and each government's
+  holiday orders page. A new matching link or line alerts like a wage
+  listing. Wage states keep their own PT and LWF watchers under
+  `states.<slug>`.
+
+Not machine-watchable on 1 Dec 2026, so checked by hand: Manipur and Sikkim
+PT (a search form; a self-signed certificate), Maharashtra and West Bengal
+LWF (pages rendered in the browser or from an API), and the holiday orders
+of the central government, Uttarakhand, Karnataka, Andhra Pradesh and
+Maharashtra (script-rendered sites, search forms, a broken certificate).
+
+Pages that need a person anyway: each reference page carries the date it was
+checked. `scripts/lib/reference-freshness.mjs` lists the ones unchecked for
+180 days, and holiday pages still without the year's list once the year has
+begun; `content:check` warns (C15), and on Mondays the monitor sends the same
+list to the hub as `compliance.recheck_due` (the daily digest email).
 
 Sources are public government pages, and the leads public pages of
 compliance firms. The registry and the messages hold URLs, document titles

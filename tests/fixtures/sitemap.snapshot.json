@@ -2303,79 +2303,109 @@
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/central",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/tamil-nadu",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/odisha",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/uttar-pradesh",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/uttarakhand",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/delhi",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/haryana",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/punjab",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/karnataka",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/telangana",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/andhra-pradesh",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
   {
     "url": "https://www.vayasyaseva.com/en-in/holidays/maharashtra",
-    "lastModified": "2026-12-01T00:00:00.000Z",
+    "lastModified": "2026-12-02T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/west-bengal",
+    "lastModified": "2026-12-02T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/kerala",
+    "lastModified": "2026-12-02T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/assam",
+    "lastModified": "2026-12-02T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/goa",
+    "lastModified": "2026-12-02T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/manipur",
+    "lastModified": "2026-12-02T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },

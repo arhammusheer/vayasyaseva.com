@@ -8,16 +8,99 @@ import type { HolidayStateDetail } from "../types";
  * with the zones' 2021 shop holiday orders under s.31(1) of the Shops Act.
  * Rule 3 still speaks of five festival holidays with 1 May optional; the
  * Act, as amended by Act 21 of 1980, fixes 1 May and four festivals, which
- * is what this page states. Left out: the 2026 list's G.O. number and exact
- * date (news reports only) and 2027 zone orders (none found).
+ * is what this page states. Re-read on 2 Dec 2026 to settle the 1 Dec
+ * cross-check's conflict (Simpliance gives 9): s.3(1) reads 26 January,
+ * 1 May, 15 August, 2 October "and four other holidays", so 8 stands.
+ *
+ * The 2026 list (2 Dec 2026) is read from the state portal's "Calendar -
+ * 2026" page (27 general and 26 optional holidays, marked by colour), as
+ * G.O.Rt.No.1715 itself was not online (not on the G.O. register or the
+ * e-Gazette); its number and date are as Keka cites them and match the
+ * Negotiable Instruments Act G.O.Rt.No.1716 of the same day, read in the
+ * Gazette (No. 216, misdated 18 August 2025 on its masthead), from which
+ * the two weekday bank-only days come (1 April; May Day). The Bakrid change
+ * (G.O.Rt.No.717, 22 May 2026, Gazette No. 107) is in restrictedNote; the
+ * list keeps the date as notified. Left out: the Hyderabad-area holiday of
+ * 25 September 2026 for the Ganesh immersion (G.O.Rt.No.1396), a local
+ * holiday. Every date agrees with Keka and greytHR. No 2027 list was on the
+ * portal, the G.O. register or the e-Gazette on 2 Dec 2026.
+ *
+ * Left out: 2027 zone orders for factories and shops (none found).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "telangana",
   name: "Telangana",
+  lists: {
+    2026: {
+      sourceId: "tg-hol-2026",
+      notified: "General Administration (Spl.E) Department G.O.Rt.No.1715, 6 December 2025, and G.O.Rt.No.1716 of the same day for banks",
+      restrictedNote: "26 optional holidays; Tamil New Year's Day falls on Dr Ambedkar's Birthday, already a general holiday. G.O.Rt.No.717 of 22 May 2026 moved Eid-ul-Azha (Bakrid) to Thursday, 28 May. Dates of Islamic festivals depend on the moon.",
+      holidays: [
+        { date: "2026-01-01", name: "New Year", kind: "restricted" },
+        { date: "2026-01-03", name: "Birthday of Hazrath Ali", kind: "restricted" },
+        { date: "2026-01-14", name: "Bhogi", kind: "public" },
+        { date: "2026-01-15", name: "Sankranti / Pongal", kind: "public" },
+        { date: "2026-01-16", name: "Kanumu", kind: "restricted" },
+        { date: "2026-01-17", name: "Shab-e-Meraj", kind: "restricted" },
+        { date: "2026-01-23", name: "Sri Panchami", kind: "restricted" },
+        { date: "2026-01-26", name: "Republic Day", kind: "public" },
+        { date: "2026-02-04", name: "Shab-e-Barat", kind: "restricted" },
+        { date: "2026-02-15", name: "Maha Shivaratri", kind: "public" },
+        { date: "2026-03-03", name: "Holi", kind: "public" },
+        { date: "2026-03-10", name: "Shahadat Hazrath Ali (R.A.)", kind: "restricted" },
+        { date: "2026-03-13", name: "Jumatul-Vida", kind: "restricted" },
+        { date: "2026-03-17", name: "Shab-e-Qader", kind: "restricted" },
+        { date: "2026-03-19", name: "Ugadi", kind: "public" },
+        { date: "2026-03-21", name: "Ramzan (Eid-ul-Fitr)", kind: "public" },
+        { date: "2026-03-22", name: "Following day of Ramzan", kind: "public" },
+        { date: "2026-03-27", name: "Sri Rama Navami", kind: "public" },
+        { date: "2026-03-31", name: "Mahaveer Jayanthi", kind: "restricted" },
+        { date: "2026-04-01", name: "Annual closing of accounts", kind: "bank" },
+        { date: "2026-04-03", name: "Good Friday", kind: "public" },
+        { date: "2026-04-05", name: "Babu Jagjivan Ram's Birthday", kind: "public" },
+        { date: "2026-04-14", name: "Dr B.R. Ambedkar's Birthday", kind: "public" },
+        { date: "2026-04-14", name: "Tamil New Year's Day", kind: "restricted" },
+        { date: "2026-04-20", name: "Basava Jayanthi", kind: "restricted" },
+        { date: "2026-05-01", name: "May Day", kind: "bank" },
+        { date: "2026-05-01", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2026-05-27", name: "Eid-ul-Azha (Bakrid)", kind: "public" },
+        { date: "2026-06-04", name: "Eid-e-Ghadeer", kind: "restricted" },
+        { date: "2026-06-25", name: "9th Moharram", kind: "restricted" },
+        { date: "2026-06-26", name: "Moharram", kind: "public" },
+        { date: "2026-07-16", name: "Ratha Yathra", kind: "restricted" },
+        { date: "2026-08-04", name: "Arbayeen", kind: "restricted" },
+        { date: "2026-08-10", name: "Bonalu", kind: "public" },
+        { date: "2026-08-15", name: "Independence Day", kind: "public" },
+        { date: "2026-08-15", name: "Parsi New Year", kind: "restricted" },
+        { date: "2026-08-21", name: "Varalakshmi Vratham", kind: "restricted" },
+        { date: "2026-08-26", name: "Eid Milad-un-Nabi", kind: "public" },
+        { date: "2026-08-28", name: "Sravana Purnima / Rakhi Purnima", kind: "restricted" },
+        { date: "2026-09-04", name: "Sri Krishna Ashtami", kind: "public" },
+        { date: "2026-09-14", name: "Vinayaka Chavithi", kind: "public" },
+        { date: "2026-09-23", name: "Yazdahum Shareef", kind: "restricted" },
+        { date: "2026-10-02", name: "Mahatma Gandhi Jayanthi", kind: "public" },
+        { date: "2026-10-18", name: "Saddula Bathukamma", kind: "public" },
+        { date: "2026-10-19", name: "Maharnavami", kind: "restricted" },
+        { date: "2026-10-20", name: "Vijaya Dasami", kind: "public" },
+        { date: "2026-10-21", name: "Following day of Vijaya Dasami", kind: "public" },
+        { date: "2026-10-26", name: "Birthday of Hazrath Syed Mohammed Juvanpuri", kind: "restricted" },
+        { date: "2026-11-08", name: "Deepavali", kind: "public" },
+        { date: "2026-11-08", name: "Naraka Chaturdashi", kind: "restricted" },
+        { date: "2026-11-24", name: "Kartika Purnima / Guru Nanak's Birthday", kind: "public" },
+        { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
+        { date: "2026-12-25", name: "Christmas", kind: "public" },
+        { date: "2026-12-26", name: "Boxing Day", kind: "public" },
+        { date: "2026-12-26", name: "Birthday of Hazrath Ali", kind: "restricted" },
+      ],
+      secondary: [
+        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/telangana", agrees: "all 27 general and 26 optional holidays and the G.O. number" },
+        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-telangana/holidays/2026/", agrees: "every date it gives: 22 general and 5 optional holidays" },
+      ],
+    },
+  },
   expected: {
-    lastYear: 2026,
-    lastNotified: "early December 2025",
-    note: "Telangana issued its 2026 list in early December 2025; the 2027 list is likely in December.",
+    lastNotified: "6 December 2025",
+    note: "Telangana notified its 2026 list on 6 December 2025. The 2027 list had not been notified on 2 December 2026.",
   },
   factory: {
     act: "Telangana Factories and Establishments (National, Festival and Other Holidays) Act, 1974",
@@ -31,14 +114,14 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Telangana factories give 8 paid holidays a year: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 festivals the Labour Department notifies by 10 December. Shop rules and pay.",
   heading: "Holidays in Telangana, 2027.",
-  lede: "Factories give 8 paid holidays a year: the 4 national days and 4 festivals the Joint Commissioner of Labour notifies for each zone by 10 December. The state's 2027 list for its offices is not out yet.",
+  lede: "Factories give 8 paid holidays a year: the 4 national days and 4 festivals the Joint Commissioner of Labour notifies for each zone by 10 December. The state's 2027 list for its offices is not out yet; the 2026 list is below.",
   glance: [
     { label: "Factory holidays", note: "a year, with wages", value: "8", key: true },
     { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
     { label: "Festivals notified", note: "by the Joint Commissioner of Labour", value: "By 10 Dec" },
     { label: "Working one", note: "or wages and a day off within 3 days", value: "Twice the wages" },
   ],
-  updatedFrom: "Telangana's Holidays Act and Rules",
+  updatedFrom: "Telangana's 2026 holiday G.O.s and its Holidays Act and Rules",
   rules: [
     {
       heading: "Factories",
@@ -79,10 +162,10 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Telangana's 2027 holiday list out?",
-      answer: "Not on 1 December 2026. The 2026 list for government offices came in early December 2025, and the festival holidays for factories are due from each zone by 10 December.",
+      answer: "Not on 2 December 2026. The 2026 list for government offices came on 6 December 2025, with 27 general and 26 optional holidays, and the festival holidays for factories are due from each zone by 10 December.",
     },
   ],
-  sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-shops-2021", "osh-code-2020"],
+  sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-shops-2021", "tg-hol-2026", "tg-hol-bank-2026", "tg-hol-2026-bakrid", "osh-code-2020"],
   sources: [
     {
       id: "tg-hol-act-1974",
@@ -108,7 +191,31 @@ export const holidayState: HolidayStateDetail = {
       authority: "Commissioner of Labour, Telangana",
       url: "https://labour.telangana.gov.in/content/cos/CamScanner%2012-17-2020%2013.41.30.pdf",
     },
+    {
+      id: "tg-hol-2026",
+      title: "List of Holidays - 2026: general and optional holidays (Telangana State Portal, Calendar - 2026)",
+      number: "G.O.Rt.No.1715, General Administration (Spl.E)",
+      date: "2025-12-06",
+      authority: "General Administration Department, Government of Telangana",
+      url: "https://www.telangana.gov.in/downloads/calendar-2026/",
+    },
+    {
+      id: "tg-hol-bank-2026",
+      title: "Holidays under the Negotiable Instruments Act, 1881 for the year 2026 (Telangana Gazette, Part I Extraordinary, No. 216)",
+      number: "G.O.Rt.No.1716, General Administration (Spl.E)",
+      date: "2025-12-06",
+      authority: "General Administration Department, Government of Telangana",
+      url: "https://tggazette.cgg.gov.in/viewDocument/1769753367122",
+    },
+    {
+      id: "tg-hol-2026-bakrid",
+      title: "Change of the general holiday for Eid-ul-Azha (Bakrid) to 28 May 2026 (Thursday) from 27 May 2026 (Wednesday) (Telangana Gazette, Part I Extraordinary, No. 107)",
+      number: "G.O.Rt.No.717, General Administration (Spl.E)",
+      date: "2026-05-22",
+      authority: "General Administration Department, Government of Telangana",
+      url: "https://tggazette.cgg.gov.in/viewDocument/1780644988098",
+    },
   ],
   hub: { list: "Expected December", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-01",
+  checked: "2026-12-02",
 };

@@ -30,6 +30,7 @@ import {
   HOLIDAYS_PATH,
   HOLIDAY_STATE_SLUGS,
   holidayStatePath,
+  type HolidayStateSlug,
   lwfStatePath,
   WAGE_STATE_CODES,
   guidePath,
@@ -244,6 +245,22 @@ const GUIDE_STATUS: Partial<Record<GuideSlug, { audience: Audience; status: Page
 };
 /** The Hindi wage hub: a draft in review. */
 const WAGE_HI_STATUS: PageStatus = "review";
+/** Holiday pages kept in review: sources not stable or not watchable yet (2 Dec 2026, src/content/holidays). */
+const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>([
+  "gujarat",
+  "madhya-pradesh",
+  "rajasthan",
+  "jharkhand",
+  "meghalaya",
+  "himachal-pradesh",
+  "jammu-and-kashmir",
+  "puducherry",
+  "tripura",
+  "sikkim",
+  "nagaland",
+]);
+/** Holiday pages changed after 2 Dec 2026 (every page was re-read then), by the date of the change. */
+const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = {};
 
 /**
  * Location pages (owner direction, 16 Oct 2026, publish as normal): drafts
@@ -464,10 +481,13 @@ export const pageEntries: readonly PageEntry[] = [
   // Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays):
   // "holiday list 2026" peaked at 110,000 a month in October 2025, "holiday list
   // 2027" is rising (2,400 → 12,100); one page per government, the year in the title.
-  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 },
+  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-02", changeFrequency: "monthly", priority: 0.6 },
+  // Every state and UT researched (2 Dec 2026); a page is published only where
+  // its sources are stable and the monitor can watch for the next list. The
+  // rest stay in review (built, noindex, unlinked) until they are.
   ...HOLIDAY_STATE_SLUGS.map(
     (state) =>
-      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": "published" }, parent: HOLIDAYS_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": HOLIDAY_REVIEW.has(state) ? "review" : "published" }, parent: HOLIDAYS_PATH, updated: HOLIDAY_UPDATED[state] ?? "2026-12-02", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   { path: WAGE_METHOD_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: WAGE_HUB_PATH, updated: EDITORIAL_POLICY, changeFrequency: "yearly", priority: 0.5 },
   // Guides sit in the reference section beside the wage pages (its header),

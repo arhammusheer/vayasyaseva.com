@@ -326,6 +326,45 @@ for (const slug of WAGE_STATE_SLUGS) {
   for (const d of referenceDue(await referencePages(), new Date().toISOString().slice(0, 10))) (d.kind === "no-date" ? fail : warn)(`C15 ${d.path}: ${d.text}`);
 }
 
+// ── C16: holiday lists (2 Dec 2026) ────────────────────────────────────────
+// Each page carries a list per year in HOLIDAY_YEARS; every date sits in its
+// year, every list cites its notification and at least two other publishers
+// it was checked against (owner rule, 1 Dec 2026), and a page without the
+// lead year's list says when the last one came.
+{
+  const { holidayStates, HOLIDAY_YEARS, HOLIDAY_YEAR } = await importTs("src/content/holidays/index.ts");
+  for (const d of Object.values(holidayStates)) {
+    const where = `C16 src/content/holidays/states/${d.slug}.ts`;
+    for (const [y, list] of Object.entries(d.lists ?? {})) {
+      const year = Number(y);
+      if (!HOLIDAY_YEARS.includes(year)) fail(`${where}: list for ${y} is not one of HOLIDAY_YEARS (${HOLIDAY_YEARS.join(", ")})`);
+      if (!d.sourceIds.includes(list.sourceId)) fail(`${where}: the ${y} list's source ${list.sourceId} is not in sourceIds`);
+      if (!list.holidays.length) fail(`${where}: the ${y} list is empty`);
+      const seen = new Set();
+      for (const h of list.holidays) {
+        const t = Date.parse(`${h.date}T00:00:00Z`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(h.date) || Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== h.date) fail(`${where}: ${h.date} (${h.name}) is not a real date`);
+        else if (!h.date.startsWith(`${y}-`)) fail(`${where}: ${h.date} (${h.name}) is in the ${y} list`);
+        if (!["public", "restricted", "bank"].includes(h.kind)) fail(`${where}: ${h.date} has kind "${h.kind}"`);
+        const key = `${h.date} ${h.name}`;
+        if (seen.has(key)) fail(`${where}: ${key} is listed twice in ${y}`);
+        seen.add(key);
+      }
+      const publishers = new Set((list.secondary ?? []).map((s) => s.publisher));
+      if (publishers.size < 2) fail(`${where}: the ${y} list needs at least two other publishers it was checked against (secondary)`);
+      for (const s of list.secondary ?? []) {
+        if (!/^https:\/\//.test(s.url)) fail(`${where}: secondary ${s.url} is not https`);
+        if (s.date && !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) fail(`${where}: secondary ${s.publisher} date ${s.date} is not ISO`);
+        if (!s.agrees) fail(`${where}: secondary ${s.publisher} needs what it agrees with`);
+      }
+    }
+    if (!d.lists?.[HOLIDAY_YEAR] && !d.expected) fail(`${where}: no ${HOLIDAY_YEAR} list and no \`expected\` note`);
+    if (d.lists?.[HOLIDAY_YEAR] && d.expected) fail(`${where}: has the ${HOLIDAY_YEAR} list, so drop \`expected\``);
+    if (d.title.length > 55) fail(`${where}: title is ${d.title.length} characters (55 at most)`);
+    if (d.description.length < 140 || d.description.length > 160) warn(`${where}: description is ${d.description.length} characters (140 to 160)`);
+  }
+}
+
 // ── C13: the Hindi wage hub in step with the datasets (PLAN §6.6) ───────────
 // The hub shows each published state's rates from the dataset; a new state,
 // table, zone or skill must reach it, or it would show a partial table.

@@ -11,8 +11,16 @@ import type { HolidayStateDetail } from "../types";
  * Extraordinary No. 359) from ss.15 and 16 for all shops and establishments
  * except liquor shops.
  *
- * No 2027 list had been notified on 1 Dec 2026; the 2026 list is the GAD
- * notification of 4 Dec 2025, in the Directorate of Education's copy.
+ * No 2027 list had been notified on 2 Dec 2026 (rechecked that day). The
+ * 2026 list, read on 2 Dec 2026, is the GAD notification of 4 Dec 2025 in
+ * the Directorate of Education's copy (18 holidays, 33 restricted; read
+ * from the scan's text layer). Later GAD notifications, named
+ * in the list's note and not added as rows: 14 Apr 2026 for Dr B.R.
+ * Ambedkar's birthday (Delhi Gazette Extraordinary No. 99 of 13 Apr 2026),
+ * Id-ul-Zuha moved to 28 May (No. 53/849/GAD/CN/2026 of 26 May 2026, the
+ * Directorate of Education's copy) and 16 Nov 2026 for Chhath Puja
+ * (No. 53/876/GAD/CN/2026 of 9 Nov 2026, read in the Directorate's circular
+ * list; its download link is a session URL, so it is not cited).
  * Left out: the notification extending the 1965 Act to Delhi (not found),
  * the notification naming the three national holidays under s.16(2), and
  * who decides festival-holiday disputes in Delhi (the Rules name Punjab's
@@ -21,10 +29,74 @@ import type { HolidayStateDetail } from "../types";
 export const holidayState: HolidayStateDetail = {
   slug: "delhi",
   name: "Delhi",
+  lists: {
+    2026: {
+      sourceId: "dl-hol-2026",
+      notified: "General Administration Department notification No. F.53/812/GAD/CN/2025/4540-4576, 4 December 2025",
+      holidays: [
+        { date: "2026-01-26", name: "Republic Day", kind: "public" },
+        { date: "2026-03-04", name: "Holi", kind: "public" },
+        { date: "2026-03-21", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2026-03-26", name: "Ram Navami", kind: "public" },
+        { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2026-04-03", name: "Good Friday", kind: "public" },
+        { date: "2026-05-01", name: "Buddha Purnima", kind: "public" },
+        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-06-26", name: "Muharram", kind: "public" },
+        { date: "2026-08-15", name: "Independence Day", kind: "public" },
+        { date: "2026-08-26", name: "Milad-un-Nabi or Id-e-Milad (Birthday of Prophet Mohammad)", kind: "public" },
+        { date: "2026-09-04", name: "Janmashtami (Vaishnav)", kind: "public" },
+        { date: "2026-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
+        { date: "2026-10-20", name: "Dussehra", kind: "public" },
+        { date: "2026-10-26", name: "Maharishi Valmiki's Birthday", kind: "public" },
+        { date: "2026-11-08", name: "Diwali (Deepavali)", kind: "public" },
+        { date: "2026-11-24", name: "Guru Nanak's Birthday", kind: "public" },
+        { date: "2026-12-25", name: "Christmas Day", kind: "public" },
+        { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
+        { date: "2026-01-03", name: "Hazarat Ali's Birthday", kind: "restricted" },
+        { date: "2026-01-14", name: "Makar Sankranti", kind: "restricted" },
+        { date: "2026-01-14", name: "Magh Bihu / Pongal", kind: "restricted" },
+        { date: "2026-01-23", name: "Sri Panchami, Basant Panchami", kind: "restricted" },
+        { date: "2026-02-01", name: "Guru Ravi Das's Birthday", kind: "restricted" },
+        { date: "2026-02-12", name: "Birthday of Swami Dayananda Saraswati", kind: "restricted" },
+        { date: "2026-02-15", name: "Maha Shivratri", kind: "restricted" },
+        { date: "2026-02-19", name: "Shivaji Jayanti", kind: "restricted" },
+        { date: "2026-03-03", name: "Holika Dahan", kind: "restricted" },
+        { date: "2026-03-03", name: "Dolyatra", kind: "restricted" },
+        { date: "2026-03-19", name: "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand", kind: "restricted" },
+        { date: "2026-03-20", name: "Jamat-ul-Vida", kind: "restricted" },
+        { date: "2026-04-05", name: "Easter Sunday", kind: "restricted" },
+        { date: "2026-04-14", name: "Vaisakhi / Visu / Meshadi (Tamil New Year's Day)", kind: "restricted" },
+        { date: "2026-04-15", name: "Vaisakhadi (Bengal) / Bahag Bihu (Assam)", kind: "restricted" },
+        { date: "2026-05-09", name: "Birthday of Guru Rabindranath Tagore", kind: "restricted" },
+        { date: "2026-07-16", name: "Rath Yatra", kind: "restricted" },
+        { date: "2026-08-15", name: "Parsi New Year's Day / Nauraj", kind: "restricted" },
+        { date: "2026-08-26", name: "Onam or Thiru Onam Day", kind: "restricted" },
+        { date: "2026-08-28", name: "Raksha Bandhan", kind: "restricted" },
+        { date: "2026-09-14", name: "Ganesh Chaturthi / Vinayaka Chaturthi", kind: "restricted" },
+        { date: "2026-10-18", name: "Dussehra (Saptami)", kind: "restricted" },
+        { date: "2026-10-19", name: "Dussehra (Mahashtami)", kind: "restricted" },
+        { date: "2026-10-20", name: "Dussehra (Mahanavmi)", kind: "restricted" },
+        { date: "2026-10-29", name: "Karaka Chaturthi (Karva Chauth)", kind: "restricted" },
+        { date: "2026-11-08", name: "Naraka Chaturdasi", kind: "restricted" },
+        { date: "2026-11-09", name: "Govardhan Puja", kind: "restricted" },
+        { date: "2026-11-11", name: "Bhai Duj", kind: "restricted" },
+        { date: "2026-11-15", name: "Pratihar Shashthi or Surya Shashthi (Chhath Puja)", kind: "restricted" },
+        { date: "2026-11-24", name: "Guru Teg Bahadur's Martyrdom Day", kind: "restricted" },
+        { date: "2026-12-23", name: "Hazarat Ali's Birthday", kind: "restricted" },
+        { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
+      ],
+      restrictedNote:
+        "Each employee can take any two of the 33 restricted holidays. Later notifications added holidays on 14 April (Dr B.R. Ambedkar's birthday) and 16 November (Chhath Puja), and moved Id-ul-Zuha to 28 May.",
+      secondary: [
+        { publisher: "MySarkariNaukri", url: "https://www.mysarkarinaukri.com/en/delhi-government-holiday-list/", date: "2026-09-01", agrees: "all 18 holidays and the 17 restricted holidays it lists" },
+        { publisher: "Hono", url: "https://www.hono.ai/holiday/delhi-holiday-2026", agrees: "all 18 holidays and the 16 restricted holidays it lists" },
+      ],
+    },
+  },
   expected: {
-    lastYear: 2026,
     lastNotified: "4 December 2025",
-    note: "Delhi notified its 2026 list on 4 December 2025; the 2027 list is likely in December.",
+    note: "Delhi notified its 2026 list on 4 December 2025. The 2027 list had not been notified on 2 December 2026.",
   },
   factory: {
     act: "Punjab Industrial Establishments Act, 1965, as in force in Delhi",
@@ -45,7 +117,7 @@ export const holidayState: HolidayStateDetail = {
     { label: "Festivals fixed by", note: "with the workers' representatives", value: "30 Nov" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "the Punjab Holidays Act as in force in Delhi, and Delhi's Shops Act",
+  updatedFrom: "Delhi's 2026 holiday notification, the Punjab Holidays Act as in force in Delhi, and Delhi's Shops Act",
   rules: [
     {
       heading: "Factories",
@@ -90,10 +162,10 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Delhi's 2027 holiday list out?",
-      answer: "Not on 1 December 2026. The 2026 list came on 4 December 2025. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
+      answer: "Not on 2 December 2026. The 2026 list came on 4 December 2025, with 18 holidays and 33 restricted holidays. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
     },
   ],
-  sourceIds: ["dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "dl-hol-2026", "osh-code-2020"],
+  sourceIds: ["dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
   sources: [
     {
       id: "dl-hol-act-1965",
@@ -127,7 +199,23 @@ export const holidayState: HolidayStateDetail = {
       authority: "General Administration Department, Government of NCT of Delhi",
       url: "https://edudel.nic.in/upload/upload_2025_26/344_349_dt_10122025.PDF",
     },
+    {
+      id: "dl-hol-2026-ambedkar",
+      title: "Declaration of 14 April 2026, birthday of Dr B.R. Ambedkar, as a holiday in all offices, autonomous bodies and public sector undertakings of the Government of NCT of Delhi (Delhi Gazette Extraordinary No. 99, Part IV)",
+      number: "F. No. 53/841/GAD/CN/2026/2191-2233",
+      date: "2026-04-13",
+      authority: "General Administration Department, Government of NCT of Delhi",
+      url: "https://egazette.gov.in/WriteReadData/2026/271790.pdf",
+    },
+    {
+      id: "dl-hol-2026-bakrid",
+      title: "Change in the date of the holiday for Id-ul-Zuha (Bakrid) to 28 May 2026 (the General Administration Department's notification, forwarded by the Directorate of Education)",
+      number: "F. No. 53/849/GAD/CN/2026/3175-3218",
+      date: "2026-05-26",
+      authority: "General Administration Department, Government of NCT of Delhi",
+      url: "https://www.edudel.nic.in/upload/upload_2025_26/CoOrdinationBranch_ChangeintheDateofHoliday_dt_26052026_109_13.pdf",
+    },
   ],
   hub: { list: "Expected December", factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-01",
+  checked: "2026-12-02",
 };

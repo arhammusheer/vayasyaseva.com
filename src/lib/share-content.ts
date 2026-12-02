@@ -63,7 +63,7 @@ for (const slug of LWF_STATE_SLUGS) {
 }
 for (const slug of HOLIDAY_STATE_SLUGS) {
   const d = holidayStates[slug];
-  COMMON[holidayStatePath(slug)] = { heading: `Holidays in\n${d.name}, ${HOLIDAY_YEAR}.`, description: d.list ? `${d.hub.list}. Factories: ${d.hub.factory}.` : `Factories: ${d.hub.factory}.` };
+  COMMON[holidayStatePath(slug)] = { heading: `Holidays in\n${d.name}, ${HOLIDAY_YEAR}.`, description: d.lists[HOLIDAY_YEAR] ? `${d.hub.list}. Factories: ${d.hub.factory}.` : `Factories: ${d.hub.factory}.` };
 }
 
 export { quickShareVariant } from "./share-variant";

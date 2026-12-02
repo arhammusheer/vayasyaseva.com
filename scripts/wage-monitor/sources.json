@@ -5,14 +5,16 @@
     "ascent-hr.com",
     "www.pib.gov.in",
     "www.business-standard.com",
-    "www.epfo.gov.in"
+    "www.epfo.gov.in",
+    "tggazette.cgg.gov.in"
   ],
   "legacyTlsHosts": [
     "siidcul.com",
     "punjabassembly.gov.in",
     "comtax.wb.gov.in",
     "punjab.gov.in",
-    "www.punjab.gov.in"
+    "www.punjab.gov.in",
+    "finance.wb.gov.in"
   ],
   "relayHosts": [
     "pblabour.gov.in",
@@ -1563,6 +1565,361 @@
         "url": "https://mlwb.in/workers-welfare",
         "name": "Maharashtra Labour Welfare Board: workers welfare page (rendered in the browser, so its file is compared as a whole; the board's notices cannot be read as a list)",
         "topic": "lwf"
+      },
+      {
+        "url": "https://cag.gov.in/uploads/media/List-of-Holiday-2026-DoPT-0693911b85f7cc3-00668785.pdf",
+        "name": "Holidays to be observed in Central Government Offices during the year 2026 (Annexure I: 17 holidays; Annexure II: 34 restricted holidays), in the copy the Comptroller and Auditor General's office in Tamil Nadu posts",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://utilities.cept.gov.in/dop/pdfbind.ashx?id=14760",
+        "name": "Declaration of holiday on 14 April 2026, birthday of Dr B.R. Ambedkar, for all central government offices including industrial establishments, in the copy the Department of Posts forwarded on 10 April 2026",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.icmr.gov.in/icmrobject/uploads/Circular/1779704410_changeofdateofholidayonaccountofid-u-zuha.pdf",
+        "name": "Change of date of holiday on account of Id-ul-Zuha (Bakrid) to 28 May 2026 in place of 27 May 2026 for central government administrative offices in Delhi and New Delhi (the Indian Council of Medical Research's circular forwarding DoPT's O.M. of 22 May 2026)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2025/721_Ex_II_1_2025.pdf",
+        "name": "Public holidays for the State Government offices and all commercial banks including co-operative banks in Tamil Nadu for the year 2026 under the Negotiable Instruments Act, 1881 (Tamil Nadu Government Gazette Extraordinary No. 721, Part II, Section 1)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://revenue.odisha.gov.in/sites/default/files/2025-11/42428.pdf",
+        "name": "List of holidays for State Government offices and Revenue and Magisterial Courts (Executive) for 2026, with optional holidays (Annexures I to III)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://revenue.odisha.gov.in/sites/default/files/2025-11/42419.pdf",
+        "name": "Holidays for banks under section 25 of the Negotiable Instruments Act, 1881, for 2026",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://up.gov.in/downloadmedia/siteContent/202603311653593952HOLIDAY-2026.pdf",
+        "name": "List of public and restricted holidays in the Uttar Pradesh Secretariat for 2026 (the Secretariat Administration Section-3 calendar, on the State Portal)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://upsic.up.gov.in/cispu/officer/viewfo/b2ZmaWNlX09yZGVyMjAyNjAzNjljM2Q2MmYxMTIyZC5wZGY%3D",
+        "name": "Public holiday for Ram Navami on 27 March 2026 as well as 26 March, amending notification No. 671/तीन-2025-39(2)/2016 of 17 November 2025 (the State Information Commission's copy)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2026/271790.pdf",
+        "name": "Declaration of 14 April 2026, birthday of Dr B.R. Ambedkar, as a holiday in all offices, autonomous bodies and public sector undertakings of the Government of NCT of Delhi (Delhi Gazette Extraordinary No. 99, Part IV)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.edudel.nic.in/upload/upload_2025_26/CoOrdinationBranch_ChangeintheDateofHoliday_dt_26052026_109_13.pdf",
+        "name": "Change in the date of the holiday for Id-ul-Zuha (Bakrid) to 28 May 2026 (the General Administration Department's notification, forwarded by the Directorate of Education)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://csharyana.gov.in/WriteReadData/Notifications-%26-Orders/Human-Resources-I/15990.pdf",
+        "name": "Id-ul-Zuha (Bakrid) 2026: gazetted holiday on Thursday, 28 May, in place of Wednesday, 27 May, also under section 25 of the Negotiable Instruments Act, 1881",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://ceg.karnataka.gov.in/frontend/opt1/pdfs/HOLIDAYSLIST2023.pdf",
+        "name": "General holidays for 2026 (Notification-I), with the restricted holidays (annexure), and public holidays under section 25 of the Negotiable Instruments Act, 1881 (Notification-II), in Kannada and English",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://ksat.karnataka.gov.in/ksatweb/public/notifications/a4cfadf7-4490-459d-b6d5-ece064f4f8bf.pdf",
+        "name": "General holiday on Monday, 26 October 2026 for Maharshi Valmiki Jayanthi in place of Sunday, 25 October, declared by notification No. DPAR 30 HHL 2026 of 5 October 2026 (the Karnataka State Administrative Tribunal's notice)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://tggazette.cgg.gov.in/viewDocument/1769753367122",
+        "name": "Holidays under the Negotiable Instruments Act, 1881 for the year 2026 (Telangana Gazette, Part I Extraordinary, No. 216)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://tggazette.cgg.gov.in/viewDocument/1780644988098",
+        "name": "Change of the general holiday for Eid-ul-Azha (Bakrid) to 28 May 2026 (Thursday) from 27 May 2026 (Wednesday) (Telangana Gazette, Part I Extraordinary, No. 107)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=590743&fileType=E",
+        "name": "General Holidays and Optional Holidays for the year 2027 (Annexures I and II)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=590746&fileType=E",
+        "name": "Holidays under the Negotiable Instruments Act, 1881 for the year 2027",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=564939&fileType=E",
+        "name": "General Holidays and Optional Holidays for the year 2026 (Annexures I and II)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=564941&fileType=E",
+        "name": "Holidays under the Negotiable Instruments Act, 1881 for the year 2026",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=571809&fileType=E",
+        "name": "General holiday for Eid-ul-Fitr (Ramzan) on 21 March 2026 in place of 20 March",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=576332&fileType=E",
+        "name": "General holiday for Eid-ul-Adha (Bakrid) on 28 May 2026 in place of 27 May",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=578241&fileType=E",
+        "name": "Optional holiday for 9th Moharram on 25 June 2026 in place of 16 June, and general holiday for 10th Moharram on 26 June in place of 25 June",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=583768&fileType=E",
+        "name": "General holiday for Milad-un-Nabi on 26 August 2026 in place of 25 August",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://goir.ap.gov.in/dgo.ashx?gid=588211&fileType=E",
+        "name": "General holiday for Maharnavami on 19 October 2026, with 14 November (second Saturday) a working day",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://cdn.s3waas.gov.in/s344c4c17332cace2124a1a836d9fc4b6f/uploads/2025/12/17671002949025.pdf",
+        "name": "Public Holidays, 2026, under section 25 of the Negotiable Instruments Act, 1881, with the additional holiday for Bhaubeej (Maharashtra Government Gazette, Extraordinary, Part I Central Sub-division, No. 184, 8 December 2025; the Raigad Collector's copy)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://finance.wb.gov.in/writereaddata/4188-F(P2).pdf",
+        "name": "List of holidays for 2026 (List I: public holidays under the Negotiable Instruments Act; List II: holidays under the State Government's orders; List III: sectional holidays)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://finance.wb.gov.in/writereaddata/1814-F(P2).pdf",
+        "name": "Id-ud-Zoha (Bakrid) 2026 moved to 28 May; the holidays on 26 and 27 May cancelled",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://finance.wb.gov.in/writereaddata/2268-F(P2).pdf",
+        "name": "6 July 2026 a public holiday under the Negotiable Instruments Act for the 125th birth anniversary of Dr Syama Prasad Mookerjee",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://finance.wb.gov.in/writereaddata/3446-F(P2).pdf",
+        "name": "Viswakarma Puja 2026: 18 September a State Government holiday in place of 17 September",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://finance.wb.gov.in/writereaddata/3479%E2%80%93F(P2).pdf",
+        "name": "Karam Puja 2026: 22 September a State Government holiday",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.wb.gov.in/labour_main_api/storage/CMS/ActRules/1_%20West%20Bengal%20Shops%20%26%20Estt_%20Act%2C%201963.pdf",
+        "name": "West Bengal Shops and Establishments Act, 1963, as in the West Bengal Labour Gazette, 2011 (section 5: weekly closing and holiday with wages; section 11: leave; section 13: twice the wages for overtime, including work on a notified national holiday)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.wb.gov.in/labour_main_api/storage/CMS/ActRules/2_%20West%20Bengal%20Shops%20%26%20Establishments%20Rule%2C%201964%281%29.pdf",
+        "name": "West Bengal Shops and Establishments Rules, 1964 (rule 11: weekly closure notice in Form G; rule 12: weekly holidays notice in Form H; rule 38: overtime notice in Form T)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://lc.kerala.gov.in/images/pdf/kienfh.pdf",
+        "name": "Kerala Industrial Establishments (National and Festival Holidays) Act, 1958, as amended up to Act 24 of 1990 (section 3: thirteen holidays; section 4A: notice to work; section 5: wages, and twice the wages and a substituted holiday for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://gad.kerala.gov.in/sites/default/files/inline-files/public-holidays-2026_0.pdf",
+        "name": "Public holidays to the public offices under the Government of Kerala, and public holidays under the Negotiable Instruments Act, for 2026 (Kerala Gazette Extraordinary Nos. 3845 and 3846)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://code.mp.gov.in/WriteReadData/Pdf/Act_1961_0026_Pdf_F596_English.pdf",
+        "name": "M.P. Industrial Employment (Standing Orders) Act, 1961 (section 2: application; section 5: standard standing orders; Schedule item VI: holidays)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.mponline.gov.in/portal/services/ImageShow.aspx?src=L1FMX1NocmFtL0RNUy9OSUMvQWN0cyAmIFJ1bGVzMjAzLnBkZg==",
+        "name": "M.P. Industrial Employment (Standing Orders) Amendment Act, 2014 (the Act for undertakings with more than 50 employees; micro industries excluded)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.mponline.gov.in/portal/services/ImageShow.aspx?src=L1FMX1NocmFtL0RNUy9OSUMvQWN0cyAmIFJ1bGVzMTE0LnBkZg==",
+        "name": "M.P. Industrial Employment (Standing Orders) Rules, 1963 (standard standing order 8-A: three national and five festival holidays; 8-B: pay for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://code.mp.gov.in/WriteReadData/Pdf/Act_1958_0025_Pdf_F119_English.pdf",
+        "name": "M.P. Shops and Establishments Act, 1958 (sections 13, 18 and 23: weekly holidays; no national or festival holidays)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202510160241503725523NotificationRegardingPublicandRestrictedHolidaysfortheyear2026.pdf",
+        "name": "Public and optional holidays in Rajasthan for calendar year 2026 (31 public, 19 optional)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://gad.assam.gov.in/sites/default/files/public_utility/Holiday%20List%20%2C%202026.pdf",
+        "name": "List of holidays for the year 2026 in the State of Assam (para 1: 35 holidays; para 2: half holiday; para 3: Negotiable Instruments Act holidays; para 5: 39 restricted holidays, two a year)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labourcommissioner.assam.gov.in/sites/default/files/public_utility/ASSAM%20GAZETTE%20ASSAM%20SHOPS%26ESTTS%20BILL%20Dated%2021-03-25_compressed.pdf",
+        "name": "Assam Shops and Establishments Act, 2022 (section 17(7): eight paid festival holidays, 26 January, 15 August and 2 October among them; double wages and another day off for working one; section 40: the 1971 Act repealed), Assam Gazette Extraordinary No. 124",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.assam.gov.in/sites/default/files/public_utility/THE%20ASSAM%20SHOPS%20AND%20ESTABLISHMENT%20%28Amendment%29%20Act%2C%202026_compressed.pdf",
+        "name": "Assam Shops and Establishment (Amendment) Act, 2026 (section 2: factories left out; section 7 proviso: the Act's provisions outside the OSH Code apply to establishments of ten or more employees; section 17: employees, and a festival holiday in lieu), Assam Gazette Extraordinary No. 513",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/Industrial_establishmentbill_(nationalandfestivalholidaysandleave)1971.pdf",
+        "name": "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976 (section 3: three national holidays, four festivals and 1 May; section 4: seven days' casual leave; section 6: wages and twice the wages or a substitute holiday; Schedule) and Rules, 1979 (rule 3: notice and choice of festivals; rule 5: registers), in the Labour Department's copy",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/Jharkhand_ShopEstablishment_Act.pdf",
+        "name": "Bihar Shops and Establishments Act, 1953 as adapted for Jharkhand (section 12: weekly closure; section 12-A: three national holidays and up to five festival holidays, double pay for working one; S.O. 2183 of 30 October 1972: the festival list), in the Labour Department's copy",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.goa.gov.in/wp-content/uploads/2026/11/List-of-Holidays-for-the-year-2027.pdf",
+        "name": "Public, special, restricted, commercial and industrial, and bank holidays in Goa for 2027 (Annexures I to V)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.goa.gov.in/wp-content/uploads/2025/10/List-of-Holidays-2026.pdf",
+        "name": "Public, special, restricted, commercial and industrial, and bank holidays in Goa for 2026 (Annexures I to V)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/goa/1974/1974GOA13.pdf",
+        "name": "Goa, Daman and Diu Shops and Establishments Act, 1973, with amendments to 2021 (section 24, as substituted in 1984: seven paid holidays; double wages and leave in lieu for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/himachal-pradesh/1970/1970HP7.pdf",
+        "name": "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Act, 1969 (section 3: national and festival holidays; section 5: wages, and twice the wage or a substitute holiday for working one; Schedule: festivals)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/bills_states/himachal-pradesh/2010/Bill10of2010HP.pdf",
+        "name": "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Bill, 2010 (section 3(1)(b): five festival holidays, Himachal Day and Statehood Day among them; new Schedule of 40 festivals), enacted as H.P. Act No. 13 of 2010",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://himachal.nic.in/law/ControlsAsync/ViewFTPFile?qs=KI3gZ53zz1xcHARKd%2FYiMZcuH4f4%2Fj6vN0mnDImosqHRH6iml7oZt2PKZg77UXXRuP94ZmS6I44rzmZhrCtjzDrawDa8QUjh",
+        "name": "Himachal Pradesh Shops and Commercial Establishments Act, 1969 (section 1(4): where it applies; section 12: three national and three festival holidays, twice the hourly wage for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://obps.jk.gov.in/BPAMSClient/HomePageHtml/HolidayOrder.pdf",
+        "name": "List of holidays for the calendar year 2026 (Annexure A: 28 holidays throughout the Union territory; Annexure B: provincial, local and restricted holidays), in the copy on the J&K building permission portal",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/1974/1974J&K13.pdf",
+        "name": "Jammu and Kashmir Industrial Establishments (National and Festival) Holidays Act, 1974 (section 3: 26 January, 15 August, 2 October, four festivals and 13 July; section 4: display; section 5: wages, and twice the wages or a substitute holiday for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://static.pib.gov.in/WriteReadData/userfiles/01.04.2020%20J&K%20Reorg%20(Adaptation%20of%20State%20Laws)%20Order,%202020.pdf",
+        "name": "Jammu and Kashmir Reorganisation (Adaptation of State Laws) Order, 2020 (entry 47: the 1974 Holidays Act continued in the Union territory, its preamble and sections 1 and 6 adapted)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://rgp.jk.gov.in/pdf/GAZETTE%202014/2026/G.%20No.%20%204%20%20%202026%20%20%20PDF.pdf",
+        "name": "Jammu and Kashmir Jan Vishwas Second (Amendment of Provisions) Act, 2026 (Schedule, entry 16: fines in sections 8, 9 and 12 of the 1974 Holidays Act), in the Official Gazette No. 4 of 23 April 2026",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/2025/Act6of2025JK.pdf",
+        "name": "Jammu and Kashmir Shops and Establishments (Licensing, Regulation of Employment and Conditions of Service) Act, 2025 (section 16(6): eight paid festival holidays; section 15(3): twice the wages for work on a day of rest; section 35: the 1966 Act repealed)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://law.jk.gov.in/download.php?id=6468",
+        "name": "Commencement of the Jammu and Kashmir Shops and Establishments Act, 2025: in force from the notification's publication in the Official Gazette",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.py.gov.in/sites/default/files/puducherryindustrialestablishmentsnational-and-festival-holidaysact1964.pdf",
+        "name": "Pondicherry Industrial Establishments (National and Festival Holidays) Act, 1964, with amendments entered by hand (section 3: five fixed and three festival holidays; section 4: statement to the Inspector; section 5: wages, and twice the wages or a substitute holiday for working one)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://py.gov.in/sites/default/files/homepholiday2027_0.pdf",
+        "name": "Holidays for Government offices and banks in the Union territory of Puducherry for 2027, by region, and restricted holidays (Gazette of Puducherry Extraordinary, Part I, No. 192)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.meghalaya.gov.in/sites/default/files/holiday_files/GAA_87_2026_18.pdf",
+        "name": "General, local, special and restricted holidays for 2027, and public holidays under the Negotiable Instruments Act (Annexures I and II)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.meghalaya.gov.in/sites/default/files/holiday_files/GAA_78_2025_23.pdf",
+        "name": "General, local, special and restricted holidays for 2026, and public holidays under the Negotiable Instruments Act (Annexures I and II)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.meghalaya.gov.in/sites/default/files/circulars/GAA_78_2025_47.pdf",
+        "name": "Corrigendum: Maha Navami and Maha Dashami 2026 to be read as 20 and 21 October",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/meghalaya/2004/2004MG4.pdf",
+        "name": "Meghalaya Shops and Establishment Act, 2003, with the Amendment Act, 2025 appended (section 13: leave for religious ceremonies; section 14: paid holidays on 26 January, 1 May, 15 August and 2 October)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://manipur.gov.in/wp-content/uploads/2025/12/HolidayList2026.pdf",
+        "name": "List of general, restricted and public holidays for 2026 (Annexure I: 28 general holidays; Annexure II: 35 restricted; Annexure III: 21 public holidays under the Negotiable Instruments Act)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://manipur.gov.in/wp-content/uploads/2026/04/Manipur-Shops-and-Establishments-Regulation-of-Employment-and-Conditions-of-Service-Act-2021.pdf",
+        "name": "Manipur Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2021 (section 1(2): ten or more workers; section 10(5): twice the wages for a day of rest; section 11(6): eight paid festival holidays; section 33: 1972 Act repealed), Manipur Gazette Extraordinary No. 167",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://labour.tripura.gov.in/sites/default/files/2026-01/The%20Tripura%20Shops%20and%20Establishments%20Act%2C%201970%20%28Updated%20to%206th%20Amendment%29.pdf",
+        "name": "Tripura Shops and Establishments Act, 1970, updated to the Sixth Amendment, in force from 10 March 2025 (section 5: weekly holiday; section 11: leave; section 13: overtime at twice the wages, including work on a notified national holiday)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://tripura.gov.in/sites/default/files/TSE%207th%20Amendment%20Act.pdf",
+        "name": "Tripura Shops and Establishments (Seventh Amendment) Act, 2025 (section 2: the Act applies where 20 or more persons are employed), Tripura Gazette Extraordinary, 6 November 2025",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://sikkim.gov.in/uploads/Gazette/391_20251105.pdf",
+        "name": "Public holidays in all government offices, public sector undertakings and educational institutions for 2026, and restricted holidays (Sikkim Government Gazette Extraordinary No. 391)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://sikkim.gov.in/uploads/Gazette/55_20260522.pdf",
+        "name": "Holi 2026 moved to 4 March, with 3 March kept for Bhumchu (Sikkim Government Gazette Extraordinary No. 55)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://prsindia.org/files/bills_acts/acts_states/sikkim/1983/1983SK6.pdf",
+        "name": "Sikkim Shops and Commercial Establishments Act, 1983, with the Amendment Act, 2022 appended (section 17: weekly closing; section 49: holidays with wages; section 50: holiday pay)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://www.nagaland.gov.in/storage/PostFiles/The-Nagaland-Shops-and-Establishments-Act-1982.pdf",
+        "name": "Nagaland Shops and Establishments Act, 1982 (section 11: weekly holidays and leave for religious purposes; section 13: annual leave with wages; section 14: wages during leave)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://govtpress.nagaland.gov.in/wp-content/uploads/2026/11/15-October-GB-1_compressed.pdf",
+        "name": "Nagaland Shops and Establishments (Second Amendment) Ordinance, 2026 (section 7: overtime at twice the ordinary rate; section 11: weekly rest and three days' religious leave), Nagaland Gazette Extraordinary No. 104, in the Directorate's compilation for October 2026",
+        "topic": "holidays"
       }
     ],
     "pages": [
@@ -1749,6 +2106,48 @@
         "topic": "holidays",
         "match": "^holidays\\s*[-–—]",
         "allowEmpty": true
+      },
+      {
+        "url": "https://www.telangana.gov.in/downloads/calendar-2026/",
+        "name": "Telangana State Portal: List of Holidays - 2026 (general and optional holidays, G.O.Rt.No.1715)",
+        "topic": "holidays",
+        "match": "^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec) \\d\\d"
+      },
+      {
+        "url": "https://gad.ap.gov.in/",
+        "name": "General Administration Department, Andhra Pradesh: home page 'Official Holidays' calendar (dates inline as \"date\": \"YYYY-MM-DD\")",
+        "topic": "holidays",
+        "match": "\"date\": *\"20\\d\\d-"
+      },
+      {
+        "url": "https://labour.rajasthan.gov.in/ActsAndRules.aspx",
+        "name": "Rajasthan Labour Department: Acts and Rules (Rajasthan Shops and Commercial Establishments Act, 1958 and the exemption of 19 June 2026, served via form buttons)",
+        "topic": "holidays",
+        "match": "shops and commercial establishment"
+      },
+      {
+        "url": "https://egazette.jharkhand.gov.in/SearchNotification.aspx",
+        "name": "Jharkhand e-Gazette: advanced notification search (where the 2026 holiday notification 7244 and its amendments are found; PDFs served by postback only)",
+        "topic": "holidays",
+        "match": "Personnel,Administrative Reforms"
+      },
+      {
+        "url": "https://shramadhan.jharkhand.gov.in/downloads.action?pg_title=Know%20Your%20Act&head_type=2",
+        "name": "Shramadhan (Jharkhand Labour Department): Know Your Act downloads",
+        "topic": "holidays",
+        "match": "Festival Holidays|Shop and Establishment"
+      },
+      {
+        "url": "https://himachal.gov.in/Content/HtmlPage?qs=LdEF%2BAuYkB4aag6pMJcXvw%3D%3D",
+        "name": "HP Government holidays: the General Administration Department's gazetted, restricted and women employees' holidays for 2027 and 2026, on the State Portal",
+        "topic": "holidays",
+        "match": "holiday's list of 20\\d\\d|\\d{1,2}\\s*(st|nd|rd|th)\\s*(january|february|march|april|may|june|july|august|september|october|november|december)"
+      },
+      {
+        "url": "https://tripura.gov.in/holidays-list-2026",
+        "name": "Tripura State Portal: Holidays List -2026",
+        "topic": "holidays",
+        "match": "(January|February|March|April|May|June|July|August|September|October|November|December) +\\d{1,2}, \\w+day"
       }
     ],
     "listings": [
@@ -1918,6 +2317,168 @@
         "name": "Chandigarh Administration: Orders and Notifications, all departments (a Labour Department notification extending or changing the Punjab LWF Act in the UT would be listed)",
         "topic": "lwf",
         "match": "labour|welfare"
+      },
+      {
+        "url": "https://cag.gov.in/ag1/tamil-nadu/en/page-ag1-tamil-nadu-page-gssa-tamil-nadu-holiday",
+        "name": "Comptroller and Auditor General, Tamil Nadu office: holiday list page (posts each year's DoPT O.M. as a PDF, e.g. 'List-of-Holiday-2026-DoPT')",
+        "topic": "holidays",
+        "match": "dopt"
+      },
+      {
+        "url": "https://www.edudel.nic.in/mis/misadmin/frmCircular.aspx",
+        "name": "Directorate of Education, Delhi: circulars list (the Co-ordination Branch forwards each GAD holiday notification, including the yearly 'Declaration of Holidays in the National Capital Territory of Delhi')",
+        "topic": "holidays",
+        "match": "declaration of holidays|holiday"
+      },
+      {
+        "url": "https://dpar.karnataka.gov.in/",
+        "name": "DPAR, Karnataka: home page footer link 'ಸಾರ್ವತ್ರಿಕ ರಜೆಗಳು' (General holidays), to CEG's yearly holiday PDF",
+        "topic": "holidays",
+        "match": "ರಜೆ|holiday"
+      },
+      {
+        "url": "https://ksat.karnataka.gov.in/",
+        "name": "Karnataka State Administrative Tribunal: home page notifications (posts DPAR holiday changes and its own holiday lists)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://www.telangana.gov.in/downloads/",
+        "name": "Telangana State Portal: downloads (one 'Calendar - YYYY' post a year)",
+        "topic": "holidays",
+        "match": "^calendar ?- ?20\\d\\d$"
+      },
+      {
+        "url": "https://raigad.gov.in/en/service/public-holidays-2024/",
+        "name": "Collector, Raigad: Public Holidays page (re-posts the GAD notification and the district's local holidays each year)",
+        "topic": "holidays",
+        "match": "public holidays 20\\d\\d|\\.pdf"
+      },
+      {
+        "url": "https://finance.wb.gov.in/Fin_New/Pages/Publication.aspx",
+        "name": "Finance Department, Government of West Bengal: circulars, memos and orders, newest first (the Audit Branch posts each year's 'List of Holidays for the year' here, with later holiday changes)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://gad.kerala.gov.in/",
+        "name": "General Administration Department, Kerala: home page (links the year's public holidays PDF, '2026 വർഷത്തിലെ സർക്കാർ പൊതുഅവധികൾ')",
+        "topic": "holidays",
+        "match": "പൊതുഅവധി|അവധി|public-holidays|holiday"
+      },
+      {
+        "url": "https://www.kerala.gov.in/",
+        "name": "Kerala state portal: home page (links 'അവധി ദിനങ്ങൾ <year>'; the 2027 link points to document.kerala.gov.in, which blocks automated reads)",
+        "topic": "holidays",
+        "match": "അവധി ദിനങ്ങൾ|public_holiday|holiday"
+      },
+      {
+        "url": "https://gad.rajasthan.gov.in/OrdersCirculars.aspx?menu_id=14",
+        "name": "General Administration Department, Rajasthan: orders and circulars (Group-6 posts the yearly public and optional holidays notification here)",
+        "topic": "holidays",
+        "match": "holidays for the (calendar )?year 20\\d\\d"
+      },
+      {
+        "url": "https://gad.assam.gov.in/document-search?title=holiday",
+        "name": "General Administration Department, Assam: document search for 'holiday' (the yearly list, half holidays and added holidays appear here)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://labour.assam.gov.in/document-details/assam-shops-and-establishment-amendment-act-2026",
+        "name": "Labour Department, Assam: Shops and Establishments Act documents (further amendments or rules)",
+        "topic": "holidays",
+        "match": "shops and establishment"
+      },
+      {
+        "url": "https://egazette.jharkhand.gov.in/Notification.aspx",
+        "name": "Jharkhand e-Gazette: list of published notifications, newest first (the 10 latest, every department; the 2027 holiday notification will appear here with its subject)",
+        "topic": "holidays",
+        "match": "अवकाश घोषित|घोषित अवकाश|वर्ष 2027 के लिए"
+      },
+      {
+        "url": "https://www.goa.gov.in/government/notifications-notices/",
+        "name": "Government of Goa: notifications and notices (GAD posts the yearly holiday notification here, e.g. 'Notification Declaring Public, Special, Restricted, Commercial and Industrial, and Bank Holidays in the State of Goa for the Year 2027', 02/11/2026)",
+        "topic": "holidays",
+        "match": "holidays in the state of goa for the year 20\\d\\d|list-of-holidays"
+      },
+      {
+        "url": "https://himachal.gov.in/Content/HtmlPage?qs=LdEF%2BAuYkB4aag6pMJcXvw%3D%3D",
+        "name": "State Portal, Himachal Pradesh: Government Holidays page (a new year's tab and table appear here; 2027 was added by 25 Nov 2026)",
+        "topic": "holidays",
+        "match": "holiday's list of 20\\d\\d|holidays - 20\\d\\d"
+      },
+      {
+        "url": "https://jkgad.nic.in/",
+        "name": "General Administration Department, J&K: latest orders on the home page (GAD posts 'List of holidays for the calendar year-20xx' and the Negotiable Instruments Act list here, and later changes such as 'Preponement/Postponement of holiday')",
+        "topic": "holidays",
+        "match": "list of holidays for the calendar year|holiday on account of"
+      },
+      {
+        "url": "https://law.jk.gov.in/LnJNotSRO_SO.php",
+        "name": "Department of Law, Justice and Parliamentary Affairs, J&K: SRO/SO notifications (Labour and Employment Department notifications under the Shops Act and the labour codes appear here)",
+        "topic": "holidays",
+        "match": "shops and establishments|holiday"
+      },
+      {
+        "url": "https://py.gov.in/gos-and-notification",
+        "name": "Government of Puducherry: GOs/Notifications/Circulars (the Home Department's 'List of Public Holidays - <year>' and later holiday changes)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://labour.py.gov.in/acts-rules",
+        "name": "Labour Department, Puducherry: Acts & Rules (the 1964 Holidays Act and the year's list of holidays)",
+        "topic": "holidays",
+        "match": "holiday|festival"
+      },
+      {
+        "url": "https://www.meghalaya.gov.in/holiday",
+        "name": "Government of Meghalaya: Holiday (Holiday List 2027, Holiday List 2026 PDFs)",
+        "topic": "holidays",
+        "match": "holiday_files/GAA_[0-9]+_20[0-9]{2}_[0-9]+\\.pdf|Holiday List 20[0-9]{2}"
+      },
+      {
+        "url": "https://manipur.gov.in/?page_id=1566",
+        "name": "Government of Manipur: Holiday List (yearly GAD holiday orders)",
+        "topic": "holidays",
+        "match": "holiday|general|restricted|public"
+      },
+      {
+        "url": "https://tripura.gov.in/",
+        "name": "Tripura State Portal home (links each year's 'Holidays List' page)",
+        "topic": "holidays",
+        "match": "holidays?-list|holiday list"
+      },
+      {
+        "url": "https://labour.tripura.gov.in/node/233",
+        "name": "Labour Department, Tripura: Tripura Shops and Establishments Act downloads",
+        "topic": "holidays",
+        "match": "shops|establishment"
+      },
+      {
+        "url": "https://www.sikkim.gov.in/mygovernment/gazettes?SearchTerm=holiday",
+        "name": "Government of Sikkim: gazette archive searched for 'holiday' (yearly public holiday and bank holiday notifications)",
+        "topic": "holidays",
+        "match": "Public Holidays|Calendar year,? ?20[0-9]{2}|holiday"
+      },
+      {
+        "url": "https://www.sikkim.gov.in/media/notification-circular?SearchTerm=holiday",
+        "name": "Government of Sikkim: notifications and circulars searched for 'holiday'",
+        "topic": "holidays",
+        "match": "Holidays?|Calendar year 20[0-9]{2}"
+      },
+      {
+        "url": "https://govtpress.nagaland.gov.in/egazette-2026/",
+        "name": "Directorate of Printing & Stationery, Nagaland: eGazette 2026 (fortnightly compilations; next year's page will be /egazette-2027/)",
+        "topic": "holidays",
+        "match": "wp-content/uploads/20[0-9]{2}/[0-9]{2}/[^\"]+\\.pdf"
+      },
+      {
+        "url": "https://labour.nagaland.gov.in/policy-guiding-act",
+        "name": "Labour Department, Nagaland: Policy & Guiding Acts (Shops & Establishments Act entry)",
+        "topic": "holidays",
+        "match": "Shops ?&amp; ?Establishments Act|Shops & Establishments Act"
       }
     ]
   }

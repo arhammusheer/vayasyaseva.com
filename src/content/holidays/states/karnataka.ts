@@ -5,17 +5,86 @@ import type { HolidayStateDetail } from "../types";
  * Establishments (National and Festival Holidays) Act, 1963 as amended by
  * Act 28 of 1997 (ss.2(4), 3, 3-A, 4, 5 and the Schedule; Labour
  * Department copy) and the Rules, 1964 as amended by GSR 8 of 17 Jan 1998
- * (rr.4, 5, 6, 9; forms and returns omitted). No 2027 list had been
- * notified on 1 Dec 2026; the 2026 list's date (17 Nov 2025) is from news
- * reports, its notification number left out.
+ * (rr.4, 5, 6, 9; forms and returns omitted).
+ *
+ * The 2026 list (2 Dec 2026) is read from the page images of No. DPAR 16
+ * HHL 2025 of 17 Nov 2025 (a 10-page scan, Kannada then English:
+ * Notification-I, its annexure of restricted holidays, and Notification-II
+ * under the Negotiable Instruments Act), in the copy every karnataka.gov.in
+ * site links as "General holidays" from ceg.karnataka.gov.in. Its file name
+ * says 2023 and the file is replaced each year, so it will carry the next
+ * list once posted. 20 general, 21 restricted, and 1 April for banks. The
+ * Valmiki Jayanthi change (DPAR 30 HHL 2026, 5 Oct 2026) is read in the
+ * Karnataka State Administrative Tribunal's notice and is in restrictedNote;
+ * a reported move of Mahaveera Jayanthi to 30 March was not found in a
+ * government copy and is left out. Every date agrees with greytHR and
+ * Simpliance.
+ *
+ * The 2027 list (No. DPAR 12 HHL 2026, 21 Nov 2026) is left out: no
+ * government copy was online on 2 Dec 2026, only a scan on a compliance
+ * publisher's site and news reports.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "karnataka",
   name: "Karnataka",
+  lists: {
+    2026: {
+      sourceId: "ka-hol-2026",
+      notified: "Department of Personnel and Administrative Reforms notifications I and II, No. DPAR 16 HHL 2025, 17 November 2025",
+      restrictedNote: "State government employees may take up to two of the 21 restricted holidays. Five festivals on a Sunday or second Saturday are not listed: Maha Shivaratri, Maharshi Valmiki Jayanthi, Kannada Rajyothsava (1 November), Naraka Chaturdashi and Mahalaya Amavasye. Kodagu district alone also has Kail Muhurtha (3 September), Tula Sankramana (18 October) and Huthri (26 November). Notification DPAR 30 HHL 2026 of 5 October 2026 made Monday, 26 October a general holiday for Valmiki Jayanthi.",
+      holidays: [
+        { date: "2026-01-01", name: "New Year", kind: "restricted" },
+        { date: "2026-01-15", name: "Uttarayana Punyakala, Makara Sankranti", kind: "public" },
+        { date: "2026-01-26", name: "Republic Day", kind: "public" },
+        { date: "2026-01-27", name: "Sri Madvanavami", kind: "restricted" },
+        { date: "2026-02-04", name: "Shab-e-Barath", kind: "restricted" },
+        { date: "2026-03-02", name: "Holi", kind: "restricted" },
+        { date: "2026-03-17", name: "Shab-e-Qadar", kind: "restricted" },
+        { date: "2026-03-19", name: "Ugadi", kind: "public" },
+        { date: "2026-03-20", name: "Jumat-ul-Wida", kind: "restricted" },
+        { date: "2026-03-21", name: "Khutub-e-Ramzan", kind: "public" },
+        { date: "2026-03-23", name: "Devara Daseemaiah Jayanthi", kind: "restricted" },
+        { date: "2026-03-27", name: "Sri Ramanavami", kind: "restricted" },
+        { date: "2026-03-31", name: "Mahaveera Jayanthi", kind: "public" },
+        { date: "2026-04-01", name: "Closing of accounts (commercial and co-operative banks)", kind: "bank" },
+        { date: "2026-04-03", name: "Good Friday", kind: "public" },
+        { date: "2026-04-04", name: "Holy Saturday", kind: "restricted" },
+        { date: "2026-04-14", name: "Dr B.R. Ambedkar Jayanthi", kind: "public" },
+        { date: "2026-04-20", name: "Basava Jayanthi, Akshaya Tritiya", kind: "public" },
+        { date: "2026-04-21", name: "Sri Shankaracharya Jayanthi", kind: "restricted" },
+        { date: "2026-04-22", name: "Sri Ramanujacharya Jayanthi", kind: "restricted" },
+        { date: "2026-05-01", name: "May Day", kind: "public" },
+        { date: "2026-05-28", name: "Bakrid", kind: "public" },
+        { date: "2026-06-26", name: "Last Day of Moharam", kind: "public" },
+        { date: "2026-08-15", name: "Independence Day", kind: "public" },
+        { date: "2026-08-21", name: "Varamahalakshmi Vrata", kind: "restricted" },
+        { date: "2026-08-26", name: "Eid-Milad", kind: "public" },
+        { date: "2026-08-27", name: "Yajur Upakarma", kind: "restricted" },
+        { date: "2026-08-28", name: "Brahmashri Narayana Guru Jayanthi, Raksha Bandhan", kind: "restricted" },
+        { date: "2026-09-04", name: "Sri Krishna Janmashtami", kind: "restricted" },
+        { date: "2026-09-08", name: "Kanya Mariyamma Jayanthi", kind: "restricted" },
+        { date: "2026-09-14", name: "Varasiddhi Vinayaka Vrata", kind: "public" },
+        { date: "2026-09-17", name: "Vishwakarma Jayanthi", kind: "restricted" },
+        { date: "2026-09-25", name: "Ananta Padmanabha Vrata", kind: "restricted" },
+        { date: "2026-10-02", name: "Gandhi Jayanthi", kind: "public" },
+        { date: "2026-10-20", name: "Mahanavami, Ayudha Pooja", kind: "public" },
+        { date: "2026-10-21", name: "Vijayadasami", kind: "public" },
+        { date: "2026-11-10", name: "Balipadyami, Deepavali", kind: "public" },
+        { date: "2026-11-24", name: "Guru Nanak Jayanthi", kind: "restricted" },
+        { date: "2026-11-26", name: "Huttari Festival", kind: "restricted" },
+        { date: "2026-11-27", name: "Kanakadasa Jayanthi", kind: "public" },
+        { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
+        { date: "2026-12-25", name: "Christmas", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-karnataka/holidays/2026/", agrees: "all 20 general and 21 restricted holidays" },
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/karnataka/2026", date: "2026-12-02", agrees: "all 20 general and 21 restricted holidays" },
+      ],
+    },
+  },
   expected: {
-    lastYear: 2026,
-    lastNotified: "November 2025",
-    note: "Karnataka notified its 2026 list in November 2025. The 2027 list had not been notified on 1 December 2026.",
+    lastNotified: "17 November 2025",
+    note: "Karnataka notified its 2027 list on 21 November 2026 (No. DPAR 12 HHL 2026), but the government had not posted a copy online on 2 December 2026, so it is not shown here yet.",
   },
   factory: {
     act: "Karnataka Industrial Establishments (National and Festival Holidays) Act, 1963",
@@ -29,14 +98,14 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Karnataka factories and shops give 10 paid holidays a year: 26 Jan, 1 May, 15 Aug, 2 Oct, 1 Nov and 5 festivals, shown in Kannada and English by 31 December.",
   heading: "Holidays in Karnataka, 2027.",
-  lede: "Factories and shops give 10 paid holidays a year: five fixed days, 1 November among them, and five festivals the employer picks from the Act's list. The state's 2027 list for its offices is not out yet.",
+  lede: "Factories and shops give 10 paid holidays a year: five fixed days, 1 November among them, and five festivals the employer picks from the Act's list. The state's 2027 list for its offices was notified on 21 November 2026 but is not online yet; the 2026 list is below.",
   glance: [
     { label: "Factory and shop holidays", note: "a year, with wages", value: "10", key: true },
     { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct, 1 Nov", value: "5" },
     { label: "List displayed", note: "in Kannada and English", value: "By 31 Dec" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Karnataka's Holidays Act and Rules",
+  updatedFrom: "Karnataka's 2026 notification and its Holidays Act and Rules",
   rules: [
     {
       heading: "Factories",
@@ -79,10 +148,10 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Karnataka's 2027 holiday list out?",
-      answer: "Not on 1 December 2026. The 2026 list came in November 2025. The factory and shop holidays do not wait for it: the employer fixes them and displays them before 31 December.",
+      answer: "The government notified it on 21 November 2026, but had not posted a copy online by 2 December 2026. The 2026 list came on 17 November 2025. The factory and shop holidays do not wait for it: the employer fixes them and displays them before 31 December.",
     },
   ],
-  sourceIds: ["ka-hol-act-1963", "ka-hol-rules-1964", "osh-code-2020"],
+  sourceIds: ["ka-hol-act-1963", "ka-hol-rules-1964", "ka-hol-2026", "ka-hol-2026-valmiki", "osh-code-2020"],
   sources: [
     {
       id: "ka-hol-act-1963",
@@ -100,7 +169,23 @@ export const holidayState: HolidayStateDetail = {
       authority: "Labour Department, Government of Karnataka",
       url: "https://karmikaspandana.karnataka.gov.in/storage/pdf-files/circulars/festivalrules.pdf",
     },
+    {
+      id: "ka-hol-2026",
+      title: "General holidays for 2026 (Notification-I), with the restricted holidays (annexure), and public holidays under section 25 of the Negotiable Instruments Act, 1881 (Notification-II), in Kannada and English",
+      number: "No. DPAR 16 HHL 2025",
+      date: "2025-11-17",
+      authority: "Department of Personnel and Administrative Reforms (State Protocol), Government of Karnataka",
+      url: "https://ceg.karnataka.gov.in/frontend/opt1/pdfs/HOLIDAYSLIST2023.pdf",
+    },
+    {
+      id: "ka-hol-2026-valmiki",
+      title: "General holiday on Monday, 26 October 2026 for Maharshi Valmiki Jayanthi in place of Sunday, 25 October, declared by notification No. DPAR 30 HHL 2026 of 5 October 2026 (the Karnataka State Administrative Tribunal's notice)",
+      number: "No. KAT/RPS/DH/27/2017",
+      date: "2026-10-23",
+      authority: "Karnataka State Administrative Tribunal",
+      url: "https://ksat.karnataka.gov.in/ksatweb/public/notifications/a4cfadf7-4490-459d-b6d5-ece064f4f8bf.pdf",
+    },
   ],
-  hub: { list: "Expected December", factory: "10 a year: 5 fixed, 5 festival" },
-  checked: "2026-12-01",
+  hub: { list: "Notified 21 Nov 2026; not online yet", factory: "10 a year: 5 fixed, 5 festival" },
+  checked: "2026-12-02",
 };

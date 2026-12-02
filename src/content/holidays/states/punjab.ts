@@ -9,19 +9,99 @@ import type { HolidayStateDetail } from "../types";
  * to the Inspector and rule 7 gives 31 December for Form A, so the page says
  * "in December".
  *
- * No 2027 list had been notified on 1 Dec 2026; the 2026 list is No.
- * 06/01/2025-2PP3/781 of 26 Nov 2025 (Punjabi). Left out: the 2025 Shops Act
- * amendment (20 or more workers), whose text was not read, and the exemption
- * of continuous-process industries from the 1965 Act, seen only in
- * secondary sources.
+ * The 2026 list (2 Dec 2026) is read from the page images of notification
+ * No. 06/01/2025-2PP3/781 of 26 Nov 2025 on punjab.gov.in (a 9-page scan:
+ * the Punjabi text, then the English): 31 public holidays, Saturdays and
+ * Sundays among them as the notification lists them, and 27 restricted
+ * (the Shaheedi Sabha one spans 26 and 27 December). Every date agrees with
+ * Keka and Simpliance. Left out: the four second-half-day holidays for Nagar
+ * Kirtan (occasions without dates; restrictedNote says so). The date for
+ * Sri Guru Gobind Singh Ji's birthday was "to be announced later"; no later
+ * notification was read. punjab.gov.in still linked the 2026 list on 2 Dec
+ * 2026.
+ *
+ * Left out: the 2025 Shops Act amendment (20 or more workers), whose text
+ * was not read, and the exemption of continuous-process industries from the
+ * 1965 Act, seen only in secondary sources.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "punjab",
   name: "Punjab",
+  lists: {
+    2026: {
+      sourceId: "pb-hol-2026",
+      notified: "Department of Personnel notification No. 06/01/2025-2PP3/781, 26 November 2025",
+      restrictedNote: "Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names. The date for the birthday of Sri Guru Gobind Singh Ji was to be announced later.",
+      holidays: [
+        { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
+        { date: "2026-01-13", name: "Lohri", kind: "restricted" },
+        { date: "2026-01-17", name: "Nirvan Diwas of Bhagwan Adinath Ji", kind: "restricted" },
+        { date: "2026-01-23", name: "Basant Panchami / Birthday of Satguru Ram Singh Ji", kind: "restricted" },
+        { date: "2026-01-26", name: "Republic Day", kind: "public" },
+        { date: "2026-02-01", name: "Birthday of Sri Guru Ravidas Ji", kind: "public" },
+        { date: "2026-02-15", name: "Maha Shivaratri", kind: "public" },
+        { date: "2026-03-04", name: "Holi", kind: "public" },
+        { date: "2026-03-04", name: "Hola Mohalla", kind: "restricted" },
+        { date: "2026-03-08", name: "International Women's Day", kind: "restricted" },
+        { date: "2026-03-21", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2026-03-23", name: "Shaheedi Diwas of Shaheed-e-Azam Bhagat Singh, Sukhdev and Rajguru", kind: "public" },
+        { date: "2026-03-26", name: "Ram Navami", kind: "public" },
+        { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2026-04-03", name: "Good Friday", kind: "public" },
+        { date: "2026-04-08", name: "Birthday of Sri Guru Nabha Dass Ji", kind: "public" },
+        { date: "2026-04-14", name: "Vaisakhi", kind: "public" },
+        { date: "2026-04-14", name: "Birthday of Dr B.R. Ambedkar", kind: "public" },
+        { date: "2026-04-19", name: "Birthday of Lord Parshuram Ji", kind: "public" },
+        { date: "2026-05-01", name: "May Day", kind: "public" },
+        { date: "2026-05-01", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-06-18", name: "Martyrdom Day of Sri Guru Arjan Dev Ji", kind: "public" },
+        { date: "2026-06-25", name: "Nirjala Ekadashi", kind: "restricted" },
+        { date: "2026-06-26", name: "Muharram", kind: "restricted" },
+        { date: "2026-06-29", name: "Kabir Jayanti", kind: "public" },
+        { date: "2026-06-29", name: "Death Anniversary of Maharaja Ranjit Singh Ji", kind: "restricted" },
+        { date: "2026-07-31", name: "Martyrdom Day of Shaheed Udham Singh", kind: "public" },
+        { date: "2026-08-15", name: "Independence Day", kind: "public" },
+        { date: "2026-08-26", name: "Birthday of Prophet Mohammad Sahib (Milad-un-Nabi or Id-e-Milad)", kind: "restricted" },
+        { date: "2026-09-04", name: "Janam Ashtami", kind: "public" },
+        { date: "2026-09-05", name: "Birthday of Baba Jiwan Singh Ji", kind: "restricted" },
+        { date: "2026-09-12", name: "Pehla Parkash Utsav Sri Guru Granth Sahib Ji", kind: "restricted" },
+        { date: "2026-09-12", name: "Saragarhi Day", kind: "restricted" },
+        { date: "2026-09-15", name: "Samvatsari Diwas", kind: "restricted" },
+        { date: "2026-09-20", name: "Birthday of Baba Sri Chand Ji", kind: "restricted" },
+        { date: "2026-09-25", name: "Anant Chaturdashi", kind: "restricted" },
+        { date: "2026-09-28", name: "Birthday of S. Bhagat Singh Ji", kind: "restricted" },
+        { date: "2026-10-02", name: "Birthday of Mahatma Gandhi Ji", kind: "public" },
+        { date: "2026-10-11", name: "Maharaja Agrasen Jayanti", kind: "public" },
+        { date: "2026-10-16", name: "Birthday of Baba Banda Singh Ji Bahadur", kind: "restricted" },
+        { date: "2026-10-20", name: "Dussehra", kind: "public" },
+        { date: "2026-10-26", name: "Birthday of Maharishi Valmiki Ji", kind: "public" },
+        { date: "2026-10-27", name: "Birthday of Sri Guru Ram Dass Ji", kind: "restricted" },
+        { date: "2026-10-29", name: "Karva Chauth", kind: "restricted" },
+        { date: "2026-11-01", name: "New Punjab Day", kind: "restricted" },
+        { date: "2026-11-08", name: "Diwali", kind: "public" },
+        { date: "2026-11-09", name: "Vishwakarma Day", kind: "public" },
+        { date: "2026-11-09", name: "Goverdhan Puja", kind: "restricted" },
+        { date: "2026-11-11", name: "Guru Gaddi Diwas Sri Guru Granth Sahib Ji", kind: "restricted" },
+        { date: "2026-11-15", name: "Chhath Puja", kind: "restricted" },
+        { date: "2026-11-16", name: "Martyrdom Day of S. Kartar Singh Sarabha Ji", kind: "public" },
+        { date: "2026-11-20", name: "Birthday of Sant Namdev Ji", kind: "restricted" },
+        { date: "2026-11-24", name: "Birthday of Sri Guru Nanak Dev Ji", kind: "public" },
+        { date: "2026-12-14", name: "Martyrdom Day of Sri Guru Tegh Bahadur Ji", kind: "public" },
+        { date: "2026-12-25", name: "Christmas Day", kind: "public" },
+        { date: "2026-12-26", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "restricted" },
+        { date: "2026-12-27", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "restricted" },
+        { date: "2026-12-28", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/punjab", agrees: "all 31 public and 27 restricted holidays and the notification number" },
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/punjab/2026", agrees: "every public and restricted date" },
+      ],
+    },
+  },
   expected: {
-    lastYear: 2026,
     lastNotified: "26 November 2025",
-    note: "Punjab notified its 2026 list on 26 November 2025; the 2027 list is likely in December.",
+    note: "Punjab notified its 2026 list on 26 November 2025. The 2027 list had not been notified on 2 December 2026.",
   },
   factory: {
     act: "Punjab Industrial Establishments Act, 1965",
@@ -35,14 +115,14 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Punjab factories give 7 paid holidays a year: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers by 30 November. Shops give 6. Pay for working one.",
   heading: "Holidays in Punjab, 2027.",
-  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers before 30 November. Shops give six. Punjab's 2027 list for its offices is not out yet.",
+  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers before 30 November. Shops give six. Punjab's 2027 list for its offices is not out yet; the 2026 list is below.",
   glance: [
     { label: "Factory holidays", note: "a year, with wages", value: "7", key: true },
     { label: "Fixed days", note: "and 4 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
     { label: "Shop holidays", note: "3 national, 3 festival", value: "6" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Punjab's Holidays Act and Rules and its Shops Act",
+  updatedFrom: "Punjab's 2026 notification, its Holidays Act and Rules and its Shops Act",
   rules: [
     {
       heading: "Factories",
@@ -88,7 +168,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Punjab's 2027 holiday list out?",
-      answer: "Not on 1 December 2026. The 2026 list came on 26 November 2025. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
+      answer: "Not on 2 December 2026. The 2026 list came on 26 November 2025, with 31 public and 27 restricted holidays. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
     },
   ],
   sourceIds: ["pb-hol-act-1965", "pb-hol-rules-1966", "pb-hol-shops-act-1958", "pb-hol-2026", "osh-code-2020"],
@@ -119,7 +199,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       id: "pb-hol-2026",
-      title: "Holidays for the calendar year 2026 (Punjabi)",
+      title: "Public holidays in offices under the Punjab Government during 2026, with the restricted holidays (Punjabi and English)",
       number: "No. 06/01/2025-2PP3/781",
       date: "2025-11-26",
       authority: "Department of Personnel, Government of Punjab",
@@ -127,5 +207,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-01",
+  checked: "2026-12-02",
 };

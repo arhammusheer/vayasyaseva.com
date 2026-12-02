@@ -21,7 +21,7 @@ export async function referencePages() {
       { path: "/professional-tax/karnataka", name: "Professional Tax in Karnataka", checked: karnatakaPtTopic.checked },
       { path: "/professional-tax", name: "Professional Tax by state", checked: professionalTaxTopic.checked },
       ...Object.values(lwfStates).map((d) => ({ path: `/labour-welfare-fund/${d.slug}`, name: `Labour Welfare Fund in ${d.name}`, checked: d.checked ?? "2026-10-18" })),
-      ...Object.values(holidayStates).map((d) => ({ path: `/holidays/${d.slug}`, name: `Holidays in ${d.name}`, checked: d.checked, holidayList: Boolean(d.list) })),
+      ...Object.values(holidayStates).map((d) => ({ path: `/holidays/${d.slug}`, name: `Holidays in ${d.name}`, checked: d.checked, holidayList: Boolean(d.lists?.[HOLIDAY_YEAR]) })),
     ],
   };
 }
@@ -39,7 +39,7 @@ export function referenceDue({ year, pages }, today) {
     else if (age(p.checked) > REFERENCE_RECHECK_DAYS) due.push({ path: p.path, kind: "stale", text: `${p.name}: last checked ${p.checked}, more than ${REFERENCE_RECHECK_DAYS} days ago; re-read its documents and update \`checked\`` });
     if (p.holidayList === false && today >= `${year}-01-01`) due.push({ path: p.path, kind: "no-list", text: `${p.name}: no ${year} list yet and ${year} has begun; check the government's notifications` });
   }
-  if (today >= `${year}-10-01`) due.push({ path: "/holidays", kind: "next-year", text: `Holidays: governments start notifying their ${year + 1} lists from October; move src/content/holidays to ${year + 1}` });
+  if (today >= `${year}-10-01`) due.push({ path: "/holidays", kind: "next-year", text: `Holidays: governments start notifying their ${year + 1} lists from October; add ${year + 1} to HOLIDAY_YEARS in src/content/holidays/types.ts and lead with it` });
   return due;
 }
 

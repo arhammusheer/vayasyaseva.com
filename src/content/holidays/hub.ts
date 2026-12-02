@@ -4,18 +4,23 @@ import type { TopicPage } from "@/content/topics/types";
  * /holidays (1 Dec 2026): which governments have notified their 2027 list,
  * and how many paid holidays each state's Holidays Act gives factory
  * workers. The rows come from the state files (src/content/holidays/states).
+ *
+ * 2 Dec 2026: every state and UT researched; 17 governments published (the
+ * rest in review, src/content/registry/pages.ts HOLIDAY_REVIEW), each with
+ * its 2026 list where the government hosts one. The counts below are of the
+ * published pages: update them when a page is published or a list added.
  */
 export const holidayHubTopic: TopicPage = {
   path: "/holidays",
-  title: "Holiday List 2027: Central and State Lists, Factories",
+  title: "Holiday List 2027 and 2026: Central and State Lists",
   description:
-    "The 2027 holiday lists of the central government, Uttar Pradesh, Tamil Nadu and Odisha, and each state's factory and shop holidays law: how many paid days.",
+    "Holiday lists for 2027 and 2026 from 17 governments, each checked against two other publishers, and each state's factory and shop holidays law: the paid days.",
   breadcrumb: "Holidays",
   heading: "Holidays in 2027.",
-  lede: "Each government notifies its own list of holidays for its offices. Factories and shops follow a different rule: the state's Holidays Act gives every worker a fixed number of paid national and festival holidays.",
+  lede: "Each government notifies its own list of holidays for its offices, and each list here is read from the government's copy for 2027 and 2026. Factories and shops follow a different rule: the state's Holidays Act or Shops Act gives every worker a fixed number of paid holidays.",
   glance: [
     { label: "Central government offices", note: "public holidays in 2027", value: "17", key: true },
-    { label: "Lists out for 2027", note: "of the governments here", value: "4" },
+    { label: "Lists out for 2027", note: "of the 17 governments here", value: "6" },
     { label: "Most states notify", note: "their list for the next year", value: "Dec" },
     { label: "Every state's factories", note: "the fixed national days", value: "26 Jan, 15 Aug, 2 Oct" },
   ],
@@ -28,17 +33,21 @@ export const holidayHubTopic: TopicPage = {
     },
     {
       question: "Which holidays are fixed in every state?",
-      answer: "Republic Day (26 January), Independence Day (15 August) and Gandhi Jayanti (2 October) are national holidays under every state's Act we cover. Several states add May Day (1 May), and Karnataka adds Rajyotsava (1 November).",
+      answer: "Republic Day (26 January), Independence Day (15 August) and Gandhi Jayanti (2 October) are national holidays under most states' Acts. Several states add May Day (1 May), and Karnataka adds Rajyotsava (1 November). West Bengal's Shops Act fixes no day: each state's page says what its law requires.",
     },
     {
       question: "When will my state's 2027 list come out?",
-      answer: "Most states notify the next year's list between October and December. Each state's page here shows when its 2026 list came out, and the 2027 list goes up when the government publishes it.",
+      answer: "Most states notify the next year's list between October and December. Each state's page here shows its 2026 list in full and when it came out, and the 2027 list goes up when the government publishes it.",
+    },
+    {
+      question: "How do you check the lists?",
+      answer: "Every date comes from the government's own notification. Each list is then compared, date for date, with at least two other publishers, such as payroll and compliance sites or newspapers, and each page names them under the list. Where they disagree, the notification decides.",
     },
   ],
-  sources: ["cg-hol-2027", "up-hol-2027", "tn-hol-2027", "od-hol-2027", "osh-code-2020"],
+  sources: ["cg-hol-2027", "up-hol-2027", "tn-hol-2027", "od-hol-2027", "ap-hol-2027", "ga-hol-2027", "osh-code-2020"],
   links: [
     { href: "/minimum-wages", label: "Minimum wages by state" },
     { href: "/professional-tax", label: "Professional Tax by state" },
   ],
-  checked: "2026-12-01",
+  checked: "2026-12-02",
 };

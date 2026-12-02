@@ -2808,40 +2808,13 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   min-height: calc(100vh - var(--quick-step-top));
   min-height: calc(100lvh - var(--quick-step-top));
 }
-/* A question after the current one: translucent, fading to nothing further
-   down. Each fades from its top to where the next starts, so the tail reads
-   as one fade; the questions past it are not rendered (quick-apply.tsx,
-   FADE_DEPTH). Its controls are disabled but keep their own look, so the
-   fade alone says "not yet". Phones: each question is about half a screen,
-   so the fade runs over two of them, not three, and ends sooner. */
+/* The next question, after the current one: translucent, fading from 40%
+   at its top to nothing at its bottom; the ones after it are not rendered
+   (quick-apply.tsx, FADE_DEPTH). Its controls are disabled but keep their
+   own look, so the fade alone says "not yet". */
 .quick-section.is-waiting {
-  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
-}
-.quick-section[data-fade="1"] {
-  --fade-from: 0.4;
-  --fade-to: 0.25;
-}
-.quick-section[data-fade="2"] {
-  --fade-from: 0.25;
-  --fade-to: 0.1;
-}
-.quick-section[data-fade="3"] {
-  --fade-from: 0.1;
-  --fade-to: 0;
-}
-@media (max-width: 700px) {
-  .quick-section[data-fade="1"] {
-    --fade-from: 0.4;
-    --fade-to: 0.2;
-  }
-  .quick-section[data-fade="2"] {
-    --fade-from: 0.2;
-    --fade-to: 0;
-  }
-  .quick-section[data-fade="3"] {
-    display: none;
-  }
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.4), transparent);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.4), transparent);
 }
 .quick-section.is-waiting .quick-pill:disabled,
 .quick-section.is-waiting .quick-attach:has(input:disabled),

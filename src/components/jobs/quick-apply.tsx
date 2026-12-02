@@ -71,16 +71,13 @@ function pageAnswers(role?: JobRole, hub?: JobHub): Answers {
 
 /**
  * A waiting question fades with its distance below the current one: faint
- * for the next, fainter after, then nothing (owner, 2 Dec 2026). Each
- * section fades from its own top to where the next one starts, so the
- * whole tail reads as one fade.
+ * for the next, fainter after, then nothing (owner, 2 Dec 2026); the
+ * strengths per distance are in globals.css ([data-fade]). Only questions
+ * still visible in the fade are on the page: one faded to nothing would be
+ * empty scroll (owner, 2 Dec 2026, on phones). The progress count still
+ * says how many steps there are.
  */
-const FADE_START = 0.4;
-const FADE_STEP = 0.15;
-const fadeAt = (distance: number) => Math.max(0, Math.round((FADE_START - FADE_STEP * (distance - 1)) * 100) / 100);
-function waitingFade(distance: number): React.CSSProperties {
-  return { "--fade-from": fadeAt(distance), "--fade-to": fadeAt(distance + 1) } as React.CSSProperties;
-}
+const FADE_DEPTH = 3;
 
 /** `verifying`: Send is waiting for the browser check (Turnstile) before it goes. */
 type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: true } | { name: "done"; ref: string };
@@ -182,7 +179,9 @@ export function QuickApply({
   const isAnswered = (s: StepDef) => given.includes(s.id) && !reopened.includes(s.id) && isDone(s);
   const firstOpen = active.findIndex((s) => !isDone(s));
   const isWaiting = (i: number) => firstOpen !== -1 && i > firstOpen;
-  const fadeFor = (i: number) => (isWaiting(i) ? waitingFade(i - firstOpen) : undefined);
+  // How far below the current question a waiting one is (1, 2, 3), or
+  // undefined for the current and answered ones; null past the fade.
+  const fadeOf = (i: number) => (!isWaiting(i) ? undefined : i - firstOpen <= FADE_DEPTH ? i - firstOpen : null);
   const detailsUnlocked = firstOpen === -1;
 
   const markStarted = () => {
@@ -564,9 +563,11 @@ export function QuickApply({
         const q = t.questions[step.id];
         const values = answers[step.id] ?? [];
         const waiting = isWaiting(i);
+        const fade = fadeOf(i);
+        if (fade === null) return null;
         if (isAnswered(step)) {
           return (
-            <section key={step.id} className={cn("quick-section quick-answered", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id} aria-label={q.question}>
+            <section key={step.id} className={cn("quick-section quick-answered", waiting && "is-waiting")} data-fade={fade} data-step={step.id} aria-label={q.question}>
               <p>
                 <span className="quick-answered-q">{t.answered.short[step.id]}:</span>{" "}
                 <span className="quick-answered-a is-selected">
@@ -582,7 +583,7 @@ export function QuickApply({
           );
         }
         return (
-          <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id}>
+          <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} data-fade={fade} data-step={step.id}>
             <h2 id={`quick-q-${step.id}`} tabIndex={-1} className="quick-question form-scroll-target">{q.question}</h2>
             {q.hint && <p className="quick-hint">{q.hint}</p>}
             {step.id === "area" ? (
@@ -629,7 +630,8 @@ export function QuickApply({
         );
       })}
 
-      <section className={cn("quick-section", !detailsUnlocked && "is-waiting")} style={fadeFor(active.length)} data-step="details">
+      {fadeOf(active.length) !== null && (
+      <section className={cn("quick-section", !detailsUnlocked && "is-waiting")} data-fade={fadeOf(active.length)} data-step="details">
           <form
             data-analytics-form="quick"
             data-form-errors={failedChecks === null ? undefined : visibleChecks.join(",")}
@@ -713,6 +715,7 @@ export function QuickApply({
             </fieldset>
           </form>
         </section>
+      )}
 
       {/* One Turnstile box for the whole flow: it checks the browser while the
           questions are answered, and only shows if it needs an interaction. */}

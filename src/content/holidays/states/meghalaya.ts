@@ -26,6 +26,11 @@ import type { HolidayStateDetail } from "../types";
  * Left out of the lists, named in their notes: the special holiday on
  * 22 June (Rev. Thomas Jones Day, seven districts only) and the up to three
  * local holidays each Deputy Commissioner may declare.
+ *
+ * In review (3 Dec 2026): only Keka matches either list date for date.
+ * Hyring and publicholidays.in were compared and differ from the
+ * notification (Holi on 22 March 2027 against its 23 March; old Dussehra
+ * dates for 2026), so they are not listed as secondaries.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "meghalaya",

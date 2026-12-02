@@ -20,7 +20,21 @@ export const STATUTORY_REVIEW_BY = "2027-02-01";
 /** Topics with a reference page of their own. */
 export type ReferenceTopic = "epf" | "esic" | "pt" | "lwf" | "bonus" | "gratuity";
 
-export type StatutorySource = { id: string; title: string; number: string; date: string; authority: string; url: string };
+export type StatutorySource = {
+  id: string;
+  title: string;
+  number: string;
+  date: string;
+  authority: string;
+  /** The government's copy: what the monitor watches. */
+  url: string;
+  /**
+   * Our hosted copy (cdn.vayasyaseva.com/sources/, keyed by the file's hash),
+   * linked first where the government reuses one file name each year, as
+   * Karnataka's holiday list does (2 Dec 2026).
+   */
+  copy?: string;
+};
 
 /** One due date in the strip: when, then what is due. */
 export type Deadline = { when: string; detail: string; what: string; sources: string[] };

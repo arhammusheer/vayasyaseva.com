@@ -10,7 +10,11 @@ import type { HolidayStateDetail } from "../types";
  * No. 10 of 2010, PRS copy): five festival holidays, Himachal Day and
  * Statehood Day among them, and a 40-festival Schedule. India Code lists
  * the substitution as H.P. Act No. 13 of 2010 (assent 25 May 2010), but
- * India Code did not load on 2 Dec 2026, so the enacted text was not read.
+ * India Code did not load on 2 or 3 Dec 2026, so the enacted text was not read.
+ * The State's own consolidated copy (himachal.nic.in, Internet Archive
+ * capture of 15 Mar 2025) still prints the 1969 s.3(1)(b), four festival
+ * holidays with Himachal Day among them, and lists no amendment after 1973:
+ * the count stays in review until the 2010 Act's text is read.
  * The Act repealed the Punjab Act of 1965 in the areas added to Himachal in
  * 1966 (s.16). The 1970 Rules (manner of allowing holidays, the account of
  * holidays) were not read: the Labour Department's copy is no longer online.

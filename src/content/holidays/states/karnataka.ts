@@ -176,6 +176,8 @@ export const holidayState: HolidayStateDetail = {
       date: "2025-11-17",
       authority: "Department of Personnel and Administrative Reforms (State Protocol), Government of Karnataka",
       url: "https://ceg.karnataka.gov.in/frontend/opt1/pdfs/HOLIDAYSLIST2023.pdf",
+      // The portal reuses this file name every year; our copy keeps the 2026 list (sha256 2fc49950…, read 2 Dec 2026).
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/karnataka/ka-hol-2026-2fc49950.pdf",
     },
     {
       id: "ka-hol-2026-valmiki",

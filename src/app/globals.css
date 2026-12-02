@@ -1786,7 +1786,7 @@ a:hover > svg {
 /* Phones: once an option is picked, a multi-choice step's Next stays in reach
    while its long option list scrolls (sticky inside its own section). */
 @media (max-width: 700px) {
-  .quick-next:not(:disabled) {
+  .quick-next:not(:disabled, [aria-disabled="true"]) {
     position: sticky;
     bottom: 12px;
     z-index: 2;
@@ -2560,39 +2560,6 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   flex-wrap: wrap;
   gap: 4px 22px;
 }
-.jobs-after {
-  padding-block: 56px;
-  background: var(--neutral-900);
-  color: var(--neutral-0);
-}
-.jobs-after-label {
-  color: var(--gold-400);
-  font-size: 15px;
-  font-weight: 600;
-}
-.jobs-after ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 20px;
-  margin-top: 16px;
-}
-.jobs-after li {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--stack-display);
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 500;
-  line-height: 1.2;
-}
-.jobs-after li > span {
-  color: var(--gold-400);
-  font-size: 0.8em;
-}
-.jobs-after-arrow {
-  margin-left: 8px;
-  color: var(--neutral-400);
-}
 
 /* /jobs/privacy: "In short" as four ruled rows, label then text. */
 .jobs-short {
@@ -2624,14 +2591,6 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   }
   .jobs-group h2 {
     padding-top: 0;
-  }
-  .jobs-after ol {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  /* Stacked, the numerals carry the order. */
-  .jobs-after-arrow {
-    display: none;
   }
 }
 
@@ -2776,7 +2735,20 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   line-height: 1.55;
 }
 .quick-apply {
+  /* The whole form shows from the start, later questions waiting below the
+     current one (owner, 2 Dec 2026), so after Next the screen holds the
+     form, not the page under it. A step lands under the header and the
+     pinned progress bar. */
+  --quick-header: 64px;
+  --quick-bar: 44px;
+  --quick-step-top: calc(var(--quick-header) + var(--quick-bar) + 20px);
   max-width: 640px;
+}
+@media (max-width: 700px) {
+  .quick-apply {
+    --quick-header: 58px;
+    --quick-step-top: calc(var(--quick-header) + var(--quick-bar) + 16px);
+  }
 }
 .quick-progress {
   display: grid;
@@ -2795,10 +2767,20 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .quick-progress span.is-current {
   background: color-mix(in srgb, var(--gold-500) 45%, var(--border));
 }
+/* The progress bar stays pinned under the header while the steps scroll,
+   so every step's screen says where the visitor is. The padding is solid
+   page colour for the steps passing under it; the negative margin keeps
+   the first screen's spacing as it was. */
 .quick-progress-row {
+  position: sticky;
+  top: var(--quick-header);
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-block: -12px;
+  padding-block: 12px;
+  background: var(--background);
 }
 .quick-progress-row .quick-progress {
   flex: 1;
@@ -2813,9 +2795,52 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 }
 /* A newly unlocked question slides in below the last answer. */
 .quick-section {
-  /* On top of html's 64px scroll padding: the step question stays clear of the header. */
-  scroll-margin-top: 32px;
+  /* On top of html's 64px scroll padding: the step lands clear of the header and the progress bar. */
+  scroll-margin-top: calc(var(--quick-step-top) - 64px);
   animation: quick-reveal 320ms ease-out;
+}
+/* The last step, name and number, fills the screen below the bar, so the
+   FAQ under the form never shows beside it; lvh, so a phone's toolbar
+   folding away uncovers empty step, not the next section. */
+.quick-section[data-step="details"] {
+  min-height: calc(100vh - var(--quick-step-top));
+  min-height: calc(100lvh - var(--quick-step-top));
+}
+/* A question after the current one: translucent, fading to nothing further
+   down (--fade-from at its top, --fade-to where the next one starts; set in
+   quick-apply.tsx). Its controls are disabled but keep their own look, so
+   the fade alone says "not yet". */
+.quick-section.is-waiting {
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
+}
+/* Its controls take no clicks, so a click lands on the section and rings
+   the current question instead (quick-apply.tsx, nudgeCurrent). */
+.quick-section.is-waiting {
+  cursor: default;
+}
+.quick-section.is-waiting * {
+  pointer-events: none;
+}
+/* "Answer this first" (quick-apply.tsx, nudgeCurrent): the current
+   question's own text and answers light up gold for two seconds, no box
+   around them. The underline is always there, transparent until then. */
+.quick-question {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: none;
+}
+.quick-section.is-waiting .quick-pill:disabled,
+.quick-section.is-waiting .quick-attach:has(input:disabled),
+.quick-section.is-waiting input:disabled {
+  opacity: 1;
+}
+/* Fields and errors the form scrolls to clear the bar too. */
+.quick-apply .form-scroll-target,
+.quick-apply .jobs-check input[type="checkbox"] {
+  scroll-margin-top: calc(var(--quick-step-top) - 64px);
 }
 @keyframes quick-reveal {
   from {
@@ -2921,11 +2946,13 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   width: fit-content;
   margin-left: auto;
 }
-.quick-next:disabled {
+.quick-next:disabled,
+.jobs-submit.quick-next[aria-disabled="true"] {
   background: var(--muted);
   color: var(--muted-foreground);
   opacity: 1;
   box-shadow: none;
+  transform: none;
 }
 @media (max-width: 640px) {
   .quick-next {

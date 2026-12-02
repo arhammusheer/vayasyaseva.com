@@ -69,6 +69,19 @@ function pageAnswers(role?: JobRole, hub?: JobHub): Answers {
   };
 }
 
+/**
+ * A waiting question fades with its distance below the current one: faint
+ * for the next, fainter after, then nothing (owner, 2 Dec 2026). Each
+ * section fades from its own top to where the next one starts, so the
+ * whole tail reads as one fade.
+ */
+const FADE_START = 0.4;
+const FADE_STEP = 0.15;
+const fadeAt = (distance: number) => Math.max(0, Math.round((FADE_START - FADE_STEP * (distance - 1)) * 100) / 100);
+function waitingFade(distance: number): React.CSSProperties {
+  return { "--fade-from": fadeAt(distance), "--fade-to": fadeAt(distance + 1) } as React.CSSProperties;
+}
+
 /** `verifying`: Send is waiting for the browser check (Turnstile) before it goes. */
 type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: true } | { name: "done"; ref: string };
 
@@ -78,11 +91,22 @@ type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: 
  * check asks for a tap, the person gets longer to make it.
  */
 const CHECK_WAIT_MS = 15_000;
+/**
+ * A click on a waiting question rings the current one only when a second
+ * click follows within this long (owner, 2 Dec 2026), so one stray click
+ * never moves the page. Longer than a double-click (about 0.5 s) so a
+ * deliberate "try again" after nothing happened counts, short enough that
+ * two unrelated clicks do not.
+ */
+const NUDGE_WINDOW_MS = 2_000;
 const TAP_WAIT_MS = 120_000;
 
 /**
- * The guided jobs form. Questions unlock one below another and stay editable;
- * follow-ups depend on the work chosen (STEP_DEFS), area last. Then only
+ * The guided jobs form. Every question shows from the start, so the whole
+ * form can be read before the first tap (owner, 2 Dec 2026); those after
+ * the current one stay disabled until it is answered, and answered ones stay
+ * editable. Follow-ups that depend on the work chosen (STEP_DEFS: ITI trade,
+ * machines, …) show only once that work is picked, in place; area last. Then only
  * name and mobile number, an optional file, and Send. Same intake as the long form (/api/jobs/start and /submit, with
  * Turnstile); the answers reach staff as a short note. Events carry
  * variant "quick" so the two forms can be compared.
@@ -144,18 +168,21 @@ export function QuickApply({
   // visitor reopens them, so the first open question is the active step.
   // Demand Gen visitors toggled a pre-ticked list and left (Oct 2026).
   const [given, setGiven] = useState<string[]>([]);
+  // When the last click on a waiting question came (NUDGE_WINDOW_MS).
+  const lastWaitingClick = useRef(Number.NEGATIVE_INFINITY);
   const [reopened, setReopened] = useState<string[]>([]);
   // The answer a reopened question had, to report whether it changed.
   const reopenedFrom = useRef<Record<string, string[]>>({});
   const pendingFocus = useRef<string | null>(null);
 
-  // Which questions apply, and how far the visitor has unlocked: every
-  // applicable question up to and including the first unanswered one.
+  // Which questions apply, and how far the visitor has got: every applicable
+  // question shows; those after the first unanswered one wait, disabled.
   const active = STEP_DEFS.filter((s) => !s.when || s.when(answers));
   const isDone = (s: StepDef) => (answers[s.id]?.length ?? 0) > 0 && (s.kind === "single" || confirmed.includes(s.id));
   const isAnswered = (s: StepDef) => given.includes(s.id) && !reopened.includes(s.id) && isDone(s);
   const firstOpen = active.findIndex((s) => !isDone(s));
-  const visible = firstOpen === -1 ? active : active.slice(0, firstOpen + 1);
+  const isWaiting = (i: number) => firstOpen !== -1 && i > firstOpen;
+  const fadeFor = (i: number) => (isWaiting(i) ? waitingFade(i - firstOpen) : undefined);
   const detailsUnlocked = firstOpen === -1;
 
   const markStarted = () => {
@@ -337,6 +364,33 @@ export function QuickApply({
     track("job_form_step", params);
   }
 
+  /**
+   * "Answer this first" (owner, 2 Dec 2026): a second click on a waiting
+   * question (NUDGE_WINDOW_MS), or Next with nothing picked, lights the
+   * current question up in place: a gold underline under its text and gold
+   * outlines on its answers for about two seconds, no box around it (owner:
+   * a ring round the step read as a floating card). It is brought into view
+   * when off screen or low; focus goes to it.
+   */
+  function nudgeCurrent() {
+    if (firstOpen === -1) return;
+    const section = root.current?.querySelector<HTMLElement>(`[data-step="${active[firstOpen].id}"]`);
+    if (!section) return;
+    const question = section.querySelector<HTMLElement>(".quick-question");
+    const gold = "#DAA236"; // --gold-500
+    const timing = { duration: 2_000, easing: "ease-out" };
+    question?.animate([{ textDecorationColor: "transparent" }, { textDecorationColor: gold, offset: 0.12 }, { textDecorationColor: gold, offset: 0.7 }, { textDecorationColor: "transparent" }], timing);
+    section.querySelectorAll<HTMLElement>(".quick-pill:not(.is-selected)").forEach((pill) => {
+      const lit = { borderColor: gold, boxShadow: `0 0 0 3px ${gold}40` };
+      pill.animate([{}, { ...lit, offset: 0.12 }, { ...lit, offset: 0.7 }, {}], timing);
+    });
+    const top = section.getBoundingClientRect().top;
+    const bar = root.current?.querySelector(".quick-progress-row")?.getBoundingClientRect().bottom ?? 0;
+    // Some room under the pinned bar, so the question is not tucked against it.
+    if (top < bar + 16 || top > window.innerHeight * 0.6) revealFormTarget(section, { focus: question });
+    else question?.focus({ preventScroll: true });
+  }
+
   /** "change" on a given answer: its full list again, with the question focused. */
   function reopen(step: StepDef) {
     markStarted();
@@ -472,10 +526,24 @@ export function QuickApply({
   const total = active.length + 1;
   const doneCount = active.filter(isDone).length + (detailsUnlocked && name && phone ? 1 : 0);
 
-  // Questions stay on the page once unlocked, so earlier answers can be
-  // changed in place; each new one appears below the last.
+  // The whole form is on the page: answered questions can be changed in
+  // place, the current one is lit, the rest wait (disabled, fading out).
   return (
-    <div ref={root} className="quick-apply">
+    // A click on a waiting question lands on its section (its controls take
+    // no pointer events, so this works where disabled buttons swallow
+    // clicks); the second within NUDGE_WINDOW_MS rings the current question.
+    <div
+      ref={root}
+      className="quick-apply"
+      onClick={(event) => {
+        if (locked || !(event.target as HTMLElement).closest(".is-waiting")) return;
+        const now = event.timeStamp;
+        if (now - lastWaitingClick.current <= NUDGE_WINDOW_MS) {
+          lastWaitingClick.current = Number.NEGATIVE_INFINITY;
+          nudgeCurrent();
+        } else lastWaitingClick.current = now;
+      }}
+    >
       {/* Restored silently; only files picked before need adding again. */}
       {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} missingFiles={missingFiles && files.length === 0} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
@@ -492,12 +560,13 @@ export function QuickApply({
         </span>
       </div>
 
-      {visible.map((step) => {
+      {active.map((step, i) => {
         const q = t.questions[step.id];
         const values = answers[step.id] ?? [];
+        const waiting = isWaiting(i);
         if (isAnswered(step)) {
           return (
-            <section key={step.id} className="quick-section quick-answered" data-step={step.id} aria-label={q.question}>
+            <section key={step.id} className={cn("quick-section quick-answered", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id} aria-label={q.question}>
               <p>
                 <span className="quick-answered-q">{t.answered.short[step.id]}:</span>{" "}
                 <span className="quick-answered-a is-selected">
@@ -505,7 +574,7 @@ export function QuickApply({
                   {values.map((v) => t.labels[v] ?? v).join(", ")}
                 </span>
                 <span className="quick-answered-dot" aria-hidden="true">·</span>
-                <button type="button" className="quick-answered-change" disabled={locked} aria-label={`${t.answered.change}: ${q.question}`} onClick={() => reopen(step)}>
+                <button type="button" className="quick-answered-change" disabled={locked || waiting} aria-label={`${t.answered.change}: ${q.question}`} onClick={() => reopen(step)}>
                   {t.answered.change}
                 </button>
               </p>
@@ -513,7 +582,7 @@ export function QuickApply({
           );
         }
         return (
-          <section key={step.id} className="quick-section" data-step={step.id}>
+          <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id}>
             <h2 id={`quick-q-${step.id}`} tabIndex={-1} className="quick-question form-scroll-target">{q.question}</h2>
             {q.hint && <p className="quick-hint">{q.hint}</p>}
             {step.id === "area" ? (
@@ -523,13 +592,14 @@ export function QuickApply({
                 source={areaSource}
                 market={areaMarket}
                 first={areaFirst}
-                guessing={Boolean(ctx && !ctx.holdout)}
+                // The place guess is asked once the visitor starts, not on every page view.
+                guessing={Boolean(ctx && !ctx.holdout) && Object.keys(answers).length > 0}
                 area={answers.area?.[0]}
                 home={answers.home?.[0]}
                 labels={t.labels}
                 copy={t.home}
                 labelledBy={`quick-q-${step.id}`}
-                disabled={locked}
+                disabled={locked || waiting}
                 onPick={(where) => pick(step, where.area, where)}
               />
             ) : (
@@ -538,13 +608,20 @@ export function QuickApply({
                 options={step.options}
                 labels={t.labels}
                 multi={step.kind === "multi"}
-                disabled={locked}
+                disabled={locked || waiting}
                 selected={(v) => values.includes(v)}
                 onPick={(v) => pick(step, v)}
               />
             )}
             {step.kind === "multi" && (
-              <button type="button" className="jobs-submit quick-next mt-6" disabled={locked || values.length === 0} onClick={() => confirm(step)}>
+              <button
+                type="button"
+                className="jobs-submit quick-next mt-6"
+                disabled={locked || waiting}
+                // Not disabled when empty: a press says what is missing (the ring) instead of doing nothing.
+                aria-disabled={values.length === 0 || undefined}
+                onClick={() => (values.length === 0 ? nudgeCurrent() : confirm(step))}
+              >
                 {t.next}
               </button>
             )}
@@ -552,8 +629,7 @@ export function QuickApply({
         );
       })}
 
-      {detailsUnlocked && (
-        <section className="quick-section" data-step="details">
+      <section className={cn("quick-section", !detailsUnlocked && "is-waiting")} style={fadeFor(active.length)} data-step="details">
           <form
             data-analytics-form="quick"
             data-form-errors={failedChecks === null ? undefined : visibleChecks.join(",")}
@@ -563,6 +639,8 @@ export function QuickApply({
             aria-busy={sending}
           >
             <h2 id="quick-q-details" tabIndex={-1} className="quick-question form-scroll-target">{t.details.question}</h2>
+            {/* Waiting until the questions are answered: every field disabled at once. */}
+            <fieldset disabled={!detailsUnlocked} className="min-w-0">
             <label htmlFor="quick-name" className="quick-label">{t.details.name}</label>
             <Input
               id="quick-name"
@@ -632,9 +710,9 @@ export function QuickApply({
                 {phase.message}
               </p>
             )}
+            </fieldset>
           </form>
         </section>
-      )}
 
       {/* One Turnstile box for the whole flow: it checks the browser while the
           questions are answered, and only shows if it needs an interaction. */}

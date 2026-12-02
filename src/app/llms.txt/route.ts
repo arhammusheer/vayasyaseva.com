@@ -108,7 +108,7 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
         ? [
             `- [Holidays in ${HOLIDAY_YEAR}](${baseUrl}/en-in${HOLIDAYS_PATH}): Which governments have notified their ${HOLIDAY_YEAR} holiday list, and how many paid national and festival holidays each state's Holidays Act gives factory and shop workers`,
             ...HOLIDAY_STATE_SLUGS.filter((s) => linkable(holidayStatePath(s), "en-IN")).map(
-              (s) => `- [${holidayStates[s].title}](${baseUrl}/en-in${holidayStatePath(s)}): ${holidayStates[s].list ? `The ${HOLIDAY_YEAR} list (${holidayStates[s].hub.list}), ` : ""}${holidayStates[s].hub.factory}; who chooses the festival days, and pay for working a holiday`,
+              (s) => `- [${holidayStates[s].title}](${baseUrl}/en-in${holidayStatePath(s)}): ${holidayStates[s].lists[HOLIDAY_YEAR] ? `The ${HOLIDAY_YEAR} list (${holidayStates[s].hub.list}), ` : ""}${holidayStates[s].hub.factory}; who chooses the festival days, and pay for working a holiday`,
             ),
           ]
         : []),

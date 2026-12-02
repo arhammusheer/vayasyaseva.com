@@ -9,18 +9,22 @@ import type { HolidayStateDetail } from "../types";
  * holidays: the three national days and five agreed before the year) and in
  * the English copy, which names 1 May as well; both copies are PRS's.
  *
- * No 2027 list had been notified on 1 Dec 2026. The 2026 list's date
- * (24 Dec 2025) has no government-hosted copy, so its number is left out.
+ * No 2027 list had been notified on 2 Dec 2026 (rechecked that day). The
+ * 2026 list (General Administration Department, 24 Dec 2025) is left out:
+ * searched again on 2 Dec 2026, its only copies online are on compliance
+ * publishers' sites (comply360.in), none on a government host, and the two
+ * reference numbers those sites give disagree. No government page that
+ * lists the yearly notification was found, so there is no listing to watch.
  * Also left out: the shop threshold change in Act 6 of 2026, and any rule
  * for shop workers who work on a festival holiday (none found in s.11).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "uttarakhand",
   name: "Uttarakhand",
+  lists: {},
   expected: {
-    lastYear: 2026,
-    lastNotified: "late 2025",
-    note: "Uttarakhand notified its 2026 list late in 2025; the 2027 list is likely in December.",
+    lastNotified: "24 December 2025",
+    note: "Uttarakhand notified its 2026 list on 24 December 2025. The 2027 list had not been notified on 2 December 2026.",
   },
   factory: {
     act: "UP Industrial Establishments (National Holidays) Act, 1961",
@@ -82,7 +86,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Uttarakhand's 2027 holiday list out?",
-      answer: "Not on 1 December 2026. The 2026 list came late in 2025. Factory and shop holidays do not wait for it: they come from the Acts.",
+      answer: "Not on 2 December 2026. The 2026 list came on 24 December 2025. Factory and shop holidays do not wait for it: they come from the Acts.",
     },
   ],
   sourceIds: ["up-hol-act-1961", "up-hol-rules-1965", "uk-hol-shops-act-hi", "uk-hol-shops-act-en", "osh-code-2020"],
@@ -105,5 +109,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "3 a year: national days only" },
-  checked: "2026-12-01",
+  checked: "2026-12-02",
 };

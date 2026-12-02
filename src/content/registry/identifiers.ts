@@ -205,6 +205,23 @@ export const HOLIDAY_STATE_SLUGS = [
   "telangana",
   "andhra-pradesh",
   "maharashtra",
+  "west-bengal",
+  "kerala",
+  "gujarat",
+  "madhya-pradesh",
+  "rajasthan",
+  "assam",
+  "jharkhand",
+  "goa",
+  "himachal-pradesh",
+  "jammu-and-kashmir",
+  "puducherry",
+  "meghalaya",
+  "manipur",
+  "tripura",
+  "sikkim",
+  "nagaland",
+  "bihar",
 ] as const;
 export type HolidayStateSlug = (typeof HOLIDAY_STATE_SLUGS)[number];
 export const holidayStatePath = (state: HolidayStateSlug) => `${HOLIDAYS_PATH}/${state}`;

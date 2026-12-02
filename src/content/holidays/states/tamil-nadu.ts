@@ -8,39 +8,90 @@ import type { HolidayStateDetail } from "../types";
  * Act's present name). Left out: the deadline for Form I (not found), the
  * 30-day service rule for festival pay (seen only in a secondary copy of
  * s.5) and the 2027 restricted holidays (a separate G.O., not found).
+ *
+ * 2026, read on 2 Dec 2026 against G.O.(Ms.) No. 708 of 11 Nov 2025 as
+ * published in the Tamil Nadu Government Gazette Extraordinary No. 721,
+ * Part II, Section 1, of the same date (text copy; 24 days, 1 April for
+ * banks only). The poll-day holiday of 23 Apr 2026 (G.O.(Ms.) No. 239 of
+ * 26 Mar 2026) is named in the list's note from the Gazette of 8 Apr 2026
+ * (No. 14, Part I, item 208), not added as a row. Left out: the 2026
+ * restricted holidays (a separate G.O., not read).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "tamil-nadu",
   name: "Tamil Nadu",
-  list: {
-    sourceId: "tn-hol-2027",
-    notified: "G.O.(Ms.) No. 613, Public (Miscellaneous) Department, 6 October 2026",
-    holidays: [
-      { date: "2027-01-01", name: "New Year's Day", kind: "public" },
-      { date: "2027-01-15", name: "Pongal", kind: "public" },
-      { date: "2027-01-16", name: "Thiruvalluvar Day", kind: "public" },
-      { date: "2027-01-17", name: "Uzhavar Thirunal", kind: "public" },
-      { date: "2027-01-22", name: "Thai Poosam", kind: "public" },
-      { date: "2027-01-26", name: "Republic Day", kind: "public" },
-      { date: "2027-03-10", name: "Ramzan (Idu'l Fitr)", kind: "public" },
-      { date: "2027-03-26", name: "Good Friday", kind: "public" },
-      { date: "2027-04-01", name: "Annual closing of Accounts for Commercial Banks & Co-operative Banks", kind: "bank" },
-      { date: "2027-04-07", name: "Telugu New Year's Day", kind: "public" },
-      { date: "2027-04-14", name: "Tamil New Year's Day / Dr. B.R. Ambedkar's Birthday", kind: "public" },
-      { date: "2027-04-19", name: "Mahaveer Jayanthi", kind: "public" },
-      { date: "2027-05-01", name: "May Day", kind: "public" },
-      { date: "2027-05-17", name: "Bakrid (Idul Zuha)", kind: "public" },
-      { date: "2027-06-15", name: "Muharram (Yaom-E-Shahadath)", kind: "public" },
-      { date: "2027-08-15", name: "Independence Day", kind: "public" },
-      { date: "2027-08-15", name: "Milad-un-Nabi (Prophet's Birthday)", kind: "public" },
-      { date: "2027-08-25", name: "Krishna Jayanthi", kind: "public" },
-      { date: "2027-09-04", name: "Vinayakar Chathurthi", kind: "public" },
-      { date: "2027-10-02", name: "Gandhi Jayanthi", kind: "public" },
-      { date: "2027-10-08", name: "Ayutha Pooja", kind: "public" },
-      { date: "2027-10-09", name: "Vijaya Dasami", kind: "public" },
-      { date: "2027-10-28", name: "Deepavali", kind: "public" },
-      { date: "2027-12-25", name: "Christmas", kind: "public" },
-    ],
+  lists: {
+    2027: {
+      sourceId: "tn-hol-2027",
+      notified: "G.O.(Ms.) No. 613, Public (Miscellaneous) Department, 6 October 2026",
+      holidays: [
+        { date: "2027-01-01", name: "New Year's Day", kind: "public" },
+        { date: "2027-01-15", name: "Pongal", kind: "public" },
+        { date: "2027-01-16", name: "Thiruvalluvar Day", kind: "public" },
+        { date: "2027-01-17", name: "Uzhavar Thirunal", kind: "public" },
+        { date: "2027-01-22", name: "Thai Poosam", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-03-10", name: "Ramzan (Idu'l Fitr)", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-04-01", name: "Annual closing of Accounts for Commercial Banks & Co-operative Banks", kind: "bank" },
+        { date: "2027-04-07", name: "Telugu New Year's Day", kind: "public" },
+        { date: "2027-04-14", name: "Tamil New Year's Day / Dr. B.R. Ambedkar's Birthday", kind: "public" },
+        { date: "2027-04-19", name: "Mahaveer Jayanthi", kind: "public" },
+        { date: "2027-05-01", name: "May Day", kind: "public" },
+        { date: "2027-05-17", name: "Bakrid (Idul Zuha)", kind: "public" },
+        { date: "2027-06-15", name: "Muharram (Yaom-E-Shahadath)", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Milad-un-Nabi (Prophet's Birthday)", kind: "public" },
+        { date: "2027-08-25", name: "Krishna Jayanthi", kind: "public" },
+        { date: "2027-09-04", name: "Vinayakar Chathurthi", kind: "public" },
+        { date: "2027-10-02", name: "Gandhi Jayanthi", kind: "public" },
+        { date: "2027-10-08", name: "Ayutha Pooja", kind: "public" },
+        { date: "2027-10-09", name: "Vijaya Dasami", kind: "public" },
+        { date: "2027-10-28", name: "Deepavali", kind: "public" },
+        { date: "2027-12-25", name: "Christmas", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "Goodreturns", url: "https://www.goodreturns.in/news/tamil-nadu-holidays-2027-government-announces-24-public-holidays-check-full-list-and-long-weekends-1543037.html", date: "2026-10-23", agrees: "all 24 holidays" },
+        { publisher: "LiveChennai", url: "https://www.livechennai.com/detailnews.asp?newsid=84019", date: "2026-10-22", agrees: "every date it gives (it leaves out Milad-un-Nabi)" },
+      ],
+    },
+    2026: {
+      sourceId: "tn-hol-2026",
+      notified: "G.O.(Ms.) No. 708, Public (Miscellaneous) Department, 11 November 2025",
+      holidays: [
+        { date: "2026-01-01", name: "New Year's Day", kind: "public" },
+        { date: "2026-01-15", name: "Pongal", kind: "public" },
+        { date: "2026-01-16", name: "Thiruvalluvar Day", kind: "public" },
+        { date: "2026-01-17", name: "Uzhavar Thirunal", kind: "public" },
+        { date: "2026-01-26", name: "Republic Day", kind: "public" },
+        { date: "2026-02-01", name: "Thai Poosam", kind: "public" },
+        { date: "2026-03-19", name: "Telugu New Year's Day", kind: "public" },
+        { date: "2026-03-21", name: "Ramzan (Idu'l Fitr)", kind: "public" },
+        { date: "2026-03-31", name: "Mahaveer Jayanthi", kind: "public" },
+        { date: "2026-04-01", name: "Annual closing of Accounts for Commercial Banks & Co-operative Banks", kind: "bank" },
+        { date: "2026-04-03", name: "Good Friday", kind: "public" },
+        { date: "2026-04-14", name: "Tamil New Year's Day / Dr. B.R. Ambedkar's Birthday", kind: "public" },
+        { date: "2026-05-01", name: "May Day", kind: "public" },
+        { date: "2026-05-28", name: "Bakrid (Idul Azha)", kind: "public" },
+        { date: "2026-06-26", name: "Muharram (Yaom-E-Shahadath)", kind: "public" },
+        { date: "2026-08-15", name: "Independence Day", kind: "public" },
+        { date: "2026-08-26", name: "Milad-un-Nabi (Prophet's Birthday)", kind: "public" },
+        { date: "2026-09-04", name: "Krishna Jayanthi", kind: "public" },
+        { date: "2026-09-14", name: "Vinayakar Chathurthi", kind: "public" },
+        { date: "2026-10-02", name: "Gandhi Jayanthi", kind: "public" },
+        { date: "2026-10-19", name: "Ayutha Pooja", kind: "public" },
+        { date: "2026-10-20", name: "Vijaya Dasami", kind: "public" },
+        { date: "2026-11-08", name: "Deepavali", kind: "public" },
+        { date: "2026-12-25", name: "Christmas", kind: "public" },
+      ],
+      restrictedNote:
+        "1 April is a holiday for commercial and co-operative banks only. G.O.(Ms.) No. 239 of 26 March 2026 added Thursday 23 April 2026, polling day for the Legislative Assembly election, as a public holiday.",
+      secondary: [
+        { publisher: "Sakshi Post", url: "https://www.sakshipost.com/news/education/tamil-nadu-public-holiday-calendar-2026-released-24-holidays-declared-474238", date: "2025-11-12", agrees: "all 24 days" },
+        { publisher: "The News Minute", url: "https://www.thenewsminute.com/tamil-nadu/tamil-nadu-govt-issues-2026-public-holiday-list-with-24-declared-holidays", date: "2025-11-12", agrees: "all 24 days (it misprints Christmas as 25 December 2025)" },
+        { publisher: "Oneindia", url: "https://www.oneindia.com/chennai/tamil-nadu-holiday-list-for-2026-here-is-the-full-list-of-holidays-for-tn-govt-employees-7914961.html", date: "2025-11-12", agrees: "every date it gives (it leaves out Gandhi Jayanthi)" },
+      ],
+    },
   },
   factory: {
     act: "Tamil Nadu Industrial Establishments (National, Festival and Special Holidays) Act, 1958",
@@ -61,7 +112,7 @@ export const holidayState: HolidayStateDetail = {
     { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Tamil Nadu's G.O. and its Holidays Act",
+  updatedFrom: "Tamil Nadu's G.O.s for 2026 and 2027 and its Holidays Act",
   rules: [
     {
       heading: "Factories",
@@ -106,7 +157,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "The worker chooses: twice the day's wages, or the day's wages and a substitute paid holiday on one of the three days before or after. The employer gives notice in Form V-A first.",
     },
   ],
-  sourceIds: ["tn-hol-2027", "tn-hol-dish-charter", "tn-hol-rules-2019", "osh-code-2020"],
+  sourceIds: ["tn-hol-2027", "tn-hol-2026", "tn-hol-dish-charter", "tn-hol-rules-2019", "osh-code-2020"],
   sources: [
     {
       id: "tn-hol-2027",
@@ -115,6 +166,14 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-10-06",
       authority: "Government of Tamil Nadu, Public (Miscellaneous) Department",
       url: "https://cms.tn.gov.in/cms_migrated/document/GO/public_e_613_2026.pdf",
+    },
+    {
+      id: "tn-hol-2026",
+      title: "Public holidays for the State Government offices and all commercial banks including co-operative banks in Tamil Nadu for the year 2026 under the Negotiable Instruments Act, 1881 (Tamil Nadu Government Gazette Extraordinary No. 721, Part II, Section 1)",
+      number: "G.O. Ms. No. 708, Public (Miscellaneous); No. II(1)/PUMIS/29(g)/2025",
+      date: "2025-11-11",
+      authority: "Government of Tamil Nadu, Public (Miscellaneous) Department",
+      url: "https://www.stationeryprinting.tn.gov.in/extraordinary/2025/721_Ex_II_1_2025.pdf",
     },
     {
       id: "tn-hol-dish-charter",
@@ -134,5 +193,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "24 holidays, notified 6 Oct 2026", factory: "9 a year: 4 national, 5 festival" },
-  checked: "2026-12-01",
+  checked: "2026-12-02",
 };

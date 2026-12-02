@@ -124,13 +124,23 @@ export function Sources({ ids }: { ids: string[] }) {
         <ol className="wage-sources topic-sources mt-4">
           {sources.map((s) => (
             <li key={s.id}>
-              <a href={s.url} className="wage-inline-link" rel="noopener">
+              {/* Our copy first, where we host one: the government's file may be replaced. */}
+              <a href={s.copy ?? s.url} className="wage-inline-link" rel="noopener">
                 {s.title}
               </a>
               <span className="font-data">
                 {" "}
                 {s.number}, {formatDate(s.date)}. {s.authority}.
               </span>
+              {s.copy && (
+                <>
+                  {" "}
+                  <a href={s.url} className="wage-inline-link" rel="noopener">
+                    Original on {new URL(s.url).hostname}
+                  </a>
+                  .
+                </>
+              )}
             </li>
           ))}
         </ol>

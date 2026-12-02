@@ -261,7 +261,7 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
   "nagaland",
 ]);
 /** Holiday pages changed after 2 Dec 2026 (every page was re-read then), by the date of the change. */
-const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = {};
+const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: "2026-12-03" };
 
 /**
  * Location pages (owner direction, 16 Oct 2026, publish as normal): drafts
@@ -482,7 +482,7 @@ export const pageEntries: readonly PageEntry[] = [
   // Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays):
   // "holiday list 2026" peaked at 110,000 a month in October 2025, "holiday list
   // 2027" is rising (2,400 → 12,100); one page per government, the year in the title.
-  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-02", changeFrequency: "monthly", priority: 0.6 },
+  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-03", changeFrequency: "monthly", priority: 0.6 },
   // Every state and UT researched (2 Dec 2026); a page is published only where
   // its sources are stable and the monitor can watch for the next list. The
   // rest stay in review (built, noindex, unlinked) until they are.

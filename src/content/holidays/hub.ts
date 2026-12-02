@@ -20,7 +20,7 @@ export const holidayHubTopic: TopicPage = {
   lede: "Each government notifies its own list of holidays for its offices, and each list here is read from the government's copy for 2027 and 2026. Factories and shops follow a different rule: the state's Holidays Act or Shops Act gives every worker a fixed number of paid holidays.",
   glance: [
     { label: "Central government offices", note: "public holidays in 2027", value: "17", key: true },
-    { label: "Lists out for 2027", note: "of the 17 governments here", value: "6" },
+    { label: "Lists out for 2027", note: "of the 17 governments here", value: "7" },
     { label: "Most states notify", note: "their list for the next year", value: "Dec" },
     { label: "Every state's factories", note: "the fixed national days", value: "26 Jan, 15 Aug, 2 Oct" },
   ],
@@ -44,10 +44,10 @@ export const holidayHubTopic: TopicPage = {
       answer: "Every date comes from the government's own notification. Each list is then compared, date for date, with at least two other publishers, such as payroll and compliance sites or newspapers, and each page names them under the list. Where they disagree, the notification decides.",
     },
   ],
-  sources: ["cg-hol-2027", "up-hol-2027", "tn-hol-2027", "od-hol-2027", "ap-hol-2027", "ga-hol-2027", "osh-code-2020"],
+  sources: ["cg-hol-2027", "up-hol-2027", "tn-hol-2027", "od-hol-2027", "ap-hol-2027", "ga-hol-2027", "ka-hol-2027", "osh-code-2020"],
   links: [
     { href: "/minimum-wages", label: "Minimum wages by state" },
     { href: "/professional-tax", label: "Professional Tax by state" },
   ],
-  checked: "2026-12-02",
+  checked: "2026-12-03",
 };

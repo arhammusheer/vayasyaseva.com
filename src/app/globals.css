@@ -2822,31 +2822,15 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .quick-section.is-waiting * {
   pointer-events: none;
 }
-/* "Answer this first": a gold ring around the current question, in and
-   out over two seconds, replayed on each nudge. */
-.quick-section {
-  position: relative;
-}
-.quick-nudge {
-  position: absolute;
-  inset: -14px -16px;
-  border: 2px solid var(--gold-500);
-  border-radius: 12px;
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold-500) 18%, transparent);
-  pointer-events: none;
-  opacity: 0;
-  animation: quick-nudge 2.2s ease-out;
-}
-@keyframes quick-nudge {
-  10%,
-  65% {
-    opacity: 1;
-  }
-}
-@media (max-width: 700px) {
-  .quick-nudge {
-    inset: -12px -10px;
-  }
+/* "Answer this first" (quick-apply.tsx, nudgeCurrent): the current
+   question's own text and answers light up gold for two seconds, no box
+   around them. The underline is always there, transparent until then. */
+.quick-question {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: none;
 }
 .quick-section.is-waiting .quick-pill:disabled,
 .quick-section.is-waiting .quick-attach:has(input:disabled),

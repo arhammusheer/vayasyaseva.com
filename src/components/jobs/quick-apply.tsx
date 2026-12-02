@@ -168,8 +168,6 @@ export function QuickApply({
   // visitor reopens them, so the first open question is the active step.
   // Demand Gen visitors toggled a pre-ticked list and left (Oct 2026).
   const [given, setGiven] = useState<string[]>([]);
-  // Bumped to replay the gold ring on the current question (nudgeCurrent).
-  const [nudge, setNudge] = useState(0);
   // When the last click on a waiting question came (NUDGE_WINDOW_MS).
   const lastWaitingClick = useRef(Number.NEGATIVE_INFINITY);
   const [reopened, setReopened] = useState<string[]>([]);
@@ -368,18 +366,28 @@ export function QuickApply({
 
   /**
    * "Answer this first" (owner, 2 Dec 2026): a second click on a waiting
-   * question (NUDGE_WINDOW_MS), or Next with nothing picked, rings the current question in gold and
-   * brings it into view when it is off screen or low; focus goes to it.
+   * question (NUDGE_WINDOW_MS), or Next with nothing picked, lights the
+   * current question up in place: a gold underline under its text and gold
+   * outlines on its answers for about two seconds, no box around it (owner:
+   * a ring round the step read as a floating card). It is brought into view
+   * when off screen or low; focus goes to it.
    */
   function nudgeCurrent() {
     if (firstOpen === -1) return;
-    setNudge((n) => n + 1);
     const section = root.current?.querySelector<HTMLElement>(`[data-step="${active[firstOpen].id}"]`);
     if (!section) return;
     const question = section.querySelector<HTMLElement>(".quick-question");
+    const gold = "#DAA236"; // --gold-500
+    const timing = { duration: 2_000, easing: "ease-out" };
+    question?.animate([{ textDecorationColor: "transparent" }, { textDecorationColor: gold, offset: 0.12 }, { textDecorationColor: gold, offset: 0.7 }, { textDecorationColor: "transparent" }], timing);
+    section.querySelectorAll<HTMLElement>(".quick-pill:not(.is-selected)").forEach((pill) => {
+      const lit = { borderColor: gold, boxShadow: `0 0 0 3px ${gold}40` };
+      pill.animate([{}, { ...lit, offset: 0.12 }, { ...lit, offset: 0.7 }, {}], timing);
+    });
     const top = section.getBoundingClientRect().top;
     const bar = root.current?.querySelector(".quick-progress-row")?.getBoundingClientRect().bottom ?? 0;
-    if (top < bar || top > window.innerHeight * 0.6) revealFormTarget(section, { focus: question });
+    // Some room under the pinned bar, so the question is not tucked against it.
+    if (top < bar + 16 || top > window.innerHeight * 0.6) revealFormTarget(section, { focus: question });
     else question?.focus({ preventScroll: true });
   }
 
@@ -575,7 +583,6 @@ export function QuickApply({
         }
         return (
           <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id}>
-            {i === firstOpen && nudge > 0 && <span key={nudge} className="quick-nudge" aria-hidden="true" />}
             <h2 id={`quick-q-${step.id}`} tabIndex={-1} className="quick-question form-scroll-target">{q.question}</h2>
             {q.hint && <p className="quick-hint">{q.hint}</p>}
             {step.id === "area" ? (

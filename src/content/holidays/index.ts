@@ -2,6 +2,7 @@ import type { HolidayStateSlug } from "@/content/registry/identifiers";
 import type { StatutorySource } from "@/content/statutory";
 import type { HolidayStateDetail } from "./types";
 import { holidayState as andhraPradesh } from "./states/andhra-pradesh";
+import { holidayState as bihar } from "./states/bihar";
 import { holidayState as central } from "./states/central";
 import { holidayState as delhi } from "./states/delhi";
 import { holidayState as haryana } from "./states/haryana";
@@ -62,6 +63,7 @@ export const holidayStates: Record<HolidayStateSlug, HolidayStateDetail> = {
   tripura,
   sikkim,
   nagaland,
+  bihar,
 };
 
 /** The documents the holiday pages cite, merged into statutorySources so <Sources> finds them by id. */

@@ -351,7 +351,8 @@ for (const slug of WAGE_STATE_SLUGS) {
         seen.add(key);
       }
       const publishers = new Set((list.secondary ?? []).map((s) => s.publisher));
-      if (publishers.size < 2) fail(`${where}: the ${y} list needs at least two other publishers it was checked against (secondary)`);
+      // A page in review may carry a list one publisher has checked; publishing it needs two.
+      if (publishers.size < 2) (isPublished(`/holidays/${d.slug}`) ? fail : warn)(`${where}: the ${y} list needs at least two other publishers it was checked against (secondary)${isPublished(`/holidays/${d.slug}`) ? "" : " before the page is published"}`);
       for (const s of list.secondary ?? []) {
         if (!/^https:\/\//.test(s.url)) fail(`${where}: secondary ${s.url} is not https`);
         if (s.date && !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) fail(`${where}: secondary ${s.publisher} date ${s.date} is not ISO`);

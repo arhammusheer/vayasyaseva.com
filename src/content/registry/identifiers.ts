@@ -221,6 +221,7 @@ export const HOLIDAY_STATE_SLUGS = [
   "tripura",
   "sikkim",
   "nagaland",
+  "bihar",
 ] as const;
 export type HolidayStateSlug = (typeof HOLIDAY_STATE_SLUGS)[number];
 export const holidayStatePath = (state: HolidayStateSlug) => `${HOLIDAYS_PATH}/${state}`;

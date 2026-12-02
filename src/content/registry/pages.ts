@@ -247,6 +247,7 @@ const GUIDE_STATUS: Partial<Record<GuideSlug, { audience: Audience; status: Page
 const WAGE_HI_STATUS: PageStatus = "review";
 /** Holiday pages kept in review: sources not stable or not watchable yet (2 Dec 2026, src/content/holidays). */
 const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>([
+  "bihar",
   "gujarat",
   "madhya-pradesh",
   "rajasthan",

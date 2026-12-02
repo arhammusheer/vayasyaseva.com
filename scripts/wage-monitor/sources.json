@@ -1920,6 +1920,36 @@
         "url": "https://govtpress.nagaland.gov.in/wp-content/uploads/2026/11/15-October-GB-1_compressed.pdf",
         "name": "Nagaland Shops and Establishments (Second Amendment) Ordinance, 2026 (section 7: overtime at twice the ordinary rate; section 11: weekly rest and three days' religious leave), Nagaland Gazette Extraordinary No. 104, in the Directorate's compilation for October 2026",
         "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1280_2_2026.pdf",
+        "name": "List of holidays for 2027 (Schedule 1: office holidays under executive orders; Schedule 2: restricted holidays; Schedule 3: holidays under the Negotiable Instruments Act; Schedule 4: annual bank closing), Bihar Gazette Extraordinary 1280",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1403_2_2025.pdf",
+        "name": "List of holidays for 2026 (Schedules 1 to 4, as for 2027), Bihar Gazette Extraordinary 1403",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1383_2_2026.pdf",
+        "name": "Chitragupta Puja and Bhai Dooj holiday moved from 10 to 11 November 2026 (Schedule 1, item 11 of notification 15401 amended), Bihar Gazette Extraordinary 1383",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://state.bihar.gov.in/cache/40/Acts/Bihar-Shops-and-Establishment-Act-1953.pdf",
+        "name": "Bihar Shops and Establishments Act, 1953 (section 12-A: Republic Day, Independence Day and Gandhi Jayanti and up to five festival holidays on full pay, double the hourly rate for working one; S.O. 2183 of 30 October 1972: the festivals), in the Labour Department's copy",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/1340_2_2025.pdf",
+        "name": "Bihar Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2025 (section 1(3): in force from a date to be notified; section 31: repeals the 1953 Act), Bihar Gazette Extraordinary 1340",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/921_2_2026.pdf",
+        "name": "Bihar Shops and Establishments (Regulation of Employment and Conditions of Service) (Repeal) Act, 2026 (repeals the 2025 Act and Ordinance 1 of 2026), Bihar Gazette Extraordinary 921",
+        "topic": "holidays"
       }
     ],
     "pages": [
@@ -2479,6 +2509,18 @@
         "name": "Labour Department, Nagaland: Policy & Guiding Acts (Shops & Establishments Act entry)",
         "topic": "holidays",
         "match": "Shops ?&amp; ?Establishments Act|Shops & Establishments Act"
+      },
+      {
+        "url": "https://state.bihar.gov.in/gad/SectionInformation.html?editForm&rowId=2947",
+        "name": "General Administration Department, Bihar: circulars and notifications (each year's 'वर्ष 20xx में अवकाश की सूची' is posted here)",
+        "topic": "holidays",
+        "match": "अवकाश की सूची|holiday"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/Notification.aspx",
+        "name": "Bihar e-Gazette: latest published notifications (GAD's list appeared as 'Holiday 2027')",
+        "topic": "holidays",
+        "match": "holiday"
       }
     ]
   }

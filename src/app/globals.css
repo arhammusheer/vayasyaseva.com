@@ -1786,7 +1786,7 @@ a:hover > svg {
 /* Phones: once an option is picked, a multi-choice step's Next stays in reach
    while its long option list scrolls (sticky inside its own section). */
 @media (max-width: 700px) {
-  .quick-next:not(:disabled) {
+  .quick-next:not(:disabled, [aria-disabled="true"]) {
     position: sticky;
     bottom: 12px;
     z-index: 2;
@@ -2814,6 +2814,40 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
   mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
 }
+/* Its controls take no clicks, so a click lands on the section and rings
+   the current question instead (quick-apply.tsx, nudgeCurrent). */
+.quick-section.is-waiting {
+  cursor: default;
+}
+.quick-section.is-waiting * {
+  pointer-events: none;
+}
+/* "Answer this first": a gold ring around the current question, in and
+   out over two seconds, replayed on each nudge. */
+.quick-section {
+  position: relative;
+}
+.quick-nudge {
+  position: absolute;
+  inset: -14px -16px;
+  border: 2px solid var(--gold-500);
+  border-radius: 12px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold-500) 18%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  animation: quick-nudge 2.2s ease-out;
+}
+@keyframes quick-nudge {
+  10%,
+  65% {
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .quick-nudge {
+    inset: -12px -10px;
+  }
+}
 .quick-section.is-waiting .quick-pill:disabled,
 .quick-section.is-waiting .quick-attach:has(input:disabled),
 .quick-section.is-waiting input:disabled {
@@ -2928,11 +2962,13 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   width: fit-content;
   margin-left: auto;
 }
-.quick-next:disabled {
+.quick-next:disabled,
+.jobs-submit.quick-next[aria-disabled="true"] {
   background: var(--muted);
   color: var(--muted-foreground);
   opacity: 1;
   box-shadow: none;
+  transform: none;
 }
 @media (max-width: 640px) {
   .quick-next {

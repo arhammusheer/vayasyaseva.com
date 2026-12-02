@@ -91,6 +91,14 @@ type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: 
  * check asks for a tap, the person gets longer to make it.
  */
 const CHECK_WAIT_MS = 15_000;
+/**
+ * A click on a waiting question rings the current one only when a second
+ * click follows within this long (owner, 2 Dec 2026), so one stray click
+ * never moves the page. Longer than a double-click (about 0.5 s) so a
+ * deliberate "try again" after nothing happened counts, short enough that
+ * two unrelated clicks do not.
+ */
+const NUDGE_WINDOW_MS = 2_000;
 const TAP_WAIT_MS = 120_000;
 
 /**
@@ -160,6 +168,10 @@ export function QuickApply({
   // visitor reopens them, so the first open question is the active step.
   // Demand Gen visitors toggled a pre-ticked list and left (Oct 2026).
   const [given, setGiven] = useState<string[]>([]);
+  // Bumped to replay the gold ring on the current question (nudgeCurrent).
+  const [nudge, setNudge] = useState(0);
+  // When the last click on a waiting question came (NUDGE_WINDOW_MS).
+  const lastWaitingClick = useRef(Number.NEGATIVE_INFINITY);
   const [reopened, setReopened] = useState<string[]>([]);
   // The answer a reopened question had, to report whether it changed.
   const reopenedFrom = useRef<Record<string, string[]>>({});
@@ -354,6 +366,23 @@ export function QuickApply({
     track("job_form_step", params);
   }
 
+  /**
+   * "Answer this first" (owner, 2 Dec 2026): a second click on a waiting
+   * question (NUDGE_WINDOW_MS), or Next with nothing picked, rings the current question in gold and
+   * brings it into view when it is off screen or low; focus goes to it.
+   */
+  function nudgeCurrent() {
+    if (firstOpen === -1) return;
+    setNudge((n) => n + 1);
+    const section = root.current?.querySelector<HTMLElement>(`[data-step="${active[firstOpen].id}"]`);
+    if (!section) return;
+    const question = section.querySelector<HTMLElement>(".quick-question");
+    const top = section.getBoundingClientRect().top;
+    const bar = root.current?.querySelector(".quick-progress-row")?.getBoundingClientRect().bottom ?? 0;
+    if (top < bar || top > window.innerHeight * 0.6) revealFormTarget(section, { focus: question });
+    else question?.focus({ preventScroll: true });
+  }
+
   /** "change" on a given answer: its full list again, with the question focused. */
   function reopen(step: StepDef) {
     markStarted();
@@ -492,7 +521,21 @@ export function QuickApply({
   // The whole form is on the page: answered questions can be changed in
   // place, the current one is lit, the rest wait (disabled, fading out).
   return (
-    <div ref={root} className="quick-apply">
+    // A click on a waiting question lands on its section (its controls take
+    // no pointer events, so this works where disabled buttons swallow
+    // clicks); the second within NUDGE_WINDOW_MS rings the current question.
+    <div
+      ref={root}
+      className="quick-apply"
+      onClick={(event) => {
+        if (locked || !(event.target as HTMLElement).closest(".is-waiting")) return;
+        const now = event.timeStamp;
+        if (now - lastWaitingClick.current <= NUDGE_WINDOW_MS) {
+          lastWaitingClick.current = Number.NEGATIVE_INFINITY;
+          nudgeCurrent();
+        } else lastWaitingClick.current = now;
+      }}
+    >
       {/* Restored silently; only files picked before need adding again. */}
       {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} missingFiles={missingFiles && files.length === 0} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
@@ -532,6 +575,7 @@ export function QuickApply({
         }
         return (
           <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id}>
+            {i === firstOpen && nudge > 0 && <span key={nudge} className="quick-nudge" aria-hidden="true" />}
             <h2 id={`quick-q-${step.id}`} tabIndex={-1} className="quick-question form-scroll-target">{q.question}</h2>
             {q.hint && <p className="quick-hint">{q.hint}</p>}
             {step.id === "area" ? (
@@ -563,7 +607,14 @@ export function QuickApply({
               />
             )}
             {step.kind === "multi" && (
-              <button type="button" className="jobs-submit quick-next mt-6" disabled={locked || waiting || values.length === 0} onClick={() => confirm(step)}>
+              <button
+                type="button"
+                className="jobs-submit quick-next mt-6"
+                disabled={locked || waiting}
+                // Not disabled when empty: a press says what is missing (the ring) instead of doing nothing.
+                aria-disabled={values.length === 0 || undefined}
+                onClick={() => (values.length === 0 ? nudgeCurrent() : confirm(step))}
+              >
                 {t.next}
               </button>
             )}

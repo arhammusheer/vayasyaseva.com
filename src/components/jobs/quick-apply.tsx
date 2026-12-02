@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useCallback, useEffect, useRef, useState, useMemo } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useTurnstile } from "@/lib/use-turnstile";
@@ -70,17 +70,12 @@ function pageAnswers(role?: JobRole, hub?: JobHub): Answers {
 }
 
 /**
- * A waiting question fades with its distance below the current one: faint
- * for the next, fainter after, then nothing (owner, 2 Dec 2026). Each
- * section fades from its own top to where the next one starts, so the
- * whole tail reads as one fade.
+ * Only the next question shows below the current one, faint and fading out
+ * within itself; the rest are not on the page (owner, 2 Dec 2026: a long
+ * fade left screens of empty scroll on phones; "even shorter"). The
+ * progress count still says how many steps there are.
  */
-const FADE_START = 0.4;
-const FADE_STEP = 0.15;
-const fadeAt = (distance: number) => Math.max(0, Math.round((FADE_START - FADE_STEP * (distance - 1)) * 100) / 100);
-function waitingFade(distance: number): React.CSSProperties {
-  return { "--fade-from": fadeAt(distance), "--fade-to": fadeAt(distance + 1) } as React.CSSProperties;
-}
+const FADE_DEPTH = 1;
 
 /** `verifying`: Send is waiting for the browser check (Turnstile) before it goes. */
 type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: true } | { name: "done"; ref: string };
@@ -182,8 +177,44 @@ export function QuickApply({
   const isAnswered = (s: StepDef) => given.includes(s.id) && !reopened.includes(s.id) && isDone(s);
   const firstOpen = active.findIndex((s) => !isDone(s));
   const isWaiting = (i: number) => firstOpen !== -1 && i > firstOpen;
-  const fadeFor = (i: number) => (isWaiting(i) ? waitingFade(i - firstOpen) : undefined);
+  // How far below the current question a waiting one is (FADE_DEPTH at
+  // most), or undefined for the current and answered ones; null past it.
+  const fadeOf = (i: number) => (!isWaiting(i) ? undefined : i - firstOpen <= FADE_DEPTH ? i - firstOpen : null);
   const detailsUnlocked = firstOpen === -1;
+  const currentId = firstOpen === -1 ? "details" : active[firstOpen].id;
+
+  // Room after the faded question, so that once the current question lands
+  // under the bar, it and the faded one fill the screen and the page below
+  // (the FAQ) never shows beside it; no more than that, so there is no
+  // empty scroll. Measured, since questions differ in height.
+  const [tailRoom, setTailRoom] = useState(0);
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const screen = document.createElement("div");
+    screen.style.cssText = "position:absolute;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.append(screen);
+    const measure = () => {
+      const current = el.querySelector<HTMLElement>(`[data-step="${currentId}"]`);
+      const steps = el.querySelectorAll<HTMLElement>("[data-step]");
+      const last = steps[steps.length - 1];
+      if (!current || !last) return;
+      // Where a step lands: html's 64px scroll padding plus the step's own margin.
+      const stepTop = 64 + parseFloat(getComputedStyle(current).scrollMarginTop || "0");
+      const filled = last.getBoundingClientRect().bottom - current.getBoundingClientRect().top;
+      setTailRoom(Math.max(0, Math.ceil(screen.offsetHeight - stepTop - filled)));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      screen.remove();
+    };
+    // Re-run when the form comes back after "apply again" (root was gone).
+  }, [currentId, phase.name]);
 
   const markStarted = () => {
     if (started.current) return;
@@ -564,9 +595,11 @@ export function QuickApply({
         const q = t.questions[step.id];
         const values = answers[step.id] ?? [];
         const waiting = isWaiting(i);
+        const fade = fadeOf(i);
+        if (fade === null) return null;
         if (isAnswered(step)) {
           return (
-            <section key={step.id} className={cn("quick-section quick-answered", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id} aria-label={q.question}>
+            <section key={step.id} className={cn("quick-section quick-answered", waiting && "is-waiting")} data-step={step.id} aria-label={q.question}>
               <p>
                 <span className="quick-answered-q">{t.answered.short[step.id]}:</span>{" "}
                 <span className="quick-answered-a is-selected">
@@ -582,7 +615,7 @@ export function QuickApply({
           );
         }
         return (
-          <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} style={fadeFor(i)} data-step={step.id}>
+          <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} data-step={step.id}>
             <h2 id={`quick-q-${step.id}`} tabIndex={-1} className="quick-question form-scroll-target">{q.question}</h2>
             {q.hint && <p className="quick-hint">{q.hint}</p>}
             {step.id === "area" ? (
@@ -629,7 +662,8 @@ export function QuickApply({
         );
       })}
 
-      <section className={cn("quick-section", !detailsUnlocked && "is-waiting")} style={fadeFor(active.length)} data-step="details">
+      {fadeOf(active.length) !== null && (
+      <section className={cn("quick-section", !detailsUnlocked && "is-waiting")} data-step="details">
           <form
             data-analytics-form="quick"
             data-form-errors={failedChecks === null ? undefined : visibleChecks.join(",")}
@@ -713,6 +747,8 @@ export function QuickApply({
             </fieldset>
           </form>
         </section>
+      )}
+      {tailRoom > 0 && <div aria-hidden="true" style={{ height: tailRoom }} />}
 
       {/* One Turnstile box for the whole flow: it checks the browser while the
           questions are answered, and only shows if it needs an interaction. */}

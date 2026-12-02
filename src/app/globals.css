@@ -2799,38 +2799,22 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   scroll-margin-top: calc(var(--quick-step-top) - 64px);
   animation: quick-reveal 320ms ease-out;
 }
-/* The last step, name and number, fills the screen below the bar, so the
-   FAQ under the form never shows beside it; lvh, so a phone's toolbar
-   folding away uncovers empty step, not the next section. */
-.quick-section[data-step="details"] {
+/* The last step, name and number, once it is the current one, fills the
+   screen below the bar, so the FAQ under the form never shows beside it;
+   lvh, so a phone's toolbar folding away uncovers empty step, not the next
+   section. While it waits it keeps its own height: no empty fade to scroll
+   past. */
+.quick-section[data-step="details"]:not(.is-waiting) {
   min-height: calc(100vh - var(--quick-step-top));
   min-height: calc(100lvh - var(--quick-step-top));
 }
-/* A question after the current one: translucent, fading to nothing further
-   down (--fade-from at its top, --fade-to where the next one starts; set in
-   quick-apply.tsx). Its controls are disabled but keep their own look, so
-   the fade alone says "not yet". */
+/* The next question, after the current one: translucent, fading from 40%
+   at its top to nothing at its bottom; the ones after it are not rendered
+   (quick-apply.tsx, FADE_DEPTH). Its controls are disabled but keep their
+   own look, so the fade alone says "not yet". */
 .quick-section.is-waiting {
-  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / var(--fade-from)), rgb(0 0 0 / var(--fade-to)));
-}
-/* Its controls take no clicks, so a click lands on the section and rings
-   the current question instead (quick-apply.tsx, nudgeCurrent). */
-.quick-section.is-waiting {
-  cursor: default;
-}
-.quick-section.is-waiting * {
-  pointer-events: none;
-}
-/* "Answer this first" (quick-apply.tsx, nudgeCurrent): the current
-   question's own text and answers light up gold for two seconds, no box
-   around them. The underline is always there, transparent until then. */
-.quick-question {
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.2em;
-  text-decoration-skip-ink: none;
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.4), transparent);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.4), transparent);
 }
 .quick-section.is-waiting .quick-pill:disabled,
 .quick-section.is-waiting .quick-attach:has(input:disabled),

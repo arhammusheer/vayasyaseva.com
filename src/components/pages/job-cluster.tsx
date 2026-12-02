@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { FaqSection } from "@/components/sections/faq-section";
 import { QuickApply } from "@/components/jobs/quick-apply";
@@ -41,11 +40,11 @@ export function jobClusterMetadata(slug: string, locale: Locale) {
 
 /**
  * The Haridwar jobs landing (PLAN §5.3), the one form page every Apply link
- * opens: the form on the first screen, what happens after you apply and
- * three questions. Role links live on /jobs, not under the role chips. No
- * phone anywhere: this is a jobs page. No list of open jobs either (owner,
- * 1 Dec 2026: a short list reads as "only these", and puts people off
- * applying); the openings are on /jobs and their own pages.
+ * opens: the form on the first screen, then three questions. Role links
+ * live on /jobs, not under the role chips. No phone anywhere: this is a jobs
+ * page. No list of open jobs either (owner, 1 Dec 2026: a short list reads
+ * as "only these", and puts people off applying); the openings are on /jobs
+ * and their own pages.
  */
 export function JobClusterPage({ slug, locale }: { slug: string; locale: Locale }) {
   const c = clusterOrThrow(slug, locale);
@@ -80,21 +79,6 @@ export function JobClusterPage({ slug, locale }: { slug: string; locale: Locale 
           <div id="apply" className="quick-anchor">
             {paused ? <PausedNotice kind="jobs" locale={locale} /> : <QuickApply key={c.slug} locale={locale} cluster={c.slug} />}
           </div>
-        </div>
-      </section>
-
-      <section className="jobs-after" aria-label={c.after.label}>
-        <div className="site-shell">
-          <p className="jobs-after-label">{c.after.label}</p>
-          <ol>
-            {c.after.steps.map((step, i) => (
-              <li key={step}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                {step}
-                {i < c.after.steps.length - 1 && <ArrowRight className="jobs-after-arrow" size={22} aria-hidden="true" />}
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

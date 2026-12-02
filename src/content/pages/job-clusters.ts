@@ -14,8 +14,8 @@ import { AGE_FAQ } from "./job-hubs";
  * its page is in pages.ts.
  *
  * The page is a landing for "haridwar job vacancy" and the one form page
- * every Apply link opens: the lede names the areas, then the form, what
- * happens after you apply and three questions (role links live on /jobs). "Who pays me?" is the only payroll line on the jobs
+ * every Apply link opens: the lede names the areas, then the form and
+ * three questions (role links live on /jobs). "Who pays me?" is the only payroll line on the jobs
  * side. Job-page voice (PLAN §6.2): short sentences, words a class-10 reader
  * knows. Claims discipline: no promised call, no guarantee of work, no
  * employer names, no part-time, and no pay figures (owner decision, 29 Nov
@@ -32,8 +32,6 @@ export interface JobClusterCopy {
   heading: string;
   /** Where the work is: the area names. */
   lede: string;
-  /** What happens after you apply, as a three-step strip. */
-  after: { label: string; steps: [string, string, string] };
   faqTitle: string;
   faqs: FaqItem[];
 }
@@ -49,7 +47,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · HARIDWAR",
       heading: "Factory and warehouse jobs in Haridwar and Roorkee.",
       lede: "Work in SIDCUL, Bahadrabad, Bhagwanpur and Roorkee.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call if the work fits", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         {
@@ -75,7 +72,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · BENGALURU",
       heading: "Factory and warehouse work in Bengaluru.",
       lede: "We're building a list of workers in Bengaluru. When a site there needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         {
@@ -109,7 +105,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · JALANDHAR",
       heading: "Factory and warehouse work in Jalandhar.",
       lede: "We're building a list of workers in Jalandhar, Kartarpur, Goraya and Phillaur. When a site there needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Packing work in Kapurthala, yes. In Jalandhar, not every week: you join our list, and we call when a site there needs your kind of work.", category: "operations" },
@@ -130,7 +125,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · KAPURTHALA",
       heading: "Packing and factory jobs in Kapurthala and Phagwara.",
       lede: "Packing work in Kapurthala now. Factory and warehouse work across Phagwara and Sultanpur Lodhi.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call if the work fits", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         {
@@ -158,7 +152,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · UTTARAKHAND",
       heading: "Factory and warehouse work in Rudrapur, Kashipur and across Uttarakhand.",
       lede: "We're building a list of workers across Uttarakhand. When a site near you needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Not every week. You join our list, and we call when a site near you needs your kind of work.", category: "operations" },
@@ -178,7 +171,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · DEHRADUN",
       heading: "Factory and warehouse work in Dehradun.",
       lede: "We're building a list of workers in Dehradun, Selaqui, Vikasnagar and Rishikesh. When a site there needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Not every week. You join our list, and we call when a site in Dehradun or Selaqui needs your kind of work.", category: "operations" },
@@ -198,7 +190,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · PUNJAB",
       heading: "Factory and packing work across Punjab.",
       lede: "We're building a list of workers across Punjab. When a site near you needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "In Kapurthala, yes: packing work. Elsewhere, not every week. You join our list, and we call when a site near you needs your kind of work.", category: "operations" },
@@ -219,7 +210,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · VISAKHAPATNAM",
       heading: "Factory and warehouse work in Visakhapatnam.",
       lede: "We're building a list of workers in Visakhapatnam, Gajuwaka, Parawada and Atchutapuram. When a site there needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Not every week. You join our list, and we call when a site in Vizag or Anakapalli needs your kind of work.", category: "operations" },
@@ -238,7 +228,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · ANDHRA PRADESH",
       heading: "Factory and warehouse work across Andhra Pradesh.",
       lede: "We're building a list of workers across Andhra Pradesh. When a site near you needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Not every week. You join our list, and we call when a site near you needs your kind of work.", category: "operations" },
@@ -257,7 +246,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · HYDERABAD",
       heading: "Factory and warehouse work in Hyderabad.",
       lede: "We're building a list of workers in Hyderabad, Patancheru, Jeedimetla, Uppal and Shamshabad. When a site there needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Not every week. You join our list, and we call when a site in or around Hyderabad needs your kind of work.", category: "operations" },
@@ -276,7 +264,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "JOBS · TELANGANA",
       heading: "Factory and warehouse work across Telangana.",
       lede: "We're building a list of workers across Telangana. When a site near you needs people, we call you.",
-      after: { label: "After you apply", steps: ["WhatsApp or SMS", "We call when a site needs you", "You decide"] },
       faqTitle: "Questions.",
       faqs: [
         { question: "Are there openings now?", answer: "Not every week. You join our list, and we call when a site near you needs your kind of work.", category: "operations" },
@@ -296,7 +283,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · हरिद्वार",
       heading: "हरिद्वार और रुड़की में फ़ैक्टरी और वेयरहाउस की नौकरी।",
       lede: "सिडकुल, बहादराबाद, भगवानपुर और रुड़की में काम।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "आपके लायक काम हुआ तो हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         {
@@ -322,7 +308,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · बेंगलुरु",
       heading: "बेंगलुरु में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम बेंगलुरु में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         {
@@ -353,7 +338,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · जालंधर",
       heading: "जालंधर में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम जालंधर, करतारपुर, गुराया और फिल्लौर में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "कपूरथला में हाँ, पैकिंग का काम है। जालंधर में हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और वहाँ की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -371,7 +355,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · कपूरथला",
       heading: "कपूरथला और फगवाड़ा में पैकिंग और फ़ैक्टरी की नौकरी।",
       lede: "कपूरथला में अभी पैकिंग का काम है। फगवाड़ा और सुल्तानपुर लोधी में फ़ैक्टरी और वेयरहाउस का काम।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "आपके लायक काम हुआ तो हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         {
@@ -397,7 +380,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · उत्तराखंड",
       heading: "रुद्रपुर, काशीपुर और पूरे उत्तराखंड में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम पूरे उत्तराखंड में वर्करों की लिस्ट बना रहे हैं। आपके आस-पास किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और आपके आस-पास की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -415,7 +397,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · देहरादून",
       heading: "देहरादून में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम देहरादून, सेलाकुई, विकासनगर और ऋषिकेश में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और देहरादून या सेलाकुई की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -433,7 +414,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · पंजाब",
       heading: "पूरे पंजाब में फ़ैक्टरी और पैकिंग का काम।",
       lede: "हम पूरे पंजाब में वर्करों की लिस्ट बना रहे हैं। आपके आस-पास किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "कपूरथला में हाँ, पैकिंग का काम है। बाकी इलाकों में हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और आपके आस-पास की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -451,7 +431,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · विशाखापत्तनम",
       heading: "विशाखापत्तनम में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम विशाखापत्तनम, गाजुवाका, परवाड़ा और अच्युतापुरम में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और वाइज़ैग या अनकापल्ली की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -469,7 +448,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · आंध्र प्रदेश",
       heading: "पूरे आंध्र प्रदेश में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम पूरे आंध्र प्रदेश में वर्करों की लिस्ट बना रहे हैं। आपके आस-पास किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और आपके आस-पास की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -487,7 +465,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · हैदराबाद",
       heading: "हैदराबाद में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम हैदराबाद, पटनचेरु, जीडीमेटला, उप्पल और शमशाबाद में वर्करों की लिस्ट बना रहे हैं। वहाँ किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और हैदराबाद या उसके आसपास की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -505,7 +482,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "नौकरी · तेलंगाना",
       heading: "पूरे तेलंगाना में फ़ैक्टरी और वेयरहाउस का काम।",
       lede: "हम पूरे तेलंगाना में वर्करों की लिस्ट बना रहे हैं। आपके आस-पास किसी साइट को लोग चाहिए होंगे तो हम आपको कॉल करेंगे।",
-      after: { label: "अप्लाई करने के बाद", steps: ["WhatsApp या SMS", "साइट को ज़रूरत होने पर हम कॉल करते हैं", "फ़ैसला आपका"] },
       faqTitle: "सवाल।",
       faqs: [
         { question: "क्या अभी जगह खाली है?", answer: "हर हफ़्ते जगह नहीं निकलती। आप हमारी लिस्ट में नाम लिखवाएँ, और आपके आस-पास की किसी साइट को आपके जैसे काम के लिए लोग चाहिए होंगे तो हम कॉल करेंगे।", category: "operations" },
@@ -525,7 +501,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Haridwar",
       heading: "Haridwar aur Roorkee mein factory aur warehouse ki job.",
       lede: "SIDCUL, Bahadrabad, Bhagwanpur aur Roorkee mein kaam.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Kaam aapke hisaab ka hua to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         {
@@ -551,7 +526,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Bengaluru",
       heading: "Bengaluru mein factory aur warehouse ka kaam.",
       lede: "Hum Bengaluru mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         {
@@ -582,7 +556,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Jalandhar",
       heading: "Jalandhar mein factory aur warehouse ka kaam.",
       lede: "Hum Jalandhar, Kartarpur, Goraya aur Phillaur mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Kapurthala mein haan, packing ka kaam hai. Jalandhar mein har hafte nahi. Aap hamari list mein jud jaate hain, aur jab wahan ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -600,7 +573,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Kapurthala",
       heading: "Kapurthala aur Phagwara mein packing aur factory ki job.",
       lede: "Kapurthala mein abhi packing ka kaam hai. Phagwara aur Sultanpur Lodhi mein factory aur warehouse ka kaam.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Kaam aapke hisaab ka hua to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         {
@@ -626,7 +598,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Uttarakhand",
       heading: "Rudrapur, Kashipur aur poore Uttarakhand mein factory aur warehouse ka kaam.",
       lede: "Hum poore Uttarakhand mein workers ki list bana rahe hain. Aapke aas-paas kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Har hafte nahi. Aap hamari list mein jud jaate hain, aur jab aapke aas-paas ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -644,7 +615,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Dehradun",
       heading: "Dehradun mein factory aur warehouse ka kaam.",
       lede: "Hum Dehradun, Selaqui, Vikasnagar aur Rishikesh mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Har hafte nahi. Aap hamari list mein jud jaate hain, aur jab Dehradun ya Selaqui ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -662,7 +632,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Punjab",
       heading: "Poore Punjab mein factory aur packing ka kaam.",
       lede: "Hum poore Punjab mein workers ki list bana rahe hain. Aapke aas-paas kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Kapurthala mein haan, packing ka kaam hai. Baaki jagah har hafte nahi. Aap hamari list mein jud jaate hain, aur jab aapke aas-paas ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -680,7 +649,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Visakhapatnam",
       heading: "Visakhapatnam mein factory aur warehouse ka kaam.",
       lede: "Hum Visakhapatnam, Gajuwaka, Parawada aur Atchutapuram mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Har hafte nahi. Aap hamari list mein jud jaate hain, aur jab Vizag ya Anakapalli ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -698,7 +666,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Andhra Pradesh",
       heading: "Poore Andhra Pradesh mein factory aur warehouse ka kaam.",
       lede: "Hum poore Andhra Pradesh mein workers ki list bana rahe hain. Aapke aas-paas kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Har hafte nahi. Aap hamari list mein jud jaate hain, aur jab aapke aas-paas ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -716,7 +683,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Hyderabad",
       heading: "Hyderabad mein factory aur warehouse ka kaam.",
       lede: "Hum Hyderabad, Patancheru, Jeedimetla, Uppal aur Shamshabad mein workers ki list bana rahe hain. Wahan kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Har hafte nahi. Aap hamari list mein jud jaate hain, aur jab Hyderabad ya uske aas-paas ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -734,7 +700,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "Jobs · Telangana",
       heading: "Poore Telangana mein factory aur warehouse ka kaam.",
       lede: "Hum poore Telangana mein workers ki list bana rahe hain. Aapke aas-paas kisi site ko log chahiye honge to hum aapko call karenge.",
-      after: { label: "Apply ke baad", steps: ["WhatsApp ya SMS", "Site ko zaroorat hui to hum call karte hain", "Faisla aapka"] },
       faqTitle: "Sawaal.",
       faqs: [
         { question: "Kya abhi jagah khaali hai?", answer: "Har hafte nahi. Aap hamari list mein jud jaate hain, aur jab aapke aas-paas ki kisi site ko aapke jaise kaam ke liye log chahiye hon, hum call karte hain.", category: "operations" },
@@ -755,7 +720,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ਨੌਕਰੀ · ਜਲੰਧਰ",
       heading: "ਜਲੰਧਰ ਵਿੱਚ ਫ਼ੈਕਟਰੀ ਅਤੇ ਵੇਅਰਹਾਊਸ ਦਾ ਕੰਮ।",
       lede: "ਅਸੀਂ ਜਲੰਧਰ, ਕਰਤਾਰਪੁਰ, ਗੁਰਾਇਆ ਅਤੇ ਫਿਲੌਰ ਵਿੱਚ ਵਰਕਰਾਂ ਦੀ ਲਿਸਟ ਬਣਾ ਰਹੇ ਹਾਂ। ਉੱਥੇ ਕਿਸੇ ਸਾਈਟ ਨੂੰ ਲੋਕ ਚਾਹੀਦੇ ਹੋਣਗੇ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਾਂਗੇ।",
-      after: { label: "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਬਾਅਦ", steps: ["WhatsApp ਜਾਂ SMS", "ਸਾਈਟ ਨੂੰ ਲੋੜ ਹੋਣ 'ਤੇ ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ", "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"] },
       faqTitle: "ਸਵਾਲ।",
       faqs: [
         { question: "ਕੀ ਹੁਣ ਕੋਈ ਵੈਕੈਂਸੀ ਹੈ?", answer: "ਕਪੂਰਥਲਾ ਵਿੱਚ ਹਾਂ: ਪੈਕਿੰਗ ਦਾ ਕੰਮ। ਜਲੰਧਰ ਵਿੱਚ ਹਰ ਹਫ਼ਤੇ ਨਹੀਂ ਹੁੰਦੀ: ਤੁਸੀਂ ਸਾਡੀ ਲਿਸਟ ਵਿੱਚ ਨਾਮ ਲਿਖਵਾ ਦਿਓ, ਅਤੇ ਜਦੋਂ ਉੱਥੇ ਕਿਸੇ ਸਾਈਟ 'ਤੇ ਤੁਹਾਡੇ ਵਾਲਾ ਕੰਮ ਨਿਕਲਦਾ ਹੈ, ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ।", category: "operations" },
@@ -773,7 +737,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ਨੌਕਰੀ · ਕਪੂਰਥਲਾ",
       heading: "ਕਪੂਰਥਲਾ ਅਤੇ ਫਗਵਾੜਾ ਵਿੱਚ ਪੈਕਿੰਗ ਅਤੇ ਫ਼ੈਕਟਰੀ ਦੀ ਨੌਕਰੀ।",
       lede: "ਕਪੂਰਥਲਾ ਵਿੱਚ ਹੁਣ ਪੈਕਿੰਗ ਦਾ ਕੰਮ ਹੈ। ਫਗਵਾੜਾ ਅਤੇ ਸੁਲਤਾਨਪੁਰ ਲੋਧੀ ਵਿੱਚ ਫ਼ੈਕਟਰੀ ਅਤੇ ਵੇਅਰਹਾਊਸ ਦਾ ਕੰਮ।",
-      after: { label: "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਬਾਅਦ", steps: ["WhatsApp ਜਾਂ SMS", "ਕੰਮ ਲਾਇਕ ਹੋਇਆ ਤਾਂ ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ", "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"] },
       faqTitle: "ਸਵਾਲ।",
       faqs: [
         {
@@ -799,7 +762,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ਨੌਕਰੀ · ਪੰਜਾਬ",
       heading: "ਪੂਰੇ ਪੰਜਾਬ ਵਿੱਚ ਫ਼ੈਕਟਰੀ ਅਤੇ ਪੈਕਿੰਗ ਦਾ ਕੰਮ।",
       lede: "ਅਸੀਂ ਪੂਰੇ ਪੰਜਾਬ ਵਿੱਚ ਵਰਕਰਾਂ ਦੀ ਲਿਸਟ ਬਣਾ ਰਹੇ ਹਾਂ। ਤੁਹਾਡੇ ਨੇੜੇ ਕਿਸੇ ਸਾਈਟ ਨੂੰ ਲੋਕ ਚਾਹੀਦੇ ਹੋਣਗੇ ਤਾਂ ਅਸੀਂ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰਾਂਗੇ।",
-      after: { label: "ਅਪਲਾਈ ਕਰਨ ਤੋਂ ਬਾਅਦ", steps: ["WhatsApp ਜਾਂ SMS", "ਸਾਈਟ ਨੂੰ ਲੋੜ ਹੋਣ 'ਤੇ ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ", "ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"] },
       faqTitle: "ਸਵਾਲ।",
       faqs: [
         { question: "ਕੀ ਹੁਣ ਕੋਈ ਵੈਕੈਂਸੀ ਹੈ?", answer: "ਕਪੂਰਥਲਾ ਵਿੱਚ ਹਾਂ: ਪੈਕਿੰਗ ਦਾ ਕੰਮ। ਬਾਕੀ ਥਾਵਾਂ 'ਤੇ ਹਰ ਹਫ਼ਤੇ ਨਹੀਂ ਹੁੰਦੀ। ਤੁਸੀਂ ਸਾਡੀ ਲਿਸਟ ਵਿੱਚ ਨਾਮ ਲਿਖਵਾ ਦਿਓ, ਅਤੇ ਜਦੋਂ ਤੁਹਾਡੇ ਨੇੜੇ ਕਿਸੇ ਸਾਈਟ 'ਤੇ ਤੁਹਾਡੇ ਵਾਲਾ ਕੰਮ ਨਿਕਲਦਾ ਹੈ, ਅਸੀਂ ਕਾਲ ਕਰਦੇ ਹਾਂ।", category: "operations" },
@@ -820,7 +782,6 @@ export const jobClusters: Record<JobsLocale, JobClusterCopy[]> = {
       eyebrow: "ಉದ್ಯೋಗಗಳು · ಬೆಂಗಳೂರು",
       heading: "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಫ್ಯಾಕ್ಟರಿ ಮತ್ತು ವೇರ್‌ಹೌಸ್ ಕೆಲಸ.",
       lede: "ನಾವು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಕೆಲಸಗಾರರ ಪಟ್ಟಿ ಮಾಡುತ್ತಿದ್ದೇವೆ. ಇಲ್ಲಿನ ಯಾವುದಾದರೂ ಕಂಪನಿಗೆ ಜನ ಬೇಕಾದಾಗ, ನಿಮಗೆ ಕರೆ ಮಾಡುತ್ತೇವೆ.",
-      after: { label: "ಅರ್ಜಿ ಹಾಕಿದ ಮೇಲೆ", steps: ["VAYSPL ನಿಂದ WhatsApp ಅಥವಾ SMS", "ಕಂಪನಿಗೆ ನೀವು ಬೇಕಾದಾಗ ನಾವು ಕರೆ ಮಾಡುತ್ತೇವೆ", "ತೀರ್ಮಾನ ನಿಮ್ಮದು"] },
       faqTitle: "ಪ್ರಶ್ನೆಗಳು.",
       faqs: [
         { question: "ಈಗ ಕೆಲಸ ಖಾಲಿ ಇದೆಯೇ?", answer: "ಪ್ರತಿ ವಾರ ಇರುವುದಿಲ್ಲ. ನೀವು ನಮ್ಮ ಪಟ್ಟಿಗೆ ಸೇರುತ್ತೀರಿ, ಮತ್ತು ಬೆಂಗಳೂರಿನ ಯಾವುದಾದರೂ ಕಂಪನಿಗೆ ನೀವು ಮಾಡುವಂಥ ಕೆಲಸ ಬೇಕಾದಾಗ ನಾವು ಕರೆ ಮಾಡುತ್ತೇವೆ.", category: "operations" },

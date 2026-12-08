@@ -187,8 +187,8 @@ test('no sign-off means no reviewer line; a role alone reads as "a director of V
 
 test('missed revisions are listed before the expected one once it has passed', () => {
   const delhi = wageStates.find((s) => s.state === 'delhi');
-  assert.deepEqual(unpublishedRevisions(delhi, '2026-09-30'), ['2025-10-01', '2026-04-01']);
-  assert.deepEqual(unpublishedRevisions(delhi, '2026-10-16'), ['2025-10-01', '2026-04-01', '2026-10-01']);
+  assert.deepEqual(unpublishedRevisions(delhi, '2027-03-31'), ['2025-10-01', '2026-04-01', '2026-10-01']);
+  assert.deepEqual(unpublishedRevisions(delhi, '2027-04-16'), ['2025-10-01', '2026-04-01', '2026-10-01', '2027-04-01']);
 });
 
 test('integrity: the next revision must follow the newest rates', () => {

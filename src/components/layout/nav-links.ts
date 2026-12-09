@@ -61,6 +61,7 @@ const REFERENCE: (NavLink & { long?: string; short?: string; bar?: "main" | "mor
   { href: "/professional-tax", label: "Professional Tax", bar: "main" },
   { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: "more" },
   { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: "more" },
+  { href: "/ctc-calculator", label: "CTC calculator", long: "What a worker costs" },
   { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: "main" },
   { href: SE_PATH, label: "Shops and Establishments", short: "Shop Act", long: "Shops and Establishments by state", bar: "main" },
   { href: guidePath("new-labour-codes"), label: "Labour codes guide" },

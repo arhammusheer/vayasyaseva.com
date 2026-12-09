@@ -99,6 +99,7 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
         ["/epf", "EPF for employers", "The ₹25,000 wage ceiling from 17 September 2026, the 12% split into EPS and EPF, EDLI and admin charges, due dates, damages and contract workers"],
         ["/bonus", "Statutory bonus", "8.33% to 20% of wages for workers on up to ₹21,000 a month under the Code on Wages, worked out on ₹7,000 or the minimum wage, paid by 30 November; contract workers and penalties"],
         ["/gratuity", "Gratuity", "15 days' wages for each year of service under the Code on Social Security, due after five years or one year on a fixed term, up to ₹20 lakh, paid within 30 days; contract workers and penalties"],
+        ["/ctc-calculator", "CTC calculator", "What one worker costs an employer a month and a day: the state's minimum wage as basic and VDA, allowances, EPF, ESIC, bonus, leave with wages, paid holidays, gratuity, welfare fund and professional tax, with the half-of-pay wage rule"],
         ["/esic", "ESIC for employers", "3.25% and 0.75% contributions on wages up to ₹21,000 a month, contribution periods, due date, damages and contract workers"],
         ["/professional-tax", "Professional Tax by state", "The slabs in every state that levies professional tax, which states levy none (Odisha repealed its tax from 1 April 2026), and the ₹2,500 cap"],
         ["/professional-tax/karnataka", "Professional Tax in Karnataka", "₹200 a month on salaries of ₹25,000 or more, ₹300 in February, Form 5-A by the 20th, penalties and examples"],

@@ -499,6 +499,9 @@ export const pageEntries: readonly PageEntry[] = [
   // Statutory bonus (18 Oct 2026): "bonus calculation" peaks at 18,100 a month in
   // October, "payment of bonus act" at 14,800 (Keyword Planner).
   { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  // What one worker costs (10 Dec 2026): the minimum wage, the dues and the
+  // cost a day; the bridge from the wage pages to a crew enquiry.
+  { path: "/ctc-calculator", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
   { path: "/gratuity", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.5 },

@@ -10,6 +10,9 @@ import { epfCeilingChange, epfTopic } from "@/content/topics/epf";
 import { esicTopic } from "@/content/topics/esic";
 import { bonusTopic } from "@/content/topics/bonus";
 import { gratuityTopic } from "@/content/topics/gratuity";
+import { ctcTopic } from "@/content/topics/ctc";
+import { costStates } from "@/content/worker-cost-states";
+import { WorkerCostCalculator } from "@/components/reference/worker-cost-calculator";
 import { headlineTable, wageStates } from "@/content/wages";
 import { wageStatePath } from "@/content/registry/identifiers";
 import { karnatakaPtTopic, professionalTaxTopic } from "@/content/topics/professional-tax";
@@ -256,6 +259,25 @@ export function GratuityPage() {
         <GratuityCalculator places={places} initial={Math.max(places.indexOf(shown), 0)} />
       </RefSection>
       <RefSection id="rules" heading="The rules.">
+        <RuleGroups groups={t.rules} />
+      </RefSection>
+      <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
+      <Doors doors={doors} />
+    </>
+  );
+}
+
+/** What one worker costs: the calculator first (it is the page), then the rules it follows. */
+export function CtcPage() {
+  const t = ctcTopic;
+  return (
+    <>
+      <Schema topic={t} />
+      <Hero topic={t} />
+      <Section id="calculator" className="border-t border-border pt-10 sm:pt-12 lg:pt-14">
+        <WorkerCostCalculator states={costStates()} />
+      </Section>
+      <RefSection id="rules" heading="How it is worked out.">
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />

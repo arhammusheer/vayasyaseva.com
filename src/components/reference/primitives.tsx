@@ -179,7 +179,8 @@ export function TopicHero({
       title={heading}
       lede={lede}
       footnote={<UpdatedLine date={checked} from={updatedFrom} />}
-      aside={<Glance items={glance} label={`${breadcrumb} at a glance`} />}
+      // No figures (the calculator page): the lede takes the right column.
+      aside={glance.length > 0 ? <Glance items={glance} label={`${breadcrumb} at a glance`} /> : undefined}
       className="pb-10 pt-6 sm:pb-12 sm:pt-14 lg:pb-14 lg:pt-14"
     />
   );

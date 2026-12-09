@@ -144,6 +144,8 @@ export interface BrowserEventProps {
   // Minimum wage rate alerts (docs/rate-alerts.md): the state, never the address.
   rate_alert_subscribe: { state: string };
   rate_alert_error: { state: string; reason: "validation" | SendFailure };
+  /** The worker cost calculator's first change on a page view: the state it was on, and what was changed first. */
+  cost_calc_use: { state: string; first: "state" | "pay" | "charge" };
 }
 
 /** Server counts (src/lib/measurement/server.ts): the separate "Vayasya Seva (server events)" website. */
@@ -295,6 +297,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
 
   rate_alert_subscribe: { purpose: "form-behaviour", sinks: TRACKED, props: { state: A }, consumers: ["form-funnel"], source: ALERT },
   rate_alert_error: { purpose: "form-behaviour", sinks: TRACKED, props: { state: A, reason: A }, consumers: ["form-funnel"], source: ALERT },
+  cost_calc_use: { purpose: "basic-counts", sinks: TRACKED, props: { state: A, first: A }, consumers: [], source: "src/components/reference/worker-cost-calculator.tsx" },
 
   form_abandon_draft: {
     purpose: "form-drafts",

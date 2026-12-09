@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { RateAlertSignup } from "@/components/reference/rate-alert-signup";
+import { WorkerCostFigure } from "@/components/reference/worker-cost-figure";
 import Link from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
@@ -995,6 +996,8 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
         {/* The one thing the page asks of its readers: an email when these rates change. */}
         <RateAlertSignup state={slug} name={state.name} phrase={state.phrase} />
       </Section>
+      {/* The step from the rates to a crew: what one worker costs on them (10 Dec 2026). */}
+      <WorkerCostFigure slug={slug} place={`in ${inPhrase(state)}`} />
       <EmploymentSchedule state={state} intro={t.scheduleIntro} />
       {t.standing && <Standing state={state} standing={t.standing} />}
       {t.sections && <CopySections sections={t.sections} />}

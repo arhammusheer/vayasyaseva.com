@@ -7,7 +7,7 @@
 export type Mode = "crew" | "assessment" | "compliance";
 
 export const HEADINGS: Record<Mode, string> = {
-  crew: "Request a crew.",
+  crew: "Request manpower.",
   assessment: "Request a site assessment.",
   compliance: "Get compliance help.",
 };

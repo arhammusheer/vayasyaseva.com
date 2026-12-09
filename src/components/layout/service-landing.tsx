@@ -24,7 +24,7 @@ export function serviceLandingMetadata(page: ServiceLandingContent) {
 /**
  * A service landing (English only): roles, one planning paragraph, its
  * FAQs (more on /faq#<slug>), the next sibling and the gold band. The hero
- * carries Request a crew (10 Nov 2026: the only link under the heading was
+ * carries Request manpower (10 Nov 2026: the only link under the heading was
  * the job seekers'), with the quiet jobs line beside it, to the matching
  * role page (neutral URL, so a seeker picks a language first).
  */
@@ -43,7 +43,7 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
             <Button asChild size="lg">
               <Link href="/contact">
-                Request a crew <ArrowUpRight aria-hidden="true" />
+                Request manpower <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>
             <p className="seeker-line">

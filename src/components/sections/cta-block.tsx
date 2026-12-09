@@ -12,8 +12,8 @@ type BandCopy = { heading: [string, string]; aria: string; link: string };
 const copy = {
   "en-IN": {
     heading: ["Need workers", "on your site?"],
-    aria: "Request a crew from Vayasya Seva",
-    link: "Request a crew",
+    aria: "Request manpower from Vayasya Seva",
+    link: "Request manpower",
   },
   "hi-IN": {
     heading: ["अपनी साइट पर", "कामगार चाहिए?"],

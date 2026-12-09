@@ -71,9 +71,9 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
             Work it out with your own pay and skill <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <p>
-            Or let us run the crew: we charge a rate per manday, with these dues paid by us.{" "}
+            Or let us supply the workers: we charge a rate per manday, with these dues paid by us.{" "}
             <Link href="/contact" className="wage-inline-link">
-              Request a crew <ArrowRight size={16} aria-hidden="true" />
+              Request manpower <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         </div>

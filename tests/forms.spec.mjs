@@ -233,7 +233,7 @@ try {
   }
   for(const query of ['', '?type=assessment']) {
     await open('/en-in/contact'+query);
-    assert.equal(await page.locator('main h1').textContent(),query?'Request a site assessment.':'Request a crew.');
+    assert.equal(await page.locator('main h1').textContent(),query?'Request a site assessment.':'Request manpower.');
     await page.locator('.crew-form button[type=submit]').click();await visible('#roles');
     assert.ok(await page.locator('#roles-error').isVisible());assert.ok(await page.locator('#siteCity-error').isVisible());
     // Step 1 asks three things: the work (eight choices), how many, and where. The rest waits behind one line.
@@ -320,7 +320,7 @@ try {
   assert.equal(contactBodies.at(-1).pageCluster,'haridwar');assert.equal(contactBodies.at(-1).requestType,'callback');
   // The other requests have their own questions: no call back there.
   for(const type of ['assessment','compliance']){await open('/en-in/contact?type='+type);await page.locator('.crew-form').waitFor();assert.equal(await page.locator('.callback').count(),0,type);}
-  console.log('Call back: a button beside the form opens a dialog with four fields, sent as requestType callback with the page market; service heroes link to Request a crew');
+  console.log('Call back: a button beside the form opens a dialog with four fields, sent as requestType callback with the page market; service heroes link to Request manpower');
   // Minimum wage rate alerts: a line and a button under the rates; the email field opens in a dialog.
   await open('/en-in/minimum-wages/uttarakhand');
   {
@@ -421,7 +421,7 @@ try {
   await open('/en-in/contact');await page.locator('main a[href="/hi-in/jobs"]').waitFor();
   assert.equal(await page.locator('a[href="/jobs"]').count(),0);
   await context.clearCookies({name:'vspl_lang'});
-  console.log('Request a crew: two steps, three required answers with the rest behind one line, drafts stay separate, prefills from links and the Haridwar hub, no lead flags on the page');
+  console.log('Request manpower: two steps, three required answers with the rest behind one line, drafts stay separate, prefills from links and the Haridwar hub, no lead flags on the page');
   // Image metadata varies with public page/role data, never personal prefills.
   const image=await page.goto(origin+'/en-in/jobs/apply?role=packing&name=PrivateName&phone=9999900001');await page.locator('meta[property="og:image"]').waitFor({state:'attached'});
   const packing=await page.locator('meta[property="og:image"]').getAttribute('content');

@@ -23,7 +23,7 @@ export const generateStaticParams = localeParams("/");
 const TITLE = "Labour Contractor and Manpower Supply Company";
 // The service words and every region we supply, so the snippet answers
 // "contract labour in <city>" as well as the title answers the company query.
-const DESCRIPTION = `Contract labour for factories and warehouses in ${siteConfig.region}: supervised crews, EPF and ESIC handled.`;
+const DESCRIPTION = `Contract labour for factories and warehouses in ${siteConfig.region}: supervised manpower, EPF and ESIC handled.`;
 
 export const metadata = pageMetadata({
   title: { absolute: `${TITLE} | Vayasya Seva` },
@@ -39,10 +39,10 @@ export const metadata = pageMetadata({
 const benefits = [
   {
     title: "Shifts that stay staffed.",
-    text: "Our supervisor runs the crew and sends a replacement when someone is absent.",
+    text: "Our supervisor runs the team and sends a replacement when someone is absent.",
   },
   {
-    title: "A crew that learns your line.",
+    title: "A team that learns your line.",
     text: "We track each worker’s training and how long they stay.",
   },
   {
@@ -95,14 +95,14 @@ export default function HomePage() {
           </h1>
           <p className="hero-description rise rise-2">
             Tell us the roles, the headcount and the shifts. We put a
-            supervised crew on your floor and keep it running, for a season or
+            supervised team on your floor and keep it running, for a season or
             for years.
           </p>
           {/* The two doors (PLAN §5.2): buyers to the form, job seekers to
               /jobs in their saved language, else English (JobsLink). */}
           <div className="hero-doors rise rise-3">
             <Link href="/contact" className="light-link">
-              Request a crew <ArrowUpRight size={20} aria-hidden="true" />
+              Request manpower <ArrowUpRight size={20} aria-hidden="true" />
             </Link>
             <p className="hero-seeker">
               Looking for work?
@@ -120,7 +120,7 @@ export default function HomePage() {
           <h2>
             You run the line.
             <br />
-            We run the crew.
+            We run the team.
           </h2>
           <ol className="tracked-list">
             {benefits.map((item, i) => (
@@ -141,7 +141,7 @@ export default function HomePage() {
             <p className="eyebrow">WHAT WE SUPPLY</p>
             <div>
               <h2>
-                Crews for the
+                Manpower for the
                 <br />
                 work you run.
               </h2>
@@ -168,7 +168,7 @@ export default function HomePage() {
       <section className="site-shell home-intro home-locations">
         <p className="eyebrow">WHERE WE SUPPLY</p>
         <div>
-          <h2>Crews near your site.</h2>
+          <h2>Manpower near your site.</h2>
           {/* Names only: each place's line is on its own page, and eight
               near-identical lines read as a wall of text here. */}
           <MarketList
@@ -196,7 +196,7 @@ export default function HomePage() {
           </div>
           <div className="compliance-detail">
             <p>
-              We run the statutory work for the crew by each state’s rules, and
+              We run the statutory work for the workers by each state’s rules, and
               keep every record open to your audit.
             </p>
             <ul className="statutory-list">

@@ -1,11 +1,11 @@
 /**
- * Suggestions for "City or industrial area" on Request a crew (owner
+ * Suggestions for "City or industrial area" on Request manpower (owner
  * direction, 24 Nov 2026): three to five places, filtered by the state
  * picked and ranked by what the request and the visitor tell us.
  *
  * Signals, strongest first:
  * 1. what has been typed (name, then other spellings, then word starts);
- * 2. the market the request came from (a location page's Request a crew,
+ * 2. the market the request came from (a location page's Request manpower,
  *    a #location= link) and the visitor's own markets (src/context);
  * 3. places in a market we supply;
  * 4. how much contract labour a place employs (`scale`, a public-knowledge
@@ -40,7 +40,7 @@ export type SitePlace = {
   scale: 1 | 2 | 3;
   sectors?: readonly string[];
   aka?: readonly string[];
-  /** The market (src/markets/data.ts) it lies in, where we supply crews. */
+  /** The market (src/markets/data.ts) it lies in, where we supply manpower. */
   market?: string;
 };
 

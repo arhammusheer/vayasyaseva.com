@@ -19,9 +19,9 @@ export const shareKey = (path: string, locale: Locale, variant = "") => `${local
 
 const COMMON: Record<string, { heading: string; description: string }> = {
   "/": { heading: "Workforce.\nWith care.", description: "Contract labour and industrial services, with the workers on our payroll." },
-  "/services": { heading: "Contract labour for factories,\nwarehouses and facilities.", description: "Factory, loading and unloading, and housekeeping crews, and how an engagement runs." },
+  "/services": { heading: "Contract labour for factories,\nwarehouses and facilities.", description: "Factory, loading and unloading, and housekeeping workers, and how an engagement runs." },
   "/about": { heading: "People at the heart\nof work.", description: "Meet Vayasya Seva: a contract labour and industrial services company." },
-  "/faq": { heading: "Questions,\nanswered.", description: "Pricing, crews, payroll and compliance: what buyers ask us most." },
+  "/faq": { heading: "Questions,\nanswered.", description: "Pricing, manpower, payroll and compliance: what buyers ask us most." },
   "/compliance": { heading: "Labour compliance:\nthe records we keep.", description: "Registers, payroll, EPF, ESIC, PT and LWF for every worker on your site." },
   "/vayasya-setu": { heading: "Vayasya Setu.", description: "Attendance, wage and challan records for your site, each month." },
   "/contact": { heading: "Let’s discuss\nyour requirement.", description: "Talk to our team about workforce, site services or a project." },
@@ -53,7 +53,7 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/minimum-wages/andhra-pradesh": { heading: "Minimum wages\nin Andhra Pradesh.", description: "Every scheduled employment, basic wage plus VDA, from the state's notifications." },
   "/minimum-wages/gujarat": { heading: "Minimum wages\nin Gujarat.", description: "Day rates by zone and work, basic wage plus special allowance, from the state's notifications." },
   "/minimum-wages/central": { heading: "Central sphere\nminimum wages.", description: "Day rates by area and skill, basic wage plus VDA, from the Centre's orders." },
-  "/locations": { heading: "Where we\nsupply crews.", description: "Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand, each with its own page." },
+  "/locations": { heading: "Where we\nsupply manpower.", description: "Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand, each with its own page." },
 };
 
 // Professional Tax and holiday state pages, from their own data (1 Dec 2026).

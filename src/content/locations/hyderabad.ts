@@ -37,7 +37,7 @@ const wagesFaq = (zone: string): FaqItem => ({
 
 const VISIT_FAQ: FaqItem = {
   question: "Will you visit our site first?",
-  answer: "Yes. We visit before a crew starts, to see the work, the shifts and your hygiene and safety rules.",
+  answer: "Yes. We visit before the workers start, to see the work, the shifts and your hygiene and safety rules.",
   category: "operations",
 };
 
@@ -137,12 +137,12 @@ export const hyderabadPages: LocationCopy[] = [
     faqs: [
       {
         question: "Are you a manpower supplier in Hyderabad?",
-        answer: "Yes. We supply contract labour: supervised factory, loading and unloading, and housekeeping crews, on our payroll and run on your site by our supervisor.",
+        answer: "Yes. We supply contract labour: supervised factory, loading and unloading, and housekeeping workers, on our payroll and run on your site by our supervisor.",
         category: "commercial",
       },
       {
         question: "Do you have workers in Hyderabad?",
-        answer: "We keep a worker list for Hyderabad, and job seekers from Kukatpally, Uppal, Patancheru and across the city join it on our Hyderabad jobs page. We build each crew from it for your site.",
+        answer: "We keep a worker list for Hyderabad, and job seekers from Kukatpally, Uppal, Patancheru and across the city join it on our Hyderabad jobs page. We pick the workers for your site from it.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),
@@ -200,27 +200,27 @@ export const hyderabadPages: LocationCopy[] = [
     placeId: "patancheru-pashamylaram",
     metaTitle: "Contract Labour in Patancheru and Pashamylaram",
     description:
-      "Supervised production support, packing, stores and housekeeping crews for bulk drug, chemical and engineering units in Patancheru, Pashamylaram and Bollaram.",
+      "Supervised production support, packing, stores and housekeeping workers for bulk drug, chemical and engineering units in Patancheru, Pashamylaram and Bollaram.",
     heading: "Contract labour in Patancheru and Pashamylaram.",
-    lede: "Supervised crews for bulk drug, chemical and engineering units, trained to your plant's hygiene and safety rules.",
+    lede: "Supervised manpower for bulk drug, chemical and engineering units, trained to your plant's hygiene and safety rules.",
     paragraph:
       "Patancheru, on the Solapur highway north-west of Hyderabad, is one of the city's main bulk drug and chemical belts. TGIIC runs five phases of industrial park at Patancheru and four at Pashamylaram, with an export promotion park, a textile park and, at Sultanpur, a 302-acre medical devices park set up in 2017, all in Sangareddy district. IDA Bollaram and industrial land at Gaddapotharam, Gummadidala and Jinnaram lie close by.",
     faqs: [
       {
         question: "Do you supply contract labour in Patancheru and Pashamylaram?",
-        answer: "Yes. Crews for production support, packing, stores and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
+        answer: "Yes. Workers for production support, packing, stores and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
         category: "operations",
       },
       {
-        question: "How do your crews work safely in chemical and bulk drug plants?",
+        question: "How do your workers stay safe in chemical and bulk drug plants?",
         answer:
-          "Every worker goes through your site's induction before starting, and our supervisor holds the crew to your permit-to-work, PPE and restricted-area rules on the floor. We plan who works where with your safety team.",
+          "Every worker goes through your site's induction before starting, and our supervisor holds the workers to your permit-to-work, PPE and restricted-area rules on the floor. We plan who works where with your safety team.",
         category: "operations",
       },
       {
-        question: "Can your crews meet GMP training rules?",
+        question: "Can your workers meet GMP training rules?",
         answer:
-          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each crew around your plant's training, gowning and health checks, and keep the training records.",
+          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each team around your plant's training, gowning and health checks, and keep the training records.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),
@@ -262,20 +262,20 @@ export const hyderabadPages: LocationCopy[] = [
     placeId: "jeedimetla-medchal",
     metaTitle: "Contract Labour in Jeedimetla and Medchal",
     description:
-      "Supervised factory, packing, loading and housekeeping crews for units in Jeedimetla, Gandimaisamma, Dundigal and Medchal, on Hyderabad's northern side.",
+      "Supervised factory, packing, loading and housekeeping workers for units in Jeedimetla, Gandimaisamma, Dundigal and Medchal, on Hyderabad's northern side.",
     heading: "Contract labour in Jeedimetla and Medchal.",
-    lede: "Supervised crews for pharma, engineering and chemical units in Hyderabad's northern belt.",
+    lede: "Supervised manpower for pharma, engineering and chemical units in Hyderabad's northern belt.",
     paragraph:
       "Jeedimetla is a TGIIC industrial park in six phases, in Medchal-Malkajgiri district, with pharma, machine tool, electrical, textile and chemical units. The belt runs north through Gandimaisamma and Dundigal to the industrial estate at Medchal, with the older estates at Kukatpally and Sanathnagar closer to the city.",
     faqs: [
       {
         question: "Do you supply contract labour in Jeedimetla?",
-        answer: "Yes. Supervised factory, packing and housekeeping crews for units in Jeedimetla, Gandimaisamma and Medchal, on our payroll and run by our supervisor.",
+        answer: "Yes. Supervised factory, packing and housekeeping workers for units in Jeedimetla, Gandimaisamma and Medchal, on our payroll and run by our supervisor.",
         category: "commercial",
       },
       {
-        question: "Can you supply loading and unloading crews?",
-        answer: "Yes. Supervised loading, unloading and stores crews for dispatch bays and warehouses along the belt, working to your gate and safety rules.",
+        question: "Can you supply loading and unloading workers?",
+        answer: "Yes. Supervised loading, unloading and stores workers for dispatch bays and warehouses along the belt, working to your gate and safety rules.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),
@@ -317,22 +317,22 @@ export const hyderabadPages: LocationCopy[] = [
     placeId: "cherlapally-nacharam",
     metaTitle: "Contract Labour in Cherlapally and Nacharam",
     description:
-      "Supervised factory, packing, loading and housekeeping crews for units in Cherlapally, Nacharam, Uppal, Mallapur and Moula Ali, on Hyderabad's eastern side.",
+      "Supervised factory, packing, loading and housekeeping workers for units in Cherlapally, Nacharam, Uppal, Mallapur and Moula Ali, on Hyderabad's eastern side.",
     heading: "Contract labour in Cherlapally and Nacharam.",
-    lede: "Supervised crews for the small and mid-sized factories of east Hyderabad.",
+    lede: "Supervised manpower for the small and mid-sized factories of east Hyderabad.",
     paragraph:
       "East Hyderabad's industry is a cluster of TGIIC parks in Medchal-Malkajgiri district: Cherlapally, in five phases, then Nacharam, Uppal, Mallapur, Moula Ali and the electronics complex at Kushaiguda. Most units are small: a 2022–23 state study looked at 380 micro and small units in Cherlapally's park alone.",
     faqs: [
       {
         question: "Do you supply contract labour in Cherlapally?",
-        answer: "Yes. Supervised factory, packing, loading and housekeeping crews for units in Cherlapally, Nacharam, Uppal and Mallapur.",
+        answer: "Yes. Supervised factory, packing, loading and housekeeping workers for units in Cherlapally, Nacharam, Uppal and Mallapur.",
         category: "commercial",
       },
       VISIT_FAQ,
       wagesFaq("We confirm the zone for your address before pricing."),
       {
         question: "How do we start?",
-        answer: "Request a crew with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the crew from there.",
+        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
         category: "commercial",
       },
     ],
@@ -368,27 +368,27 @@ export const hyderabadPages: LocationCopy[] = [
     placeId: "genome-valley",
     metaTitle: "Contract Labour in Genome Valley, Hyderabad",
     description:
-      "Supervised housekeeping, stores, packing and production support crews for life sciences units in Genome Valley, Shamirpet and Turkapally, north of Hyderabad.",
+      "Supervised housekeeping, stores, packing and production support workers for life sciences units in Genome Valley, Shamirpet and Turkapally, north of Hyderabad.",
     heading: "Contract labour in Genome Valley.",
-    lede: "Supervised crews for vaccine, biotech and pharma research units, trained to your site's hygiene rules.",
+    lede: "Supervised manpower for vaccine, biotech and pharma research units, trained to your site's hygiene rules.",
     paragraph:
       "Genome Valley is Telangana's life sciences cluster: about 1,500 acres in four phases, with biotech parks at Turkapally and Lalgadi Malakpet and a third phase being built at Karakapatla, and TGIIC parks at Shameerpet, Turkapally and Kolthur. Its units include vaccine makers, biotech and pharma companies, and research labs. It lies about 23 km from Secunderabad station, off the Outer Ring Road.",
     faqs: [
       {
         question: "Do you supply contract labour in Genome Valley?",
-        answer: "Yes. Housekeeping, stores, packing and production support crews, planned with your site team and run by our supervisor.",
+        answer: "Yes. Housekeeping, stores, packing and production support workers, planned with your site team and run by our supervisor.",
         category: "commercial",
       },
       {
-        question: "Can your crews meet GMP training rules?",
+        question: "Can your workers meet GMP training rules?",
         answer:
-          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each crew around your site's training, gowning and health checks, and keep the training records.",
+          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each team around your site's training, gowning and health checks, and keep the training records.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),
       {
-        question: "How do crews get to sites here?",
-        answer: "We plan company transport or a pick-up route for the crew with you before it starts.",
+        question: "How do workers get to sites here?",
+        answer: "We plan company transport or a pick-up route for the workers with you before they start.",
         category: "operations",
       },
     ],
@@ -428,20 +428,20 @@ export const hyderabadPages: LocationCopy[] = [
     placeId: "shamshabad-kothur",
     metaTitle: "Contract Labour in Shamshabad, Kothur and Adibatla",
     description:
-      "Supervised loading, warehouse, factory and housekeeping crews for units in Shamshabad, Kothur, Shadnagar, Adibatla and Maheshwaram, south of Hyderabad.",
+      "Supervised loading, warehouse, factory and housekeeping workers for units in Shamshabad, Kothur, Shadnagar, Adibatla and Maheshwaram, south of Hyderabad.",
     heading: "Contract labour in Shamshabad and Kothur.",
-    lede: "Supervised crews for warehouses, pharma and engineering units along Hyderabad's southern belt.",
+    lede: "Supervised manpower for warehouses, pharma and engineering units along Hyderabad's southern belt.",
     paragraph:
       "South of the city, in Rangareddy district, TGIIC runs industrial parks at Kothur and Mankhal, with a plastics park, and to the east the aerospace and precision engineering SEZ at Adibatla (about 338 acres) and the electronics cluster at Maheshwaram. The airport SEZ is at Shamshabad, and Shadnagar, further south, has pharma and battery units.",
     faqs: [
       {
         question: "Do you supply contract labour in Shamshabad and Kothur?",
-        answer: "Yes. Supervised factory, loading and unloading, and housekeeping crews for units from Shamshabad to Shadnagar, and at Adibatla and Maheshwaram.",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers for units from Shamshabad to Shadnagar, and at Adibatla and Maheshwaram.",
         category: "commercial",
       },
       {
         question: "Can you staff warehouses near the airport?",
-        answer: "Yes. Loading, unloading, picking and packing crews for warehouses and logistics parks, run by our supervisor.",
+        answer: "Yes. Loading, unloading, picking and packing workers for warehouses and logistics parks, run by our supervisor.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),

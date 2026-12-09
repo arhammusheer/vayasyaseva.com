@@ -31,7 +31,7 @@ const SERVICE_HREFS = ["/services/factory-labour", "/services/loading-unloading-
  * service landings and /faq are English, so their links say so elsewhere.
  */
 const UI: Partial<Record<Locale, { crew: string; seeker: string; clients: string; servicesLabel: string; services: readonly [string, string, string]; faqHeading: string; moreFaqs: string; and: string; areasLabel: string }>> = {
-  "en-IN": { areasLabel: "Areas we cover", crew: "Request a crew", seeker: "Looking for work?", clients: "Our experience includes work with", servicesLabel: "Crews we supply", services: ["Factory labour", "Loading and unloading", "Housekeeping and grounds"], faqHeading: "Questions.", moreFaqs: "More questions", and: "and" },
+  "en-IN": { areasLabel: "Areas we cover", crew: "Request manpower", seeker: "Looking for work?", clients: "Our experience includes work with", servicesLabel: "What we supply", services: ["Factory labour", "Loading and unloading", "Housekeeping and grounds"], faqHeading: "Questions.", moreFaqs: "More questions", and: "and" },
   "hi-IN": { areasLabel: "इलाके जहाँ हम काम करते हैं", crew: "कामगार माँगें", seeker: "काम चाहिए?", clients: "इनके साथ काम का अनुभव", servicesLabel: "हमारी टीमें (अंग्रेज़ी में)", services: ["फ़ैक्टरी लेबर", "लोडिंग और अनलोडिंग", "हाउसकीपिंग और गार्डनिंग"], faqHeading: "सवाल।", moreFaqs: "और सवाल (अंग्रेज़ी में)", and: "और" },
   "hi-Latn-IN": { areasLabel: "Ilaake jahan hum kaam karte hain", crew: "Workers maangein", seeker: "Kaam chahiye?", clients: "Hamare experience mein inke saath kaam", servicesLabel: "Hamari teams (English mein)", services: ["Factory labour", "Loading aur unloading", "Housekeeping aur grounds"], faqHeading: "Sawaal.", moreFaqs: "Aur sawaal (English)", and: "aur" },
   "pa-IN": { areasLabel: "ਇਲਾਕੇ ਜਿੱਥੇ ਅਸੀਂ ਕੰਮ ਕਰਦੇ ਹਾਂ", crew: "ਕਾਮੇ ਮੰਗੋ", seeker: "ਕੰਮ ਚਾਹੀਦਾ ਹੈ?", clients: "ਸਾਡੇ ਤਜਰਬੇ ਵਿੱਚ ਇਨ੍ਹਾਂ ਨਾਲ ਕੰਮ ਸ਼ਾਮਲ ਹੈ", servicesLabel: "ਸਾਡੀਆਂ ਟੀਮਾਂ (ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ)", services: ["ਫ਼ੈਕਟਰੀ ਲੇਬਰ", "ਲੋਡਿੰਗ ਅਤੇ ਅਨਲੋਡਿੰਗ", "ਹਾਊਸਕੀਪਿੰਗ ਅਤੇ ਗਰਾਊਂਡ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ"], faqHeading: "ਸਵਾਲ।", moreFaqs: "ਹੋਰ ਸਵਾਲ (English)", and: "ਅਤੇ" },
@@ -62,7 +62,7 @@ function areaLinks(areas: LocationCopy["areas"]) {
 
 /**
  * Every market's location page (owner direction, 17 Oct 2026): the hero
- * with Request a crew (prefilled with the place) and a quiet jobs line where
+ * with Request manpower (prefilled with the place) and a quiet jobs line where
  * the cluster has a jobs hub; the client strip; one paragraph on the place
  * with its areas and the crews we supply; four questions; the crew band. No
  * phone (the (locations) layout). In Hindi the jobs door comes first, as a
@@ -220,8 +220,8 @@ export function LocationsIndex() {
   const items = locationHubItems();
   return (
     <>
-      <JsonLd data={webPageSchema({ name: "Locations", description: "Where Vayasya Seva supplies contract labour crews.", url: "/locations", type: "CollectionPage" })} />
-      <PageHero title="Where we supply crews." lede="Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand. Pick a region, or tell us where your site is." />
+      <JsonLd data={webPageSchema({ name: "Locations", description: "Where Vayasya Seva supplies contract labour.", url: "/locations", type: "CollectionPage" })} />
+      <PageHero title="Where we supply manpower." lede="Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand. Pick a region, or tell us where your site is." />
       <Section className="border-t border-border">
         <MarketList items={items} side="business" surface="locations-index" className="location-areas" />
       </Section>

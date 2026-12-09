@@ -14,7 +14,7 @@ export const generateStaticParams = localeParams("/services");
 
 const TITLE = "Contract Labour: Factory, Loading and Housekeeping";
 const DESCRIPTION =
-  "Factory, loading and housekeeping crews in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam, and how an engagement runs.";
+  "Factory, loading and housekeeping workers in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam, and how an engagement runs.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -36,7 +36,7 @@ export default function ServicesPage() {
       <JsonLd data={servicePageSchema(servicePages)} />
       <PageHero
         title="What we supply."
-        lede="Supervised crews for shopfloors, docks and premises, wherever your site is."
+        lede="Supervised manpower for shopfloors, docks and premises, wherever your site is."
       />
       <section className="capability-section">
         <div className="site-shell">

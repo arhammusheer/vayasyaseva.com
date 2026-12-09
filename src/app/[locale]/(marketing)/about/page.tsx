@@ -51,7 +51,7 @@ export default function AboutPage() {
             around the work.
           </>
         }
-        lede="Incorporated in Haridwar in 2023, we supply supervised crews to factories, warehouses and facilities in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam."
+        lede="Incorporated in Haridwar in 2023, we supply supervised manpower to factories, warehouses and facilities in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam."
       />
       <Section variant="subtle">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
@@ -63,7 +63,7 @@ export default function AboutPage() {
               Private Limited
             </h2>
             <Link href="/locations" className="text-link">
-              Where we supply crews <ArrowUpRight size={18} aria-hidden="true" />
+              Where we supply manpower <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
           <div>

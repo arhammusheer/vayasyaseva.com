@@ -16,9 +16,9 @@ export const uttarakhandPages: LocationCopy[] = [
     placeId: "uttarakhand",
     metaTitle: "Labour Contractor in Uttarakhand: SIDCUL Estates",
     description:
-      "Supervised contract labour crews for factories and warehouses across Uttarakhand's SIDCUL estates: Haridwar, Selaqui in Dehradun, Pantnagar and Kashipur.",
+      "Supervised contract labour for factories and warehouses across Uttarakhand's SIDCUL estates: Haridwar, Selaqui in Dehradun, Pantnagar and Kashipur.",
     heading: "Labour contractor in Uttarakhand.",
-    lede: "Supervised crews for factories, warehouses and facilities, from SIDCUL Haridwar and Selaqui to the estates of Udham Singh Nagar.",
+    lede: "Supervised manpower for factories, warehouses and facilities, from SIDCUL Haridwar and Selaqui to the estates of Udham Singh Nagar.",
     paragraph:
       "Most of Uttarakhand's factories sit in integrated industrial estates run by SIIDCUL, the state's industrial development corporation: Haridwar, Pantnagar, Sitarganj, Kashipur, Kotdwar and Selaqui. Pharma, auto components, electronics, plastics and packaging lead. We take requirements from units in {areas}.",
     areas: [
@@ -29,7 +29,7 @@ export const uttarakhandPages: LocationCopy[] = [
       {
         question: "Do you supply contract labour across Uttarakhand?",
         answer:
-          "Yes, in SIDCUL Haridwar, Dehradun and Selaqui, and the areas around them. Crews for production, packing, loading and dispatch, and housekeeping, run by our supervisor.",
+          "Yes, in SIDCUL Haridwar, Dehradun and Selaqui, and the areas around them. Workers for production, packing, loading and dispatch, and housekeeping, run by our supervisor.",
         category: "operations",
       },
       {

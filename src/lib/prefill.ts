@@ -6,7 +6,7 @@
  */
 
 /**
- * "Request a crew" (/contact). Ids as in contact.contract.json: roles
+ * "Request manpower" (/contact). Ids as in contact.contract.json: roles
  * (comma-separated), headcount (a band such as 50-99, or a number), state
  * (ISO code such as UK, or the name), city, pincode, start, duration, shifts.
  * location takes a place id (a location page's placeId, e.g. peenya, kapurthala, haridwar) or

@@ -71,7 +71,7 @@
           "type": "string"
         },
         "roles": {
-          "description": "The work the crew will do. One or more role ids. Values: factory-helpers (Factory helpers), packing (Packing), machine-operators (Machine operators), loading-unloading (Loading and unloading), warehouse (Warehouse picking and dispatch), housekeeping (Housekeeping (factory, office, campus)), iti-trades (ITI trades (electrician, fitter, welder)), maintenance (Maintenance technicians), fabrication-civil (Fabrication and civil crews), gardening (Gardening and grounds), data-entry (Data entry and stores), forklift (Forklift operators), other (Something else).",
+          "description": "The work to be done. One or more role ids. Values: factory-helpers (Factory helpers), packing (Packing), machine-operators (Machine operators), loading-unloading (Loading and unloading), warehouse (Warehouse picking and dispatch), housekeeping (Housekeeping (factory, office, campus)), iti-trades (ITI trades (electrician, fitter, welder)), maintenance (Maintenance technicians), fabrication-civil (Fabrication and civil workers), gardening (Gardening and grounds), data-entry (Data entry and stores), forklift (Forklift operators), other (Something else).",
           "example": [
             "packing",
             "loading-unloading"
@@ -169,7 +169,7 @@
           "type": "string"
         },
         "startWindow": {
-          "description": "When the crew should start. Values: within-1-week (Within a week), 2-4-weeks (In 2 to 4 weeks), 1-3-months (In 1 to 3 months), planning (Just planning).",
+          "description": "When the work should start. Values: within-1-week (Within a week), 2-4-weeks (In 2 to 4 weeks), 1-3-months (In 1 to 3 months), planning (Just planning).",
           "example": "2-4-weeks",
           "type": "string",
           "enum": [
@@ -204,7 +204,7 @@
           ]
         },
         "requestType": {
-          "description": "What the person is asking for: a crew (the default), a site assessment first, help getting their own site compliant (EPF, ESIC, PT, LWF, contract labour licence, registers, minimum wage; send details and siteState), or a call back about a crew (send headcountBand; the rest is taken on the call). Values: crew (A crew), site-assessment (A site assessment), compliance-help (Compliance help), callback (A call back).",
+          "description": "What the person is asking for: manpower (the default), a site assessment first, help getting their own site compliant (EPF, ESIC, PT, LWF, contract labour licence, registers, minimum wage; send details and siteState), or a call back about a crew (send headcountBand; the rest is taken on the call). Values: crew (Manpower), site-assessment (A site assessment), compliance-help (Compliance help), callback (A call back).",
           "example": "crew",
           "type": "string",
           "enum": [

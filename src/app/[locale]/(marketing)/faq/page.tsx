@@ -11,7 +11,7 @@ export const generateStaticParams = localeParams(FAQ_PATH);
 
 const TITLE = "Contract Labour and Manpower Supply: Questions";
 const DESCRIPTION =
-  "Answers on pricing, crew size, supervision, payroll, EPF, ESIC, PT, LWF and labour licences, and on factory, loading and housekeeping crews.";
+  "Answers on pricing, number of workers, supervision, payroll, EPF, ESIC, PT, LWF and labour licences, and on factory, loading and housekeeping workers.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -30,7 +30,7 @@ export default function FaqPage() {
     <>
       <JsonLd data={webPageSchema({ name: TITLE, description: DESCRIPTION, url: FAQ_PATH })} />
       <JsonLd data={faqSchema(faqGroups.flatMap((g) => g.items))} />
-      <PageHero title="Questions, answered." lede="About working with us, payroll and compliance, and each kind of crew." />
+      <PageHero title="Questions, answered." lede="About working with us, payroll and compliance, and each kind of work." />
       {/* The open topic's chip, marked while its anchor is the target. */}
       <style>{faqGroups.map((g) => `.faq-page:has(#${g.id}:target) .faq-topics a[href="#${g.id}"]`).join(",") + "{border-color:var(--gold-700);color:var(--gold-700)}"}</style>
       <div className="site-shell faq-page" id="all">

@@ -8,6 +8,6 @@ import type { FaqItem } from "./types";
 export const AGENCY_FAQ: FaqItem = {
   question: "Are you a manpower agency or a staffing company?",
   answer:
-    "We’re a manpower contractor. An agency sends you candidates to hire. We supply the workers, keep them on our payroll, supervise them on site, replace absentees and handle wages, EPF and ESIC. You get a working crew and one invoice.",
+    "We’re a manpower contractor. An agency sends you candidates to hire. We supply the workers, keep them on our payroll, supervise them on site, replace absentees and handle wages, EPF and ESIC. You get a working team and one invoice.",
   category: "commercial",
 };

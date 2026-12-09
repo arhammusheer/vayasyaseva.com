@@ -10,7 +10,7 @@ export const SECTORS =
 
 export const ENGAGEMENT_STEPS = [
   { title: "Site visit", text: "We see the work, the shifts and your safety rules." },
-  { title: "Crew agreed", text: "Crew size, supervisor and rate, agreed before anyone starts." },
+  { title: "Team agreed", text: "Number of workers, supervisor and rate, agreed before anyone starts." },
   { title: "Workers onboarded", text: "On our payroll and inducted to your site before day one." },
   { title: "Run and recorded", text: "A supervisor on site, and the month’s records sent to you." },
 ];

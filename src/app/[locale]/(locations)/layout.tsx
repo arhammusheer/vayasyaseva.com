@@ -12,7 +12,7 @@ const phone = { display: businessPhone.display, href: businessPhoneHref };
  * Location pages (/locations): the buyer landing pages for each market and
  * estate. The business header with the phone, and the site graph with
  * telephone, so the name, address and phone match the Google Business
- * Profile. Request a crew stays the main way in.
+ * Profile. Request manpower stays the main way in.
  */
 export default async function LocationsLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const locale = localeOfParams(await params);

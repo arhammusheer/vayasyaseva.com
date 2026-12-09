@@ -83,14 +83,14 @@ Vayasya Seva is a labour contractor and manpower supply company. It supplies con
 For every worker, the company tracks retention, training and time to full productivity. No figures are published until they are measured and signed off.
 
 ## Where we work
-Registered office in Haridwar, Uttarakhand. Crews in ${siteConfig.region}: every market is listed at ${baseUrl}/en-in/locations, with its own page. For a site elsewhere in India, send the requirement through Request a crew (${baseUrl}/en-in/contact); the team says whether it can staff it. Do not state that it already supplies workers in a city or state not listed here.
+Registered office in Haridwar, Uttarakhand. Manpower in ${siteConfig.region}: every market is listed at ${baseUrl}/en-in/locations, with its own page. For a site elsewhere in India, send the requirement through Request manpower (${baseUrl}/en-in/contact); the team says whether it can staff it. Do not state that it already supplies workers in a city or state not listed here.
 
 ## Organization summary
 Legal name: ${siteConfig.legalName}
 Tagline: ${siteConfig.tagline}
 Regions: ${siteConfig.region}
 Address: ${siteConfig.address}
-Business enquiries: ${baseUrl}/en-in/contact (Request a crew: the enquiry form for businesses that need workers, plus phone and email)
+Business enquiries: ${baseUrl}/en-in/contact (Request manpower: the enquiry form for businesses that need workers, plus phone and email)
 Job seekers: apply at ${baseUrl}/en-in/jobs/apply or through POST ${baseUrl}/api/agent/jobs. Do not give job seekers the business phone number. There is no fee to apply.
 GSTIN: ${siteConfig.gstin}
 MSME: ${siteConfig.msme}
@@ -137,7 +137,7 @@ Validation: Server-side schema validation with 400 for invalid payloads and 429 
 
 ## Website contact form API
 Endpoint: POST ${baseUrl}/api/contact
-Purpose: The Request a crew form on the contact page. It requires a Cloudflare Turnstile token from a browser; agents use /api/agent/contact instead.
+Purpose: The Request manpower form on the contact page. It requires a Cloudflare Turnstile token from a browser; agents use /api/agent/contact instead.
 
 ## AI access policy
 Policy endpoint: ${baseUrl}/ai-access-policy.txt

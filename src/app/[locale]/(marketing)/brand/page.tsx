@@ -59,7 +59,7 @@ const logoRules = [
 
 const specimens = [
   { meta: "Anek · display · 500–700 · Latin, Devanagari, Kannada, Gurmukhi, Telugu", className: "font-display text-5xl font-medium leading-none tracking-[-0.03em] sm:text-6xl", text: "Workforce. With care." },
-  { meta: "Hind · body and interface · 400–700 · Hind Mysuru (Kannada), Hind Jalandhar (Gurmukhi), Hind Guntur (Telugu)", className: "max-w-xl text-lg leading-relaxed", text: "Supervised crews for factories, warehouses and facilities, with the records kept for every shift." },
+  { meta: "Hind · body and interface · 400–700 · Hind Mysuru (Kannada), Hind Jalandhar (Gurmukhi), Hind Guntur (Telugu)", className: "max-w-xl text-lg leading-relaxed", text: "Supervised manpower for factories, warehouses and facilities, with the records kept for every shift." },
   { meta: "JetBrains Mono · data · 400–500", className: "font-data text-base", text: "GSTIN 05AAJCV4562E1ZB · Shift 06:00–14:00 · 24 loaders" },
 ];
 

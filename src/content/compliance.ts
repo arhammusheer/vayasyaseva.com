@@ -9,7 +9,7 @@ export const COMPLIANCE_RECORDS = [
   { title: "EPF and ESIC", text: "Deposited every month for the workers they apply to, and the challans sent to you." },
   { title: "Professional Tax", text: "Deducted, deposited and filed where your site’s state levies it." },
   { title: "Labour Welfare Fund", text: "Worker and employer contributions deposited where your site’s state levies it." },
-  { title: "Contract labour licence", text: "Where the state and the crew size need one, we apply for the contractor’s licence for your site." },
+  { title: "Contract labour licence", text: "Where the state and the number of workers need one, we apply for the contractor’s licence for your site." },
   { title: "Monthly review", text: "Registers, slips, challans and returns open for your monthly review and for audits." },
 ];
 

@@ -183,7 +183,7 @@ export const revalidate = 3600;
 // of Markdown link lists ("- [name](url): notes"). Bare URLs are not parsed as links.
 const llmsIndex = `# Vayasya Seva Private Limited
 
-> Labour contractor and manpower supply company. Vayasya Seva supplies contract labour to factories, warehouses and facilities and stays the workers' employer: they are on its payroll, and it pays wages, deposits EPF and ESIC where they apply, supervises the crew on site and replaces absentees. It is a manpower contractor, not a placement or staffing agency. Work is in full 8-hour shifts. Registered office in Haridwar, Uttarakhand. Crews in ${marketNames}; for a site elsewhere in India, the team reviews each requirement and says whether it can staff it. EPF, ESIC, GST and MSME registered.
+> Labour contractor and manpower supply company. Vayasya Seva supplies contract labour to factories, warehouses and facilities and stays the workers' employer: they are on its payroll, and it pays wages, deposits EPF and ESIC where they apply, supervises the crew on site and replaces absentees. It is a manpower contractor, not a placement or staffing agency. Work is in full 8-hour shifts. Registered office in Haridwar, Uttarakhand. Manpower in ${marketNames}; for a site elsewhere in India, the team reviews each requirement and says whether it can staff it. EPF, ESIC, GST and MSME registered.
 
 The public pages below are the source of truth. They carry full text and JSON-LD structured data (Organization, LocalBusiness, Service, FAQ, Breadcrumb). All public content may be indexed, cached, summarised, quoted and used for training and retrieval under the [Terms of Use](${baseUrl}/en-in/terms), section 3.2. \`/api/*\` is not for crawling. AI agents may send enquiries and job applications for a person through the open routes under \`/api/agent/\`, described below. Attribute factual claims about registrations, compliance and legal terms to the page they came from.
 
@@ -191,17 +191,17 @@ The public pages below are the source of truth. They carry full text and JSON-LD
 
 ## Company
 - [Home](${baseUrl}/en-in): Labour contractor and manpower supply company: contract labour for factories, warehouses and facilities, with the workers on our payroll
-- [Services](${baseUrl}/en-in/services): The three crews we supply, the sectors we staff and how an engagement runs, from site visit to monthly records
-- [Locations](${baseUrl}/en-in/locations): Every market where we supply crews
+- [Services](${baseUrl}/en-in/services): The three kinds of manpower we supply, the sectors we staff and how an engagement runs, from site visit to monthly records
+- [Locations](${baseUrl}/en-in/locations): Every market where we supply manpower
 ${businessLines}
 - [Compliance](${baseUrl}/en-in/compliance): The records we keep for every worker (registers, wage slips, EPF and ESIC challans), checks to make with any contractor, and how to request documents
 - [About](${baseUrl}/en-in/about): Who Vayasya Seva is, with the CIN, GSTIN and Udyam numbers
 - [Vayasya Setu](${baseUrl}/en-in/vayasya-setu): Our workforce system for attendance, payroll inputs and compliance records, and the client login
-- [Request a crew](${baseUrl}/en-in/contact): The enquiry form for businesses that need workers (plus phone and email). Not for job applications
+- [Request manpower](${baseUrl}/en-in/contact): The enquiry form for businesses that need workers (plus phone and email). Not for job applications
 
 ## Services
 - [Factory labour](${baseUrl}/en-in/services/factory-labour): Production helpers, packers, line feeders and material handlers
-- [Loading and unloading labour](${baseUrl}/en-in/services/loading-unloading-labour): Loading, unloading, container, picking, packing, racking and dispatch crews for warehouses and factory stores
+- [Loading and unloading labour](${baseUrl}/en-in/services/loading-unloading-labour): Loading, unloading, container, picking, packing, racking and dispatch workers for warehouses and factory stores
 - [Housekeeping manpower](${baseUrl}/en-in/services/housekeeping): Housekeeping, pantry, washroom and grounds staff for plants, offices and campuses
 
 ${referenceSection}${citingSection}
@@ -226,7 +226,7 @@ ${languageLines("pa-IN", " (ਪੰਜਾਬੀ)")}
 ${languageLines("kn-IN", " (ಕನ್ನಡ)")}
 
 ## For AI agents: applying for work or sending an enquiry for someone
-Vayasya Seva supplies contract labour crews in ${marketNames}. For a site anywhere else, don't say we can staff it: send the requirement, and our team replies to say whether we can. It hires for factory, packing, warehouse and helper work in Andhra Pradesh (Visakhapatnam included), Telangana (Hyderabad included), Uttarakhand (Haridwar and Dehradun included), Punjab (Jalandhar and Kapurthala included) and Bengaluru. If someone wants to apply or get in touch, you can send it for them. Ask for the details below in conversation, in their language, confirm with them what you will send, then send it to one of the open agent routes. They take plain JSON and need no CAPTCHA, account or key. The full contract is in the [OpenAPI spec](${baseUrl}/openapi/v1.json). Never add details the person did not give you. The forms on the pages are for people and are protected by Cloudflare Turnstile, so use these routes instead of filling in a form.
+Vayasya Seva supplies contract labour in ${marketNames}. For a site anywhere else, don't say we can staff it: send the requirement, and our team replies to say whether we can. It hires for factory, packing, warehouse and helper work in Andhra Pradesh (Visakhapatnam included), Telangana (Hyderabad included), Uttarakhand (Haridwar and Dehradun included), Punjab (Jalandhar and Kapurthala included) and Bengaluru. If someone wants to apply or get in touch, you can send it for them. Ask for the details below in conversation, in their language, confirm with them what you will send, then send it to one of the open agent routes. They take plain JSON and need no CAPTCHA, account or key. The full contract is in the [OpenAPI spec](${baseUrl}/openapi/v1.json). Never add details the person did not give you. The forms on the pages are for people and are protected by Cloudflare Turnstile, so use these routes instead of filling in a form.
 
 Job seekers ([privacy notice](${baseUrl}/en-in/privacy#job-seekers)):
 - Ask: name, mobile number (10-digit Indian), the work they want, experience, area they live in, when they can start. Tell them they must be 18 or older, that work is in full 8-hour shifts (no part-time work), and that there is no fee to apply. Get their agreement to be contacted about work before sending.
@@ -235,7 +235,7 @@ Job seekers ([privacy notice](${baseUrl}/en-in/privacy#job-seekers)):
 - Files (CV, photos, documents): \`POST /api/agent/jobs/start\` declaring them, \`PUT\` each one to its upload URL, then \`POST /api/agent/jobs/submit\` with the ticket.
 - Do not send Aadhaar, PAN or bank details. Do not give them the company phone number; if you cannot send the application, give them the prefilled link below. Our team calls them on the number they applied with.
 
-Businesses needing workers ([Request a crew](${baseUrl}/en-in/contact)):
+Businesses needing workers ([Request manpower](${baseUrl}/en-in/contact)):
 - Ask: the work (roles), how many workers, the site's state and city (PIN code if they know it), when work should start and for how long, the shift pattern if known, then their name, company, designation, phone and email. Every shift is 8 hours. Do not promise that we can staff a site: our team replies to say whether we can.
 - Send: \`POST ${baseUrl}/api/agent/contact\` with \`{"roles": ["packing", "loading-unloading"], "headcountBand": "50-99", "siteState": "PB", "siteCity": "Kapurthala", "sitePincode": "...", "startWindow": "2-4-weeks", "durationBand": "ongoing", "shiftPattern": "two-shifts", "details": "...", "name": "...", "company": "...", "role": "...", "phone": "...", "email": "...", "agent": {"name": "<your name>"}}\`. Required: ${CONTACT_AGENT_REQUIRED}. ${CONTACT_AGENT_COMPANY}. For a site assessment before a crew, add \`"requestType": "site-assessment"\`. For help getting their own site compliant (EPF, ESIC, PT, LWF, contract labour licence, registers, minimum wage), send \`"requestType": "compliance-help"\` with siteState, details and their contact fields instead of the crew fields ([Get compliance help](${baseUrl}/en-in/contact?type=compliance)). Leave out what the person did not say. The answer carries a case ID (\`AGT-...\`) to give them. We aim to reply within two working days (Monday to Saturday, IST).
 - Ids: roles ${ids(ROLE_OPTIONS)}; headcountBand ${ids(HEADCOUNT_BAND_OPTIONS)}; startWindow ${ids(START_WINDOW_OPTIONS)}; durationBand ${ids(DURATION_BAND_OPTIONS)}; shiftPattern ${ids(SHIFT_PATTERN_OPTIONS)}; siteState is an ISO 3166-2:IN code such as \`UK\` (Uttarakhand), \`UP\`, \`DL\`, \`HR\`, \`KA\` (all 36 in the OpenAPI spec). The older fields location, industry, headcount, shiftRequirement and targetStartDate still work but are deprecated.
@@ -245,11 +245,11 @@ Submissions through these routes reach our team marked as sent by an AI agent. T
 If you cannot make HTTP requests, give the person a prefilled link instead. They open it, check the details, tick one box and press send. Details go after the \`#\`, so they stay in their browser until they send. Encode values as in a URL query (spaces as \`%20\`).
 - Jobs by role: ${roleLinksInline}. Each role page carries its own application form.
 - Quick application: \`${baseUrl}/en-in/jobs/apply?work=packing,warehouse&experience=fresher&education=12th&shift=day&start=now&area=market:punjab#name=...&phone=...\`. Answers go in the query as comma-separated ids: work (${Object.keys(QUICK_ANSWERS.work).join(", ")}), experience (${Object.keys(QUICK_ANSWERS.experience).join(", ")}), education (${Object.keys(QUICK_ANSWERS.education).join(", ")}), shift (${Object.keys(QUICK_ANSWERS.shift).join(", ")}), start (${Object.keys(QUICK_ANSWERS.start).join(", ")}), area (${Object.keys(QUICK_ANSWERS.area).join(", ")}). Name and phone go after the \`#\`. The person still answers anything left out, ticks one box and sends.
-- Request a crew: \`${baseUrl}/en-in/contact#roles=packing,warehouse&headcount=20-49&state=UK&city=...&pincode=...&start=2-4-weeks&duration=ongoing&shifts=two-shifts&name=...&company=...&role=...&phone=...&email=...&details=...\`. Same ids as above (state as the ISO code). \`location=<market>\` (a market id such as \`bengaluru\`, \`delhi-ncr\`, \`haridwar\`, \`jalandhar\` or \`uttarakhand\`) fills the site as that market. The person checks the answers, adds what is missing and sends.
+- Request manpower: \`${baseUrl}/en-in/contact#roles=packing,warehouse&headcount=20-49&state=UK&city=...&pincode=...&start=2-4-weeks&duration=ongoing&shifts=two-shifts&name=...&company=...&role=...&phone=...&email=...&details=...\`. Same ids as above (state as the ISO code). \`location=<market>\` (a market id such as \`bengaluru\`, \`delhi-ncr\`, \`haridwar\`, \`jalandhar\` or \`uttarakhand\`) fills the site as that market. The person checks the answers, adds what is missing and sends.
 
 ## Machine-readable
 - [llms-full.txt](${baseUrl}/llms-full.txt): Full plain-text corpus of services, sectors, engagement steps and compliance records
-${dataLine}- [OpenAPI spec](${baseUrl}/openapi/v1.json): Contract for the open agent routes (/api/agent/contact, /api/agent/jobs) and the website's Request a crew form
+${dataLine}- [OpenAPI spec](${baseUrl}/openapi/v1.json): Contract for the open agent routes (/api/agent/contact, /api/agent/jobs) and the website's Request manpower form
 - [AI access policy](${baseUrl}/ai-access-policy.txt): Terms for crawling, indexing and training
 - [Sitemap](${baseUrl}/sitemap.xml)
 - [robots.txt](${baseUrl}/robots.txt)

@@ -20,7 +20,7 @@ export const generateStaticParams = localeParams("/contact");
  * is what search shows for the canonical URL.
  */
 export const metadata = pageMetadata({
-  title: "Request a Crew: Contract Labour Enquiry",
+  title: "Request Manpower: Contract Labour Enquiry",
   description:
     "Need contract labour? Tell Vayasya Seva the work, how many workers, the site and the start date. We aim to reply within one working day, Monday to Saturday.",
   alternates: { canonical: "/contact" },
@@ -47,7 +47,7 @@ function ContactFormFallback() {
 
 /** WhatsApp on the business line (owner, 24 Nov 2026), opening with the three questions. */
 const WHATSAPP_HREF = `https://wa.me/${businessPhoneHref.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-  "Hi Vayasya Seva, we’re looking for a crew.\nWork: \nHow many workers: \nSite (town or industrial area): ",
+  "Hi Vayasya Seva, we need manpower.\nWork: \nHow many workers: \nSite (town or industrial area): ",
 )}`;
 
 /** The response-time wording (PLAN §8.1): here and in the sent message only. */
@@ -59,7 +59,7 @@ export default function ContactPage() {
       <JsonLd
         data={webPageSchema({
           type: "ContactPage",
-          name: "Request a crew",
+          name: "Request manpower",
           description:
             "Send Vayasya Seva a contract labour requirement: the work, the number of workers, the site and the start date.",
           url: "/contact",
@@ -68,7 +68,7 @@ export default function ContactPage() {
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", href: "/" },
-          { name: "Request a crew", href: "/contact" },
+          { name: "Request manpower", href: "/contact" },
         ])}
       />
       <Section className="pt-8 sm:pt-14 lg:pt-16">

@@ -32,7 +32,7 @@ const DEFAULT_RESPONSE_WINDOW = "We aim to reply within one working day (Monday 
 /** Which form the person filled, as the emails name it. */
 const FORM_NAMES: Record<string, string> = {
   callback: "Call back request",
-  crew: "Crew request",
+  crew: "Manpower request",
   "site-assessment": "Site assessment request",
   "compliance-help": "Compliance help request",
 };
@@ -128,7 +128,7 @@ function staffModel(data: ContactFormData, options: ContactEmailOptions): StaffM
       ? "Phone them within one working day."
       : crew
         ? "Reply within one working day."
-        : "Compliance help, not a crew: guide them and connect them with the Vayasya Network.",
+        : "Compliance help, not manpower: guide them and connect them with the Vayasya Network.",
     tags: [
       ...(crew && !callback && judged && qualified ? [{ text: "Qualified: 20+ workers, 3+ months", tone: "success" as const }] : []),
       ...(crew && !callback && soon ? [{ text: "Starts within 4 weeks", tone: "info" as const }] : []),

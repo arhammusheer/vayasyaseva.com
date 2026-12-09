@@ -64,12 +64,12 @@ export const bengaluruPages: LocationCopy[] = [
     faqs: [
       {
         question: "Are you a manpower supplier in Bangalore?",
-        answer: "Yes. We supply contract labour: supervised factory, loading and unloading, and housekeeping crews, on our payroll and run on your site by our supervisor.",
+        answer: "Yes. We supply contract labour: supervised factory, loading and unloading, and housekeeping workers, on our payroll and run on your site by our supervisor.",
         category: "commercial",
       },
       {
         question: "Do you have workers in Bengaluru?",
-        answer: "We keep a worker list for Bengaluru, and job seekers across the city join it on our Bengaluru jobs page. We build each crew from it for your site.",
+        answer: "We keep a worker list for Bengaluru, and job seekers across the city join it on our Bengaluru jobs page. We pick the workers for your site from it.",
         category: "operations",
       },
       wagesFaq("the zone depends on the address, so we confirm it with you before pricing."),
@@ -88,20 +88,20 @@ export const bengaluruPages: LocationCopy[] = [
     placeId: "peenya",
     metaTitle: "Labour Contractor in Peenya Industrial Area, Bangalore",
     description:
-      "Manpower supplier for Peenya Industrial Area and the Nelamangala–Dabaspet belt in Bangalore: supervised factory, loading and housekeeping crews.",
+      "Manpower supplier for Peenya Industrial Area and the Nelamangala–Dabaspet belt in Bangalore: supervised factory, loading and housekeeping workers.",
     heading: "Labour contractor in Peenya Industrial Area.",
-    lede: "Supervised crews for Peenya's engineering and garment units, and for the Nelamangala warehouse belt beyond it.",
+    lede: "Supervised manpower for Peenya's engineering and garment units, and for the Nelamangala warehouse belt beyond it.",
     paragraph:
       "Peenya is Bengaluru's oldest large engineering base, on Tumakuru Road: about 1,461 acres of KIADB industrial area beside KSSIDC's Peenya Industrial Estate, notified as a Special Investment Region in 2025. Its units are mostly CNC machining, die-casting, fabrication, tooling and garments.",
     faqs: [
       {
         question: "Do you supply contract labour in Peenya?",
-        answer: "Yes. Supervised factory, loading and unloading, and housekeeping crews for units across Peenya's phases and the KSSIDC estate.",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers for units across Peenya's phases and the KSSIDC estate.",
         category: "commercial",
       },
       {
         question: "Can you supply machine-shop helpers, and cover the Nelamangala warehouses?",
-        answer: "Yes. Shop-floor helpers, packers and material handlers for Peenya's units, and loading, picking and packing crews for the Nelamangala and Dabaspet warehouse belt.",
+        answer: "Yes. Shop-floor helpers, packers and material handlers for Peenya's units, and loading, picking and packing workers for the Nelamangala and Dabaspet warehouse belt.",
         category: "operations",
       },
       wagesFaq("we confirm Peenya's zone for your address before pricing."),
@@ -120,20 +120,20 @@ export const bengaluruPages: LocationCopy[] = [
     placeId: "bommasandra-jigani-attibele",
     metaTitle: "Labour Contractor in Bommasandra and Jigani, Bangalore",
     description:
-      "Labour supplier for Bommasandra, Jigani and Attibele industrial areas on Hosur Road, Bangalore: supervised factory, loading and housekeeping crews.",
+      "Labour supplier for Bommasandra, Jigani and Attibele industrial areas on Hosur Road, Bangalore: supervised factory, loading and housekeeping workers.",
     heading: "Labour contractor in Bommasandra, Jigani and Attibele.",
-    lede: "Supervised crews for the KIADB parks on Hosur Road and in Anekal taluk, up to the Tamil Nadu border.",
+    lede: "Supervised manpower for the KIADB parks on Hosur Road and in Anekal taluk, up to the Tamil Nadu border.",
     paragraph:
       "Bommasandra, Jigani and Attibele are KIADB industrial areas in Anekal taluk, along Hosur Road and the NICE Road, with KSSIDC estates among them. The belt leans to pharma, API and chemical units, with cold storage and a stone-cutting cluster in Jigani, and runs to the Tamil Nadu border at Attibele.",
     faqs: [
       {
         question: "Do you supply contract labour in Bommasandra, Jigani and Attibele?",
-        answer: "Yes. Supervised factory, loading and unloading, and housekeeping crews, working under your site's induction, hygiene and PPE rules.",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers, working under your site's induction, hygiene and PPE rules.",
         category: "commercial",
       },
       {
         question: "Our workers live in Hosur. Which state's rates apply?",
-        answer: "The site's. A crew working in Karnataka is paid at least Karnataka's rate for the zone, whatever state the workers live in.",
+        answer: "The site's. Workers in Karnataka are paid at least Karnataka's rate for the zone, whatever state they live in.",
         category: "compliance",
       },
       wagesFaq("these areas are in Zone 3."),
@@ -152,15 +152,15 @@ export const bengaluruPages: LocationCopy[] = [
     placeId: "electronic-city-whitefield",
     metaTitle: "Manpower Supply in Electronic City and Whitefield",
     description:
-      "Supervised housekeeping, factory and loading crews for Electronic City and Whitefield in Bangalore: electronics, biotech units and large tech campuses.",
+      "Supervised housekeeping, factory and loading workers for Electronic City and Whitefield in Bangalore: electronics, biotech units and large tech campuses.",
     heading: "Contract labour in Electronic City and Whitefield.",
-    lede: "Supervised crews for electronics and biotech units, and for the facility work of Bengaluru's large tech campuses.",
+    lede: "Supervised manpower for electronics and biotech units, and for the facility work of Bengaluru's large tech campuses.",
     paragraph:
       "Electronic City and Whitefield are Bengaluru's two technology districts, at opposite ends of the city. Electronic City is an industrial township of about 903 acres run by its own authority, ELCITA; Whitefield grew around KIADB's Export Promotion Industrial Park. Both hold electronics and biotech units alongside large tech campuses.",
     faqs: [
       {
         question: "Do you supply contract labour in Electronic City and Whitefield?",
-        answer: "Yes. Housekeeping and facility crews for campuses, and helpers and packers for electronics and biotech units, under your hygiene and gowning rules.",
+        answer: "Yes. Housekeeping and facility workers for campuses, and helpers and packers for electronics and biotech units, under your hygiene and gowning rules.",
         category: "commercial",
       },
       {
@@ -184,26 +184,26 @@ export const bengaluruPages: LocationCopy[] = [
     placeId: "hoskote-narasapura",
     metaTitle: "Labour Contractor in Hoskote and Narasapura",
     description:
-      "Manpower supplier for Hoskote's warehouses and KIADB Narasapura, east of Bangalore: supervised loading, factory and housekeeping crews on Old Madras Road.",
+      "Manpower supplier for Hoskote's warehouses and KIADB Narasapura, east of Bangalore: supervised loading, factory and housekeeping workers on Old Madras Road.",
     heading: "Labour contractor in Hoskote and Narasapura.",
-    lede: "Supervised crews for the eastern warehouse belt and the KIADB industrial area at Narasapura in Kolar district.",
+    lede: "Supervised manpower for the eastern warehouse belt and the KIADB industrial area at Narasapura in Kolar district.",
     paragraph:
       "East of the city, Hoskote took 46% of Bengaluru's warehouse leasing in the first half of 2026, mostly logistics and e-commerce. Narasapura, about 55 km out in Kolar district, is a KIADB industrial area of about 700 acres with a second phase notified, making automobile, smartphone and machinery components.",
     faqs: [
       {
         question: "Do you supply contract labour in Hoskote and Narasapura?",
-        answer: "Yes. Loading, picking, packing and dispatch crews for Hoskote's warehouses, and supervised shop-floor helpers and packers for Narasapura's factories.",
+        answer: "Yes. Loading, picking, packing and dispatch workers for Hoskote's warehouses, and supervised shop-floor helpers and packers for Narasapura's factories.",
         category: "commercial",
       },
       {
-        question: "How do crews get to sites 50 km out?",
-        answer: "There is no metro, and Narasapura is about 15 km from Kolar and Malur stations. We plan company transport or housing for the crew with you before it starts.",
+        question: "How do workers get to sites 50 km out?",
+        answer: "There is no metro, and Narasapura is about 15 km from Kolar and Malur stations. We plan company transport or housing for the workers with you before they start.",
         category: "operations",
       },
       wagesFaq("Hoskote and Narasapura are in Zone 3."),
       {
         question: "How do we start?",
-        answer: "Request a crew with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the crew from there.",
+        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
         category: "commercial",
       },
     ],

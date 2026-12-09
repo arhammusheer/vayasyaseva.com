@@ -20,19 +20,19 @@ export type FaqGroup = {
 
 export const WORKING_WITH_US: FaqItem[] = [
   {
-    question: "How is the crew priced?",
+    question: "How is the manpower priced?",
     answer:
       "Usually per manday: one rate that covers wages, the EPF and ESIC that apply, and our service charge, billed monthly. If you prefer, we can contract per piece or per kg instead.",
     category: "commercial",
   },
   {
-    question: "What size of crew, and for how long?",
+    question: "How many workers, and for how long?",
     answer:
-      "We’re set up for crews of about 20 workers or more, on 8-hour shifts, for three months or longer: a season, a project or years.",
+      "We’re set up for teams of about 20 workers or more, on 8-hour shifts, for three months or longer: a season, a project or years.",
     category: "commercial",
   },
   {
-    question: "Where do you supply crews?",
+    question: "Where do you supply manpower?",
     answer:
       "In Andhra Pradesh (Visakhapatnam), Bengaluru, Delhi NCR, Punjab (Jalandhar and Kapurthala), Telangana (Hyderabad) and Uttarakhand (Haridwar, Dehradun and beyond). For a site elsewhere in India, tell us where it is and we’ll tell you plainly whether we can staff it.",
     link: { href: "/locations", label: "Locations" },
@@ -45,9 +45,9 @@ export const WORKING_WITH_US: FaqItem[] = [
     category: "operations",
   },
   {
-    question: "Who supervises the crew?",
+    question: "Who supervises the workers?",
     answer:
-      "Our supervisor runs the crew on your site: attendance, shift allocation and replacements, working with your site team on the day’s plan.",
+      "Our supervisor runs the team on your site: attendance, shift allocation and replacements, working with your site team on the day’s plan.",
     category: "operations",
   },
   {
@@ -58,8 +58,8 @@ export const WORKING_WITH_US: FaqItem[] = [
   {
     question: "How do we start?",
     answer:
-      "Request a crew with the roles, headcount, shifts and start date. We aim to reply within one working day, and we visit the site before a crew starts.",
-    link: { href: "/contact", label: "Request a crew" },
+      "Request manpower with the roles, headcount, shifts and start date. We aim to reply within one working day, and we visit the site before the workers start.",
+    link: { href: "/contact", label: "Request manpower" },
     category: "commercial",
   },
 ];
@@ -79,13 +79,13 @@ export const COMPLIANCE_FAQS: FaqItem[] = [
   {
     question: "What about Professional Tax and Labour Welfare Fund?",
     answer:
-      "They depend on the state. Where your site’s state levies them, we deduct, deposit and file them for the crew.",
+      "They depend on the state. Where your site’s state levies them, we deduct, deposit and file them for the workers.",
     category: "compliance",
   },
   {
     question: "Does our site need a contract labour licence?",
     answer:
-      "It depends on the state and the size of the crew. Where one is needed, we apply for the contractor’s licence for your site. Ask us for the registration and licence details before you sign.",
+      "It depends on the state and the number of workers. Where one is needed, we apply for the contractor’s licence for your site. Ask us for the registration and licence details before you sign.",
     category: "compliance",
   },
   {

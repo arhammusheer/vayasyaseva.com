@@ -41,7 +41,7 @@ const wagesFaq = (zone: string): FaqItem => ({
 
 const VISIT_FAQ: FaqItem = {
   question: "Will you visit our site first?",
-  answer: "Yes. We visit before a crew starts, to see the work, the shifts and your hygiene and safety rules.",
+  answer: "Yes. We visit before the workers start, to see the work, the shifts and your hygiene and safety rules.",
   category: "operations",
 };
 
@@ -90,9 +90,9 @@ export const visakhapatnamPages: LocationCopy[] = [
     placeId: "visakhapatnam",
     metaTitle: "Labour Contractor in Visakhapatnam (Vizag)",
     description:
-      "Supervised contract labour crews for factories, pharma and port-side units in Visakhapatnam: JN Pharma City Parawada, APSEZ Atchutapuram, VSEZ and Gajuwaka.",
+      "Supervised contract labour for factories, pharma and port-side units in Visakhapatnam: JN Pharma City Parawada, APSEZ Atchutapuram, VSEZ and Gajuwaka.",
     heading: "Labour contractor in Visakhapatnam.",
-    lede: "Supervised crews for pharma, engineering, apparel and port-side units across Vizag's industrial belt.",
+    lede: "Supervised manpower for pharma, engineering, apparel and port-side units across Vizag's industrial belt.",
     paragraph:
       "Visakhapatnam is a port and steel city, with pharma, petrochemical and engineering units around it. Most of its industry lies south-west of the centre: the steel plant and Gangavaram Port by Gajuwaka, the VSEZ at Duvvada, then, in Anakapalli district since 2022, a pharma city at Parawada and APIIC's SEZ at Atchutapuram and Rambilli. We take requirements from units in {areas}.",
     areas: [
@@ -104,12 +104,12 @@ export const visakhapatnamPages: LocationCopy[] = [
     faqs: [
       {
         question: "Do you supply contract labour in Visakhapatnam?",
-        answer: "Yes. Supervised factory, loading and unloading, and housekeeping crews, on our payroll and run on your site by our supervisor.",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers, on our payroll and run on your site by our supervisor.",
         category: "commercial",
       },
       {
         question: "Do you have workers in Visakhapatnam?",
-        answer: "We keep a worker list for Vizag, and job seekers from the city, Gajuwaka, Pendurthi and Anakapalli join it on our Visakhapatnam jobs page. We build each crew from it for your site.",
+        answer: "We keep a worker list for Vizag, and job seekers from the city, Gajuwaka, Pendurthi and Anakapalli join it on our Visakhapatnam jobs page. We pick the workers for your site from it.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),
@@ -166,21 +166,21 @@ export const visakhapatnamPages: LocationCopy[] = [
     placeId: "parawada-pharma-city",
     metaTitle: "Contract Labour in JN Pharma City, Parawada",
     description:
-      "Supervised production support, packing, stores and housekeeping crews for bulk drug and API units in Jawaharlal Nehru Pharma City, Parawada, near Vizag.",
+      "Supervised production support, packing, stores and housekeeping workers for bulk drug and API units in Jawaharlal Nehru Pharma City, Parawada, near Vizag.",
     heading: "Contract labour in JN Pharma City, Parawada.",
-    lede: "Supervised crews for bulk drug and API units in Parawada, trained to your plant's hygiene and safety rules.",
+    lede: "Supervised manpower for bulk drug and API units in Parawada, trained to your plant's hygiene and safety rules.",
     paragraph:
       "Jawaharlal Nehru Pharma City is a park built only for bulk drugs, pharmaceuticals and fine chemicals: about 2,100 acres at Parawada, developed with APIIC as a public–private partnership, with its own effluent treatment plant and a notified pharma SEZ inside it. It lies in Anakapalli district, about 8 km from Duvvada station.",
     faqs: [
       {
         question: "Do you supply contract labour in JN Pharma City?",
-        answer: "Yes. Crews for production support, packing, stores and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
+        answer: "Yes. Workers for production support, packing, stores and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
         category: "operations",
       },
       {
-        question: "Can your crews meet GMP training rules?",
+        question: "Can your workers meet GMP training rules?",
         answer:
-          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each crew around your plant's training, gowning and health checks, and keep the training records.",
+          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each team around your plant's training, gowning and health checks, and keep the training records.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for Parawada before pricing."),
@@ -223,26 +223,26 @@ export const visakhapatnamPages: LocationCopy[] = [
     placeId: "atchutapuram-rambilli",
     metaTitle: "Contract Labour in APSEZ Atchutapuram and Rambilli",
     description:
-      "Supervised factory, loading and housekeeping crews for the Andhra Pradesh SEZ at Atchutapuram and Rambilli, Anakapalli district: pharma, engineering, apparel.",
+      "Supervised factory, loading and housekeeping workers for the Andhra Pradesh SEZ at Atchutapuram and Rambilli, Anakapalli district: pharma, engineering, apparel.",
     heading: "Contract labour in APSEZ Atchutapuram and Rambilli.",
-    lede: "Supervised crews for pharma, engineering and apparel units in the SEZ belt south of Vizag.",
+    lede: "Supervised manpower for pharma, engineering and apparel units in the SEZ belt south of Vizag.",
     paragraph:
       "The Andhra Pradesh Special Economic Zone is APIIC's multi-product SEZ across Atchutapuram and Rambilli mandals in Anakapalli district, planned within the Visakhapatnam–Kakinada petrochemical region and served by Visakhapatnam and Gangavaram ports. Its units work in pharmaceuticals, engineering, logistics and petrochemicals, beside an apparel SEZ, with new corridor clusters coming up at Rambilli and Nakkapalli.",
     faqs: [
       {
         question: "Do you supply contract labour in APSEZ?",
-        answer: "Yes. Supervised factory, loading and unloading, and housekeeping crews, working under your site's induction, hygiene and PPE rules.",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers, working under your site's induction, hygiene and PPE rules.",
         category: "commercial",
       },
       {
-        question: "How do crews get to sites this far out?",
-        answer: "We plan company transport or housing for the crew with you before it starts.",
+        question: "How do workers get to sites this far out?",
+        answer: "We plan company transport or housing for the workers with you before they start.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for your address before pricing."),
       {
         question: "How do we start?",
-        answer: "Request a crew with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the crew from there.",
+        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
         category: "commercial",
       },
     ],
@@ -286,20 +286,20 @@ export const visakhapatnamPages: LocationCopy[] = [
     placeId: "duvvada-vsez",
     metaTitle: "Contract Labour in VSEZ Duvvada, Visakhapatnam",
     description:
-      "Supervised factory, packing, loading and housekeeping crews for the Visakhapatnam Special Economic Zone at Duvvada: electronics, software and pharma units.",
+      "Supervised factory, packing, loading and housekeeping workers for the Visakhapatnam Special Economic Zone at Duvvada: electronics, software and pharma units.",
     heading: "Contract labour in VSEZ Duvvada.",
-    lede: "Supervised crews for electronics, pharma and export units inside the Visakhapatnam SEZ.",
+    lede: "Supervised manpower for electronics, pharma and export units inside the Visakhapatnam SEZ.",
     paragraph:
       "The Visakhapatnam Special Economic Zone at Duvvada began in 1989 as an export processing zone and became an SEZ in 2003. It is owned by the Government of India and run by a Development Commissioner under the Ministry of Commerce: about 146 hectares of electronics, software and pharmaceutical units, some 20 km from the city.",
     faqs: [
       {
         question: "Do you supply contract labour in VSEZ?",
-        answer: "Yes. Helpers, packers, loaders and housekeeping crews for units in the zone, planned with your site team and run by our supervisor.",
+        answer: "Yes. Helpers, packers, loaders and housekeeping workers for units in the zone, planned with your site team and run by our supervisor.",
         category: "commercial",
       },
       {
-        question: "Can your crews work with the zone's entry rules?",
-        answer: "Yes. We sort out passes and IDs with your site team before the crew starts, and our supervisor keeps the list current as people change.",
+        question: "Can your workers follow the zone's entry rules?",
+        answer: "Yes. We sort out passes and IDs with your site team before the workers start, and our supervisor keeps the list current as people change.",
         category: "operations",
       },
       wagesFaq("We confirm the zone for Duvvada before pricing."),
@@ -341,15 +341,15 @@ export const visakhapatnamPages: LocationCopy[] = [
     placeId: "gajuwaka",
     metaTitle: "Labour Contractor in Gajuwaka, Visakhapatnam",
     description:
-      "Supervised loading, factory and housekeeping crews for units in Gajuwaka and south Visakhapatnam, near the steel plant, Gangavaram Port and NH-16.",
+      "Supervised loading, factory and housekeeping workers for units in Gajuwaka and south Visakhapatnam, near the steel plant, Gangavaram Port and NH-16.",
     heading: "Labour contractor in Gajuwaka.",
-    lede: "Supervised crews for engineering, port-side and logistics units in Visakhapatnam's industrial south.",
+    lede: "Supervised manpower for engineering, port-side and logistics units in Visakhapatnam's industrial south.",
     paragraph:
       "Gajuwaka is the centre of south Visakhapatnam, a mix of homes, shops and industry, with the steel plant and Gangavaram Port close by. NH-16 runs through the mandal, and Kurmannapalem, Aganampudi, Malkapuram and the Steel Plant township lie around it.",
     faqs: [
       {
         question: "Do you supply contract labour in Gajuwaka?",
-        answer: "Yes. Supervised loading and unloading, factory and housekeeping crews for units and yards in Gajuwaka and around it.",
+        answer: "Yes. Supervised loading and unloading, factory and housekeeping workers for units and yards in Gajuwaka and around it.",
         category: "commercial",
       },
       {

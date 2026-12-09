@@ -7,7 +7,7 @@ import { localePath, type Locale } from "@/lib/i18n";
  * `paused` in src/content/registry/pages.ts when callbacks fall behind; the
  * page stays up (noindex) and says so plainly. Jobs hubs send people to the
  * national form at /jobs/apply instead of their own form; buyer hubs keep the
- * Request a crew door. Hindi and Hinglish are drafts for native review.
+ * Request manpower door. Hindi and Hinglish are drafts for native review.
  */
 const COPY = {
   jobs: {
@@ -46,7 +46,7 @@ const COPY = {
     "en-IN": {
       heading: "We’re not taking new work in this area right now.",
       text: "Elsewhere, or later? Send us the site. We’ll tell you plainly whether we can staff it.",
-      link: "Request a crew",
+      link: "Request manpower",
     },
     "hi-IN": {
       heading: "अभी हम इस इलाके में नया काम नहीं ले रहे हैं।",

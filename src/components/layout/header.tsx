@@ -59,12 +59,12 @@ const SLOT_KINDS = new Set(["", "1", "2"]);
 const DOOR_KINDS = new Set(["none", "one", "l1", "l2"]);
 
 /**
- * "Request a crew" on business pages, in the page's language. The Hindi and
+ * "Request manpower" on business pages, in the page's language. The Hindi and
  * Hinglish labels name the company, so a seeker does not read them as
  * "workers wanted" (drafts for native review).
  */
 const CREW_LABEL: Record<Locale, string> = {
-  "en-IN": "Request a crew",
+  "en-IN": "Request manpower",
   "hi-IN": "कंपनी के लिए कामगार",
   "hi-Latn-IN": "Company ke liye workers",
   "pa-IN": "ਕੰਪਨੀ ਲਈ ਕਾਮੇ",
@@ -83,7 +83,7 @@ const LEGAL = new Set(["/privacy", "/terms"]);
  * (owner, 10 Dec 2026, mockups/nav/proposal.md): this section's pages on the
  * left; on the right the doors to the other sections, quiet, then the one
  * action. Business: four pages; Resources and Jobs (the Jobs door in the
- * phone bar too on Hindi and Hinglish pages); Request a crew. Reference:
+ * phone bar too on Hindi and Hinglish pages); Request manpower. Reference:
  * the topics; "Manpower supply"; no button. Jobs: languages and Apply.
  * The bar shows no phone number (no taps in 45 days of Umami); the business
  * menu, Contact and the footer keep it. Jobs pages never show it.
@@ -248,7 +248,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const view: HeaderDoor = door === "reference" && LEGAL.has(path) ? "business" : door;
   const isJobs = view === "jobs";
   // The number is the business line, passed only by the layouts that may show it.
-  // The contact page has its own phone and form: no phone and no Request a crew in its header.
+  // The contact page has its own phone and form: no phone and no Request manpower in its header.
   const onContact = path === "/contact";
   const showPhone = !isJobs && phone && !onContact;
   const pageLang = pageLocale === "en-IN" ? undefined : pageLocale;
@@ -328,7 +328,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   // The menu (phones), one per section, by what its visitor came to do
   // (owner, 1 Dec 2026), in the bar's order: the action, the section's
   // pages, labelled groups, then each other section as a door with a lead
-  // saying who it is for (owner, 10 Dec 2026). Business: Request a crew, the
+  // saying who it is for (owner, 10 Dec 2026). Business: Request manpower, the
   // pages and Contact, how to talk to us, then Resources and Jobs (Setu
   // login is in the footer and on the Setu page). Reference: the index, the
   // topics in the Resources page's groups, then compliance help, Manpower

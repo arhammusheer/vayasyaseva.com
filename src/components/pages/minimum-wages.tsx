@@ -1051,8 +1051,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           downloads: data,
         })}
       />
-      <Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />
-      <PageHero title={wageHubCopy.heading(year)} lede={lede} footnote={<JobsLine link={{ href: "/jobs", label: x.seeJobs }} />} className={HERO_TIGHT} />
+      <PageHero crumbs={<Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />} title={wageHubCopy.heading(year)} lede={lede} footnote={<JobsLine link={{ href: "/jobs", label: x.seeJobs }} />} className={HERO_TIGHT} />
       {/* The table right under the answer: no second heading, no gap to scroll past. */}
       <Section id="states" className="pt-6 sm:pt-10 lg:pt-12">
         <div className="wage-table-scroll">
@@ -1147,8 +1146,8 @@ function WageHubPageHi({ all }: { all: readonly WageState[] }) {
   return (
     <>
       <JsonLd data={webPageSchema({ name: h.title(year), description: h.description(states), url: localePath(WAGE_HUB_PATH, "hi-IN"), inLanguage: "hi-IN" })} />
-      <Breadcrumbs path={WAGE_HUB_PATH} locale="hi-IN" name="न्यूनतम मज़दूरी" />
       <PageHero
+        crumbs={<Breadcrumbs path={WAGE_HUB_PATH} locale="hi-IN" name="न्यूनतम मज़दूरी" />}
         title={h.heading(year)}
         lede={h.lede}
         footnote={

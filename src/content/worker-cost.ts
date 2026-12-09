@@ -179,7 +179,7 @@ export function workerCost(pay: PayLine[], minimumWage: number, rules: StateRule
     month,
     year: paise(month * 12),
     day: paise(month / COST_DAYS_A_MONTH),
-    takeHome: paise(gross - deducted),
+    inHand: paise(gross - deducted),
     deducted,
   };
 }

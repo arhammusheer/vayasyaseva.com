@@ -49,7 +49,7 @@ export const ctcTopic: TopicPage = {
       heading: "How to read the result",
       rows: [
         { label: "A day", text: "The month's cost divided by 26 working days, the way the wage pages count a month. Overtime, canteen, transport and the contractor's own costs are not in it unless you add them." },
-        { label: "Take-home", text: "Pay less the worker's PF, ESIC, professional tax and welfare fund share. Income tax is not worked out." },
+        { label: "In-hand", text: "Pay less the worker's PF, ESIC, professional tax and welfare fund share. Income tax is not worked out." },
         { label: "Rounding", text: "EPF to the nearest rupee and ESIC up to the next rupee, as each scheme requires; yearly sums are shown as a month's share." },
       ],
     },

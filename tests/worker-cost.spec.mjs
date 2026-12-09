@@ -31,7 +31,7 @@ test('a ₹15,000 minimum wage: every charge the law asks for, a month and a day
   assert.equal(r.year, 237876.48);
   assert.equal(charge(r.worker, 'esic').amount, 113);
   assert.equal(charge(r.worker, 'pt').amount, 0, 'below the first taxed band');
-  assert.equal(r.takeHome, 13086.83);
+  assert.equal(r.inHand, 13086.83);
   assert.equal(r.belowMinimum, false);
 });
 
@@ -71,7 +71,7 @@ test('switches: everything off leaves the pay; Haryana caps the fund; low wages 
   const off = { epf: false, pension: true, esic: false, bonus: false, bonusRate: 100 / 12, lwf: false, pt: false, gratuity: false, leave: false, holidays: false };
   const r = w.workerCost(pay(15000, 0), 15000, telanganaLike, off);
   assert.equal(r.month, 15000);
-  assert.equal(r.takeHome, 15000);
+  assert.equal(r.inHand, 15000);
   const h = w.workerCost(pay(20000, 0), 12000, { lwf: { kind: 'haryana' } }, w.defaultSwitches({ lwf: { kind: 'haryana' } }));
   assert.deepEqual([charge(h.worker, 'lwf').amount, charge(h.employer, 'lwf').amount], [35, 70]);
   const low = w.workerCost(pay(4500, 0), 4500, {}, w.defaultSwitches({}));

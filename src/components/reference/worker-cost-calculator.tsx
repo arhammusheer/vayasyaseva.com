@@ -420,7 +420,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
           <summary>
             <span>From the worker&apos;s pay</span>
             <span>
-              Take-home <b>{rupees(r.takeHome)}</b>
+              In-hand <b>{rupees(r.inHand)}</b>
             </span>
           </summary>
           <ul className="ctc-dues">
@@ -480,7 +480,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
           </div>
         </div>
         <p className="ctc-side-note">
-          Take-home <strong>{rupees(r.takeHome)}</strong> a month, after the worker&apos;s own share.
+          In-hand <strong>{rupees(r.inHand)}</strong> a month, after the worker&apos;s own share.
         </p>
         <p className="ctc-side-note">
           Minimum wage from the table &ldquo;{state.table.title}&rdquo;, in force from {state.table.from}. <Link href={state.path}>Every rate in {state.place}</Link>

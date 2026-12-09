@@ -102,7 +102,7 @@ export const seState: SeStateDetail = {
         { label: "Spread-over", text: "Work and rest together within 12 hours a day." },
         { label: "Overtime", text: "For seasonal or exceptional pressure of work, up to 144 hours in a quarter, paid at twice the normal rate of wages." },
         { label: "Opening days", text: "Since 24 September 2026, every shop and establishment registered under the Act may stay open on all 365 days, free of the fixed opening hours and the Sunday close day, until the government withdraws the exemption." },
-        { label: "Off day", text: "Each employee gets one day off a week. Anyone employed 15 days or more is paid for it." },
+        { label: "Weekly off", text: "Each employee gets one weekly off. Anyone employed 15 days or more is paid for it." },
       ],
     },
     {
@@ -150,7 +150,7 @@ export const seState: SeStateDetail = {
     },
     {
       question: "Can shops in Punjab stay open on Sundays and at night?",
-      answer: "Yes. Since 24 September 2026, every registered shop and establishment may open on all 365 days. Each employee still gets one day off a week, and women may work at night only with their consent under the July 2025 conditions.",
+      answer: "Yes. Since 24 September 2026, every registered shop and establishment may open on all 365 days. Each employee still gets a weekly off, and women may work at night only with their consent under the July 2025 conditions.",
     },
   ],
   sourceIds: [

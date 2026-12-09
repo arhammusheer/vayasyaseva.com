@@ -19,6 +19,24 @@ A labour contractor and manpower supply company for factories, warehouses and fa
 | **Respectful** | Refer to people as workers, the workforce or the team. Never as "resources" or "headcount" in brand voice. |
 | **Steady** | Calm, not excited. No "best", "leading", "No. 1". |
 
+### Indian English (owner, 10 Dec 2026)
+
+The site is read by Indians: HR, payroll and plant staff, and blue-collar workers. Everyday words are the ones they use at work, never Western or American ones. `pnpm lint:slop` lists the common slips under "Western words".
+
+| Not | Write |
+|-----|-------|
+| take-home | in-hand |
+| paycheck, pay stub | salary, salary slip (wage slip for workers) |
+| raise | increment, hike |
+| résumé | biodata (workers), CV (office staff) |
+| vacation, time off, sick days | leave, sick leave |
+| day off (the weekly one) | weekly off; comp off for a day given back |
+| cafeteria | canteen |
+| zip code, cell phone | PIN code, mobile |
+| labor, federal | labour, central |
+
+"Crew" and "dock" are brand choices; ask the owner before changing them.
+
 ### Search vocabulary
 
 Buyers search for "labour contractor", "labour supplier", "manpower supplier" and "manpower services". Use these terms where a buyer would look for them: titles, headings, service descriptions and FAQs that answer those searches. Don't use them as taglines, and don't use them to describe individual people.

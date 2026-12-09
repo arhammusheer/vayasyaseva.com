@@ -144,7 +144,7 @@ export const servicePages: ServiceLandingContent[] = [
     rolesHeading: "Roles we staff.",
     roles: [
       { name: "Housekeeping staff", task: "Shopfloors, offices and common areas." },
-      { name: "Pantry and cafeteria assistants", task: "Serve and clear the canteen." },
+      { name: "Pantry and canteen assistants", task: "Serve and clear the canteen." },
       { name: "Washroom attendants", task: "Washrooms kept clean through the shift." },
       { name: "Facility helpers", task: "Small upkeep jobs around the site." },
       { name: "Gardeners and grounds crew", task: "Lawns, beds and outdoor areas." },

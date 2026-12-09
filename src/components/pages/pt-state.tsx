@@ -31,9 +31,12 @@ function presets(slug: PtStateSlug): number[] {
   const first = taxed[0];
   if (!first) return [15000, 25000, 40000];
   const monthly = Math.ceil(first.from / per / 1000) * 1000;
-  const below = Math.max(Math.floor((first.from - 1) / per / 1000) * 1000, 5000);
+  // Half-yearly states tax from about ₹2,000 a month: no salary sits below
+  // that, so try three ordinary salaries instead (audit, 10 Dec 2026).
+  if (monthly < 8000) return [15000, 25000, 40000];
+  const below = Math.floor((first.from - 1) / per / 1000) * 1000;
   const higher = Math.max(monthly * 2, 40000);
-  return [...new Set([below, monthly, higher])];
+  return [...new Set([below, monthly, higher])].sort((a, b) => a - b);
 }
 
 export function PtStatePage({ slug }: { slug: PtStateSlug }) {
@@ -55,7 +58,8 @@ export function PtStatePage({ slug }: { slug: PtStateSlug }) {
       <JsonLd data={faqSchema(d.faqs)} />
       <TopicHero path={path} breadcrumb={d.name} heading={d.heading} lede={d.lede} glance={d.glance} checked={d.checked} updatedFrom={d.updatedFrom} />
       <RefWide id="bands" heading={d.figure.heading} intro={d.figure.intro}>
-        <PtLadder name={d.name} frame={d.frame} slabs={d.slabs} february={d.february} note={d.localBodyNote} />
+        {/* Punjab's tax is one flat amount: no bands to draw (the heading says it). */}
+        {d.slabs.length > 0 && <PtLadder name={d.name} frame={d.frame} slabs={d.slabs} february={d.february} note={d.localBodyNote} />}
       </RefWide>
       {d.slabs.length > 0 && (
         <RefSection id="calculator" heading="Work it out." intro="For one worker on the same salary every month." subtle>

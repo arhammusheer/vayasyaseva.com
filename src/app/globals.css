@@ -1096,23 +1096,21 @@ a:hover > svg {
 }
 
 /* Compact, background-aware brand navigation. */
+/* Solid, not frosted: the brand has no glass, and text ghosted through the
+   94% surface on every scrolled screen (audit, 10 Dec 2026). */
 .site-header {
-  --header-surface: rgba(255, 255, 255, 0.94);
+  --header-surface: #ffffff;
   background: var(--header-surface);
   color: var(--neutral-900);
   border-bottom: 0;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition: color 180ms ease;
 }
 .site-header[data-theme="dark"] {
-  --header-surface: rgba(15, 23, 42, 0.94);
+  --header-surface: rgb(15, 23, 42);
   color: var(--neutral-0);
 }
 .site-header[data-clear="true"] {
   --header-surface: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 .site-header {
   transition:
@@ -1389,10 +1387,8 @@ a:hover > svg {
   color: var(--neutral-400);
 }
 .footer-label {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--gold-500);
   margin-bottom: 6px;
 }
@@ -4107,8 +4103,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-bottom: 1px solid var(--foreground);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 .wage-table thead + tbody tr:first-child > * {
@@ -4117,11 +4111,59 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .wage-table tbody th {
   font-weight: 500;
 }
+/* Figures in mono; cells wrap, so no sentence sets a table's width (audit,
+   10 Dec 2026: nowrap cut the LWF, PT, VDA and holiday tables off at the
+   wrapper's edge). Cells of words carry .is-text and set in Hind. */
 .wage-table td {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   font-size: 15px;
+  overflow-wrap: break-word;
+}
+.wage-table .is-text {
+  font-family: var(--font-hind), sans-serif;
+  font-variant-numeric: normal;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.wage-table .is-text strong {
+  font-size: 16px;
+}
+/* A hidden column's fact, said under the row on phones. */
+.wage-phone-note {
+  display: none;
+  margin-top: 4px;
+  font-family: var(--font-hind), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+@media (max-width: 639px) {
+  .wage-phone-note {
+    display: block;
+  }
+  .wage-table .is-text,
+  .wage-table .is-text strong {
+    font-size: 15px;
+  }
+}
+.holiday-table tbody th time {
   white-space: nowrap;
+}
+/* Desktop: the columns hug their text, so "Kind" sits by the name instead
+   of 400px to its right. */
+@media (min-width: 640px) {
+  .wage-table.holiday-table {
+    width: auto;
+    min-width: 560px;
+  }
+  .wage-table.holiday-table th,
+  .wage-table.holiday-table td {
+    padding-right: 40px;
+  }
 }
 .wage-table td strong {
   font-weight: 600;
@@ -4194,10 +4236,17 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .wage-sources a,
 .wage-prose > p > a[href^="mailto:"],
 .wage-checked a,
+/* Inline in running text: an inline-flex box 44px tall pushed its line
+   down (audit, 10 Dec 2026). Inline padding keeps a tall tap area without
+   touching the line height. */
 .wage-inline-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: inline;
+  padding-block: 11px;
+}
+.wage-inline-link svg {
+  display: inline;
+  margin-left: 6px;
+  vertical-align: -0.15em;
 }
 .wage-note.is-warning {
   padding: 12px 14px;
@@ -4299,8 +4348,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
   padding-top: 48px;
   border-top: 1px solid var(--neutral-700);
 }
+/* Sentence case, untracked: tracked capitals are a registry tell (audit, 10 Dec 2026). */
 .wage-doors .eyebrow {
   color: var(--gold-400);
+  font-size: 14px;
+  letter-spacing: 0;
 }
 .wage-doors h2 {
   margin-top: 20px;
@@ -4357,7 +4409,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
    the earlier period, the documents. */
 .wage-more {
   margin-top: 16px;
-  max-width: 760px;
+  max-width: 1040px;
 }
 .wage-more > summary {
   display: inline-flex;
@@ -4398,7 +4450,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-weight: 500;
   text-decoration: none;
 }
-.wage-documents .wage-more.is-section {
+.wage-documents .wage-more.is-section,
+#documents .wage-more.is-section {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
@@ -4630,8 +4683,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-bottom: 1px solid var(--foreground);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 .guide-table thead + tbody tr:first-child > * {
@@ -4694,8 +4745,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
     margin-bottom: 2px;
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--foreground);
   }
   .guide-rows li {
@@ -4894,7 +4943,20 @@ html:has(#apply) .ctx-apply .header-contact svg {
     padding-right: 8px;
   }
   .wage-table.is-matrix td strong {
-    font-size: 15px;
+    font-size: 14px;
+  }
+  /* Rate grids on phones: 13px figures fit three zones of "₹13,782.30" in
+     350px; the headline tables overran by 13px (audit, 10 Dec 2026). */
+  .wage-table.is-matrix td,
+  .wage-table.is-index td {
+    font-size: 13px;
+  }
+  .wage-table.is-index td strong {
+    font-size: 14px;
+  }
+  .wage-table.is-matrix tbody th {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   .wage-day {
     font-size: 12px;
@@ -5129,6 +5191,20 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .dues-table {
   margin-top: 8px;
 }
+/* Words with figures: Hind, and widths so the topic column isn't starved. */
+.dues-table td {
+  font-family: var(--font-hind), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+@media (min-width: 760px) {
+  .dues-table th[scope="row"] {
+    width: 30%;
+  }
+  .dues-table td {
+    width: 35%;
+  }
+}
 /* A row that is not a rate: what is paid and when, right under it. */
 .dues-table tr.has-explain > * {
   padding-bottom: 6px;
@@ -5178,10 +5254,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .wage-doc-group h3 {
   margin-top: 20px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 @media (max-width: 760px) {
@@ -5975,6 +6049,23 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ref-split-amount .is-gold strong {
   color: var(--gold-700);
 }
+/* Phones: a receipt, each operator beside the figure it joins, so "+" and
+   "=" never float away from their numbers when the line wraps. */
+@media (max-width: 639px) {
+  .ref-split-amount {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 14px 8px;
+    align-items: baseline;
+  }
+  .ref-split-amount > div {
+    grid-column: 2;
+  }
+  .ref-split-amount .op {
+    grid-column: 1;
+    font-size: 24px;
+  }
+}
 
 /* Haryana: the cap curve. */
 .ref-curve svg {
@@ -5989,6 +6080,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ref-curve .curve-employer { fill: none; stroke: var(--gold-500); stroke-width: 3; stroke-linejoin: round; }
 .ref-curve .area { fill: color-mix(in oklab, var(--gold-200) 45%, transparent); }
 .ref-curve text { fill: var(--muted-foreground); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* SVG text scales with the 720-wide viewBox: at 350px, 13 units is 6px. */
+@media (max-width: 639px) {
+  .ref-curve text { font-size: 25px; }
+  .ref-curve .tick-minor { display: none; }
+}
 .ref-curve .label-strong { fill: var(--foreground); font-weight: 600; }
 .ref-curve .mark { fill: var(--background); stroke: var(--gold-700); stroke-width: 2.5; }
 .ref-curve .cap-line { stroke: var(--gold-700); stroke-dasharray: 4 4; }
@@ -6000,20 +6096,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   gap: 8px;
   font-weight: 600;
 }
-.ref-status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--gold-500);
-}
+
 .ref-status.is-none {
   font-weight: 400;
   color: var(--muted-foreground);
 }
-.ref-status.is-none::before {
-  background: var(--neutral-300);
-}
+
 
 .ref-calc .ref-calc-toggle {
   display: inline-flex;
@@ -6069,7 +6157,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .bonus-cal-spans span { color: var(--muted-foreground); }
 @media (max-width: 640px) {
-  .bonus-cal-row .mon { font-size: 9px; writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 0; margin: 0 auto; }
+  /* Twenty months in 350px: the initial, upright and legible, not 9px sideways. */
+  .bonus-cal-row .mon { font-size: 12px; text-align: center; }
+  .bonus-cal-row .mon-rest { display: none; }
 }
 /* A labelled select beside the amount field. */
 .ref-calc select {
@@ -6139,7 +6229,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .grat-spans span { color: var(--muted-foreground); }
 @media (max-width: 640px) {
   .grat-stairs { gap: 3px; }
-  .grat-stairs .val { font-size: 9px; writing-mode: vertical-rl; transform: rotate(180deg); margin: 0 auto; }
+  /* Ten values cannot sit upright in 350px: label year 5 (the threshold) and year 10. */
+  .grat-stairs .val { font-size: 12px; white-space: nowrap; text-align: center; overflow: visible; }
+  .grat-stairs > div:not(:nth-child(5)):not(:nth-child(10)) .val { visibility: hidden; }
+  .grat-stairs > div:nth-child(5) .val { align-self: center; }
+  .grat-stairs > div:nth-child(10) .val { align-self: flex-end; }
 }
 
 /* Request a crew: two doors (owner direction, 24 Nov 2026), src/app/[locale]/(marketing)/contact/page.tsx */
@@ -6318,7 +6412,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   text-align: right;
   max-width: 65%;
 }
-.wage-table.se-index td { white-space: normal; min-width: 9rem; }
+
 /* Reference bar: the topics that do not fit, under "More" (10 Dec 2026). */
 .nav-more {
   position: relative;

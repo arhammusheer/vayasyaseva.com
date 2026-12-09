@@ -29,8 +29,9 @@ export const lwfState: LwfStateDetail = {
     { label: "Due", value: "15 Jul, 15 Jan" },
   ],
   figure: {
-    heading: "At least ₹2,500 every half-year.",
-    intro: "₹50 for each worker, but not less than ₹2,500, so a unit with up to 50 workers pays the minimum.",
+    // The bars show the per-worker shares; the floor is said here, not drawn (audit, 10 Dec 2026).
+    heading: "₹60 for each worker every half-year.",
+    intro: "₹10 from the worker and ₹50 from the employer. The employer pays at least ₹2,500 a half-year, so a unit with up to 50 workers pays the minimum.",
   },
   calculator: { intro: "For one half-year, by the workers on the register on 30 June or 31 December. The employer's share is at least ₹2,500." },
   scheme: {

@@ -77,9 +77,12 @@ export function SeHubPage() {
                       s.name
                     )}
                   </th>
-                  <td>{s.register}</td>
-                  <td>{s.fee}</td>
-                  <td className="col-split">{s.validity}</td>
+                  <td className="is-text">{s.register}</td>
+                  <td className="is-text">
+                    {s.fee}
+                    {s.validity && <span className="wage-phone-note">Valid: {s.validity}</span>}
+                  </td>
+                  <td className="col-split is-text">{s.validity}</td>
                 </tr>
               ))}
             </tbody>

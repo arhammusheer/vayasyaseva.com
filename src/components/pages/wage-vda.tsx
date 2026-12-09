@@ -134,9 +134,11 @@ export async function WageVdaPage() {
                       <span className="wage-none">{v.table.none}</span>
                     )}
                   </td>
-                  <td>{formatShortDate(headlineTable(state).effectiveFrom)}</td>
-                  <td className="col-split">{VDA_CYCLE[state.state]}</td>
                   <td>
+                    <span className="whitespace-nowrap">{formatShortDate(headlineTable(state).effectiveFrom)}</span>
+                  </td>
+                  <td className="col-split is-text">{VDA_CYCLE[state.state]}</td>
+                  <td className="is-text">
                     <span className={`vda-status is-${status.kind}`}>{statusText(status)}</span>
                   </td>
                 </tr>

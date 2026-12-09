@@ -26,8 +26,9 @@ export const lwfState: LwfStateDetail = {
     { label: "Due", note: "six months at a time", value: "15 Oct, 15 Apr" },
   ],
   figure: {
-    heading: "₹150 every six months for each worker.",
-    intro: "₹25 a month, worked out for each worker on the register on the month's last working day, then deposited six months at a time.",
+    // In the bars' own unit, a month (audit, 10 Dec 2026).
+    heading: "₹25 a month for each worker.",
+    intro: "₹5 from the worker and ₹20 from the employer, for each worker on the register on the month's last working day, deposited six months (₹150) at a time.",
   },
   calculator: { intro: "For one month, by the workers on the register on its last working day. The employer deposits six months together." },
   scheme: {

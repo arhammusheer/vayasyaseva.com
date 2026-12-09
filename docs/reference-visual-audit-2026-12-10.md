@@ -51,3 +51,13 @@ Need a different layout on phones (4+ zone columns): AP cinema and paper, Karnat
 ## Keep
 
 Ruled hero fact columns with one gold figure; literal headings; "The rules." as ruled label/answer rows with no cards; the holiday month chart (one gold bar); the Karnataka PT 12-month figure; the to-scale working-day bar; the phone dues strip; quiet "Rates not online" rows.
+
+## Fixed the same day
+
+Shared causes 1–8 and every single-page item above, except: the five
+4+-zone tables inside Andhra Pradesh and Karnataka employment folds (they
+still scroll inside their fold, with the fade cue), the attention items, and
+the two content decisions. Re-shot after the fixes: no page overflows,
+tables scrolling sideways 34 → 14 (all inside those folds), holiday pages up
+to 520px shorter on phones. The footer's gold labels and the legal pages'
+table headings keep their capitals: they are outside the reference pages.

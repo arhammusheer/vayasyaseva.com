@@ -147,7 +147,7 @@ export function HaryanaCurve({ minimumWage }: { minimumWage: number }) {
           <text key={v} x={L - 10} y={y(v) + 4} textAnchor="end">₹{v}</text>
         ))}
         {[0, 10000, 17500, 20000, 30000].map((w) => (
-          <text key={w} x={x(w)} y={H - 14} textAnchor="middle" className={w === cap ? "label-strong" : undefined}>
+          <text key={w} x={x(w)} y={H - 14} textAnchor="middle" className={w === cap ? "label-strong" : w === 10000 || w === 20000 ? "tick-minor" : undefined}>
             {w === 0 ? "₹0" : `₹${w.toLocaleString("en-IN")}`}
           </text>
         ))}
@@ -223,12 +223,18 @@ export function BonusCalendar() {
         <div className="bonus-cal-row" style={{ gridTemplateColumns: `repeat(${earn.length + pay.length}, minmax(0, 1fr))` }}>
           {earn.map((m, i) => (
             <div key={`e${i}`} className="is-earn">
-              <span className="mon">{m}</span>
+              <span className="mon">
+                {m[0]}
+                <span className="mon-rest">{m.slice(1)}</span>
+              </span>
             </div>
           ))}
           {pay.map((m, i) => (
             <div key={`p${i}`} className={i === pay.length - 1 ? "is-pay is-due" : "is-pay"}>
-              <span className="mon">{m}</span>
+              <span className="mon">
+                {m[0]}
+                <span className="mon-rest">{m.slice(1)}</span>
+              </span>
             </div>
           ))}
         </div>
@@ -498,7 +504,7 @@ export function SeWorkingDayFigure({ name, day }: { name: string; day: SeWorking
         </div>
       </dl>
       <figcaption>
-        Gold is working time, grey the rest interval
+        Gold is working time, dark the rest interval
         {day.spreadOverHours ? `, and the pale end what is left of the ${hoursLabel(day.spreadOverHours)} the day may spread over from start to finish` : ""}. For adult workers.
       </figcaption>
     </figure>

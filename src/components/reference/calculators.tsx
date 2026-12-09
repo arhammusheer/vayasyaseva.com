@@ -204,7 +204,7 @@ export function BonusCalculator({ places }: { places: BonusPlace[] }) {
           >
             {places.map((p, i) => (
               <option key={p.label} value={i}>
-                {p.label}: {inr(p.minimumWage)} minimum wage
+                {p.label}, {inr(Math.round(p.minimumWage))}
               </option>
             ))}
           </select>
@@ -243,8 +243,9 @@ export function BonusCalculator({ places }: { places: BonusPlace[] }) {
   );
 }
 
-export function GratuityCalculator({ places }: { places: BonusPlace[] }) {
-  const [place, setPlace] = useState(0);
+export function GratuityCalculator({ places, initial = 0 }: { places: BonusPlace[]; initial?: number }) {
+  // Opens on the figure's own example state, so the chart and the result agree.
+  const [place, setPlace] = useState(initial);
   const minimumWage = places[place]?.minimumWage ?? 0;
   const [wages, setWages] = useState(Math.round(minimumWage));
   const [years, setYears] = useState(6);
@@ -270,14 +271,15 @@ export function GratuityCalculator({ places }: { places: BonusPlace[] }) {
           >
             {places.map((p, i) => (
               <option key={p.label} value={i}>
-                {p.label}: {inr(p.minimumWage)} minimum wage
+                {p.label}, {inr(Math.round(p.minimumWage))}
               </option>
             ))}
           </select>
         </div>
         {/* Keyed by place, so the field shows the new state's minimum wage. */}
         <AmountField key={place} label="Last wages a month (basic + DA)" value={wages} onChange={setWages} presets={[Math.round(minimumWage), 25000, 40000]} />
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2">
+        {/* One column: the form sits in a narrow column on desktop, and two-up crushed the chips (audit, 10 Dec 2026). */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
           <AmountField label="Years of service" prefix="" value={years} onChange={setYears} presets={[1, 5, 10]} format={(n) => `${n} yr`} />
           <AmountField label="And months" prefix="" value={months} onChange={(n) => setMonths(Math.min(n, 11))} presets={[0, 6, 7]} format={(n) => `${n} mo`} />
         </div>

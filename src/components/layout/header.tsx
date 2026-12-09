@@ -158,8 +158,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
     const update = () => {
       frame = 0;
       const height = header.offsetHeight;
-      let covered = 0;
-      const mixed = [0, 0, 0];
+      // The surface under most of the bar, taken whole: a blend of two
+      // surfaces showed as a grey bar at every light/dark seam (audit, 10 Dec 2026).
+      let best = 0;
+      let under: number[] | null = null;
       let heroOverlap = 0;
       // Inner pages start below the header, so nothing sits under it at the
       // top; fill the gap with the surface directly beneath instead of white.
@@ -176,19 +178,20 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
           Math.min(height, rect.bottom) - Math.max(0, rect.top),
         );
         if (!overlap) continue;
-        covered += overlap;
-        color.forEach((channel, i) => (mixed[i] += channel * overlap));
+        if (overlap > best) {
+          best = overlap;
+          under = color;
+        }
         if (el.classList.contains("home-hero")) heroOverlap = overlap / height;
       }
-      const rgb = mixed.map((channel, i) =>
-        Math.round((channel + Math.max(0, height - covered) * fill[i]) / height),
-      );
+      const rgb = under ?? fill;
       const dark = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722 < 140;
       // Fully over the hero photo the header goes clear: no plate, no blur.
       const overHero = heroOverlap > 0.95;
       header.style.setProperty(
         "--header-surface",
-        `rgba(${rgb.join(",")},${overHero ? 0 : covered ? 0.94 : 1})`,
+        // Solid: the brand has no glass, and text ghosted through 94%.
+        `rgba(${rgb.join(",")},${overHero ? 0 : 1})`,
       );
       header.dataset.clear = String(overHero);
       // Inside the hero the bar has no plate, so instead of sliding its

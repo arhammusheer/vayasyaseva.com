@@ -98,7 +98,7 @@ export const holidayState: HolidayStateDetail = {
     2026: {
       sourceId: "ap-hol-2026",
       notified: "General Administration (Political.B) Department G.O.Rt.No.2276, 4 December 2025, and G.O.Rt.No.2277 of the same day for banks",
-      restrictedNote: "Employees could take up to five of the 21 optional holidays. Later G.O.s moved Ramzan to 21 March (No. 612), Bakrid to 28 May (No. 1006), Moharrum to 26 June (No. 1176) and Milad-un-Nabi to 26 August (No. 1674), and made Maharnavami, 19 October, a general holiday (No. 2015).",
+      restrictedNote: "Employees could take up to five of the 21 optional holidays. Later G.O.s moved Ramzan to 21 March (No. 612), Bakrid to 28 May (No. 1006), Moharrum to 26 June (No. 1176) and Milad-un-Nabi to 26 August (No. 1674), and made Maharnavami, 19 October, a general holiday (No. 2015), with the second Saturday, 14 November, a working day in its place.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
         { date: "2026-01-03", name: "Birthday of Hazrath Ali", kind: "restricted" },
@@ -326,5 +326,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "23 holidays, notified 30 Nov 2026", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

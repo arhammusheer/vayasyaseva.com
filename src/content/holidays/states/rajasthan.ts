@@ -20,7 +20,11 @@ import type { HolidayStateDetail } from "../types";
  * read that day, ends at an order of 23 Oct 2026).
  *
  * Left out: the bank holidays, which the Finance Department notifies
- * separately, and the two local holidays each Collector declares.
+ * separately, the two local holidays each Collector declares, and note 4's
+ * swap for Kota district (the day after Janmashtami instead).
+ *
+ * The 2027 list (No. प.6(1)सा.प्र.वि./6/2026-5646, 4 Dec 2026) is on the
+ * department's orders page (Holidayorder-2027.pdf) and has not been read.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "rajasthan",
@@ -90,7 +94,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "16 October 2025",
-    note: "Rajasthan notified its 2026 list on 16 October 2025. The 2027 list had not been notified on 2 December 2026.",
+    note: "Rajasthan notified its 2026 list on 16 October 2025 and its 2027 list on 4 December 2026. It will be added here once checked.",
   },
   factory: {
     act: "Rajasthan Shops and Commercial Establishments Act, 1958",
@@ -104,7 +108,7 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Rajasthan's 2026 list: 31 public and 19 optional holidays. No state law sets festival holidays for factories or shops; the Shops Act gives a weekly day off.",
   heading: "Holidays in Rajasthan, 2027.",
-  lede: "Rajasthan has no law that gives factory or shop workers national and festival holidays; its Shops Act gives one paid weekly holiday. The state's 2026 list closed its offices on 31 days, and the 2027 list is not out yet.",
+  lede: "Rajasthan has no law that gives factory or shop workers national and festival holidays; its Shops Act gives one paid weekly holiday. The state's 2026 list closed its offices on 31 days; the 2027 list came out on 4 December 2026 and will be added here once checked.",
   glance: [
     { label: "Public holidays in 2026", note: "state offices", value: "31", key: true },
     { label: "Optional holidays", note: "any two per employee", value: "19" },
@@ -151,7 +155,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Rajasthan's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 16 October 2025, with 31 public and 19 optional holidays.",
+      answer: "Yes. The General Administration Department notified it on 4 December 2026; it will be added here once checked. The 2026 list came on 16 October 2025, with 31 public and 19 optional holidays.",
     },
   ],
   sourceIds: ["rj-hol-2026", "rj-hol-shops-act-1958", "osh-code-2020"],
@@ -173,6 +177,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.rajasthan.gov.in/ActsAndRules.aspx",
     },
   ],
-  hub: { list: "Expected October to December", factory: "None set by law; weekly day off" },
-  checked: "2026-12-02",
+  hub: { list: "Notified; not here yet", factory: "None set by law; weekly day off" },
+  checked: "2026-12-09",
 };

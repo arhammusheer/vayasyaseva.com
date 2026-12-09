@@ -14,7 +14,9 @@ import type { HolidayStateDetail } from "../types";
  * the Punjabi text, then the English): 31 public holidays, Saturdays and
  * Sundays among them as the notification lists them, and 27 restricted
  * (the Shaheedi Sabha one spans 26 and 27 December). Every date agrees with
- * Keka and Simpliance. Left out: the four second-half-day holidays for Nagar
+ * Keka; Simpliance leaves out the 26 and 27 December restricted days. The
+ * Id-ul-Zuha move (No. 06/01/2025-2PP3/248, 25 May 2026) is named in the
+ * note as TeamLease, Babushahi and PTC News report it. Left out: the four second-half-day holidays for Nagar
  * Kirtan (occasions without dates; restrictedNote says so). The date for
  * Sri Guru Gobind Singh Ji's birthday was "to be announced later"; no later
  * notification was read. punjab.gov.in still linked the 2026 list on 2 Dec
@@ -31,7 +33,7 @@ export const holidayState: HolidayStateDetail = {
     2026: {
       sourceId: "pb-hol-2026",
       notified: "Department of Personnel notification No. 06/01/2025-2PP3/781, 26 November 2025",
-      restrictedNote: "Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names. The date for the birthday of Sri Guru Gobind Singh Ji was to be announced later.",
+      restrictedNote: "Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names. The date for the birthday of Sri Guru Gobind Singh Ji was to be announced later. Notification No. 06/01/2025-2PP3/248 of 25 May 2026 moved Id-ul-Zuha to Thursday, 28 May.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
         { date: "2026-01-13", name: "Lohri", kind: "restricted" },
@@ -95,7 +97,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/punjab", agrees: "all 31 public and 27 restricted holidays and the notification number" },
-        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/punjab/2026", agrees: "every public and restricted date" },
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/punjab/2026", agrees: "every public date, and every restricted date but the Shaheedi Sabha days of 26 and 27 December" },
       ],
     },
   },
@@ -207,5 +209,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

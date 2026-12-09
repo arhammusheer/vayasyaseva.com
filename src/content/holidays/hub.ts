@@ -49,5 +49,5 @@ export const holidayHubTopic: TopicPage = {
     { href: "/minimum-wages", label: "Minimum wages by state" },
     { href: "/professional-tax", label: "Professional Tax by state" },
   ],
-  checked: "2026-12-08",
+  checked: "2026-12-09",
 };

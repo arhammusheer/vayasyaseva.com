@@ -21,23 +21,28 @@ import type { HolidayStateDetail } from "../types";
  * Shops: the Himachal Pradesh Shops and Commercial Establishments Act, 1969,
  * s.1(4) and s.12, in the Law Department's copy.
  *
- * Lists: the State Portal's holiday page (himachal.gov.in), which carries
- * the General Administration Department's 2027 and 2026 lists as tables
- * without the notification's number or date. 2027 was notified on
- * 26 Nov 2026 (Amar Ujala; InstaPDF gives No. GAD-A(F)10-8/2025); 2026 by
- * No. GAD-A(F)10-8/2025 of 23 Oct 2025 (secondaries), with Id-ul-Zuha moved
- * from 27 to 28 May in May 2026 (Keekli; the portal shows 28 May). Women's
- * gazetted holidays (Annexure II) are shown as restricted, named "women
- * employees only". Left out: the Negotiable Instruments Act annexure (not
- * on the portal) and the Deputy Commissioners' local holidays.
+ * Lists (re-read 9 Dec 2026): the General Administration Department's
+ * notifications as printed in the Rajpatra (rajpatra.hp.gov.in): 2027,
+ * No. GAD-A(F)10-8/2025 of 26 Nov 2026 (Rajpatra of 3 Dec 2026, pp. 13251
+ * to 13254); 2026, the same number of 23 Oct 2025 (Rajpatra of 26 Nov 2025,
+ * pp. 8400 to 8402), with its amendment of 25 May 2026 moving Id-ul-Zuha
+ * from 27 to 28 May (Rajpatra of 25 May 2026, p. 3366), applied to the row.
+ * Every row matches the State Portal's tables. Maha Ashtami and Govardhan
+ * Puja 2026 are plain restricted holidays in Annexure III; the portal's
+ * mark on them stands for the two local holidays the State declares for
+ * offices within Shimla's municipal limits (para 4(ii); Keekli, 19 Feb
+ * 2026), whose order was not found. Women's gazetted holidays (Annexure
+ * II) are shown as restricted, named "women employees only". Left out: the
+ * Negotiable Instruments Act days (Annexure IV, 16 each year, all office
+ * holidays too) and the Deputy Commissioners' local holidays.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "himachal-pradesh",
   name: "Himachal Pradesh",
   lists: {
     2027: {
-      sourceId: "hp-hol-portal",
-      notified: "General Administration Department list of holidays for 2027, as posted on the State Portal in November 2026",
+      sourceId: "hp-hol-2027",
+      notified: "General Administration Department notification No. GAD-A(F)10-8/2025, 26 November 2026 (Rajpatra, 3 December 2026)",
       restrictedNote:
         "Each employee may take 2 of the 12 restricted holidays. Karva Chauth and Bhai Duj are gazetted holidays for women employees only, shown here as restricted, and each Deputy Commissioner may declare two local holidays. Dates of Islamic festivals depend on the moon.",
       holidays: [
@@ -86,10 +91,10 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
     2026: {
-      sourceId: "hp-hol-portal",
-      notified: "General Administration Department notification of 23 October 2025, with Id-ul-Zuha moved to 28 May in May 2026, as posted on the State Portal",
+      sourceId: "hp-hol-2026",
+      notified: "General Administration Department notification No. GAD-A(F)10-8/2025, 23 October 2025 (Rajpatra, 26 November 2025), with Id-ul-Zuha moved to 28 May on 25 May 2026",
       restrictedNote:
-        "Each employee may take 2 of the 12 restricted holidays. Raksha Bandhan, Karva Chauth and Bhai Duj are gazetted holidays for women employees only; Maha Ashtami and Govardhan Puja are gazetted holidays within municipal limits. Each Deputy Commissioner may declare two local holidays.",
+        "Each employee may take 2 of the 12 restricted holidays. Raksha Bandhan, Karva Chauth and Bhai Duj are gazetted holidays for women employees only. The State also declared Maha Ashtami and Govardhan Puja local holidays for offices within Shimla's municipal limits. Each Deputy Commissioner may declare two local holidays.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
         { date: "2026-01-14", name: "Makar Sankranti", kind: "restricted" },
@@ -119,12 +124,12 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-09-04", name: "Janmashtami", kind: "public" },
         { date: "2026-09-14", name: "Ganesh Chaturthi", kind: "restricted" },
         { date: "2026-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
-        { date: "2026-10-19", name: "Maha Ashtami (gazetted within municipal limits)", kind: "restricted" },
+        { date: "2026-10-19", name: "Maha Ashtami (local holiday within Shimla municipal limits)", kind: "restricted" },
         { date: "2026-10-20", name: "Dussehra", kind: "public" },
         { date: "2026-10-26", name: "Maharishi Valmiki's Birthday", kind: "public" },
         { date: "2026-10-29", name: "Karva Chauth (women employees only)", kind: "restricted" },
         { date: "2026-11-08", name: "Diwali", kind: "public" },
-        { date: "2026-11-09", name: "Govardhan Puja (gazetted within municipal limits)", kind: "restricted" },
+        { date: "2026-11-09", name: "Govardhan Puja (local holiday within Shimla municipal limits)", kind: "restricted" },
         { date: "2026-11-11", name: "Bhai Duj (women employees only)", kind: "restricted" },
         { date: "2026-11-24", name: "Guru Nanak's Birthday", kind: "public" },
         { date: "2026-11-24", name: "Guru Teg Bahadur Martyrdom Day", kind: "restricted" },
@@ -205,8 +210,32 @@ export const holidayState: HolidayStateDetail = {
       answer: "24 gazetted holidays, with 12 restricted holidays of which each employee may take two, and Karva Chauth and Bhai Duj for women employees. The list closes state government offices; factories and shops follow the holidays above.",
     },
   ],
-  sourceIds: ["hp-hol-portal", "hp-hol-act-1969", "hp-hol-amendment-2010", "hp-hol-shops-act-1969", "osh-code-2020"],
+  sourceIds: ["hp-hol-2027", "hp-hol-2026", "hp-hol-2026-bakrid", "hp-hol-portal", "hp-hol-act-1969", "hp-hol-amendment-2010", "hp-hol-shops-act-1969", "osh-code-2020"],
   sources: [
+    {
+      id: "hp-hol-2027",
+      title: "Gazetted holidays (Annexure I), women employees' gazetted holidays (Annexure II), restricted holidays (Annexure III) and Negotiable Instruments Act holidays (Annexure IV) for 2027, in the Rajpatra, Himachal Pradesh, of 3 December 2026, pp. 13251 to 13254",
+      number: "No. GAD-A(F)10-8/2025",
+      date: "2026-11-26",
+      authority: "General Administration (A) Department, Government of Himachal Pradesh",
+      url: "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=185/GAZETTE/2026-03/12/2026%20&etype=SPECIAL",
+    },
+    {
+      id: "hp-hol-2026",
+      title: "Gazetted holidays (Annexure I), women employees' gazetted holidays (Annexure II), restricted holidays (Annexure III) and Negotiable Instruments Act holidays (Annexure IV) for 2026, in the Rajpatra, Himachal Pradesh, of 26 November 2025, pp. 8400 to 8402",
+      number: "No. GAD-A(F)10-8/2025",
+      date: "2025-10-23",
+      authority: "General Administration (A) Department, Government of Himachal Pradesh",
+      url: "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=184/GAZETTE/2025-26/11/2025%20&etype=SPECIAL",
+    },
+    {
+      id: "hp-hol-2026-bakrid",
+      title: "Amendment: Id-ul-Zuha 2026 a gazetted holiday on 28 May in place of 27 May, in the Rajpatra, Himachal Pradesh, of 25 May 2026, p. 3366",
+      number: "No. GAD-A(F)10-8/2025",
+      date: "2026-05-25",
+      authority: "General Administration (A) Department, Government of Himachal Pradesh",
+      url: "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=41/GAZETTE/2026-25/05/2026%20&etype=SPECIAL",
+    },
     {
       id: "hp-hol-portal",
       title: "HP Government holidays: the General Administration Department's gazetted, restricted and women employees' holidays for 2027 and 2026, on the State Portal",
@@ -240,6 +269,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://himachal.nic.in/law/ControlsAsync/ViewFTPFile?qs=KI3gZ53zz1xcHARKd%2FYiMZcuH4f4%2Fj6vN0mnDImosqHRH6iml7oZt2PKZg77UXXRuP94ZmS6I44rzmZhrCtjzDrawDa8QUjh",
     },
   ],
-  hub: { list: "24 holidays, notified Nov 2026", factory: "8 a year: 5 fixed, 3 festival" },
-  checked: "2026-12-02",
+  hub: { list: "24 holidays, notified 26 Nov 2026", factory: "8 a year: 5 fixed, 3 festival" },
+  checked: "2026-12-09",
 };

@@ -22,8 +22,9 @@ import type { HolidayStateDetail } from "../types";
  * state e-Gazette, which serves them only through its search form, so the
  * source points at that form. Festivals the notification names as falling
  * on a Sunday (not declared, but holidays where Sunday is a working day)
- * are in restrictedNote, not in the list. No 2027 list had been notified on
- * 2 Dec 2026 (e-Gazette search, Personnel Department, subject "2027").
+ * are in restrictedNote, not in the list. No 2027 list was on the e-Gazette
+ * on 9 Dec 2026 (search, Personnel Department); TeamLease reports one
+ * (No. 10/सा०अव०-03-04/2026 का.7024, about 25 Nov 2026).
  *
  * Left out: the 1976 Act's casual and sick leave beyond the seven days of
  * s.4, and any Jharkhand amendment to the Schedule or to s.12-A (none found
@@ -197,5 +198,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

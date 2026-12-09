@@ -12,7 +12,11 @@ import type { HolidayStateDetail } from "../types";
  * No. 15/2025/GAD (Negotiable Instruments Act days), both of 31 Oct 2025,
  * in the General Administration Department's copy of Kerala Gazette
  * Extraordinary Nos. 3845 and 3846; the holidays are the public-offices
- * list, with 1 April from the NI Act list, which closes banks only.
+ * list, with 1 April from the NI Act list, which closes banks only. The
+ * 2026 changes in restrictedNote are as TeamLease reports them (no
+ * government copy found); left out, as no order number was found: a
+ * revised Bakrid order making both 27 and 28 May holidays (Kerala Kaumudi,
+ * 24 May 2026).
  *
  * Left out: the 2027 list. The state portal links it (document.kerala.gov.in,
  * notification of 19 Nov 2026 by its file name), but that host answers
@@ -31,7 +35,7 @@ export const holidayState: HolidayStateDetail = {
       sourceId: "kl-hol-2026",
       notified: "G.O.(P) No. 14/2025/GAD and G.O.(P) No. 15/2025/GAD, General Administration (Co-ordination) Department, 31 October 2025",
       restrictedNote:
-        "Three restricted holidays, each for employees of one community. Mahasivarathri, Easter and Deepavali fall on Sundays and add no day off. 4 March is a holiday for Kerala's offices in New Delhi only (Holi). Id-ul-Fitr, Bakrid, Muharram and Milad-i-Sherif depend on the moon.",
+        "Three restricted holidays, each for employees of one community. Mahasivarathri, Easter and Deepavali fall on Sundays and add no day off. 4 March is a holiday for Kerala's offices in New Delhi only (Holi). Id-ul-Fitr, Bakrid, Muharram and Milad-i-Sherif depend on the moon. Later orders made 9 April, polling day, a public and NI Act holiday (G.O.(Rt) No. 1462/2026/GAD) and moved Muharram to 26 June (No. 3160/2026/GAD, 23 June 2026).",
       holidays: [
         { date: "2026-01-02", name: "Mannam Jayanthi", kind: "public" },
         { date: "2026-01-26", name: "Republic Day", kind: "public" },
@@ -161,5 +165,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Notified; not here yet", factory: "13 a year: 4 national, 9 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

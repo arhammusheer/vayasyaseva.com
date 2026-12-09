@@ -21,8 +21,9 @@ import type { HolidayStateDetail } from "../types";
  * Orders No. 323-JK(GAD) of 2026 (12 Mar 2026: Jumat-ul-Vida to 13 March),
  * 1528-JK(GAD) of 2026 (16 Sep 2026: Mela Pat to 17 and 18 September) and
  * 1614-JK(GAD) of 2026 (7 Oct 2026: Urs Sheikh Noor-ud-Din Sahib to
- * 9 October), read in GAD's order search (jkgad.nic.in), which gives no
- * link to the file. No 2027 list had been notified on 2 Dec 2026. Left out:
+ * 9 October), read in GAD's order search (jkgad.nic.in), whose results
+ * open each file. No 2027 list had been issued on 9 Dec 2026 (GAD's order
+ * search). Left out:
  * Order No. 1895-JK(GAD) of 2025 (holidays under the Negotiable Instruments
  * Act), not read.
  */
@@ -226,5 +227,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

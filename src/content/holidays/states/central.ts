@@ -2,7 +2,7 @@ import type { HolidayStateDetail } from "../types";
 
 /**
  * Central government, read on 1 Dec 2026 against DoPT O.M. F.No.12/2/2023-JCA
- * of 16 Jul 2026 (paras 1 to 10, Annexure I: 17 holidays, Annexure II: 32
+ * of 16 Jul 2026 (paras 1 to 11, Annexure I: 17 holidays, Annexure II: 32
  * restricted holidays), in the copy the Department of Posts forwarded on
  * 8 Sep 2026 (India Post's site; the dopt.gov.in original was not fetched).
  * The list binds central government offices only: no central Act gives
@@ -241,5 +241,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "17 holidays, notified 16 Jul 2026", factory: "None: each state's Act applies" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

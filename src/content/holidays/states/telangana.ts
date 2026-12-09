@@ -170,7 +170,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/telangana", agrees: "all 27 general and 26 optional holidays and the G.O. number" },
-        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-telangana/holidays/2026/", agrees: "every date it gives: 22 general and 5 optional holidays" },
+        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-telangana/holidays/2026/", agrees: "every date it gives: 23 general and 4 optional holidays" },
       ],
     },
   },
@@ -297,5 +297,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "27 holidays, notified 28 Nov 2026", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-08",
+  checked: "2026-12-09",
 };

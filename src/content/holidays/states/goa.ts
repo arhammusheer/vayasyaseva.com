@@ -13,7 +13,10 @@ import type { HolidayStateDetail } from "../types";
  * Both lists are the General Administration Department's notifications in
  * the copies on goa.gov.in: No. 37/7/2026-GAD-III/4888 of 2 Nov 2026 (2027;
  * text layer) and No. 37/8/2025-GAD-III/4171 of 30 Sep 2025 (2026; a scan,
- * read by OCR and checked against the page images). Rows: Annexure I
+ * read by OCR and checked against the page images), with notification
+ * No. 37/8/2025-GAD-III/3790 of 24 Aug 2026 moving the Milad-un-Nabi special
+ * holiday from 25 to 26 August (applied to the row; the corrigendum No.
+ * 37/8/2025-GAD-II/4282 of 7 Oct 2025 corrects only the Saka year). Rows: Annexure I
  * (public), Annexure II (special holidays, shown as restricted, as offices
  * stay open on them) and Annexure III (restricted); from Annexure V (bank
  * holidays) only the day not already in Annexure I, the yearly closing of
@@ -86,8 +89,8 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "ga-hol-2026",
-      notified: "General Administration Department notification No. 37/8/2025-GAD-III/4171, 30 September 2025",
-      restrictedNote: "18 public holidays and two special holidays (Mahashivratri fell on a Sunday; Milad-un-Nabi could be taken on another working day of 2026); employees may take any two of the 22 restricted holidays. Id-ul-Fitr, Id-ul-Zuha and Milad-un-Nabi depend on the moon.",
+      notified: "General Administration Department notification No. 37/8/2025-GAD-III/4171, 30 September 2025, with No. 37/8/2025-GAD-III/3790, 24 August 2026",
+      restrictedNote: "18 public holidays and two special holidays (Mahashivratri fell on a Sunday; Milad-un-Nabi could be taken on another working day of 2026); employees may take any two of the 22 restricted holidays. The notification of 24 August 2026 moved the Milad-un-Nabi special holiday from 25 to 26 August. Id-ul-Fitr, Id-ul-Zuha and Milad-un-Nabi depend on the moon.",
       holidays: [
         { date: "2026-01-26", name: "Republic Day", kind: "public" },
         { date: "2026-03-03", name: "Holi (Dhulivandana)", kind: "public" },
@@ -108,7 +111,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-19", name: "Goa Liberation Day", kind: "public" },
         { date: "2026-12-25", name: "Christmas Day", kind: "public" },
         { date: "2026-02-15", name: "Mahashivratri (special holiday)", kind: "restricted" },
-        { date: "2026-08-25", name: "Milad-un-Nabi or Id-e-Milad (special holiday)", kind: "restricted" },
+        { date: "2026-08-26", name: "Milad-un-Nabi or Id-e-Milad (special holiday)", kind: "restricted" },
         { date: "2026-01-01", name: "New Year Day", kind: "restricted" },
         { date: "2026-01-14", name: "Makar Sankranti", kind: "restricted" },
         { date: "2026-01-16", name: "Feast of St Joseph Vaz", kind: "restricted" },
@@ -135,7 +138,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/goa", agrees: "all 18 public and all 22 restricted holidays" },
-        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-goa/holidays/2026/", agrees: "all 18 public holidays and both special holidays" },
+        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-goa/holidays/2026/", agrees: "all 18 public holidays, and both special holidays as first notified (Milad-un-Nabi on 25 August)" },
       ],
     },
   },
@@ -203,7 +206,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "18, with two special holidays that fall on a weekend in 2027 and 23 restricted holidays, of which an employee may take two. The General Administration Department notified the list on 2 November 2026. It also declares nine commercial and industrial holidays for 2027.",
     },
   ],
-  sourceIds: ["ga-hol-2027", "ga-hol-2026", "ga-hol-shops-act-1973", "osh-code-2020"],
+  sourceIds: ["ga-hol-2027", "ga-hol-2026", "ga-hol-2026-milad", "ga-hol-shops-act-1973", "osh-code-2020"],
   sources: [
     {
       id: "ga-hol-2027",
@@ -212,6 +215,14 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-11-02",
       authority: "General Administration Department, Government of Goa",
       url: "https://www.goa.gov.in/wp-content/uploads/2026/11/List-of-Holidays-for-the-year-2027.pdf",
+    },
+    {
+      id: "ga-hol-2026-milad",
+      title: "Special holiday for Milad-un-Nabi or Id-e-Milad on Wednesday, 26 August 2026 instead of 25 August",
+      number: "No. 37/8/2025-GAD-III/3790",
+      date: "2026-08-24",
+      authority: "General Administration Department, Government of Goa",
+      url: "https://www.goa.gov.in/wp-content/uploads/2026/08/No.-37-8-2025-GAD-III-3790.pdf",
     },
     {
       id: "ga-hol-2026",
@@ -231,5 +242,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "18 holidays, notified 2 Nov 2026", factory: "7 a year for shops: 5 fixed, 2 chosen" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

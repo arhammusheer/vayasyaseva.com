@@ -18,9 +18,11 @@ import type { HolidayStateDetail } from "../types";
  * scan of the same issue on the Raigad Collector's site, which is cited.
  * 24 public holidays, 1 April for banks only, and Bhaubeej (11 November),
  * added by a second notification of the same number and date. No change
- * to the list was found in the e-Gazette up to 31 Oct 2026. Every date
- * agrees with Keka and Angel One. No 2027 list was in the e-Gazette on 2 Dec
- * 2026. Left out: district local holidays (each Collector's own list).
+ * to the list was found in the e-Gazette up to 31 Oct 2026. Left out: the
+ * NI Act holiday of 15 Jan 2026 in the 29 municipal corporation areas then
+ * voting (Sarvasu-1125/P.No.229/JPUK (29), 6 Jan 2026, as TeamLease
+ * reports it), a local holiday. Every date
+ * agrees with Keka and Angel One. No 2027 list was found on 9 Dec 2026. Left out: district local holidays (each Collector's own list).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "maharashtra",
@@ -66,7 +68,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "5 December 2025",
-    note: "Maharashtra notified its 2026 list on 5 December 2025. The 2027 list had not been notified on 2 December 2026.",
+    note: "Maharashtra notified its 2026 list on 5 December 2025. The 2027 list had not been notified on 9 December 2026.",
   },
   factory: {
     act: "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
@@ -150,5 +152,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "Shops: 8 a year, 4 fixed, 4 agreed" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

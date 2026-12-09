@@ -195,5 +195,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Not online", factory: "None: weekly closing and annual leave only" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

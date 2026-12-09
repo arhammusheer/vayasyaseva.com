@@ -16,9 +16,9 @@ import type { HolidayStateDetail } from "../types";
  * notifications pages, read on 2 Dec 2026, carry no holiday list), and no
  * other government-hosted copy of the 2026 or 2027 list was found. The 2026
  * list's date (27 Nov 2025) is as payroll publishers report it; a 2027
- * notification (No. GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol) is
- * reported by one compliance publisher only, without dates, so it is not
- * cited.
+ * notification (No. GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol, 4 Nov
+ * 2026) is reported by Keka (with 18 dated holidays), AscentHR and DCPSOL,
+ * but no government copy was found on 9 Dec 2026, so it is not cited.
  *
  * Left out: any law giving factory workers national and festival holidays
  * (none found).
@@ -97,5 +97,5 @@ export const holidayState: HolidayStateDetail = {
   sourceIds: ["gj-se-act-2019", "gj-se-amendment-2026", "osh-code-2020"],
   sources: [],
   hub: { list: "Not online", factory: "8 a year: 3 national, 5 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

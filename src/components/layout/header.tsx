@@ -18,14 +18,16 @@ import {
   BUSINESS_LINKS,
   JOB_HUB_LINKS,
   JOBS_NAV,
+  MANPOWER_DOOR,
+  RESOURCES_DOOR,
   WORK_DOOR,
   jobsDoorHref,
   referenceBarLinks,
-  referenceLinks,
+  referenceMenuGroups,
   type NavLink,
 } from "@/components/layout/nav-links";
 import { clusterById, linkable } from "@/content/registry";
-import { LOCATIONS_PATH, RESOURCES_PATH, WAGE_METHOD_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { LOCATIONS_PATH, RESOURCES_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
 import { siteConfig } from "@/content/site";
 import { track } from "@/lib/measurement/gateway";
 import { useVisitorContext } from "@/context/use-context";
@@ -77,12 +79,14 @@ const MORE_LABEL: Record<Locale, string> = { "en-IN": "More", "hi-IN": "और �
 const LEGAL = new Set(["/privacy", "/terms"]);
 
 /**
- * Which section the page belongs to; each has its own header. Business:
- * four pages, the Jobs door (in the phone bar too on Hindi and Hinglish
- * pages), the phone (wide screens) and Request a crew.
- * Reference (wages, guides): Minimum wages, the two doors and the phone,
- * no button. Jobs: languages, the "For businesses" door and Apply, and
- * never the business phone.
+ * Which section the page belongs to; each has its own header, on one rule
+ * (owner, 10 Dec 2026, mockups/nav/proposal.md): this section's pages on the
+ * left; on the right the doors to the other sections, quiet, then the one
+ * action. Business: four pages; Resources and Jobs (the Jobs door in the
+ * phone bar too on Hindi and Hinglish pages); Request a crew. Reference:
+ * the topics; "Manpower supply"; no button. Jobs: languages and Apply.
+ * The bar shows no phone number (no taps in 45 days of Umami); the business
+ * menu, Contact and the footer keep it. Jobs pages never show it.
  */
 export type HeaderDoor = "business" | "jobs" | "reference";
 
@@ -95,13 +99,15 @@ export type HeaderPhone = { display: string; href: string };
 
 /** A menu row: one link, or several on one line, with an optional lead-in. */
 type SheetRow = { links: AreaLink[]; lead?: string; lang?: string };
-/** A labelled block in the menu: the jobs places (two columns) and qualifications. */
-type SheetGroup = { label: string; links: AreaLink[]; grid?: boolean };
+/**
+ * A labelled block in the menu: the jobs places (two columns), the
+ * reference topics by state (`rows`, as large as the pages), and short
+ * lines (qualifications, the topics that are the same in every state).
+ */
+type SheetGroup = { label: string; links: AreaLink[]; grid?: boolean; rows?: boolean };
 /** The menu's way to talk to us (business and reference): a label, links, and the phone where the layout passes it. */
 type SheetTalk = { label: string; links: AreaLink[]; email?: boolean };
 
-/** Reference topics that share one menu row ("EPF · ESIC"): first topic → its partner. */
-const REFERENCE_PAIRS: Record<string, string> = { "/epf": "/esic", "/bonus": "/gratuity" };
 
 export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?: HeaderPhone }) {
   const pathname = usePathname();
@@ -155,9 +161,20 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         return { el, color: gold ? [15, 23, 42] : color };
       });
     let frame = 0;
+    // Reference pages on phones and tablets: the bar tucks away while the
+    // reader scrolls down (tables get the screen) and comes back on the
+    // first scroll up (owner, 10 Dec 2026).
+    const tuckable = door === "reference";
+    let lastY = window.scrollY;
+    let tucked = false;
     const update = () => {
       frame = 0;
       const height = header.offsetHeight;
+      const y = window.scrollY;
+      if (!tuckable || window.innerWidth > 900 || y < 120) tucked = false;
+      else if (y > lastY + 4) tucked = true;
+      else if (y < lastY - 4) tucked = false;
+      lastY = y;
       // The surface under most of the bar, taken whole: a blend of two
       // surfaces showed as a grey bar at every light/dark seam (audit, 10 Dec 2026).
       let best = 0;
@@ -196,7 +213,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
       header.dataset.clear = String(overHero);
       // Inside the hero the bar has no plate, so instead of sliding its
       // logo and links across the headline it tucks away until the hero ends.
-      header.dataset.hidden = String(overHero && window.scrollY > 24);
+      header.dataset.hidden = String((overHero && y > 24) || tucked);
       header.dataset.theme = dark ? "dark" : "light";
       header.dataset.top = String(window.scrollY <= 4);
     };
@@ -211,7 +228,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [pathname]);
+  }, [pathname, door]);
   // The page's other languages: the bar holds as many as its regional set,
   // the rest under "More" (the menu on phones lists them all). Every link
   // is in both, and the visitor context's CSS (src/context/css.ts) shows
@@ -309,30 +326,23 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const businessDoor: AreaLink = { href: "/", label: JOBS_NAV[doorLocale].business, lang: doorLang, audience: "business" };
   const jobsHome = nearestLocalePath("/jobs", pageLocale);
   // The menu (phones), one per section, by what its visitor came to do
-  // (owner, 1 Dec 2026). Business: Request a crew first, the pages and
-  // Contact, then how to talk to us; labour law and jobs are doors at the
-  // bottom (Setu login is in the footer and on the Setu page). Reference:
-  // the topics, then help with compliance. Jobs: Apply first, the open
-  // jobs, the places (the visitor's first) and qualifications; never the
-  // business phone, the email or a contact link.
-  const referenceRows: SheetRow[] = [];
-  const partners = new Set(Object.values(REFERENCE_PAIRS));
-  // The method page is one tap from the wage hub; the menu keeps to topics.
-  // The index heads the list as "All resources", under the menu's title.
-  const topics = referenceLinks()
-    .filter((l) => l.href !== WAGE_METHOD_PATH)
-    .map((l) => (l.href === RESOURCES_PATH ? { ...l, label: "All resources" } : l));
-  for (const l of topics) {
-    if (partners.has(l.href)) continue;
-    const partner = REFERENCE_PAIRS[l.href] && topics.find((p) => p.href === REFERENCE_PAIRS[l.href]);
-    referenceRows.push({ links: partner ? [l, partner] : [l] });
-  }
+  // (owner, 1 Dec 2026), in the bar's order: the action, the section's
+  // pages, labelled groups, then each other section as a door with a lead
+  // saying who it is for (owner, 10 Dec 2026). Business: Request a crew, the
+  // pages and Contact, how to talk to us, then Resources and Jobs (Setu
+  // login is in the footer and on the Setu page). Reference: the index, the
+  // topics in the Resources page's groups, then compliance help, Manpower
+  // supply and Jobs. Jobs: Apply first, the open jobs, the places (the
+  // visitor's first) and qualifications; never the business phone, the
+  // email or a contact link.
   const contactLink: AreaLink = { href: "/contact", label: "Contact", audience: "business" };
   const referenceBar = referenceBarLinks();
+  const manpowerDoor: AreaLink = { ...MANPOWER_DOOR, audience: "business" };
+  const resourcesDoor: AreaLink = { ...RESOURCES_DOOR };
   const nav: {
     bar: AreaLink[];
-    /** The reference bar's "More": the topics that do not fit the bar. */
-    barMore?: AreaLink[];
+    /** The reference bar's "More": the topics that do not fit the bar, in labelled groups. */
+    barMore?: { label: string; links: AreaLink[] }[];
     doors: AreaLink[];
     title: string;
     sheet: SheetRow[];
@@ -343,9 +353,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   } =
     view === "jobs"
       ? {
-          // "All jobs" is the logo.
+          // "All jobs" is the logo. "For businesses" is in the menu and the
+          // footer only: a door in the bar led seekers to the business pages.
           bar: [],
-          doors: [businessDoor],
+          doors: [],
           title: t.menu,
           sheet: [{ links: [{ href: `${jobsHome}#open`, label: t.openNow, neutral: true, audience: "jobs" }] }],
           groups: [
@@ -366,29 +377,34 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         ? {
             bar: referenceBar.main,
             barMore: referenceBar.more,
-            doors: [businessDoor, ...jobsDoorSlots],
+            // Readers rarely leave for jobs (1 in 749 visits): Jobs is in the menu and the footer.
+            doors: [manpowerDoor],
             title: "Resources",
-            sheet: referenceRows,
-            groups: [],
-            talk: { label: "Need help with compliance?", links: [{ ...contactLink, label: "Contact us" }] },
-            more: [{ links: [businessDoor] }, { lead: work.lead, lang: doorLang, links: jobsDoors }],
+            sheet: [{ links: [{ href: RESOURCES_PATH, label: "All resources" }] }],
+            groups: referenceMenuGroups().map((g, i) => ({ label: g.label, links: g.links, rows: i === 0 })),
+            more: [
+              { lead: "Need help with compliance?", links: [{ ...contactLink, label: "Contact us" }] },
+              { lead: "Need workers?", links: [manpowerDoor] },
+              { lead: work.lead, lang: doorLang, links: jobsDoors },
+            ],
           }
         : {
             bar: BUSINESS_LINKS.flatMap((l) => (l.href === LOCATIONS_PATH ? areaSlot : [l])),
-            doors: jobsDoorSlots,
+            doors: [resourcesDoor, ...jobsDoorSlots],
             title: "Vayasya Seva",
             sheet: [...sheetBusinessLinks, contactLink].map((l) => ({ links: [l] })),
             groups: [],
             // The contact page has its own phone, email and form.
             talk: onContact ? undefined : { label: "Talk to us", links: [], email: true },
             more: [
+              { lead: "Labour law by state?", links: [resourcesDoor] },
               { lead: work.lead, lang: doorLang, links: jobsDoors },
             ],
             cta: { href: "/contact", label: CREW_LABEL[pageLocale], lang: pageLang },
           };
   // In the reference header a topic hub stays current on the pages under it
   // (Haryana's LWF page marks Labour Welfare Fund; a state wage page, Minimum wages).
-  const hub = view === "reference" ? [...referenceBar.main, ...referenceBar.more].find((l) => path.startsWith(`${l.href}/`))?.href : undefined;
+  const hub = view === "reference" ? [...referenceBar.main, ...referenceBar.more.flatMap((g) => g.links)].find((l) => path.startsWith(`${l.href}/`))?.href : undefined;
   const current = (href: string) => (href === pathname || href === path || href === hub ? "page" : undefined);
   // Apply opens the decided market's jobs hub, else /jobs/apply. A jobs page
   // with the form on it (#apply: market, role and hub pages) scrolls to that
@@ -501,11 +517,18 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
           <nav aria-label="Main navigation" className="desktop-nav">
             {grouped(nav.bar, SLOT_KINDS, "ctx-slot")}
             {nav.barMore && nav.barMore.length > 0 && (
-              <details className="nav-more" ref={topicsRef} data-current={nav.barMore.some((l) => current(l.href)) || undefined}>
+              <details className="nav-more" ref={topicsRef} data-current={nav.barMore.some((g) => g.links.some((l) => current(l.href))) || undefined}>
                 <summary>
                   More <ChevronDown size={14} aria-hidden="true" />
                 </summary>
-                <div>{nav.barMore.map((l) => navLink(l))}</div>
+                <div>
+                  {nav.barMore.map((g) => (
+                    <div key={g.label}>
+                      <p>{g.label}</p>
+                      {g.links.map((l) => navLink(l))}
+                    </div>
+                  ))}
+                </div>
               </details>
             )}
           </nav>
@@ -535,11 +558,6 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
           <nav aria-label={isJobs ? t.sections : "Site sections"} className="header-doors">
             {grouped(nav.doors, DOOR_KINDS, "ctx-door")}
           </nav>
-          {showPhone && (
-            <a className="header-phone" href={phone.href}>
-              {phone.display}
-            </a>
-          )}
           {nav.cta && isJobs && (
             // Apply: /jobs/apply and every market's hub; the context's CSS shows one.
             <span className="ctx-apply">
@@ -600,7 +618,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
               {nav.groups.map((group) => (
                 <nav key={group.label} aria-label={group.label} className="sheet-group">
                   <p className="sheet-label">{group.label}</p>
-                  <div className={group.grid ? "sheet-grid" : "sheet-line"}>{group.links.map((item) => navLink(item, { onClick: close }))}</div>
+                  <div className={group.grid ? "sheet-grid" : group.rows ? "sheet-rows" : "sheet-line"}>{group.links.map((item) => navLink(item, { onClick: close }))}</div>
                 </nav>
               ))}
               {nav.talk && (

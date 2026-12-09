@@ -12,15 +12,21 @@ import type { JobGroupId } from "@/content/pages/jobs";
 
 export type NavLink = { href: string; label: string; lang?: string };
 
-/** The business pages in the business bar and menu; Resources opens the reference index (owner, 10 Dec 2026). */
+/**
+ * The business pages in the business bar and menu. Resources is a door to
+ * another section, with Jobs at the bar's right (owner, 10 Dec 2026).
+ */
 export const BUSINESS_LINKS: NavLink[] = [
   { href: "/services", label: "Services" },
   // The area slot: the decided market's buyer page replaces it (header.tsx).
   { href: "/locations", label: "Locations" },
   { href: "/compliance", label: "Compliance" },
-  { href: RESOURCES_PATH, label: "Resources" },
   { href: "/about", label: "About" },
 ];
+/** The business section's door from the reference and other headers, in an HR reader's words. */
+export const MANPOWER_DOOR: NavLink = { href: "/", label: "Manpower supply" };
+/** The reference section's door from the business header. */
+export const RESOURCES_DOOR: NavLink = { href: RESOURCES_PATH, label: "Resources" };
 
 export const SETU_LOGIN = "https://setu.vayasyaseva.com";
 
@@ -46,45 +52,59 @@ export const WORK_DOOR: Record<Locale, { lead: string; label: string }> = {
 };
 
 /**
- * Reference pages, listed once published. `long` is the footer's label
- * where the menu's would be unclear out of context.
+ * Reference pages, listed once published, in one order for the bar, the
+ * menu and the footer (owner, 10 Dec 2026). `long` is the footer's label
+ * where the menu's would be unclear out of context. `group`: the menu's and
+ * the bar's "More" groups, the same as the Resources page's (a topic with a
+ * page per state, one law for every state, a tool).
  */
-const REFERENCE: (NavLink & { long?: string; short?: string; bar?: "main" | "more" })[] = [
+type ReferenceGroup = "state" | "same" | "tool";
+const REFERENCE: (NavLink & { long?: string; short?: string; bar?: "main" | "more"; group?: ReferenceGroup })[] = [
   // One link per topic (owner, 18 Oct 2026: the footer had grown to 13).
   // State pages and the VDA tracker are one click away on their hub, their one home.
   // The index first: the bar's Resources, the footer column's "All resources".
   { href: RESOURCES_PATH, label: "Resources", long: "All resources", bar: "main" },
-  { href: WAGE_HUB_PATH, label: "Minimum wages", bar: "main" },
-  { href: LWF_PATH, label: "Labour Welfare Fund", bar: "more" },
-  { href: "/epf", label: "EPF", long: "EPF for employers", bar: "more" },
-  { href: "/esic", label: "ESIC", long: "ESIC for employers", bar: "more" },
-  { href: "/professional-tax", label: "Professional Tax", bar: "main" },
-  { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: "more" },
-  { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: "more" },
-  { href: "/ctc-calculator", label: "CTC calculator", long: "What a worker costs" },
-  { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: "main" },
-  { href: SE_PATH, label: "Shops and Establishments", short: "Shop Act", long: "Shops and Establishments by state", bar: "main" },
+  // By state, most read and searched first (Umami and Keyword Planner, 10 Dec 2026):
+  // the four with the most demand in the bar, the rest under "More".
+  { href: WAGE_HUB_PATH, label: "Minimum wages", bar: "main", group: "state" },
+  { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: "main", group: "state" },
+  { href: "/professional-tax", label: "Professional Tax", bar: "main", group: "state" },
+  { href: SE_PATH, label: "Shops and Establishments", short: "Shop Act", long: "Shops and Establishments by state", bar: "main", group: "state" },
+  { href: LWF_PATH, label: "Labour Welfare Fund", bar: "more", group: "state" },
+  { href: "/epf", label: "EPF", long: "EPF for employers", bar: "more", group: "same" },
+  { href: "/esic", label: "ESIC", long: "ESIC for employers", bar: "more", group: "same" },
+  { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: "more", group: "same" },
+  { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: "more", group: "same" },
+  { href: "/ctc-calculator", label: "CTC calculator", long: "What a worker costs", bar: "more", group: "tool" },
   { href: guidePath("new-labour-codes"), label: "Labour codes guide" },
   { href: WAGE_METHOD_PATH, label: "How we check", long: "How we check minimum wages" },
 ];
 export const referenceLinks = (long = false): NavLink[] =>
   REFERENCE.filter((l) => linkable(l.href, "en-IN")).map((l) => ({ href: l.href, label: long ? (l.long ?? l.label) : l.label }));
+
+const GROUP_LABELS: Record<ReferenceGroup, string> = { state: "By state", same: "Same in every state", tool: "Tools" };
+export type NavGroup = { label: string; links: NavLink[] };
+const grouped = (rows: typeof REFERENCE): NavGroup[] =>
+  (Object.keys(GROUP_LABELS) as ReferenceGroup[])
+    .map((g) => ({ label: GROUP_LABELS[g], links: rows.filter((l) => l.group === g).map((l) => ({ href: l.href, label: l.label })) }))
+    .filter((g) => g.links.length > 0);
+
 /**
  * The reference header's bar. Every topic hub stays one click from any
- * reference page (owner, 18 Oct 2026: it showed only Minimum wages), but
- * nine in a row was too many (owner, 10 Dec 2026): the index, then the four state-by-state
- * topics with the most search demand sit in the bar (Holidays ~210k a month,
- * Professional Tax 168k, Minimum wages 150k, Shops and Establishments 135k;
- * Keyword Planner, 10 Dec 2026), the rest under "More". The method page and
- * guides stay in the menu and footer.
+ * reference page (owner, 18 Oct 2026), but nine in a row was too many
+ * (owner, 10 Dec 2026): the index and the four by-state topics with the
+ * most demand in the bar, the rest under "More" in labelled groups.
  */
-export const referenceBarLinks = (): { main: NavLink[]; more: NavLink[] } => {
+export const referenceBarLinks = (): { main: NavLink[]; more: NavGroup[] } => {
   const shown = REFERENCE.filter((l) => l.bar && linkable(l.href, "en-IN"));
   return {
     main: shown.filter((l) => l.bar === "main").map((l) => ({ href: l.href, label: l.short ?? l.label })),
-    more: shown.filter((l) => l.bar === "more").map((l) => ({ href: l.href, label: l.label })),
+    more: grouped(shown.filter((l) => l.bar === "more")),
   };
 };
+
+/** The reference menu: every topic in its group, in the bar's order. */
+export const referenceMenuGroups = (): NavGroup[] => grouped(REFERENCE.filter((l) => linkable(l.href, "en-IN")));
 
 /** The jobs header, menu and footer, in the page's language. */
 export const JOBS_NAV: Record<

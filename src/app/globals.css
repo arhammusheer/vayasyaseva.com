@@ -3480,8 +3480,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .header-phone {
   margin-left: 0;
 }
-/* The menu: its one action, the section's pages as large ruled rows,
-   labelled blocks, then the doors and smaller lines. */
+/* The menu: its one action, the section's pages as large rows (no rules
+   between them, owner 10 Dec 2026), labelled blocks under small gold
+   labels, then the doors and smaller lines. */
 .sheet-nav {
   display: flex;
   flex-direction: column;
@@ -3491,15 +3492,22 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
-  border-bottom: 1px solid var(--border);
   font-size: 18px;
 }
-.sheet-row a {
-  display: inline-flex;
+.sheet-row a,
+.sheet-rows a {
+  display: flex;
   align-items: center;
-  min-height: 52px;
+  min-height: 48px;
 }
-.sheet-row a[aria-current] {
+.sheet-rows {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 18px;
+}
+.sheet-row a[aria-current],
+.sheet-rows a[aria-current] {
   color: var(--gold-700);
 }
 .sheet-more {
@@ -3541,7 +3549,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   margin: 24px 0 4px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--muted-foreground);
+  color: var(--gold-700);
 }
 .sheet-grid {
   display: grid;
@@ -3587,6 +3595,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .site-header[data-door="business"]:not([data-locale="en-IN"]) .header-doors {
     display: flex;
     font-size: 15px;
+  }
+  /* Only the Jobs door there: Resources stays in the menu. */
+  .site-header[data-door="business"]:not([data-locale="en-IN"]) .header-doors > a {
+    display: none;
   }
   .site-header[data-door="business"]:not([data-locale="en-IN"]) .header-doors a {
     opacity: 1;
@@ -3876,6 +3888,20 @@ html:has(#apply) .ctx-apply .header-contact svg {
    and Kannada labels pushed the menu button off-screen at 320-414px. */
 @media (max-width: 430px) {
   .site-header[data-door="jobs"] .header-lang-more {
+    display: none;
+  }
+  /* One language in the bar, the likeliest other one (owner, 10 Dec 2026):
+     "हिंदी" and "Hinglish" side by side crowded the bar. Without a visitor
+     context, the first of the fixed set; with one, its first-ranked
+     (data-ctx-lr-<code>="0", src/context/attrs.ts). */
+  html:not([data-ctx]) .site-header[data-door="jobs"] .ctx-lang-bar > [data-fixed="q"] ~ [data-fixed="q"] {
+    display: none;
+  }
+  html[data-ctx]:not([data-ctx-lr-en="0"]) .site-header[data-door="jobs"] .ctx-lang-bar > [data-l="en"],
+  html[data-ctx]:not([data-ctx-lr-hi="0"]) .site-header[data-door="jobs"] .ctx-lang-bar > [data-l="hi"],
+  html[data-ctx]:not([data-ctx-lr-hl="0"]) .site-header[data-door="jobs"] .ctx-lang-bar > [data-l="hl"],
+  html[data-ctx]:not([data-ctx-lr-pa="0"]) .site-header[data-door="jobs"] .ctx-lang-bar > [data-l="pa"],
+  html[data-ctx]:not([data-ctx-lr-kn="0"]) .site-header[data-door="jobs"] .ctx-lang-bar > [data-l="kn"] {
     display: none;
   }
   .site-header[data-door="jobs"] .header-end {
@@ -7100,21 +7126,37 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .nav-more[open] summary svg {
   transform: rotate(180deg);
 }
+/* A panel of labelled groups, the Resources page's own: by state, the
+   same in every state, tools (owner, 10 Dec 2026). */
 .nav-more > div {
   position: absolute;
   top: calc(100% - 8px);
-  left: -16px;
+  left: -24px;
   z-index: 10;
   display: grid;
-  min-width: 200px;
-  padding: 6px 16px;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: 0 40px;
+  padding: 18px 24px 16px;
   background: var(--background);
   color: var(--foreground);
   border: 1px solid var(--border);
   border-radius: 8px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 0.08);
+}
+.nav-more > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.nav-more > div p {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-700);
 }
 .desktop-nav .nav-more > div a {
-  padding: 10px 0;
+  padding: 8px 0;
 }
 .desktop-nav .nav-more > div a[aria-current]::after {
   display: none;

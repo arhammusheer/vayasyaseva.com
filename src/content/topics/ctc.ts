@@ -20,12 +20,8 @@ export const ctcTopic: TopicPage = {
   breadcrumb: "CTC calculator",
   heading: "What one worker costs.",
   lede: "Start from the state's minimum wage, add the allowances you pay, and keep the dues that apply. The calculator ends in what a worker costs you each day.",
-  glance: [
-    { label: "Employer's PF", note: "12%, with EDLI and admin 0.5% each", value: "13%", key: true },
-    { label: "Employer's ESIC", note: "on wages up to ₹21,000", value: "3.25%" },
-    { label: "Bonus", note: "8⅓% to 20%, wages up to ₹21,000", value: "8.33%" },
-    { label: "Leave with wages", note: "one day for every 20 worked", value: "1 in 20" },
-  ],
+  // No figures in the hero: the calculator is the answer (owner, 10 Dec 2026).
+  glance: [],
   updatedFrom: "the labour codes and each state's own notifications",
   rules: [
     {

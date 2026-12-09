@@ -274,9 +274,9 @@ export function CtcPage() {
     <>
       <Schema topic={t} />
       <Hero topic={t} />
-      <RefWide id="calculator" heading="Work it out." intro="Pick the state and skill for its minimum wage. Add the allowances you pay, switch off what does not apply, and read the cost a day at the end.">
+      <Section id="calculator" className="border-t border-border pt-10 sm:pt-12 lg:pt-14">
         <WorkerCostCalculator states={costStates()} />
-      </RefWide>
+      </Section>
       <RefSection id="rules" heading="How it is worked out.">
         <RuleGroups groups={t.rules} />
       </RefSection>

@@ -6255,333 +6255,590 @@ html:has(#apply) .ctx-apply .header-contact svg {
   }
 }
 
-/* Worker cost calculator (/ctc-calculator): pay lines, the dues with a
-   switch each, and the cost a day. Inputs left, the answer right and sticky
-   on wide screens; on phones the answer follows the inputs. */
+/* Worker cost calculator (/ctc-calculator), a worksheet and a receipt (owner's
+   pick, 10 Dec 2026, mockups/ctc/option-a.html). The inputs are quiet rows
+   with space between them, no rules; the receipt on the right lists the pay
+   and each due kept and ends in the cost a day, the page's one gold figure.
+   On phones the receipt follows the inputs and a bar at the bottom of the
+   screen keeps the day's cost in view until the receipt itself is. */
 .ctc {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
+  gap: 48px;
 }
-.ctc select {
+.ctc :is(select, button, input):focus-visible {
+  outline: 2px solid var(--gold-700);
+  outline-offset: 2px;
+}
+.ctc-block + .ctc-block {
+  margin-top: 48px;
+}
+.ctc-block > h2,
+.ctc-worker > summary {
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--neutral-900);
+}
+.ctc-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px 20px;
+  margin-top: 16px;
+}
+.ctc-pickers label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.ctc-pickers select {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 16px;
+  color: var(--foreground);
+}
+.ctc-mw {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.ctc-mw strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Pay: label, amount, remove. Space between rows, no lines. */
+.ctc-pay {
+  margin-top: 8px;
+}
+.ctc-pay-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 176px) 36px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+.ctc-pay-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.ctc-pay-name small,
+.ctc-due label small {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+.ctc-link {
+  font-size: inherit;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--neutral-300);
+  text-underline-offset: 3px;
+}
+.ctc-name {
   height: 48px;
   width: 100%;
   padding: 0 12px;
   border: 1px solid var(--neutral-300);
   border-radius: 8px;
-  background: var(--background);
-  font-size: 16px;
-  color: var(--foreground);
-}
-.ctc select:focus-visible,
-.ctc button:focus-visible,
-.ctc input:focus-visible {
-  outline: 2px solid var(--gold-600);
-  outline-offset: 2px;
-}
-.ctc-where {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-.ctc-where label {
-  display: block;
-  font-weight: 600;
-  font-size: 15px;
-  margin-bottom: 8px;
-}
-@media (min-width: 640px) {
-  .ctc-where {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  }
-}
-.ctc-h3 {
-  margin-top: 40px;
-  margin-bottom: 4px;
-  font-family: var(--stack-display);
-  font-size: 20px;
-  font-weight: 600;
-}
-.ctc-lines,
-.ctc-charges {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--foreground);
-}
-.ctc-lines > li,
-.ctc-charges > li {
-  padding-block: 12px;
-  border-bottom: 1px solid var(--border);
-}
-.ctc-lines > li.is-fresh {
-  background: linear-gradient(to right, var(--gold-50), transparent 70%);
-}
-.ctc-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 148px) 36px;
-  align-items: center;
-  gap: 12px;
-}
-.ctc-line-name {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
   font-size: 16px;
   font-weight: 500;
-}
-.ctc-line-name small,
-.ctc-charge-name small {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--muted-foreground);
-}
-.ctc-line-name select {
-  height: 32px;
-  width: auto;
-  max-width: 100%;
-  padding: 0 8px;
-  font-size: 13px;
-  color: var(--muted-foreground);
-}
-.ctc-name-input {
-  height: 36px;
-  width: 100%;
-  padding: 0 10px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
-  font-size: 15px;
-  background: var(--background);
 }
 .ctc-money {
   display: flex;
   align-items: center;
-  height: 44px;
+  gap: 4px;
+  height: 48px;
+  padding: 0 12px;
   border: 1px solid var(--neutral-300);
   border-radius: 8px;
   background: var(--background);
+  cursor: text;
 }
 .ctc-money:focus-within {
-  border-color: var(--gold-600);
+  border-color: var(--foreground);
+  outline: 2px solid var(--gold-700);
+  outline-offset: 1px;
 }
 .ctc-money > span {
-  padding-left: 10px;
   color: var(--muted-foreground);
 }
 .ctc-money input {
-  flex: 1;
+  width: 100%;
   min-width: 0;
-  height: 100%;
-  padding: 0 10px 0 4px;
   border: 0;
-  outline: 0;
+  padding: 0;
   background: transparent;
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 .ctc .ctc-money input:focus-visible {
-  outline: 0;
-}
-.ctc-remove,
-.ctc-remove-gap {
-  width: 36px;
-  height: 36px;
+  outline: none;
 }
 .ctc-remove {
-  border: 0;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
-  background: transparent;
   font-size: 22px;
   line-height: 1;
-  color: var(--muted-foreground);
-  cursor: pointer;
+  color: var(--neutral-400);
 }
 .ctc-remove:hover {
-  background: var(--muted);
+  background: var(--neutral-50);
   color: var(--foreground);
 }
-.ctc-line-presets {
-  margin-top: 10px;
-}
-.ctc-line-presets button {
-  height: 34px;
-  font-size: 14px;
-}
-.ctc-add {
+.ctc-choices {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin: 2px 0 8px;
 }
-.ctc-add button {
+.ctc-dues .ctc-choices {
+  margin: 0 0 10px 36px;
+}
+.ctc-choices button {
   height: 36px;
   padding: 0 12px;
-  border: 1px dashed var(--neutral-300);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--background);
   font-size: 14px;
-  color: var(--foreground);
-  cursor: pointer;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
 }
-.ctc-add button:hover {
-  border-color: var(--gold-500);
-  border-style: solid;
+.ctc-choices button span {
+  color: var(--foreground);
+}
+.ctc-choices button:hover {
+  border-color: var(--neutral-400);
+}
+.ctc-choices button[aria-pressed="true"] {
+  border-color: var(--foreground);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.ctc-adder {
+  margin-top: 4px;
+}
+.ctc-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px 0 10px;
+  margin-left: -10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.ctc-add > span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+.ctc-add[aria-expanded="true"] > span {
+  transform: rotate(45deg);
+}
+.ctc-add:hover {
+  background: var(--neutral-50);
+}
+.ctc-add-list {
+  max-width: 380px;
+  margin: 4px 0 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.ctc-add-list button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-align: left;
+}
+.ctc-add-list button:hover {
+  background: var(--neutral-50);
+}
+.ctc-add-list small {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
 }
 .ctc-sums {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .ctc-sums > div {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding-block: 6px;
-  font-size: 15px;
-}
-.ctc-sums dt {
-  color: var(--muted-foreground);
+  padding: 4px 0;
 }
 .ctc-sums dd {
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
 }
-.ctc-charge {
+.ctc-sums > div:first-child {
+  font-weight: 500;
+}
+.ctc-sums > div + div {
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.ctc-note {
+  margin-top: 10px;
+  padding-left: 14px;
+  border-left: 2px solid var(--border);
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.ctc-note.is-warn {
+  border-left-color: var(--warning);
+  color: var(--warning);
+}
+
+/* Dues: an ink check, the name and its note, the amount. */
+.ctc-dues {
+  margin-top: 8px;
+}
+.ctc-due {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  padding: 10px 0;
 }
-.ctc-charge-name {
+.ctc-due label {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 16px;
   font-weight: 500;
+  line-height: 1.35;
+}
+.ctc-due label[for] {
   cursor: pointer;
 }
-.ctc-charges.is-worker .ctc-charge-name {
-  cursor: default;
+.ctc-check {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid var(--neutral-400);
+  border-radius: 4px;
+  background: var(--background) center / 14px 14px no-repeat;
+  cursor: pointer;
 }
-.ctc-charge-amount {
+.ctc-check:checked {
+  border-color: var(--neutral-900);
+  background-color: var(--neutral-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ctc-due-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
   white-space: nowrap;
 }
-.ctc-charges > li.is-off .ctc-charge-name,
-.ctc-charges > li.is-off .ctc-charge-amount {
-  color: var(--muted-foreground);
-}
-.ctc-charges > li.is-off .ctc-charge-amount {
-  text-decoration: line-through;
-}
-.ctc-charges .ctc-line-presets {
-  margin-left: 52px;
-}
-.ctc-none {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--muted-foreground);
-}
-/* A switch: a checkbox drawn as a track and a knob. */
-.ctc-switch {
-  appearance: none;
-  position: relative;
-  width: 40px;
-  height: 24px;
-  margin: 0;
-  border-radius: 12px;
-  background: var(--neutral-300);
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.ctc-switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--background);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
-  transition: transform 0.15s ease;
-}
-.ctc-switch:checked {
-  background: var(--gold-600);
-}
-.ctc-switch:checked::after {
-  transform: translateX(16px);
-}
-.ctc-switch:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-.ctc-switch-gap {
-  width: 40px;
-}
-.ctc-result-where {
-  margin-bottom: 12px;
-  font-size: 15px;
-  font-weight: 600;
-}
-.ctc-result .is-total dt small {
-  display: block;
+.ctc-due-amount small {
   font-size: 13px;
+  color: var(--neutral-400);
+}
+.ctc-dues > li.is-off label,
+.ctc-dues > li.is-off .ctc-due-amount {
   font-weight: 400;
   color: var(--muted-foreground);
 }
-.ctc-result .is-total dd {
-  font-size: 40px;
-}
-.ctc-takehome {
-  margin-top: 4px;
+.ctc-none {
+  margin-top: 12px;
   font-size: 15px;
   color: var(--muted-foreground);
 }
-.ctc-takehome strong {
-  color: var(--foreground);
-  font-variant-numeric: tabular-nums;
+.ctc-worker {
+  margin-top: 48px;
 }
-.ctc-crew {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-size: 16px;
-  line-height: 1.55;
+.ctc-worker > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 18px;
+  color: var(--muted-foreground);
+  list-style: none;
+  cursor: pointer;
 }
-.ctc-crew a,
-.ctc-result .ref-calc-note a {
-  color: var(--gold-700);
-  font-weight: 600;
+.ctc-worker > summary::-webkit-details-marker {
+  display: none;
+}
+.ctc-worker > summary > span:last-child {
+  font-family: var(--stack-body);
+  font-size: 15px;
+  letter-spacing: 0;
   white-space: nowrap;
 }
-.ctc-result .ref-calc-note {
-  margin-top: 12px;
+.ctc-worker > summary > span:last-child::after {
+  content: "+";
+  display: inline-block;
+  width: 16px;
+  margin-left: 10px;
+  text-align: center;
+}
+.ctc-worker[open] > summary > span:last-child::after {
+  content: "×";
+}
+.ctc-worker > summary b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* The receipt. */
+.ctc-receipt {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+.ctc-receipt-where {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.ctc-receipt-where strong {
+  font-family: var(--stack-display);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--neutral-900);
+}
+.ctc-bar {
+  display: flex;
+  height: 10px;
+  margin: 18px 0 14px;
+  border-radius: 2px;
+  overflow: hidden;
+  gap: 2px;
+}
+.ctc-bar > span {
+  transition: flex-grow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ctc .is-pay { background: var(--neutral-900); }
+.ctc .is-epf { background: var(--gold-600); }
+.ctc .is-esic { background: var(--gold-500); }
+.ctc .is-bonus { background: var(--gold-400); }
+.ctc .is-leave { background: var(--gold-300); }
+.ctc .is-holidays { background: var(--gold-200); }
+.ctc .is-gratuity { background: var(--gold-400); }
+.ctc .is-lwf { background: var(--gold-100); }
+.ctc-receipt-lines > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+}
+.ctc-receipt-lines dt {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 10px;
+}
+.ctc-receipt-lines dt::after {
+  content: "";
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--neutral-300);
+  transform: translateY(-5px);
+}
+.ctc-receipt-lines i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.ctc-receipt-lines dd {
+  font-variant-numeric: tabular-nums;
+}
+.ctc-receipt-left {
+  margin: 4px 0 0 20px;
+  font-size: 14px;
+  color: var(--neutral-400);
+}
+.ctc-receipt-month {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-weight: 500;
+}
+.ctc-receipt-month strong {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ctc-receipt-month small {
+  grid-column: 2;
+  justify-self: end;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.ctc-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-top: 22px;
+}
+.ctc-day strong {
+  font-family: var(--stack-display);
+  font-size: clamp(56px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--gold-700);
+  font-variant-numeric: tabular-nums;
+}
+.ctc-day span {
+  font-family: var(--stack-display);
+  font-size: 20px;
+  color: var(--neutral-900);
+}
+.ctc-day-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.ctc-crew {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.ctc-crew p {
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.ctc-crew-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--gold-500);
+  color: var(--neutral-950);
+  font-weight: 600;
+}
+.ctc-crew-button:hover {
+  background: var(--gold-400);
+}
+.ctc-side-note {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.ctc-side-note strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.ctc-side-note a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--neutral-300);
+  text-underline-offset: 3px;
+}
+
+/* Phones: the day's cost pinned to the bottom until the receipt is on screen. */
+.ctc-dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--background);
+  transition: transform 0.25s ease;
+}
+.ctc-dock[data-hidden] {
+  transform: translateY(110%);
+}
+.ctc-dock p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  font-family: var(--stack-display);
+  font-size: 16px;
+}
+.ctc-dock strong {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--gold-700);
+  font-variant-numeric: tabular-nums;
+}
+.ctc-dock small {
+  flex-basis: 100%;
+  font-family: var(--stack-body);
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.ctc-dock button {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  font-size: 15px;
 }
 @media (max-width: 420px) {
-  .ctc-line {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 120px) 32px;
+  .ctc-pay-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 132px) 32px;
     gap: 8px;
   }
-  .ctc-remove,
-  .ctc-remove-gap {
+  .ctc-remove {
     width: 32px;
+  }
+  .ctc-receipt {
+    padding: 22px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ctc-bar > span,
+  .ctc-dock,
+  .ctc-add > span {
+    transition: none;
   }
 }
 @media (min-width: 1024px) {
   .ctc {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) 404px;
+    gap: 72px;
     align-items: start;
   }
-  .ctc-result {
+  .ctc-side {
     position: sticky;
     top: 88px;
+  }
+  .ctc-dock {
+    display: none;
   }
 }
 

@@ -540,6 +540,31 @@ const baseSources: StatutorySource[] = [
     authority: "Ministry of Law and Justice",
     url: "https://egazette.gov.in/WriteReadData/2020/222112.pdf",
   },
+  // The worker cost calculator (/ctc-calculator, 10 Dec 2026): which pay counts as wages, and leave with wages.
+  {
+    id: "cow-2019-wages",
+    title: "The Code on Wages, 2019 (section 2(y): wages, the payments left out, and the half-of-pay rule)",
+    number: "Act No. 29 of 2019",
+    date: "2019-08-08",
+    authority: "Ministry of Law and Justice",
+    url: "https://egazette.gov.in/WriteReadData/2019/210356.pdf",
+  },
+  {
+    id: "css-2020-wages",
+    title: "The Code on Social Security, 2020 (section 2(88): wages for EPF, ESIC and gratuity, with the same half-of-pay rule)",
+    number: "Act No. 36 of 2020",
+    date: "2020-09-29",
+    authority: "Ministry of Law and Justice",
+    url: "https://egazette.gov.in/WriteReadData/2020/222111.pdf",
+  },
+  {
+    id: "osh-code-2020-leave",
+    title: "The Occupational Safety, Health and Working Conditions Code, 2020 (section 27: overtime at twice the rate of wages; section 32: annual leave with wages, one day for every 20 days worked)",
+    number: "Act No. 37 of 2020",
+    date: "2020-09-29",
+    authority: "Ministry of Law and Justice",
+    url: "https://egazette.gov.in/WriteReadData/2020/222112.pdf",
+  },
   {
     id: "osh-central-rules-2026",
     title: "Occupational Safety, Health and Working Conditions (Central) Rules, 2026 (rules 86 to 99: contractor licences, wages of contract labour and returns)",

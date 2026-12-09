@@ -6062,6 +6062,439 @@ html:has(#apply) .ctx-apply .header-contact svg {
   outline-offset: 2px;
 }
 
+/* What one worker costs (wage state pages): one bar, pay then the dues on top, and the day's cost. */
+.wcost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.wcost-intro {
+  margin-top: 12px;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.wcost-fig {
+  margin: 0;
+  min-width: 0;
+}
+.wcost-bar {
+  display: flex;
+  height: 40px;
+  gap: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.wcost-seg {
+  flex-basis: 0;
+  min-width: 3px;
+}
+.wcost-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.wcost-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.wcost-legend span {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted-foreground);
+}
+.wcost-legend b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.wcost-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.wcost .is-pay { background: var(--neutral-700); }
+.wcost .is-epf { background: var(--gold-600); }
+.wcost .is-esic { background: var(--gold-500); }
+.wcost .is-bonus { background: var(--gold-400); }
+.wcost .is-leave { background: var(--gold-300); }
+.wcost .is-holidays { background: var(--gold-200); }
+.wcost .is-lwf { background: var(--gold-100); }
+.wcost-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.wcost-total strong {
+  font-family: var(--stack-display);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--gold-700);
+  font-variant-numeric: tabular-nums;
+}
+.wcost-total span {
+  flex: 1 1 260px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.wcost-links {
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (min-width: 1024px) {
+  .wcost {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 16px 64px;
+  }
+  .wcost-links {
+    grid-column: 2;
+  }
+}
+
+/* Worker cost calculator (/ctc-calculator): pay lines, the dues with a
+   switch each, and the cost a day. Inputs left, the answer right and sticky
+   on wide screens; on phones the answer follows the inputs. */
+.ctc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.ctc select {
+  height: 48px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 16px;
+  color: var(--foreground);
+}
+.ctc select:focus-visible,
+.ctc button:focus-visible,
+.ctc input:focus-visible {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 2px;
+}
+.ctc-where {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.ctc-where label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+@media (min-width: 640px) {
+  .ctc-where {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+.ctc-h3 {
+  margin-top: 40px;
+  margin-bottom: 4px;
+  font-family: var(--stack-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.ctc-lines,
+.ctc-charges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--foreground);
+}
+.ctc-lines > li,
+.ctc-charges > li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.ctc-lines > li.is-fresh {
+  background: linear-gradient(to right, var(--gold-50), transparent 70%);
+}
+.ctc-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 148px) 36px;
+  align-items: center;
+  gap: 12px;
+}
+.ctc-line-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ctc-line-name small,
+.ctc-charge-name small {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.ctc-line-name select {
+  height: 32px;
+  width: auto;
+  max-width: 100%;
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.ctc-name-input {
+  height: 36px;
+  width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--background);
+}
+.ctc-money {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--background);
+}
+.ctc-money:focus-within {
+  border-color: var(--gold-600);
+}
+.ctc-money > span {
+  padding-left: 10px;
+  color: var(--muted-foreground);
+}
+.ctc-money input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px 0 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ctc .ctc-money input:focus-visible {
+  outline: 0;
+}
+.ctc-remove,
+.ctc-remove-gap {
+  width: 36px;
+  height: 36px;
+}
+.ctc-remove {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.ctc-remove:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.ctc-line-presets {
+  margin-top: 10px;
+}
+.ctc-line-presets button {
+  height: 34px;
+  font-size: 14px;
+}
+.ctc-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ctc-add button {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px dashed var(--neutral-300);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 14px;
+  color: var(--foreground);
+  cursor: pointer;
+}
+.ctc-add button:hover {
+  border-color: var(--gold-500);
+  border-style: solid;
+}
+.ctc-sums {
+  margin-top: 20px;
+}
+.ctc-sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 6px;
+  font-size: 15px;
+}
+.ctc-sums dt {
+  color: var(--muted-foreground);
+}
+.ctc-sums dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ctc-charge {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.ctc-charge-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ctc-charges.is-worker .ctc-charge-name {
+  cursor: default;
+}
+.ctc-charge-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ctc-charges > li.is-off .ctc-charge-name,
+.ctc-charges > li.is-off .ctc-charge-amount {
+  color: var(--muted-foreground);
+}
+.ctc-charges > li.is-off .ctc-charge-amount {
+  text-decoration: line-through;
+}
+.ctc-charges .ctc-line-presets {
+  margin-left: 52px;
+}
+.ctc-none {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+/* A switch: a checkbox drawn as a track and a knob. */
+.ctc-switch {
+  appearance: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 12px;
+  background: var(--neutral-300);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.ctc-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: transform 0.15s ease;
+}
+.ctc-switch:checked {
+  background: var(--gold-600);
+}
+.ctc-switch:checked::after {
+  transform: translateX(16px);
+}
+.ctc-switch:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.ctc-switch-gap {
+  width: 40px;
+}
+.ctc-result-where {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ctc-result .is-total dt small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.ctc-result .is-total dd {
+  font-size: 40px;
+}
+.ctc-takehome {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.ctc-takehome strong {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.ctc-crew {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.ctc-crew a,
+.ctc-result .ref-calc-note a {
+  color: var(--gold-700);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ctc-result .ref-calc-note {
+  margin-top: 12px;
+}
+@media (max-width: 420px) {
+  .ctc-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 120px) 32px;
+    gap: 8px;
+  }
+  .ctc-remove,
+  .ctc-remove-gap {
+    width: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .ctc {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .ctc-result {
+    position: sticky;
+    top: 88px;
+  }
+}
+
 /* Gratuity: the amount by year of service; fixed-term from year one, everyone from year five. */
 .grat-stairs {
   display: grid;

@@ -13,9 +13,12 @@ import { MARKETS, canonicalRegion } from "@/markets/index";
  * pages' own parts: the page hero with the state as a labelled select, then
  * that state's answer for each topic, then the topics that are the same in
  * every state, then every state as a link. Each state's topics run in order
- * of its own search demand. Each answer is the link's own words ("Holidays in Punjab"),
- * or plain text where the state has no such levy. No numbers, arrows, mono
- * labels or reveals (docs/ai-slop-registry.md; owner, 10 Dec 2026).
+ * of its own search demand. Decluttered (owner, 10 Dec 2026: "an index and
+ * routing page", "branded, minimal and sleek"): small gold labels over plain
+ * lists, no rules, the topic's name as the link under its state's label
+ * (the state is in its accessible name), a quiet note where the state has
+ * no such levy or no page yet. No numbers, arrows, mono labels or reveals
+ * (docs/ai-slop-registry.md).
  *
  * The state comes from a shared link (#punjab), then the reader's last
  * choice, then the visitor context (docs/visitor-context.md): the market it
@@ -137,10 +140,10 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
         className="pb-10 pt-6 sm:pb-12 sm:pt-14 lg:pb-14 lg:pt-14"
       />
       {/* Phones: the state's list, then the national one. Desktop: side by side. */}
-      <Section id="state" className="pt-10 sm:pt-14 lg:pt-16">
+      <Section id="state" className="pt-10 pb-0 sm:pt-12 sm:pb-0 lg:pt-14 lg:pb-0">
         <div className="res-cols">
           <div>
-            <h2 className="ref-h2">{state ? `${state.name}.` : "Every state."}</h2>
+            <h2 className="res-label">{state ? state.name : "Every state"}</h2>
             <ul className="res-list" aria-live="polite">
               {order.map((i) => {
                 const t = data.topics[i];
@@ -150,28 +153,30 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
                 if (cell === "none")
                   return (
                     <li key={t.hub} className="is-none">
-                      No {t.name} in {place}
+                      {t.name}
+                      <span>None in {place}</span>
                     </li>
                   );
                 if (state && cell !== "gap")
                   return (
                     <li key={t.hub}>
                       <Link href={cell!}>
-                        {t.name} in {place}
+                        {t.name}
+                        <span className="sr-only"> in {place}</span>
                       </Link>
                     </li>
                   );
                 return (
                   <li key={t.hub} className={cell === "gap" ? "is-gap" : undefined}>
                     <Link href={t.hub}>{t.name}</Link>
-                    <span>{cell === "gap" ? `No ${state!.name} page yet` : `${t.count} states`}</span>
+                    <span>{cell === "gap" ? "All states" : `${t.count} states`}</span>
                   </li>
                 );
               })}
             </ul>
           </div>
           <div>
-            <h2 className="ref-h2">Same in every state.</h2>
+            <h2 className="res-label">Same in every state</h2>
             <ul className="res-list">
               {data.national.map((n) => (
                 <li key={n.href}>
@@ -182,8 +187,8 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
           </div>
         </div>
       </Section>
-      <Section id="states" className="border-t border-border">
-        <h2 className="ref-h2">All states.</h2>
+      <Section id="states">
+        <h2 className="res-label">All states</h2>
         <ul className="res-states">
           {data.states.map((s) => (
             <li key={s.slug}>

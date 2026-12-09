@@ -20,8 +20,10 @@ import type { HolidayStateDetail } from "../types";
  * restricted, 12 under the Negotiable Instruments Act) is read from the
  * Nagaland Gazette of 15 Oct 2026 on govtpress.nagaland.gov.in, but no
  * other publisher's copy of it was found to check it against. The 2026
- * list (notification of 29 Oct 2025, per DIPR's notices of its two
- * corrections) was not found in a government copy online.
+ * list (No. GAB/GEN/16/2010 (Pt), 29 Oct 2025; DIPR noticed two
+ * corrections) is in the Nagaland Gazette of 15 Dec 2025, Part IIA
+ * (Annexures I to III, govtpress.nagaland.gov.in, found 9 Dec 2026), not
+ * yet read.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "nagaland",
@@ -115,5 +117,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Notified 1 Oct 2026", factory: "None: weekly rest and religious leave only" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

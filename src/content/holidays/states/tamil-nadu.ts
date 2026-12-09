@@ -15,7 +15,9 @@ import type { HolidayStateDetail } from "../types";
  * banks only). The poll-day holiday of 23 Apr 2026 (G.O.(Ms.) No. 239 of
  * 26 Mar 2026) is named in the list's note from the Gazette of 8 Apr 2026
  * (No. 14, Part I, item 208), not added as a row. Left out: the 2026
- * restricted holidays (a separate G.O., not read).
+ * restricted holidays (a separate G.O., not read) and the bye-election
+ * holiday of 6 Oct 2026 (G.O.(Ms.) No. 575 of 18 Sep 2026, as TeamLease
+ * reports it), which covered two constituencies only.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "tamil-nadu",
@@ -193,5 +195,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "24 holidays, notified 6 Oct 2026", factory: "9 a year: 4 national, 5 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

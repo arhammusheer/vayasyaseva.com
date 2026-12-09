@@ -239,5 +239,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "29 holidays, notified 30 Oct 2026", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

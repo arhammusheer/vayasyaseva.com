@@ -189,5 +189,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Not online", factory: "8 a year in shops: 3 national, 5 festival" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

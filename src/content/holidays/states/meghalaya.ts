@@ -20,8 +20,11 @@ import type { HolidayStateDetail } from "../types";
  * days less 27 December), meghalaya.gov.in's copy, text layer read and
  * checked against the scan. 2026: notification No. GAA.78/2025/23 of
  * 21 Oct 2025 (23 general holidays, 9 restricted), a scan read by eye, with
- * corrigendum No. GAA.78/2025/47 of 5 Oct 2026 moving Maha Navami and Maha
- * Dashami to 20 and 21 October; both from meghalaya.gov.in.
+ * corrigenda No. GAA.78/2025/44 of 21 May 2026 (Id-ul-Zuha to 28 May) and
+ * No. GAA.78/2025/47 of 5 Oct 2026 (Maha Navami and Maha Dashami to 20 and
+ * 21 October), all from meghalaya.gov.in, applied to the rows. Left out:
+ * the office order adding 28, 29 and 31 Dec 2026 (Sentinel Assam, 4 Dec
+ * 2026), not yet on meghalaya.gov.in.
  *
  * Left out of the lists, named in their notes: the special holiday on
  * 22 June (Rev. Thomas Jones Day, seven districts only) and the up to three
@@ -83,9 +86,9 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "ml-hol-2026",
-      notified: "General Administration (A) Department notification No. GAA.78/2025/23, 21 October 2025, with corrigendum No. GAA.78/2025/47, 5 October 2026",
+      notified: "General Administration (A) Department notification No. GAA.78/2025/23, 21 October 2025, with corrigenda No. GAA.78/2025/44, 21 May 2026, and No. GAA.78/2025/47, 5 October 2026",
       restrictedNote:
-        "Each employee may take any 2 of the 9 restricted holidays. The corrigendum of 5 October 2026 moved Maha Navami and Maha Dashami from 19 and 20 October to 20 and 21 October. 22 June was a special holiday for Rev. Thomas Jones Day in seven districts, and each Deputy Commissioner could declare up to three local holidays.",
+        "Each employee may take any 2 of the 9 restricted holidays. The corrigendum of 21 May 2026 moved Id-ul-Zuha from 27 to 28 May; that of 5 October 2026 moved Maha Navami and Maha Dashami from 19 and 20 October to 20 and 21 October. 22 June was a special holiday for Rev. Thomas Jones Day in seven districts, and each Deputy Commissioner could declare up to three local holidays.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "public" },
         { date: "2026-01-26", name: "Republic Day", kind: "public" },
@@ -95,7 +98,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-04-14", name: "Dr B.R. Ambedkar's Birthday", kind: "restricted" },
         { date: "2026-04-15", name: "Assamese New Year's Day (Bihu)", kind: "restricted" },
         { date: "2026-05-01", name: "May Day / Buddha Purnima", kind: "restricted" },
-        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
         { date: "2026-06-26", name: "Muharram", kind: "restricted" },
         { date: "2026-07-09", name: "Beh Deinkhlam", kind: "public" },
         { date: "2026-07-17", name: "Death Anniversary of U Tirot Sing", kind: "public" },
@@ -121,7 +124,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-30", name: "Death Anniversary of U Kiang Nongbah", kind: "public" },
       ],
       secondary: [
-        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/meghalaya", agrees: "all 23 general and 9 restricted dates, with the corrigendum's 20 and 21 October" },
+        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/meghalaya", agrees: "all 23 general and 9 restricted dates, with the corrigendum's 20 and 21 October; its general table keeps Id-ul-Zuha on 27 May, its bank table has 28 May" },
         { publisher: "TeamLease RegTech", url: "https://teamleaseregtech.com/updates/article/60092/govt-of-meghalaya-notified-regarding-the-modification-of-state-holiday/", date: "2026-10-06", agrees: "the corrigendum's number and date and the move to 20 and 21 October" },
       ],
     },
@@ -189,7 +192,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "The Shops Act sets no holiday pay rule for working on 26 January, 1 May, 15 August or 2 October. It pays overtime at twice the ordinary rate of wages.",
     },
   ],
-  sourceIds: ["ml-hol-2027", "ml-hol-2026", "ml-hol-2026-corrigendum", "ml-shops-act-2003", "osh-code-2020"],
+  sourceIds: ["ml-hol-2027", "ml-hol-2026", "ml-hol-2026-bakrid", "ml-hol-2026-corrigendum", "ml-shops-act-2003", "osh-code-2020"],
   sources: [
     {
       id: "ml-hol-2027",
@@ -206,6 +209,14 @@ export const holidayState: HolidayStateDetail = {
       date: "2025-10-21",
       authority: "General Administration (A) Department, Government of Meghalaya",
       url: "https://www.meghalaya.gov.in/sites/default/files/holiday_files/GAA_78_2025_23.pdf",
+    },
+    {
+      id: "ml-hol-2026-bakrid",
+      title: "Corrigendum: Id-ul-Zuha (Bakrid) 2026 to be read as 28 May in Annexures I and II",
+      number: "No. GAA.78/2025/44",
+      date: "2026-05-21",
+      authority: "General Administration (A) Department, Government of Meghalaya",
+      url: "https://www.meghalaya.gov.in/meghalaya/sites/default/files/circulars/GAA_78_2025_44.pdf",
     },
     {
       id: "ml-hol-2026-corrigendum",
@@ -225,5 +236,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "23 holidays, notified 15 Oct 2026", factory: "4 a year for shops: national days only" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

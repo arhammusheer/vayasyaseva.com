@@ -23,7 +23,10 @@ import type { HolidayStateDetail } from "../types";
  * Left out: the GAD notification of March 2026 making Ali Aye Ligang a
  * full holiday "henceforth" (it applies from 2027), local holidays, and
  * the 1971 Act's four holidays (repealed; Simpliance still shows them).
- * No 2027 list had been notified on 2 Dec 2026.
+ * Also left out, as neither was found on gad.assam.gov.in or with a
+ * number: Id-ul-Zuha moved to 28 May and 9 April (polling day) made an NI
+ * Act holiday, both reported by the Sentinel (March and May 2026).
+ * No 2027 list had been notified on 9 Dec 2026.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "assam",
@@ -118,7 +121,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "17 November 2025",
-    note: "Assam notified its 2026 list on 17 November 2025. The 2027 list had not been notified on 2 December 2026.",
+    note: "Assam notified its 2026 list on 17 November 2025. The 2027 list had not been notified on 9 December 2026.",
   },
   factory: {
     act: "Assam Shops and Establishments Act, 2022",
@@ -210,5 +213,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "8 a year: 3 fixed, 5 festival (shops)" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

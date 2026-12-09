@@ -27,10 +27,15 @@ import type { HolidayStateDetail } from "../types";
  * Later changes, kept out of the list and named in its note: Id-ud-Zoha
  * moved to 28 May, 26 and 27 May cancelled (1814-F(P2), 22 May 2026); 6 July
  * declared an NI Act holiday for Dr Syama Prasad Mookerjee's 125th birth
- * anniversary (2268-F(P2), 23 Jun 2026); Viswakarma Puja moved to
- * 18 September (3446-F(P2), 14 Sep 2026); Karam Puja fixed for 22 September
- * (3479-F(P2), 16 Sep 2026). Left out: one-day and district orders (1 July
- * half day for Doctors' Day; Manasa Puja in Bankura and Purulia, 18 Aug).
+ * anniversary (2268-F(P2), 23 Jun 2026); Viswakarma Puja declared for
+ * 18 September (3446-F(P2), 14 Sep 2026, which does not cancel 17 September
+ * in terms); Karam Puja fixed for 22 September (3479-F(P2), 16 Sep 2026;
+ * finance.wb.gov.in no longer serves it, WBXPRESS does). Left out: one-day
+ * and district orders (1 July half day for Doctors' Day; Manasa Puja in
+ * Bankura and Purulia, 18 Aug) and the poll-day NI Act holidays for the
+ * constituencies voting (1173-F(P2), 30 Mar 2026: 23 and 29 April;
+ * 1681-F(P2), 14 May 2026: Falta re-poll, 21 May; 3425-F(P2), 14 Sep 2026:
+ * Rejinagar and Nandigram, 6 October).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "west-bengal",
@@ -40,7 +45,7 @@ export const holidayState: HolidayStateDetail = {
       sourceId: "wb-hol-2026",
       notified: "Finance (Audit) Department notification No. 4188-F(P2), 27 November 2025",
       restrictedNote:
-        "Lists I and II of the notification: 27 public holidays under the Negotiable Instruments Act, which close banks too, and 23 days state offices close under the Government's own orders; the two restricted rows are sectional holidays for Christian and Santhal employees. Changed later: Id-ud-Zoha moved to 28 May (26 and 27 May became working days), Viswakarma Puja to 18 September, Karam Puja was fixed for 22 September, and 6 July was added for Dr Syama Prasad Mookerjee's 125th birth anniversary.",
+        "Lists I and II of the notification: 27 public holidays under the Negotiable Instruments Act, which close banks too, and 23 days state offices close under the Government's own orders; the two restricted rows are sectional holidays for Christian and Santhal employees. Changed later: Id-ud-Zoha moved to 28 May (26 and 27 May became working days), Viswakarma Puja was declared for 18 September, Karam Puja was fixed for 22 September, and 6 July was added for Dr Syama Prasad Mookerjee's 125th birth anniversary.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "public" },
         { date: "2026-01-12", name: "Birthday of Swami Vivekananda", kind: "public" },
@@ -104,7 +109,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "27 November 2025",
-    note: "West Bengal notified its 2026 list on 27 November 2025. The 2027 list had not been notified on 2 December 2026.",
+    note: "West Bengal notified its 2026 list on 27 November 2025 and its 2027 list on 3 December 2026 (No. 4418-F(P2)). It will be added here once checked.",
   },
   factory: {
     act: "West Bengal Shops and Establishments Act, 1963",
@@ -118,7 +123,7 @@ export const holidayState: HolidayStateDetail = {
   description:
     "West Bengal has no festival holidays Act. Shops close a day and a half a week and pay double for work on a notified national holiday. 2026 had 50 holidays.",
   heading: "Holidays in West Bengal, 2027.",
-  lede: "West Bengal has no Act giving factories or shops paid national and festival holidays; its Shops Act gives a day and a half off each week and pays twice the wages for work on a day the State notifies as a national holiday. The 2027 list for state offices is not out yet; the 2026 list closed them on 50 days.",
+  lede: "West Bengal has no Act giving factories or shops paid national and festival holidays; its Shops Act gives a day and a half off each week and pays twice the wages for work on a day the State notifies as a national holiday. The 2027 list for state offices came out on 3 December 2026 and will be added here once checked; the 2026 list closed them on 50 days.",
   glance: [
     { label: "Paid festival holidays", note: "no holidays Act", value: "None", key: true },
     { label: "Weekly holiday", note: "shops and establishments, with wages", value: "1½ days" },
@@ -167,7 +172,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is West Bengal's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The Finance Department notified the 2026 list on 27 November 2025 and the 2025 list on 22 November 2024. The 2026 list closed state offices on 50 days.",
+      answer: "Yes. The Finance Department notified it on 3 December 2026 (No. 4418-F(P2)); it will be added here once checked. The 2026 list came on 27 November 2025 and the 2025 list on 22 November 2024. The 2026 list closed state offices on 50 days.",
     },
   ],
   sourceIds: [
@@ -238,6 +243,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.wb.gov.in/labour_main_api/storage/CMS/ActRules/2_%20West%20Bengal%20Shops%20%26%20Establishments%20Rule%2C%201964%281%29.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "None fixed: double pay on national days" },
-  checked: "2026-12-02",
+  hub: { list: "Notified; not here yet", factory: "None fixed: double pay on national days" },
+  checked: "2026-12-09",
 };

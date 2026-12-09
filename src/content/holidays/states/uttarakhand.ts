@@ -18,8 +18,9 @@ import type { HolidayStateDetail } from "../types";
  * executive orders) are listed as public, Schedule 3 (17) as restricted,
  * and Schedule 4's one bank-only day (1 April) as bank. The notification
  * gives Christmas, 25 Dec 2027, as a Thursday; the date stands (it is a
- * Saturday). Every date agrees with Uttra News; the 25 public holidays and
- * the number with eKumaon's article (both 2 Dec 2026). Replace the source
+ * Saturday). Every date agrees with Uttra News; the 25 public holidays with
+ * eKumaon's article (both 2 Dec 2026), which prints the number's last part
+ * as 2026 where the notification has 2016. Replace the source
  * with a government copy once one is online.
  *
  * The 2026 list (General Administration Department, 24 Dec 2025) is left out:
@@ -89,7 +90,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Uttra News", url: "https://www.uttranews.com/uttarakhand-announces-2027-government-holidays-full-list-of-public-and-restricted-holidays", date: "2026-12-02", agrees: "all 25 public holidays, the four under executive orders and the 17 restricted" },
-        { publisher: "eKumaon", url: "https://www.ekumaon.com/2026/12/uttarakhand-holiday-list-2027.html", date: "2026-12-02", agrees: "all 25 public holidays and the notification number" },
+        { publisher: "eKumaon", url: "https://www.ekumaon.com/2026/12/uttarakhand-holiday-list-2027.html", date: "2026-12-02", agrees: "all 25 public holidays" },
       ],
     },
   },
@@ -184,5 +185,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "29 holidays, notified 2 Dec 2026", factory: "3 a year: national days only" },
-  checked: "2026-12-08",
+  checked: "2026-12-09",
 };

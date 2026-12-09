@@ -32,9 +32,12 @@ import type { HolidayStateDetail } from "../types";
  * 15 Jan 2026 for Makar Sankranti (notification No. 46/तीन-2026 of
  * 12 Jan 2026, as the Allahabad High Court's order of 13 Jan 2026 cites
  * it; no government copy of the notification found) and 27 Mar 2026 for
- * Ram Navami. Left out: a public holiday for Maharshi Valmiki Jayanti on
- * 26 Oct 2026, reported by a banking site only. up.gov.in still carried
- * only the 2026 calendar on 2 Dec 2026.
+ * Ram Navami. Left out, as no number or government copy was found: a
+ * public holiday for Maharshi Valmiki Jayanti on 26 Oct 2026 (reported by
+ * news24online and navbharatlive, 25 Oct 2026, the first saying it is not
+ * under the NI Act) and the move of Id-ul-Zuha to 28 May 2026 (India TV,
+ * 26 May 2026). up.gov.in still carried only the 2026 calendar on 9 Dec
+ * 2026.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "uttar-pradesh",
@@ -110,7 +113,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "up-hol-2026",
-      notified: "General Administration Department notification No. 671/तीन-2025-39(2)/2016, 17 November 2025, as printed in the Secretariat's 2026 calendar",
+      notified: "General Administration Department notification No. 671/तीन-2025-39(2)/2016, 17 November 2025; dates as printed in the Secretariat's 2026 calendar",
       restrictedNote: "24 public holidays and 32 restricted holidays, of which an employee may take any two; 1 April closes banks and treasuries only. Later notifications added public holidays on 15 January (Makar Sankranti, 12 January 2026) and 27 March (Ram Navami, 25 March 2026). Dates of Islamic festivals depend on the moon.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
@@ -292,5 +295,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "29 holidays, notified 17 Nov 2026", factory: "3 a year: national days only" },
-  checked: "2026-12-02",
+  checked: "2026-12-09",
 };

@@ -16,8 +16,9 @@ import type { HolidayStateDetail } from "../types";
  * list once posted. 20 general, 21 restricted, and 1 April for banks. The
  * Valmiki Jayanthi change (DPAR 30 HHL 2026, 5 Oct 2026) is read in the
  * Karnataka State Administrative Tribunal's notice and is in restrictedNote;
- * a reported move of Mahaveera Jayanthi to 30 March was not found in a
- * government copy and is left out. Every date agrees with greytHR and
+ * a reported move of Mahaveera Jayanthi to 30 March (an order of 26 Mar
+ * 2026, per hellobanker; the SSLC timetable moved a paper to 31 March for
+ * it) was not found in a government copy and is left out. Every date agrees with greytHR and
  * Simpliance.
  *
  * The 2027 list (No. DPAR 12 HHL 2026, 21 Nov 2026) is read on 3 Dec 2026
@@ -248,5 +249,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "18 holidays, notified 21 Nov 2026", factory: "10 a year: 5 fixed, 5 festival" },
-  checked: "2026-12-03",
+  checked: "2026-12-09",
 };

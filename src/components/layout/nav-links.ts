@@ -1,5 +1,5 @@
 import { linkable } from "@/content/registry";
-import { WAGE_HUB_PATH, WAGE_METHOD_PATH, LWF_PATH, HOLIDAYS_PATH, guidePath, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { WAGE_HUB_PATH, WAGE_METHOD_PATH, LWF_PATH, HOLIDAYS_PATH, SE_PATH, guidePath, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
 import { JOBS_AREA_LABEL, orderedJobMarkets } from "@/context/surfaces";
 import { localePath, nearestLocalePath, type Locale } from "@/lib/i18n";
 import type { JobGroupId } from "@/content/pages/jobs";
@@ -59,6 +59,7 @@ const REFERENCE: (NavLink & { long?: string; bar?: true })[] = [
   { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: true },
   { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: true },
   { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: true },
+  { href: SE_PATH, label: "Shops and Establishments", long: "Shops and Establishments by state", bar: true },
   { href: guidePath("new-labour-codes"), label: "Labour codes guide" },
   { href: WAGE_METHOD_PATH, label: "How we check", long: "How we check minimum wages" },
 ];

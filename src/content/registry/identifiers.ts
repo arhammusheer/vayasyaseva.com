@@ -185,6 +185,31 @@ export const PT_STATE_SLUGS = [
 ] as const;
 export type PtStateSlug = (typeof PT_STATE_SLUGS)[number];
 export const ptStatePath = (state: PtStateSlug) => `${PT_PATH}/${state}`;
+/** Shops and Establishments registration and working rules by state (10 Dec 2026, src/content/se). */
+export const SE_PATH = "/shops-and-establishments";
+/**
+ * States with a Shops and Establishments page of their own on the shared
+ * template (src/content/se/states). Append-only.
+ */
+export const SE_STATE_SLUGS = [
+  "maharashtra",
+  "madhya-pradesh",
+  "telangana",
+  "karnataka",
+  "delhi",
+  "tamil-nadu",
+  "uttar-pradesh",
+  "gujarat",
+  "west-bengal",
+  "haryana",
+  "andhra-pradesh",
+  "kerala",
+  "punjab",
+  "uttarakhand",
+  "rajasthan",
+] as const;
+export type SeStateSlug = (typeof SE_STATE_SLUGS)[number];
+export const seStatePath = (state: SeStateSlug) => `${SE_PATH}/${state}`;
 /** Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays). */
 export const HOLIDAYS_PATH = "/holidays";
 /**

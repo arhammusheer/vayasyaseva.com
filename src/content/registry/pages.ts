@@ -27,6 +27,10 @@ import {
   PT_PATH,
   PT_STATE_SLUGS,
   ptStatePath,
+  SE_PATH,
+  SE_STATE_SLUGS,
+  seStatePath,
+  type SeStateSlug,
   HOLIDAYS_PATH,
   HOLIDAY_STATE_SLUGS,
   holidayStatePath,
@@ -60,6 +64,7 @@ export const PAGE_KINDS = [
   "wage-state",
   "lwf-state",
   "pt-state",
+  "se-state",
   "holiday-state",
   "guide",
   "legal",
@@ -245,6 +250,31 @@ const GUIDE_STATUS: Partial<Record<GuideSlug, { audience: Audience; status: Page
 };
 /** The Hindi wage hub: a draft in review. */
 const WAGE_HI_STATUS: PageStatus = "review";
+/**
+ * Shops and Establishments pages kept in review (10 Dec 2026, src/content/se):
+ * built, noindex and unlinked until a headline fact rests on two agreeing
+ * secondaries or the primary, and the monitor can watch the state's page.
+ */
+const SE_REVIEW: ReadonlySet<SeStateSlug> = new Set<SeStateSlug>([
+  // The Labour Department's own pages disagree on whether registration applies
+  // at all (in abeyance since 1989 vs free online registration in the 2025 rules).
+  "delhi",
+  // Facts confirmed, but labour.ap.gov.in renders only with JavaScript: nothing to watch.
+  "andhra-pradesh",
+  // Act 38 of 2026: s.4(5) "valid until closure" beside an unamended s.4(4)
+  // five-year renewal; only the PRS copy found.
+  "karnataka",
+  // The 10-worker line rests on Ordinance VIII of 2025 having lapsed (Art. 213,
+  // the Bill absent from the Council's lists); only news reports confirm it,
+  // and most guides still say 20.
+  "maharashtra",
+  // col.gujarat.gov.in serves a firewall captcha to plain clients: unwatchable.
+  // Two amending Acts of 2025-26 await commencement.
+  "gujarat",
+  // The fee rests on an undated department page that still lists renewal, and
+  // no current list of the areas the Act covers was found.
+  "madhya-pradesh",
+]);
 /** Holiday pages kept in review: sources not stable or not watchable yet (2 Dec 2026, src/content/holidays). */
 const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>([
   "bihar",
@@ -478,6 +508,15 @@ export const pageEntries: readonly PageEntry[] = [
   ...PT_STATE_SLUGS.map(
     (state) =>
       ({ path: ptStatePath(state), kind: "pt-state", audience: "mixed", locales: { "en-IN": "published" }, parent: PT_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+  ),
+  // Shops and Establishments (10 Dec 2026, src/content/se): "shop act licence"
+  // 14,800 a month, "gumasta licence" 12,100, "shop and establishment
+  // registration" 8,100, Telangana's "labour licence" 22,200 (Keyword Planner,
+  // reports/2026-12-10 compliance search demand.md).
+  { path: SE_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
+  ...SE_STATE_SLUGS.map(
+    (state) =>
+      ({ path: seStatePath(state), kind: "se-state", audience: "mixed", locales: { "en-IN": SE_REVIEW.has(state) ? "review" : "published" }, parent: SE_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   // Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays):
   // "holiday list 2026" peaked at 110,000 a month in October 2025, "holiday list

@@ -6232,3 +6232,90 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   }
   .pt-ladder .band { font-size: 14px; }
 }
+
+/* Shops and Establishments by state: the longest ordinary day, drawn to scale on an hour axis. */
+.se-day {
+  position: relative;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--neutral-100);
+  overflow: hidden;
+}
+.se-day > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+}
+.se-day > span b {
+  font-family: var(--stack-display);
+  font-weight: 500;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.se-day .is-work { background: var(--gold-500); color: var(--neutral-950); box-shadow: inset -1px 0 0 var(--gold-600); }
+.se-day .is-rest { background: var(--neutral-700); color: var(--neutral-0); }
+.se-day .is-rest b { font-size: 14px; }
+.se-day .is-spread { background: var(--gold-100); }
+.se-day-axis {
+  position: relative;
+  height: 22px;
+  margin-top: 6px;
+}
+.se-day-axis > span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.se-day-axis > span:first-child { transform: none; }
+.se-day-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.se-day-facts > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.se-day-facts dt {
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.se-day-facts dd {
+  font-weight: 600;
+}
+.se-day-facts dd span {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+@media (min-width: 900px) {
+  .se-day-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 0; }
+  .se-day-facts > div { border-bottom: 0; border-top: 1px solid var(--border); }
+}
+@media (max-width: 640px) {
+  .se-day { height: 52px; }
+  .se-day > span b { font-size: 14px; }
+  .se-day .is-rest b { display: none; }
+  .se-day-axis > span:nth-child(even) { display: none; }
+}
+.se-thresholds > div { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) 7rem; }
+.se-thresholds .is-top .bar { background: var(--gold-500); }
+@media (max-width: 640px) {
+  .se-thresholds > div { grid-template-columns: minmax(0, 1fr) 6rem; }
+}
+.se-calc .ref-result dd {
+  white-space: normal;
+  text-align: right;
+  max-width: 65%;
+}
+.wage-table.se-index td { white-space: normal; min-width: 9rem; }

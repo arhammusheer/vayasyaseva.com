@@ -1,4 +1,6 @@
 import { haryanaLwf } from "@/content/contributions";
+import { hoursLabel, seDaySegments } from "@/content/se/logic";
+import type { SeWorkingDay } from "@/content/se/types";
 
 /**
  * Each reference page's signature figure: how that scheme works, drawn to
@@ -445,6 +447,85 @@ export function LwfYear({ name, period, dueMonths, worker, employer }: { name: s
         </div>
       </div>
       <figcaption>{period === "year" ? `${inr(year)} a year for each worker.` : `${inr(year)} a year for each worker, in ${period === "month" ? "twelve monthly" : "two half-yearly"} amounts.`}</figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Shops and Establishments (/shops-and-establishments/<state>): the longest
+ * ordinary day the Act allows, drawn to scale on an hour axis: work in
+ * stretches no longer than the Act allows before a rest, the rest interval,
+ * and what is left of the spread-over. The week, overtime and weekly
+ * holiday sit underneath.
+ */
+export function SeWorkingDayFigure({ name, day }: { name: string; day: SeWorkingDay }) {
+  const { segments, span } = seDaySegments(day);
+  const pct = (h: number) => `${(h / span) * 100}%`;
+  const ticks = Array.from({ length: Math.floor(span) + 1 }, (_, i) => i);
+  const label = (s: (typeof segments)[number]) => (s.kind === "work" ? `${hoursLabel(s.hours)} work` : s.kind === "rest" ? `${hoursLabel(s.hours)} rest` : "spread-over");
+  const summary = `${segments.map(label).join(", ")}${day.spreadOverHours ? `, within ${hoursLabel(day.spreadOverHours)} from start to finish` : ""}`;
+  return (
+    <figure className="ref-figure">
+      <div className="se-day" role="img" aria-label={`The longest ordinary working day in ${name}: ${summary}. ${day.weeklyHours} hours a week.`}>
+        {segments.map((s) => (
+          <span key={`${s.kind}-${s.from}`} className={`is-${s.kind}`} style={{ left: pct(s.from), width: pct(s.hours) }}>
+            {s.kind !== "spread" && s.hours / span >= 0.08 && <b>{hoursLabel(s.hours)}</b>}
+          </span>
+        ))}
+      </div>
+      <div className="se-day-axis ref-axis" aria-hidden="true">
+        {ticks.map((t) => (
+          <span key={t} style={{ left: pct(t) }}>
+            {t === 0 ? "Start" : `${t}h`}
+          </span>
+        ))}
+      </div>
+      <dl className="se-day-facts">
+        <div>
+          <dt>A week</dt>
+          <dd>{day.weeklyHours} hours</dd>
+        </div>
+        <div>
+          <dt>Overtime</dt>
+          <dd>
+            {day.overtime}
+            {day.overtimeCap ? <span>Up to {day.overtimeCap}</span> : null}
+          </dd>
+        </div>
+        <div>
+          <dt>Weekly holiday</dt>
+          <dd>{day.weeklyHoliday}</dd>
+        </div>
+      </dl>
+      <figcaption>
+        Gold is working time, grey the rest interval
+        {day.spreadOverHours ? `, and the pale end what is left of the ${hoursLabel(day.spreadOverHours)} the day may spread over from start to finish` : ""}. For adult workers.
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Shops and Establishments hub: the smallest headcount at which each state
+ * asks a business to register, as a bar to scale ("Any size" at zero).
+ */
+export function SeThresholds({ rows }: { rows: { name: string; from: number }[] }) {
+  const max = Math.max(...rows.map((r) => r.from), 10);
+  const label = (n: number) => (n <= 1 ? "Any size" : `${n} or more`);
+  return (
+    <figure className="ref-figure">
+      <div className="pt-ladder se-thresholds" role="img" aria-label={`Registration starts at: ${rows.map((r) => `${r.name}, ${label(r.from)}`).join("; ")}.`}>
+        {rows.map((r) => (
+          <div key={r.name} className={r.from <= 1 ? "is-top" : undefined}>
+            <span className="band">{r.name}</span>
+            <span className="track" aria-hidden="true">
+              <span className="bar" style={{ width: `${Math.max((r.from / max) * 100, 2)}%` }} />
+            </span>
+            <span className="tax">{label(r.from)}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>Workers employed at the shop or office, as each Act counts them. Below the line, some states ask for an intimation instead, or nothing; the state&apos;s page has the bands.</figcaption>
     </figure>
   );
 }

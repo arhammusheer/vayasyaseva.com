@@ -21,10 +21,11 @@ import {
 } from "@/lib/contact-contract";
 
 import { linkable } from "@/content/registry";
-import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, PT_STATE_SLUGS, HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, wageStatePath } from "@/content/registry/identifiers";
+import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, PT_STATE_SLUGS, HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, SE_PATH, SE_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, seStatePath, wageStatePath } from "@/content/registry/identifiers";
 import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
 import { ptStates } from "@/content/pt";
 import { lwfStates } from "@/content/lwf";
+import { seStates } from "@/content/se";
 import { CENTRAL_SPHERE, MONTH_RULES, getWageState, isCentralSphere, wageStates, zoneTerm } from "@/content/wages";
 import { wageDownloads, wageHubCitation, wageHubDownloads, wageStateCitation } from "@/lib/wage-citation";
 import { publishedWageStates } from "@/lib/wage-feeds";
@@ -104,6 +105,14 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
       ]
         .filter(([path]) => linkable(path, "en-IN"))
         .map(([path, label, text]) => `- [${label}](${baseUrl}/en-in${path}): ${text}`),
+      ...(linkable(SE_PATH, "en-IN")
+        ? [
+            `- [Shops and Establishments by state](${baseUrl}/en-in${SE_PATH}): Who has to register under each state's Shops and Establishments Act (the "shop act licence", "gumasta" or "labour licence"), the fee and how long it lasts`,
+            ...SE_STATE_SLUGS.filter((s) => linkable(seStatePath(s), "en-IN")).map(
+              (s) => `- [Shops and Establishments in ${seStates[s].name}](${baseUrl}/en-in${seStatePath(s)}): Register: ${seStates[s].hub.register}; fee ${seStates[s].hub.fee}; ${seStates[s].hub.validity}. The working day, overtime, leave, night work for women, records and penalties, from the state's own Act and rules`,
+            ),
+          ]
+        : []),
       ...(linkable(HOLIDAYS_PATH, "en-IN")
         ? [
             `- [Holidays in ${HOLIDAY_YEAR}](${baseUrl}/en-in${HOLIDAYS_PATH}): Which governments have notified their ${HOLIDAY_YEAR} holiday list, and how many paid national and festival holidays each state's Holidays Act gives factory and shop workers`,

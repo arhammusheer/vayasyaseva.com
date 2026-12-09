@@ -25,6 +25,7 @@ export const TOPICS = {
   licence: "Contract labour licence",
   codes: "Labour codes",
   holidays: "Holidays",
+  shops: "Shops and Establishments",
   locations: "Location page sources",
 };
 /** Topics every published state must have at least one source for, and the national ones. */
@@ -36,8 +37,9 @@ export const NATIONAL = { state: "national", stateName: "All states" };
 /**
  * The reference pages beyond the wage states (1 Dec 2026): Professional Tax
  * in every state that levies it (src/content/pt) and the holiday pages
- * (src/content/holidays). Their documents sit under the registry's
- * `reference` key, by topic (pt, holidays).
+ * (src/content/holidays), and Shops and Establishments (src/content/se,
+ * 10 Dec 2026). Their documents sit under the registry's `reference` key,
+ * by topic (pt, holidays, lwf, shops).
  */
 export const REFERENCE = { state: "reference", stateName: "Reference pages" };
 
@@ -377,7 +379,7 @@ export function registryProblems(wageStates, registry) {
     for (const l of [...(entry?.listings ?? []), ...(entry?.pages ?? []), ...(entry?.documents ?? [])]) {
       if (!/^https:\/\//.test(l.url)) problems.push(`${label}: ${l.url} is not https`);
       if (!l.name) problems.push(`${label}: ${l.url} has no name`);
-      if (label === "reference" && !["pt", "holidays", "lwf"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt, holidays or lwf`);
+      if (label === "reference" && !["pt", "holidays", "lwf", "shops"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt, holidays, lwf or shops`);
       for (const key of ["match", "ignore"]) {
         if (!l[key]) continue;
         try {

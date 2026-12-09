@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
+import { SE_ACTION_LABEL, seBandLabel, seTierFor } from "@/content/se/logic";
+import type { SeTier } from "@/content/se/types";
 import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
 
 /**
@@ -413,6 +415,32 @@ export function LwfFixedCalculator({ scheme, dueLabel }: { scheme: LwfFixed; due
         )}
       </div>
       <Result rows={rows} total={["In a year", inr(r.year)]} note={`Paid ${dueLabel}. The employer deducts the workers' share from wages and deposits both.`} />
+    </div>
+  );
+}
+
+/**
+ * Shops and Establishments (/shops-and-establishments/<state>): the
+ * headcount in, what the Act asks of a business that size out (register,
+ * file an intimation, or nothing), with the band's fee, the deadline and
+ * how long it lasts. Every answer comes from the state's tiers.
+ */
+export function SeCalculator({ tiers, within, validity, note, presets }: { tiers: SeTier[]; within: string; validity: string; note: string; presets: number[] }) {
+  const [workers, setWorkers] = useState(presets[1] ?? presets[0]);
+  const t = seTierFor(tiers, workers);
+  const rows: [string, string][] =
+    t.action === "none"
+      ? [["Band", seBandLabel(t)]]
+      : [
+          ["Band", seBandLabel(t)],
+          ["Fee", t.fee],
+          ["When", within],
+          ...(t.action === "register" ? ([["Valid", validity]] as [string, string][]) : []),
+        ];
+  return (
+    <div className="ref-calc se-calc">
+      <AmountField label="Workers at the shop or office" prefix="" value={workers} onChange={setWorkers} presets={presets} format={(n) => `${n}`} />
+      <Result rows={rows} total={["What to do", SE_ACTION_LABEL[t.action]]} note={t.note ?? (t.action === "none" ? undefined : note)} />
     </div>
   );
 }

@@ -34,7 +34,8 @@ export const locales = {
     segment: "hi-latn-in",
     hreflang: "hi-Latn-IN",
     ogLocale: "hi_IN",
-    label: "Hindi",
+    // "Hinglish", not "Hindi": beside "हिंदी" the two read as one word twice (owner, 10 Dec 2026).
+    label: "Hinglish",
     hint: "Ye page Hindi mein padhein, English letters mein",
     published: true,
   },

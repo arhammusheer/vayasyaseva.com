@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ResourcesRouter, type ResourcesData } from "@/components/pages/resources-router";
+import { INDIA_TOPIC_DEMAND, STATE_TOPIC_DEMAND, type ResourcesTopicKey } from "@/content/resources-demand";
 import { lwfNoFund } from "@/content/lwf";
 import { ptNotLevied } from "@/content/pt/hub";
 import { linkable } from "@/content/registry";
@@ -40,7 +41,7 @@ const DESCRIPTION = "Every labour law reference page in one place: minimum wages
 export const resourcesMetadata = () =>
   pageMetadata({ title: TITLE, description: DESCRIPTION, alternates: { canonical: localePath(RESOURCES_PATH, "en-IN") }, locale: "en-IN" });
 
-/** Topics that work the same in every state. */
+/** Topics that work the same in every state, by India-wide search demand (resources-demand.ts). */
 const NATIONAL = [
   { href: "/epf", label: "EPF" },
   { href: "/esic", label: "ESIC" },
@@ -50,6 +51,7 @@ const NATIONAL = [
 ];
 
 type Column = {
+  key: ResourcesTopicKey;
   hub: string;
   label: string;
   page: (slug: string) => string | undefined;
@@ -60,19 +62,20 @@ type Column = {
 const PT_KARNATAKA = `${PT_PATH}/karnataka`;
 const has = <T extends string>(list: readonly T[], slug: string): slug is T => (list as readonly string[]).includes(slug);
 
-// In order of search demand (Keyword Planner, 10 Dec 2026): Holidays ~210k a
-// month, Professional Tax 168k, Minimum wages 150k, Shops Act 135k, LWF 46k.
+// India-wide order; each state reorders by its own demand (resources-demand.ts).
 const COLUMNS: Column[] = [
-  { hub: HOLIDAYS_PATH, label: "Holidays", page: (s) => (has(HOLIDAY_STATE_SLUGS, s) ? holidayStatePath(s) : undefined) },
+  { key: "holidays", hub: HOLIDAYS_PATH, label: "Holidays", page: (s) => (has(HOLIDAY_STATE_SLUGS, s) ? holidayStatePath(s) : undefined) },
   {
+    key: "pt",
     hub: PT_PATH,
     label: "Professional Tax",
     page: (s) => (s === "karnataka" ? PT_KARNATAKA : has(PT_STATE_SLUGS, s) ? ptStatePath(s) : undefined),
     none: new Set(ptNotLevied.map((r) => r.name)),
   },
-  { hub: WAGE_HUB_PATH, label: "Minimum wages", page: (s) => (has(WAGE_STATE_SLUGS, s) ? wageStatePath(s) : undefined) },
-  { hub: SE_PATH, label: "Shops and Establishments", page: (s) => (has(SE_STATE_SLUGS, s) ? seStatePath(s) : undefined) },
+  { key: "wages", hub: WAGE_HUB_PATH, label: "Minimum wages", page: (s) => (has(WAGE_STATE_SLUGS, s) ? wageStatePath(s) : undefined) },
+  { key: "se", hub: SE_PATH, label: "Shops and Establishments", page: (s) => (has(SE_STATE_SLUGS, s) ? seStatePath(s) : undefined) },
   {
+    key: "lwf",
     hub: LWF_PATH,
     label: "Labour Welfare Fund",
     page: (s) => (has(LWF_STATE_SLUGS, s) ? lwfStatePath(s) : undefined),
@@ -99,9 +102,15 @@ function routerData(): ResourcesData {
         if (href && linkable(href, "en-IN")) return href;
         return c.none?.has(name) ? ("none" as const) : ("gap" as const);
       });
-      return { slug, name, cells };
+      // This state's topics, most searched first (India-wide where the study has no figure).
+      const demand = STATE_TOPIC_DEMAND[slug];
+      const order = columns
+        .map((c, i) => ({ i, n: demand?.[c.key] ?? INDIA_TOPIC_DEMAND[c.key] }))
+        .sort((a, b) => b.n - a.n)
+        .map((x) => x.i);
+      return { slug, name, cells, order };
     })
-    .filter((r) => r.cells.some((c) => c !== "none" && c !== "gap"))
+    .filter((row) => row.cells.some((c) => c !== "none" && c !== "gap"))
     // The central government first, then the states A to Z.
     .sort((a, b) => (a.slug === "central" ? -1 : b.slug === "central" ? 1 : a.name.localeCompare(b.name)));
   return {
@@ -111,7 +120,7 @@ function routerData(): ResourcesData {
       count: rows.filter((r) => r.cells[i] !== "none" && r.cells[i] !== "gap").length,
     })),
     states: rows,
-    national: NATIONAL.filter((l) => linkable(l.href, "en-IN")),
+    national: NATIONAL.filter((l) => linkable(l.href, "en-IN")).sort((a, b) => (INDIA_TOPIC_DEMAND[b.href] ?? 0) - (INDIA_TOPIC_DEMAND[a.href] ?? 0)),
   };
 }
 

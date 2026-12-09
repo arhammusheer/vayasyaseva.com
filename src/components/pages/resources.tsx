@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ResourcesRouter, type ResourcesData } from "@/components/pages/resources-router";
 import { lwfNoFund } from "@/content/lwf";
 import { ptNotLevied } from "@/content/pt/hub";
@@ -51,8 +52,6 @@ const NATIONAL = [
 type Column = {
   hub: string;
   label: string;
-  /** The name people search for, where it differs; the label then sits under it. */
-  short?: string;
   page: (slug: string) => string | undefined;
   /** State names the hub lists as having no such levy. */
   none?: Set<string>;
@@ -72,7 +71,7 @@ const COLUMNS: Column[] = [
     none: new Set(ptNotLevied.map((r) => r.name)),
   },
   { hub: WAGE_HUB_PATH, label: "Minimum wages", page: (s) => (has(WAGE_STATE_SLUGS, s) ? wageStatePath(s) : undefined) },
-  { hub: SE_PATH, label: "Shops and Establishments", short: "Shop Act", page: (s) => (has(SE_STATE_SLUGS, s) ? seStatePath(s) : undefined) },
+  { hub: SE_PATH, label: "Shops and Establishments", page: (s) => (has(SE_STATE_SLUGS, s) ? seStatePath(s) : undefined) },
   {
     hub: LWF_PATH,
     label: "Labour Welfare Fund",
@@ -108,8 +107,7 @@ function routerData(): ResourcesData {
   return {
     topics: columns.map((c, i) => ({
       hub: c.hub,
-      name: c.short ?? c.label,
-      formal: c.short ? c.label : undefined,
+      name: c.label,
       count: rows.filter((r) => r.cells[i] !== "none" && r.cells[i] !== "gap").length,
     })),
     states: rows,
@@ -118,10 +116,5 @@ function routerData(): ResourcesData {
 }
 
 export function ResourcesPage() {
-  // A section, so the header samples a light surface beneath it.
-  return (
-    <section aria-label="Resources">
-      <ResourcesRouter data={routerData()} />
-    </section>
-  );
+  return <ResourcesRouter data={routerData()} crumbs={<Breadcrumbs path={RESOURCES_PATH} locale="en-IN" name="Resources" />} />;
 }

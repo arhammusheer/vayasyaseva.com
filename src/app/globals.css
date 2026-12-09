@@ -6429,8 +6429,10 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .desktop-nav .nav-more > div a[aria-current]::after {
   display: none;
 }
-/* /resources (10 Dec 2026): the state select in the hero, then one list
-   per section in the reference pages' own type. */
+/* /resources (10 Dec 2026), decluttered the same day (owner: "an index and
+   routing page", "branded, minimal and sleek"): the state select in the
+   hero, then small gold labels over plain lists. No rules, no display-size
+   list type; gold only for the labels, the current state and hover. */
 .res-pick label {
   display: block;
   margin-bottom: 8px;
@@ -6452,22 +6454,26 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   outline: 2px solid var(--gold-600);
   outline-offset: 2px;
 }
+.res-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold-700);
+}
 .res-list {
   display: grid;
-  gap: 18px;
-  padding-top: 20px;
-  border-top: 2px solid var(--foreground);
+  margin-top: 12px;
 }
 .res-list li {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 16px;
+  gap: 2px 12px;
+  padding: 6px 0;
   font-family: var(--stack-display);
-  font-size: clamp(22px, 2.4vw, 28px);
+  font-size: 22px;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 .res-list a {
   transition: color 150ms ease;
@@ -6475,9 +6481,9 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .res-list a:hover {
   color: var(--gold-700);
 }
-.res-list span {
+.res-list span:not(.sr-only) {
   font-family: var(--stack-body);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--muted-foreground);
@@ -6489,21 +6495,15 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .res-cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 56px;
-}
-.res-cols .ref-h2 {
-  margin-bottom: 24px;
+  gap: 40px;
 }
 @media (min-width: 1024px) {
   .res-cols {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 64px 96px;
-  }
-  .res-list {
-    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px 96px;
   }
   .res-list li {
-    font-size: 32px;
+    font-size: 24px;
   }
 }
 #state {
@@ -6512,10 +6512,8 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .res-states {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 24px;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 2px solid var(--foreground);
+  gap: 0 24px;
+  margin-top: 8px;
 }
 @media (min-width: 768px) {
   .res-states {
@@ -6525,14 +6523,15 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .res-states a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-size: 17px;
+  min-height: 40px;
+  font-size: 16px;
+  color: var(--muted-foreground);
   transition: color 150ms ease;
 }
-.res-states a:hover,
-.res-states a[aria-current] {
-  color: var(--gold-700);
+.res-states a:hover {
+  color: var(--foreground);
 }
 .res-states a[aria-current] {
+  color: var(--gold-700);
   font-weight: 600;
 }

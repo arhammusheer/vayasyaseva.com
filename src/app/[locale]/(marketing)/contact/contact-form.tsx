@@ -40,7 +40,7 @@ import { useVisitorContext } from "@/context/use-context";
 import { clusters } from "@/content/registry/clusters";
 
 /**
- * "Request a crew" (PLAN §8.1): step 1 the requirement, step 2 who to talk
+ * "Request manpower" (PLAN §8.1): step 1 the requirement, step 2 who to talk
  * to. The contract (contact.contract.json) accepts older, looser enquiries;
  * this form asks for the structured requirement and the company.
  *
@@ -251,7 +251,7 @@ function StateSelect({ value, error, onChange }: { value: string; error?: string
       className={cn(field, "crew-select w-full border", !value && "text-neutral-400", error && "border-destructive")}
     >
       <option value="" disabled>Choose a state</option>
-      <optgroup label="Where we supply crews">
+      <optgroup label="Where we supply manpower">
         {first.map((code) => (
           <option key={code} value={code} className="text-foreground">{STATE_OPTIONS[code]}</option>
         ))}

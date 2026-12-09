@@ -19,7 +19,7 @@ const WAGES_LINK = { href: "/minimum-wages/punjab", label: "Punjab minimum wages
 const wagesFaq: FaqItem = {
   question: "Which minimum wage and rules apply?",
   answer:
-    "Punjab's, with one rate for the whole state: ₹13,486 a month unskilled from 1 May 2026. The ₹200 development tax applies only to income-tax payers, so it rarely touches a crew's wages, and the Labour Welfare Fund is paid half-yearly.",
+    "Punjab's, with one rate for the whole state: ₹13,486 a month unskilled from 1 May 2026. The ₹200 development tax applies only to income-tax payers, so it rarely touches a contract worker's wages, and the Labour Welfare Fund is paid half-yearly.",
   link: WAGES_LINK,
   category: "compliance",
 };
@@ -74,9 +74,9 @@ export const jalandharPages: LocationCopy[] = [
     placeId: "jalandhar",
     metaTitle: "Labour Contractor in Jalandhar and Kapurthala",
     description:
-      "Supervised contract labour crews for factories, food plants and warehouses in the Jalandhar region: Kapurthala, Jalandhar's focal points, Phagwara and Goraya.",
+      "Supervised contract labour for factories, food plants and warehouses in the Jalandhar region: Kapurthala, Jalandhar's focal points, Phagwara and Goraya.",
     heading: "Labour contractor in Jalandhar and Kapurthala.",
-    lede: "Supervised packing, factory and loading crews across the Jalandhar region's industrial clusters.",
+    lede: "Supervised packing, factory and loading workers across the Jalandhar region's industrial clusters.",
     paragraph:
       "The Jalandhar region works in clusters. The city makes hand tools, valves, auto parts and sports goods in PSIEC's focal points and complexes; Kapurthala, PSIEC's other estate in the zone, adds food, starch, sugar and engineering units; and Phagwara and Goraya line NH-44 to the south-east. We take requirements from units in {areas}.",
     areas: [
@@ -87,12 +87,12 @@ export const jalandharPages: LocationCopy[] = [
     faqs: [
       {
         question: "Do you supply contract labour in Jalandhar and Kapurthala?",
-        answer: "Yes. Supervised packing, factory, loading and unloading, and housekeeping crews, on our payroll and run on your site by our supervisor.",
+        answer: "Yes. Supervised packing, factory, loading and unloading, and housekeeping workers, on our payroll and run on your site by our supervisor.",
         category: "commercial",
       },
       {
         question: "Where do your workers come from?",
-        answer: "Job seekers across Jalandhar, Kapurthala and Phagwara apply on our jobs pages for each. We build each crew from them, close to your site.",
+        answer: "Job seekers across Jalandhar, Kapurthala and Phagwara apply on our jobs pages for each. We pick your site's workers from them, from nearby.",
         category: "operations",
       },
       wagesFaq,
@@ -214,20 +214,20 @@ export const jalandharPages: LocationCopy[] = [
     placeId: "kapurthala",
     metaTitle: "Labour Contractor in Kapurthala, Punjab",
     description:
-      "Supervised packing, factory, loading and housekeeping crews for Kapurthala's Industrial Focal Point and the food, starch and engineering units around it.",
+      "Supervised packing, factory, loading and housekeeping workers for Kapurthala's Industrial Focal Point and the food, starch and engineering units around it.",
     heading: "Labour contractor in Kapurthala.",
-    lede: "Supervised packing and factory crews for Kapurthala's focal point and the units around it.",
+    lede: "Supervised packing and factory workers for Kapurthala's focal point and the units around it.",
     paragraph:
       "Kapurthala is the Jalandhar region's second industrial cluster, on the Jalandhar–Ferozepur road and railway. PSIEC runs its Industrial Focal Point. The district's industry is food and beverages, starch, sugar, distilling and textiles, with a foundry and engineering cluster making castings, engine parts and auto components.",
     faqs: [
       {
         question: "Do you supply contract labour in Kapurthala?",
-        answer: "Yes. Packing crews, line and production helpers, loading and unloading, and housekeeping, for units in the focal point and across the district.",
+        answer: "Yes. Packing workers, line and production helpers, loading and unloading, and housekeeping, for units in the focal point and across the district.",
         category: "commercial",
       },
       {
         question: "Can you staff packing lines at food plants?",
-        answer: "Yes. Line packing, cartoning, labelling and dispatch crews, inducted on your site's hygiene and safety rules before they start.",
+        answer: "Yes. Line packing, cartoning, labelling and dispatch workers, inducted on your site's hygiene and safety rules before they start.",
         category: "operations",
       },
       wagesFaq,
@@ -333,9 +333,9 @@ export const jalandharPages: LocationCopy[] = [
     placeId: "jalandhar-focal-point",
     metaTitle: "Labour Contractor in Focal Point, Jalandhar",
     description:
-      "Supervised factory, packing, loading and housekeeping crews for Jalandhar's Industrial Focal Point, Leather Complex and Sports and Surgical Goods Complex.",
+      "Supervised factory, packing, loading and housekeeping workers for Jalandhar's Industrial Focal Point, Leather Complex and Sports and Surgical Goods Complex.",
     heading: "Labour contractor in Focal Point, Jalandhar.",
-    lede: "Supervised crews for Jalandhar's hand tool, valve, auto part, sports goods and leather units.",
+    lede: "Supervised manpower for Jalandhar's hand tool, valve, auto part, sports goods and leather units.",
     paragraph:
       "Jalandhar's industry sits in PSIEC estates: the Industrial Focal Point and its extension, about 305 acres in the MSME-DI district profile, the older Industrial Area, the Sports and Surgical Goods Complex, and the Leather Complex on Kapurthala Road. Its units make hand tools, valves, auto parts, sports and surgical goods, and leather.",
     faqs: [
@@ -346,7 +346,7 @@ export const jalandharPages: LocationCopy[] = [
       },
       {
         question: "Do you cover the Leather and Sports Complexes too?",
-        answer: "Yes. The same supervised crews for units in the Leather Complex, the Sports and Surgical Goods Complex and the Industrial Area.",
+        answer: "Yes. The same supervised manpower for units in the Leather Complex, the Sports and Surgical Goods Complex and the Industrial Area.",
         category: "operations",
       },
       wagesFaq,
@@ -454,9 +454,9 @@ export const jalandharPages: LocationCopy[] = [
     placeId: "phagwara-goraya",
     metaTitle: "Labour Contractor in Phagwara and Goraya",
     description:
-      "Supervised factory, packing, loading and housekeeping crews for Phagwara's mills and industrial area and the Goraya engineering belt on NH-44, Punjab.",
+      "Supervised factory, packing, loading and housekeeping workers for Phagwara's mills and industrial area and the Goraya engineering belt on NH-44, Punjab.",
     heading: "Labour contractor in Phagwara and Goraya.",
-    lede: "Supervised crews for the mills and engineering units along NH-44, south-east of Jalandhar.",
+    lede: "Supervised manpower for the mills and engineering units along NH-44, south-east of Jalandhar.",
     paragraph:
       "Phagwara is a sub-division of Kapurthala district on NH-44, about 20 km from Jalandhar, known for sugar, glucose, starch, fine textiles and engine parts; its industrial area of about 35 acres is fully allotted, per the MSME-DI profile. Goraya, further along the old GT Road in Jalandhar district, was once called the Manchester of Punjab for its foundries and bearings, and still makes fodder cutters and ball bearings.",
     faqs: [
@@ -467,7 +467,7 @@ export const jalandharPages: LocationCopy[] = [
       },
       {
         question: "Can one contract cover Phagwara and Jalandhar sites?",
-        answer: "Yes. Both are in Punjab, on the same rules, so each site gets its own crew and you get one monthly invoice.",
+        answer: "Yes. Both are in Punjab, on the same rules, so each site gets its own team and you get one monthly invoice.",
         category: "commercial",
       },
       wagesFaq,

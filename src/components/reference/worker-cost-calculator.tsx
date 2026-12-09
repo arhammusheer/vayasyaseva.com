@@ -473,9 +473,9 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
           </p>
           <p className="ctc-day-note">The month over {COST_DAYS_A_MONTH} working days.</p>
           <div className="ctc-crew">
-            <p>We supply crews at a rate per manday, with these dues paid by us.</p>
+            <p>We supply manpower at a rate per manday, with these dues paid by us.</p>
             <Link href="/contact" className="ctc-crew-button">
-              Request a crew <ArrowRight size={18} aria-hidden="true" />
+              Request manpower <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>

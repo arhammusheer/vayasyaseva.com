@@ -1,5 +1,5 @@
 /**
- * Place ids a link may name in "Request a crew"'s `#location=` (src/lib/crew-request.ts):
+ * Place ids a link may name in "Request manpower"'s `#location=` (src/lib/crew-request.ts):
  * one per location page (hub and estate, src/content/locations) plus a few
  * industrial areas named on them. Stored values: they are in shared links,
  * so add ids, never rename or remove one (tests/fixtures/stored-ids.lock.json).

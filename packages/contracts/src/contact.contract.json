@@ -87,7 +87,7 @@
         "type": "enum-array",
         "required": false,
         "minItems": 1,
-        "description": "The work the crew will do. One or more role ids.",
+        "description": "The work to be done. One or more role ids.",
         "requiredMessage": "Choose at least one kind of work",
         "values": {
           "factory-helpers": "Factory helpers",
@@ -98,7 +98,7 @@
           "housekeeping": "Housekeeping (factory, office, campus)",
           "iti-trades": "ITI trades (electrician, fitter, welder)",
           "maintenance": "Maintenance technicians",
-          "fabrication-civil": "Fabrication and civil crews",
+          "fabrication-civil": "Fabrication and civil workers",
           "gardening": "Gardening and grounds",
           "data-entry": "Data entry and stores",
           "forklift": "Forklift operators",
@@ -189,7 +189,7 @@
       "startWindow": {
         "type": "enum",
         "required": false,
-        "description": "When the crew should start.",
+        "description": "When the work should start.",
         "requiredMessage": "Choose when work should start",
         "values": {
           "within-1-week": "Within a week",
@@ -229,9 +229,9 @@
       "requestType": {
         "type": "enum",
         "required": false,
-        "description": "What the person is asking for: a crew (the default), a site assessment first, help getting their own site compliant (EPF, ESIC, PT, LWF, contract labour licence, registers, minimum wage; send details and siteState), or a call back about a crew (send headcountBand; the rest is taken on the call).",
+        "description": "What the person is asking for: manpower (the default), a site assessment first, help getting their own site compliant (EPF, ESIC, PT, LWF, contract labour licence, registers, minimum wage; send details and siteState), or a call back about a crew (send headcountBand; the rest is taken on the call).",
         "values": {
-          "crew": "A crew",
+          "crew": "Manpower",
           "site-assessment": "A site assessment",
           "compliance-help": "Compliance help",
           "callback": "A call back"

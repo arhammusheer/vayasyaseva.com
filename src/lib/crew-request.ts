@@ -1,5 +1,5 @@
 /**
- * "Request a crew" (PLAN §8.1): what the server works out from a business
+ * "Request manpower" (PLAN §8.1): what the server works out from a business
  * enquiry, and how a prefilled link maps onto the form.
  *
  * The flags are for our team only. They go into the email to the shared

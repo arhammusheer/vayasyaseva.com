@@ -67,9 +67,9 @@ export const dehradunPages: LocationCopy[] = [
     placeId: "dehradun",
     metaTitle: "Labour Contractor and Manpower Supply in Dehradun",
     description:
-      "Supervised contract labour crews for factories in Dehradun: SIDCUL Selaqui's pharma and industrial estates, Langha Road, Mohabbewala, Laltappar and Rishikesh.",
+      "Supervised contract labour for factories in Dehradun: SIDCUL Selaqui's pharma and industrial estates, Langha Road, Mohabbewala, Laltappar and Rishikesh.",
     heading: "Labour contractor in Dehradun and Selaqui.",
-    lede: "Supervised crews for pharma, food, packaging and engineering units across Dehradun district.",
+    lede: "Supervised manpower for pharma, food, packaging and engineering units across Dehradun district.",
     paragraph:
       "Dehradun's factories sit in a few industrial areas. Selaqui, about 25 km from the city, is the largest: SIIDCUL's Pharma City beside the older Selaqui industrial area, with pharma, electronics, footwear and packaging units. Closer to the city are the Langha Road, Mohabbewala and Laltappar industrial areas and the Patel Nagar estate, and units near Rishikesh and Doiwala make drugs, glass and sugar. We take requirements from units in {areas}.",
     areas: [
@@ -81,18 +81,18 @@ export const dehradunPages: LocationCopy[] = [
     faqs: [
       {
         question: "Do you supply contract labour in Dehradun?",
-        answer: "Yes. Supervised packing, factory, loading and unloading, and housekeeping crews, on our payroll and run on your site by our supervisor.",
+        answer: "Yes. Supervised packing, factory, loading and unloading, and housekeeping workers, on our payroll and run on your site by our supervisor.",
         category: "commercial",
       },
       {
         question: "Where do your workers come from?",
-        answer: "Job seekers across Dehradun, Selaqui, Vikasnagar and Rishikesh apply on our jobs page for the district. We build each crew from them, close to your site.",
+        answer: "Job seekers across Dehradun, Selaqui, Vikasnagar and Rishikesh apply on our jobs page for the district. We pick your site's workers from them, from nearby.",
         category: "operations",
       },
       wagesFaq("Dehradun"),
       {
         question: "Will you visit our site first?",
-        answer: "Yes. We visit before a crew starts, to see the work, the shifts and your hygiene and safety rules.",
+        answer: "Yes. We visit before the workers start, to see the work, the shifts and your hygiene and safety rules.",
         category: "operations",
       },
     ],
@@ -172,28 +172,28 @@ export const dehradunPages: LocationCopy[] = [
     placeId: "selaqui",
     metaTitle: "SIDCUL Selaqui: Contract Labour in Dehradun",
     description:
-      "Contract labour crews for Selaqui industrial area in Dehradun: SIIDCUL's Pharma City and SIDC Selaqui. GMP-trained helpers, packers and housekeeping.",
+      "Contract labour for Selaqui industrial area in Dehradun: SIIDCUL's Pharma City and SIDC Selaqui. GMP-trained helpers, packers and housekeeping.",
     heading: "Contract labour in SIDCUL Selaqui.",
-    lede: "Supervised crews for pharma, FMCG and packaging units in Selaqui, Dehradun, trained to your plant's hygiene rules.",
+    lede: "Supervised manpower for pharma, FMCG and packaging units in Selaqui, Dehradun, trained to your plant's hygiene rules.",
     paragraph:
       "Selaqui is two SIIDCUL estates side by side, about 25 km from Dehradun. Pharma City is a 50-acre estate for drugs, capsules and medical devices. The older SIDC Selaqui mixes electronics, appliances, footwear, apparel, printing, packaging and food units.",
     faqs: [
       {
         question: "Do you supply contract labour to Selaqui units?",
         answer:
-          "Yes. Crews for production support, packing, stores and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
+          "Yes. Workers for production support, packing, stores and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
         category: "operations",
       },
       {
-        question: "Can your crews meet GMP training rules?",
+        question: "Can your workers meet GMP training rules?",
         answer:
-          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each crew around your plant's training, gowning and health checks, and keep the training records.",
+          "Yes. The revised Schedule M names contract staff, cleaners included. We plan each team around your plant's training, gowning and health checks, and keep the training records.",
         category: "operations",
       },
       wagesFaq("Selaqui"),
       {
         question: "Will you visit our site first?",
-        answer: "Yes. We visit before a crew starts, to see the work, the shifts and your hygiene and safety rules.",
+        answer: "Yes. We visit before the workers start, to see the work, the shifts and your hygiene and safety rules.",
         category: "operations",
       },
     ],

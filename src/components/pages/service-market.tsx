@@ -33,7 +33,7 @@ export function serviceMarketLinks(service: ServiceMarketCopy["service"]) {
  * A service in one market (owner direction, 24 Nov 2026): the service's
  * roles, where the teams work in the market (its location page and areas),
  * the state's reference pages as links, four questions and the crew band.
- * English only. Request a crew carries the market's place, as on the
+ * English only. Request manpower carries the market's place, as on the
  * location page.
  */
 export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
@@ -61,7 +61,7 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
             <Button asChild size="lg">
               <Link href={crewHref}>
-                Request a crew <ArrowUpRight aria-hidden="true" />
+                Request manpower <ArrowUpRight aria-hidden="true" />
               </Link>
             </Button>
             <p className="seeker-line">
@@ -93,7 +93,7 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
                 {hub && linkable(hubPath, "en-IN") && (
                   <li>
                     <Link href={hubPath} className="text-link">
-                      All crews in {page.name} <ArrowRight size={18} aria-hidden="true" />
+                      Everything we supply in {page.name} <ArrowRight size={18} aria-hidden="true" />
                     </Link>
                   </li>
                 )}

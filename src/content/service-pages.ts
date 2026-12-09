@@ -34,7 +34,7 @@ export const servicePages: ServiceLandingContent[] = [
     description:
       "Production helpers, packers and material handlers for factories in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam, set to your shifts.",
     heading: "Factory labour for your plant.",
-    lede: "A supervised shopfloor crew sized to your line and your shifts.",
+    lede: "A supervised shopfloor team sized to your line and your shifts.",
     jobs: { role: "factory-helper", label: "Factory helper jobs" },
     rolesHeading: "Roles we staff.",
     roles: [
@@ -60,9 +60,9 @@ export const servicePages: ServiceLandingContent[] = [
         category: "commercial",
       },
       {
-        question: "Can the crew work to our shift pattern?",
+        question: "Can the workers follow our shift pattern?",
         answer:
-          "Yes. Every shift is a full 8 hours, set to your plant’s timings. Tell us the pattern and we plan the crew and its supervision to it.",
+          "Yes. Every shift is a full 8 hours, set to your plant’s timings. Tell us the pattern and we plan the team and its supervision to it.",
         category: "operations",
       },
       {
@@ -74,7 +74,7 @@ export const servicePages: ServiceLandingContent[] = [
       {
         question: "Who provides PPE and uniforms?",
         answer:
-          "Tell us what your site issues and what you need us to provide. We agree it before the crew starts.",
+          "Tell us what your site issues and what you need us to provide. We agree it before the workers start.",
         category: "commercial",
       },
     ],
@@ -82,12 +82,12 @@ export const servicePages: ServiceLandingContent[] = [
   {
     slug: "loading-unloading-labour",
     name: "Loading and unloading",
-    summary: "Loading, unloading, picking, packing, racking and dispatch crews.",
+    summary: "Loading, unloading, picking, packing, racking and dispatch workers.",
     metaTitle: "Loading and Unloading Labour Services for Warehouses",
     description:
       "Loading and unloading labour for warehouses, factory stores and transporters in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
     heading: "Loading and unloading labour for warehouses and dispatch.",
-    lede: "Crews sized to the vehicles you handle and the hours your dock runs.",
+    lede: "Teams sized to the vehicles you handle and the hours your dock runs.",
     jobs: { role: "warehouse", label: "Warehouse jobs" },
     rolesHeading: "Work we staff.",
     roles: [
@@ -99,28 +99,28 @@ export const servicePages: ServiceLandingContent[] = [
       { name: "Dispatch", task: "Stage and load outbound orders." },
     ],
     planning:
-      "Tell us how many vehicles you handle on a normal day and on a peak day, the hours your dock runs and how the goods are packed. We size the crew and its supervision to that.",
+      "Tell us how many vehicles you handle on a normal day and on a peak day, the hours your dock runs and how the goods are packed. We size the team and its supervision to that.",
     faqs: [
       {
-        question: "Can the crew cover night shifts and peak days?",
+        question: "Can the workers cover night shifts and peak days?",
         answer:
-          "Night work and peak days are planned into the crew and its supervision.",
+          "Night work and peak days are planned into the team and its supervision.",
         category: "operations",
       },
       {
-        question: "Do you supply crews for factory stores as well as warehouses?",
+        question: "Do you supply workers for factory stores as well as warehouses?",
         answer:
-          "Yes. We plan loading and unloading crews for factory stores and dispatch, warehouses and transport yards in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
+          "Yes. We plan loading and unloading workers for factory stores and dispatch, warehouses and transport yards in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
         category: "operations",
       },
       {
         question: "Can you supply forklift operators?",
-        answer: "Yes. We supply certified forklift operators, on their own or as part of the loading crew.",
+        answer: "Yes. We supply certified forklift operators, on their own or as part of the loading team.",
         category: "operations",
       },
       {
         question: "Who checks the loads?",
-        answer: "The crew counts and checks each load against the challan and reports any shortage to your stores team.",
+        answer: "The team counts and checks each load against the challan and reports any shortage to your stores team.",
         category: "operations",
       },
       {
@@ -147,7 +147,7 @@ export const servicePages: ServiceLandingContent[] = [
       { name: "Pantry and canteen assistants", task: "Serve and clear the canteen." },
       { name: "Washroom attendants", task: "Washrooms kept clean through the shift." },
       { name: "Facility helpers", task: "Small upkeep jobs around the site." },
-      { name: "Gardeners and grounds crew", task: "Lawns, beds and outdoor areas." },
+      { name: "Gardeners and grounds staff", task: "Lawns, beds and outdoor areas." },
     ],
     planning:
       "Share the premises, the areas to cover, timings and hygiene standards. We plan the team, its routines and supervision around them.",

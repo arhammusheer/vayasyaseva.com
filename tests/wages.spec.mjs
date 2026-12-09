@@ -340,7 +340,7 @@ test('state page doors come from the markets: a jobs hub where the state has one
   assert.deepEqual(official.link, { href: dept.href, label: dept.label });
   const [jobs, crew] = stateDoors('uttarakhand', 'Uttarakhand', dept);
   assert.match(jobs.text, /^Dehradun, Haridwar and the rest of the state\. /);
-  assert.equal(crew.text, 'We supply crews in Dehradun, Haridwar and the rest of Uttarakhand.');
+  assert.equal(crew.text, 'We supply manpower in Dehradun, Haridwar and the rest of Uttarakhand.');
 });
 
 test('Telangana: the table is G.O.Ms. No. 6 as printed, basic only until a VDA is declared', () => {

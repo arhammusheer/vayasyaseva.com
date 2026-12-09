@@ -25,7 +25,7 @@ export type LocationCopy = {
    * Phagwara, in the Jalandhar region's buyer page, since 20 Oct 2026).
    */
   jobsMarket?: JobsMarketId;
-  /** The #location= id the Request a crew link prefills (src/markets/places.ts). */
+  /** The #location= id the Request manpower link prefills (src/markets/places.ts). */
   placeId: PlaceId;
   /** Up to 55 characters before " | Vayasya Seva". */
   metaTitle: string;

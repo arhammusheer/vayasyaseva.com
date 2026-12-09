@@ -38,7 +38,7 @@ const postalAddress = {
 };
 
 /**
- * Where we supply crews: every market with a published buyer page
+ * Where we supply manpower: every market with a published buyer page
  * (src/content/registry/clusters.ts), in MARKET_ORDER, so no market is the
  * company's only or first area (owner direction, 17 Oct 2026). The
  * registered office stays in `address`.
@@ -52,7 +52,7 @@ export function areaServed() {
 export const knowsAbout = [
   "Contract labour for factories",
   "Industrial manpower supply",
-  "Warehouse labour and logistics crews",
+  "Warehouse and logistics labour",
   "Housekeeping and facility services",
   "Data entry operators (DEO) for ERP and SAP",
   "Civil works for industrial sites",

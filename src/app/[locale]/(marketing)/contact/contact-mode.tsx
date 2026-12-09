@@ -9,7 +9,7 @@ import { HEADINGS, type Mode } from "./contact-headings";
  * (canonical /contact). The mode is read in the browser, so the route is
  * prerendered and Link can prefetch it in full; the server HTML carries the
  * crew variant (the Suspense fallbacks in page.tsx). Reading searchParams on
- * the server made every "Request a crew" click wait for a fresh render
+ * the server made every "Request manpower" click wait for a fresh render
  * (18 Oct 2026).
  */
 export function useContactMode(): Mode {

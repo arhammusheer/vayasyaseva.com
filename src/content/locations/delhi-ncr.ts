@@ -33,11 +33,11 @@ export const delhiNcrPages: LocationCopy[] = [
     placeId: "delhi-ncr",
     metaTitle: "Manpower Company and Labour Contractor in Delhi NCR",
     description:
-      "Supervised contract labour crews for factories and warehouses in Delhi NCR: Gurugram and Manesar, Noida, Faridabad, Ghaziabad and Delhi's industrial areas.",
+      "Supervised contract labour for factories and warehouses in Delhi NCR: Gurugram and Manesar, Noida, Faridabad, Ghaziabad and Delhi's industrial areas.",
     heading: "Labour contractor in Delhi NCR.",
-    lede: "Supervised crews for factories, warehouses and facilities across Delhi, Haryana and Uttar Pradesh.",
+    lede: "Supervised manpower for factories, warehouses and facilities across Delhi, Haryana and Uttar Pradesh.",
     paragraph:
-      "Delhi NCR is three states sharing one labour market: a worker can live in Delhi and work in Kundli on Haryana's rate, or live in Ghaziabad and cross into Faridabad. We pay each crew on the rules of the state its site is in. We take requirements from units in {areas}.",
+      "Delhi NCR is three states sharing one labour market: a worker can live in Delhi and work in Kundli on Haryana's rate, or live in Ghaziabad and cross into Faridabad. We pay each site's workers on the rules of its state. We take requirements from units in {areas}.",
     areas: [
       { href: "/locations/delhi-ncr/gurugram-manesar", name: "Gurugram and Manesar" },
       { href: "/locations/delhi-ncr/noida-greater-noida", name: "Noida and Greater Noida" },
@@ -47,11 +47,11 @@ export const delhiNcrPages: LocationCopy[] = [
     faqs: [
       {
         question: "Do you supply contract labour in Delhi NCR?",
-        answer: "Yes. We supply supervised crews on our own payroll for factory work, loading and unloading, and housekeeping in Delhi, Haryana and UP.",
+        answer: "Yes. We supply supervised manpower on our own payroll for factory work, loading and unloading, and housekeeping in Delhi, Haryana and UP.",
         category: "operations",
       },
       {
-        question: "Do the winter pollution curbs affect crews?",
+        question: "Do the winter pollution curbs affect the workers?",
         answer: "They can: at the Graded Response Action Plan's higher stages older diesel trucks cannot enter Delhi and diesel generators are restricted. Tell us what your site depends on and we plan around it.",
         category: "operations",
       },
@@ -159,15 +159,15 @@ export const delhiNcrPages: LocationCopy[] = [
     placeId: "gurugram-manesar",
     metaTitle: "Contract Labour in IMT Manesar and Gurugram",
     description:
-      "Supervised contract labour for IMT Manesar, Udyog Vihar and Gurugram's industrial sectors: factory crews, loading and housekeeping on Haryana's 2026 wage.",
+      "Supervised contract labour for IMT Manesar, Udyog Vihar and Gurugram's industrial sectors: factory workers, loading and housekeeping on Haryana's 2026 wage.",
     heading: "Labour contractor in IMT Manesar and Gurugram.",
-    lede: "Supervised crews for auto component, garment and warehousing units in IMT Manesar, Udyog Vihar and along NH-48.",
+    lede: "Supervised manpower for auto component, garment and warehousing units in IMT Manesar, Udyog Vihar and along NH-48.",
     paragraph:
       "IMT Manesar is HSIIDC's township on NH-48, built in phases from 1997, with a transport hub and a warehousing hub beside it; its units make auto components, die-castings, plastic mouldings and knitted garments. Closer to Delhi, Udyog Vihar in Gurugram has grown since 1976 into 1,124.5 acres of IT, garment and auto-ancillary units.",
     faqs: [
       {
         question: "Do you supply contract labour in Manesar and Gurugram?",
-        answer: "Yes. We supply supervised factory, loading and housekeeping crews to units in IMT Manesar, Udyog Vihar and along NH-48.",
+        answer: "Yes. We supply supervised factory, loading and housekeeping workers to units in IMT Manesar, Udyog Vihar and along NH-48.",
         category: "operations",
       },
       {
@@ -183,7 +183,7 @@ export const delhiNcrPages: LocationCopy[] = [
       },
       {
         question: "How do workers reach Manesar?",
-        answer: "By road on NH-48 and the KMP and Dwarka expressways; no metro reaches Manesar yet. We plan how a crew reaches your gate before it starts.",
+        answer: "By road on NH-48 and the KMP and Dwarka expressways; no metro reaches Manesar yet. We plan how the workers reach your gate before they start.",
         category: "operations",
       },
     ],
@@ -277,15 +277,15 @@ export const delhiNcrPages: LocationCopy[] = [
     placeId: "noida-greater-noida",
     metaTitle: "Contract Labour in Noida and Greater Noida",
     description:
-      "Supervised contract labour for Noida's phases, the export zone and Greater Noida's industrial sectors: factory, garment, loading and housekeeping crews.",
+      "Supervised contract labour for Noida's phases, the export zone and Greater Noida's industrial sectors: factory, garment, loading and housekeeping workers.",
     heading: "Labour contractor in Noida and Greater Noida.",
-    lede: "Supervised crews for electronics, garment and engineering units in Noida, the export zone, Greater Noida and the Yamuna Expressway area.",
+    lede: "Supervised manpower for electronics, garment and engineering units in Noida, the export zone, Greater Noida and the Yamuna Expressway area.",
     paragraph:
       "Noida was set up by the NOIDA Authority in 1976, its three phases taking in the export processing zone; Greater Noida followed in 1991 with its Ecotech sectors, Surajpur and EPIP Kasna. Hosiery and garments is the district's largest industry, beside electronics and engineering goods.",
     faqs: [
       {
         question: "Do you supply contract labour in Noida and Greater Noida?",
-        answer: "Yes. We supply production helpers, packers, line feeders, loading crews and housekeeping, with a supervisor on site.",
+        answer: "Yes. We supply production helpers, packers, line feeders, loading workers and housekeeping, with a supervisor on site.",
         category: "operations",
       },
       {
@@ -364,7 +364,7 @@ export const delhiNcrPages: LocationCopy[] = [
         faqs: [
           {
             question: "Kya aap Noida aur Greater Noida mein contract labour dete hain?",
-            answer: "Haan. Hum production helpers, packers, line feeders, loading crews aur housekeeping dete hain, site par supervisor ke saath.",
+            answer: "Haan. Hum production helpers, packers, line feeders, loading workers aur housekeeping dete hain, site par supervisor ke saath.",
             category: "operations",
           },
           {
@@ -398,13 +398,13 @@ export const delhiNcrPages: LocationCopy[] = [
     description:
       "Supervised contract labour for Faridabad's industrial sectors and Ghaziabad's Sahibabad, Loni and Meerut Road sites, each paid on its own state's wage rate.",
     heading: "Labour contractor in Faridabad and Ghaziabad.",
-    lede: "Supervised crews for engineering, auto component and garment units in Faridabad's sectors and Ghaziabad's industrial sites.",
+    lede: "Supervised manpower for engineering, auto component and garment units in Faridabad's sectors and Ghaziabad's industrial sites.",
     paragraph:
       "Faridabad, founded in 1607 by Shaikh Farid, is Haryana's engineering city, with HSIIDC estates in sectors 31 and 59 and IMT Faridabad in sectors 66 to 69. Across the state border, Ghaziabad's industry runs along Sahibabad, Loni Road and Meerut Road, and engineering goods is its One District One Product sector.",
     faqs: [
       {
         question: "Do you supply contract labour in Faridabad and Ghaziabad?",
-        answer: "Yes. We supply supervised factory, loading and housekeeping crews in Faridabad's sectors and at Sahibabad, Loni and Meerut Road.",
+        answer: "Yes. We supply supervised factory, loading and housekeeping workers in Faridabad's sectors and at Sahibabad, Loni and Meerut Road.",
         category: "operations",
       },
       {
@@ -517,13 +517,13 @@ export const delhiNcrPages: LocationCopy[] = [
     description:
       "Supervised contract labour for Delhi's industrial areas, Bawana, Narela, Okhla, Mayapuri, Wazirpur and Naraina, and Kundli across the Haryana border.",
     heading: "Labour contractor in Delhi's industrial areas.",
-    lede: "Supervised crews for units in Bawana, Narela, Okhla, Mayapuri, Wazirpur and Naraina, and in Kundli just across the border.",
+    lede: "Supervised manpower for units in Bawana, Narela, Okhla, Mayapuri, Wazirpur and Naraina, and in Kundli just across the border.",
     paragraph:
       "Delhi has 28 approved industrial areas with 24,169 units on pollution-board records; Bawana alone holds 8,875, built by DSIIDC for the relocation of units from residential areas. Okhla's units run to garments, leather, pharma and printing. Kundli, across the border in Sonipat, is HSIIDC's estate on NH-44.",
     faqs: [
       {
         question: "Do you supply contract labour in Delhi's industrial areas?",
-        answer: "Yes. We supply supervised crews to units in Bawana, Narela, Okhla, Mayapuri, Wazirpur, Naraina and Kundli.",
+        answer: "Yes. We supply supervised manpower to units in Bawana, Narela, Okhla, Mayapuri, Wazirpur, Naraina and Kundli.",
         category: "operations",
       },
       {
@@ -538,7 +538,7 @@ export const delhiNcrPages: LocationCopy[] = [
         category: "compliance",
       },
       {
-        question: "Do the winter pollution curbs affect crews?",
+        question: "Do the winter pollution curbs affect the workers?",
         answer: "They can affect dispatch and power backup: at higher stages older trucks cannot enter Delhi and diesel generators are restricted. We plan around what your site depends on.",
         category: "operations",
       },

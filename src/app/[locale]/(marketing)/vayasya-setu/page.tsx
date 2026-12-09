@@ -13,7 +13,7 @@ export const generateStaticParams = localeParams("/vayasya-setu");
 
 const TITLE = "Vayasya Setu, Workforce Management System";
 const DESCRIPTION =
-  "Vayasya Setu keeps the attendance, payroll inputs and EPF and ESIC records for each site we staff. Log in to Setu, or ask how it reports for your crew.";
+  "Vayasya Setu keeps the attendance, payroll inputs and EPF and ESIC records for each site we staff. Log in to Setu, or ask how it reports for your workers.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -36,7 +36,7 @@ export default function SetuPage() {
         crumbs={<Breadcrumbs path="/vayasya-setu" locale="en-IN" name="Vayasya Setu" />}
         tone="dark"
         title="Vayasya Setu"
-        lede="The system behind our crews: attendance, wage and challan records for your site, each month."
+        lede="The system behind our workforce: attendance, wage and challan records for your site, each month."
         footnote={
           <Button asChild size="lg" className="mt-4">
             <a href={SETU_LOGIN}>

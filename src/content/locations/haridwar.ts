@@ -28,9 +28,9 @@ export const haridwarPages: LocationCopy[] = [
     placeId: "haridwar",
     metaTitle: "Labour Contractor and Manpower Supply, SIDCUL Haridwar",
     description:
-      "Labour contractor for factories and warehouses in SIDCUL Haridwar, Bahadrabad, Bhagwanpur and Roorkee. Supervised crews with EPF and ESIC records.",
+      "Labour contractor for factories and warehouses in SIDCUL Haridwar, Bahadrabad, Bhagwanpur and Roorkee. Supervised manpower with EPF and ESIC records.",
     heading: "Labour contractor in SIDCUL Haridwar.",
-    lede: "Supervised crews for factories, warehouses and facilities in SIDCUL and across Haridwar.",
+    lede: "Supervised manpower for factories, warehouses and facilities in SIDCUL and across Haridwar.",
     paragraph:
       "SIDCUL Haridwar is the State’s Integrated Industrial Estate in the city’s Ranipur and BHEL area, with FMCG, pharma and engineering plants and their warehouses. We also take requirements from units in {areas}.",
     areas: [{ name: "Bhagwanpur" }, { name: "Bahadrabad" }, { name: "Roorkee" }],
@@ -38,7 +38,7 @@ export const haridwarPages: LocationCopy[] = [
       {
         question: "Do you supply contract labour to SIDCUL units?",
         answer:
-          "Yes. Crews for production, packing, material handling, loading and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
+          "Yes. Workers for production, packing, material handling, loading and dispatch, and housekeeping, planned with your site team and run by our supervisor.",
         category: "operations",
       },
       {
@@ -49,7 +49,7 @@ export const haridwarPages: LocationCopy[] = [
       wagesFaq("Do you pay the Uttarakhand minimum wage?", "Yes. We pay at least the notified rate for the employment and skill.", "Uttarakhand minimum wages"),
       {
         question: "Will you visit our site first?",
-        answer: "Yes. We visit before a crew starts, to see the work, the shifts and your safety rules.",
+        answer: "Yes. We visit before the workers start, to see the work, the shifts and your safety rules.",
         category: "operations",
       },
     ],

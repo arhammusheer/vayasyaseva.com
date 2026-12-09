@@ -531,9 +531,9 @@ export const wageDoors = {
   },
   business: {
     eyebrow: "Hiring for a unit",
-    heading: "Need a crew on your site?",
+    heading: "Need manpower at your site?",
     text: "Tell us the work, the headcount and the shifts.",
-    link: { href: "/contact", label: "Request a crew" },
+    link: { href: "/contact", label: "Request manpower" },
   } satisfies Door,
   /**
    * A state with no jobs hub of its own: the state's Labour Department as
@@ -556,15 +556,15 @@ export const wageDoors = {
   crewIn: (state: string, places: readonly string[], href: string): Door => ({
     eyebrow: "For employers",
     heading: `Hiring in ${state}?`,
-    text: `We supply crews in ${andList(places)}.`,
-    link: { href, label: "Request a crew" },
+    text: `We supply manpower in ${andList(places)}.`,
+    link: { href, label: "Request manpower" },
   }),
   /** A neutral crew door, where no location page covers the state. */
   neutral: {
     eyebrow: "For employers",
     heading: "Hiring for a unit?",
     text: "Tell us where your site is, and we'll say plainly whether we can staff it.",
-    link: { href: "/contact", label: "Request a crew" },
+    link: { href: "/contact", label: "Request manpower" },
   } satisfies Door,
 };
 export type { Door as WageDoor };

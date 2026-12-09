@@ -6,7 +6,7 @@
 
 ## 1. Position
 
-A labour contractor and manpower supply company for factories, warehouses and facilities. The workers are on our payroll. Registered office in Haridwar; crews in every market listed under `/locations` (Bengaluru, Delhi NCR, Haridwar, Jalandhar–Kapurthala, Uttarakhand), none of them first or default (owner direction, 17 Oct 2026). A site elsewhere in India is taken on only once we've checked we can recruit, pay and supervise people there. Home page title and H1 since 16 October 2026: "Labour Contractor and Manpower Supply Company" / "Contract labour for factories, warehouses and facilities". Each market's place terms live on its own `/locations/<market>` and `/jobs/<market>` pages.
+A labour contractor and manpower supply company for factories, warehouses and facilities. The workers are on our payroll. Registered office in Haridwar; manpower in every market listed under `/locations` (Bengaluru, Delhi NCR, Haridwar, Jalandhar–Kapurthala, Uttarakhand), none of them first or default (owner direction, 17 Oct 2026). A site elsewhere in India is taken on only once we've checked we can recruit, pay and supervise people there. Home page title and H1 since 16 October 2026: "Labour Contractor and Manpower Supply Company" / "Contract labour for factories, warehouses and facilities". Each market's place terms live on its own `/locations/<market>` and `/jobs/<market>` pages.
 
 ---
 
@@ -34,8 +34,9 @@ The site is read by Indians: HR, payroll and plant staff, and blue-collar worker
 | cafeteria | canteen |
 | zip code, cell phone | PIN code, mobile |
 | labor, federal | labour, central |
+| crew, Request a crew | workers, team or manpower; the button is "Request manpower" |
 
-"Crew" and "dock" are brand choices; ask the owner before changing them.
+"Crew" left the copy on 10 December 2026 (owner): Indian buyers say manpower, workers or labour. Ids, CSS classes and the form's `requestType: "crew"` keep the old word; they are never shown. "Dock" is a brand choice; ask the owner before changing it.
 
 ### Search vocabulary
 
@@ -48,14 +49,14 @@ Buyers type every mix of the same few words: Bangalore or Bengaluru, labour or l
 | Slot | What goes there | Bengaluru hub, as built |
 |---|---|---|
 | Title | "Labour Contractor and Manpower Supplier in" + the spelling people search | Labour Contractor and Manpower Supplier in Bangalore |
-| Meta description | Opens with "Labour supplier" or "Manpower supplier", names the city as searched, and "contract workers" or "crews" | Labour supplier for factories ... in Bangalore: supervised contract workers in Peenya ... |
+| Meta description | Opens with "Labour supplier" or "Manpower supplier", names the city as searched, and "contract workers" or "manpower" | Labour supplier for factories ... in Bangalore: supervised contract workers in Peenya ... |
 | H1 | "Labour contractor and manpower supplier in" + the official name | Labour contractor and manpower supplier in Bengaluru. |
 | Lede | "contract workers" | Supervised contract workers for factories ... |
 | Paragraph | The old or other name once, as a fact | Bengaluru, named Bangalore until 2014, ... |
 | First FAQ | "Are you a manpower supplier in" + the searched spelling; the answer says "contract labour" | Are you a manpower supplier in Bangalore? |
 | Schema | The place's other names as `alternateName` (`src/markets/schema-org.ts`) | Bangalore |
 
-Estate pages keep "Labour contractor" or "Contract labour" in the H1. Their titles add the city as searched where it fits in 55 characters ("..., Bangalore"), and each description opens with one of "Manpower supplier", "Labour supplier" or "Supervised ... crews", varied across the cluster rather than repeated.
+Estate pages keep "Labour contractor" or "Contract labour" in the H1. Their titles add the city as searched where it fits in 55 characters ("..., Bangalore"), and each description opens with one of "Manpower supplier", "Labour supplier" or "Supervised ... workers", varied across the cluster rather than repeated.
 
 The searched spelling goes in the title and description (what the results page shows and bolds); the official name stays in the H1, body and breadcrumbs. Other spellings by market: Bangalore (Bengaluru), Vizag (Visakhapatnam), Gurgaon (Gurugram), Secunderabad (twin city of Hyderabad), Dehra Dun (Dehradun).
 
@@ -70,7 +71,7 @@ Done on the Bengaluru and Hyderabad pages first (27 Oct 2026). The other markets
 
 #### We are a contractor, not a staffing agency
 
-Vayasya Seva supplies the workforce. Workers are on our rolls: we pay wages, deposit EPF and ESIC, supervise the crew on site and replace absentees. A staffing agency or placement consultancy finds candidates for the client to hire and steps away. Buyers use the agency words too; answer them in body text and FAQs with the difference, and say plainly which one we are. We never describe ourselves as an agency. (Owner's direction, 16 October 2026.)
+Vayasya Seva supplies the workforce. Workers are on our rolls: we pay wages, deposit EPF and ESIC, supervise the workers on site and replace absentees. A staffing agency or placement consultancy finds candidates for the client to hire and steps away. Buyers use the agency words too; answer them in body text and FAQs with the difference, and say plainly which one we are. We never describe ourselves as an agency. (Owner's direction, 16 October 2026.)
 
 | Term | Where it may appear |
 |---|---|
@@ -82,9 +83,9 @@ Say it the same way each time: **"We're a manpower contractor, not a placement a
 Since 16 October 2026 the contractor point has one home: the home page, as benefit 3 ("Our payroll, our paperwork.") and the agency FAQ below. The agency FAQ appears on the home page only (`src/content/agency-faq.ts`); service landings, the location pages, `/services` and `/compliance` carry no agency FAQ and no payroll paragraph. Other pages get at most one line that mentions the payroll, where the page needs it (the `/services` engagement steps), and never repeat the agency answer. The agency FAQ:
 
 > **Are you a manpower agency or a staffing company?**
-> We’re a manpower contractor. An agency sends you candidates to hire. We supply the workers, keep them on our payroll, supervise them on site, replace absentees and handle wages, EPF and ESIC. You get a working crew and one invoice.
+> We’re a manpower contractor. An agency sends you candidates to hire. We supply the workers, keep them on our payroll, supervise them on site, replace absentees and handle wages, EPF and ESIC. You get a working team and one invoice.
 
-"Compliance consultancy" and "compliance consultants" name the compliance help service and the Vayasya Network (CAs, labour lawyers, compliance consultants); they never describe the crew business. (Owner direction, 16 October 2026.)
+"Compliance consultancy" and "compliance consultants" name the compliance help service and the Vayasya Network (CAs, labour lawyers, compliance consultants); they never describe the manpower business. (Owner direction, 16 October 2026.)
 
 Job-seeker pages may use "job consultancy" and "placement" in the same way: say we hire people onto our own rolls and place them at client sites, and that there is no fee.
 

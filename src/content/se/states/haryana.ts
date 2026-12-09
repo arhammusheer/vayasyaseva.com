@@ -102,7 +102,7 @@ export const seState: SeStateDetail = {
         { label: "Spread-over", text: "Work and rest together within 12 hours a day." },
         { label: "Overtime", text: "For seasonal or exceptional pressure of work, up to 156 hours in a quarter, paid at twice the normal rate of wages." },
         { label: "Opening hours", text: "A shop registered online in auto mode is exempt from the fixed opening and closing hours and the Sunday close day since 30 March 2026, on the same hours, rest and overtime limits. A copy of the notification is displayed at the staff entrance." },
-        { label: "Off day", text: "Each employee gets one day off a week. Anyone employed 15 days or more is paid for it." },
+        { label: "Weekly off", text: "Each employee gets one weekly off. Anyone employed 15 days or more is paid for it." },
       ],
     },
     {

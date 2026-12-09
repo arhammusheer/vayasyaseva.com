@@ -172,7 +172,7 @@ export const holidayState: HolidayStateDetail = {
       rows: [
         { label: "Delhi and New Delhi", text: "The 17 holidays in the list, and any two of the 32 restricted holidays, which each employee chooses." },
         { label: "Outside Delhi", text: "Fourteen compulsory holidays, from Republic Day to Id-e-Milad, and three more chosen from a list of 12 by the Central Government Employees Welfare Coordination Committee in the state capital. The nine left over go into that state's restricted holidays." },
-        { label: "Weekends", text: "No substitute holiday is given when a holiday falls on a weekly off or another non-working day, or when two festivals fall on the same day." },
+        { label: "Weekly offs", text: "No substitute holiday is given when a holiday falls on a weekly off or another non-working day, or when two festivals fall on the same day." },
         { label: "Moon dates", text: "The dates of Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad can change with the sighting of the moon. A change at short notice can be announced through PIB, television, radio or newspapers." },
         { label: "Central undertakings", text: "Central government organisations that run industrial, commercial or trading establishments observe up to 16 holidays a year, including 26 January, 15 August and 2 October, and choose the rest themselves." },
       ],

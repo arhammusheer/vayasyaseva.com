@@ -109,7 +109,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       steps: {
         files: {
           title: "Add photos or documents",
-          hint: "Certificates, ITI, licence, salary slip or resume.",
+          hint: "Certificates, ITI, licence, salary slip or biodata.",
           warning: "Please don't send Aadhaar or bank documents.",
         },
         phone: {
@@ -249,7 +249,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       steps: {
         files: {
           title: "Photo ya documents daalein",
-          hint: "Certificate, ITI, licence, salary slip ya resume.",
+          hint: "Certificate, ITI, licence, salary slip ya biodata.",
           warning: "Aadhaar ya bank ke documents na bhejein.",
         },
         phone: {

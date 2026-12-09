@@ -81,7 +81,7 @@ export function EsicPeriods() {
         <span><i style={{ background: "var(--gold-500)" }} />Above it, still covered to the period&apos;s end</span>
         <span><i style={{ background: "var(--neutral-300)" }} />Not covered</span>
       </div>
-      <figcaption>One worker&apos;s year. Coverage is decided at the start of each contribution period, so a raise does not end it mid-period.</figcaption>
+      <figcaption>One worker&apos;s year. Coverage is decided at the start of each contribution period, so an increment does not end it mid-period.</figcaption>
     </figure>
   );
 }

@@ -61,6 +61,13 @@ const PLACE_ERRORS = [
 // Absolutes to check are true, common in code comments, so checked only on
 // copy lines that are not comments, and not in the brand page's own rules text.
 const COPY_ONLY = ["always", "never"];
+// Western words where Indian corporate and blue-collar English has its own
+// (owner, 10 Dec 2026; docs/brand-rules.md, "Indian English"). Copy lines only.
+const WESTERN = [
+  "take-home", "take home", "paycheck", "pay stub", "paystub", "pay raise", "a raise", "résumé",
+  "zip code", "cell phone", "cellphone", "vacation", "time off", "sick days", "cafeteria",
+  "labor", "federal", "gas station", "checking account", "bucks",
+];
 const COPY_ONLY_SKIP = /src\/content\/brand\.ts$/;
 const TIER2 = [
   "robust", "comprehensive", "cutting-edge", "innovative", "streamline",
@@ -112,7 +119,7 @@ function walk(p, out) {
 const files = [];
 for (const s of SCAN) walk(join(ROOT, s), files);
 
-const hits = { place: [], tier1: [], prohibited: [], tier2: [], tier3: [], tierV: [], constructions: [], dashes: [] };
+const hits = { place: [], western: [], tier1: [], prohibited: [], tier2: [], tier3: [], tierV: [], constructions: [], dashes: [] };
 let totalDashes = 0;
 let totalChars = 0;
 const wordCounts = new Map();
@@ -155,6 +162,7 @@ for (const file of files) {
     check(TIER1, "tier1");
     check(PROHIBITED, "prohibited");
     if (!/^(\/\/|\*|\/\*)/.test(text) && !/\bError\(/.test(text) && !COPY_ONLY_SKIP.test(rel)) check(COPY_ONLY, "prohibited");
+    if (!/^(\/\/|\*|\/\*)/.test(text)) check(WESTERN, "western");
     check(TIER2, "tier2");
     if (showAll) {
       check(TIER3, "tier3");
@@ -178,6 +186,7 @@ console.log(`Scanned ${files.length} files.`);
 console.log(`Em dashes: ${totalDashes} (1 per ${totalDashes ? Math.round(totalChars / totalDashes) : "∞"} chars of copy; registry threshold 1 per 220)`);
 
 section("Place-name errors (fail)", hits.place, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
+section("Western words (use the Indian word: in-hand, salary slip, biodata, leave, PIN code, mobile, canteen…)", hits.western, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Tier 1 / claim words (review: does the claim hold?)", [...hits.tier1, ...hits.prohibited], (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Tier 2 (review)", hits.tier2, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Constructions (review)", hits.constructions, (h) => `${h.loc}  [${h.id}]  ${trunc(h.text)}`);

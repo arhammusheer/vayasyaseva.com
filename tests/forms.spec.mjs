@@ -9,7 +9,8 @@ await context.addInitScript(() => {
   const widgets=new Map();
   window.widgetStats={rendered:0,removed:0,resets:0};
   window.turnstile={
-    render:(box,options)=>{const id='widget-'+(++window.widgetStats.rendered);widgets.set(id,options);queueMicrotask(()=>options.callback(id));return id;},
+    // localStorage turnstile-silent: the check never finishes (no token), as on the phones that lost applications in Dec 2026.
+    render:(box,options)=>{const id='widget-'+(++window.widgetStats.rendered);widgets.set(id,options);if(!localStorage.getItem('turnstile-silent'))queueMicrotask(()=>options.callback(id));return id;},
     reset:id=>{if(!widgets.has(id))throw new Error('Resetting a removed widget');window.widgetStats.resets++;queueMicrotask(()=>widgets.get(id)?.callback(id+'-reset'));},
     remove:id=>{widgets.delete(id);window.widgetStats.removed++;},
   };
@@ -37,7 +38,7 @@ const complete='?work=any&experience=fresher&education=12th&shift=day&start=now&
 async function open(path){await page.goto(origin+path);await page.waitForTimeout(150);}
 async function tick(){await page.waitForTimeout(100);}
 async function send(){await page.locator('[data-analytics-form=quick] button[type=submit]').click();}
-async function fill(){await page.locator('#quick-name').fill('Form Test');await page.locator('#quick-phone').fill('9999900001');await page.locator('[name=agree]').check();}
+async function fill(){await page.locator('#quick-name').fill('Form Test');await page.locator('#quick-phone').fill('9999900001');}
 async function visible(selector){await page.waitForFunction(s=>{const el=document.querySelector(s);return el&&document.activeElement===el&&el.getBoundingClientRect().top>=64&&el.getBoundingClientRect().top<200;},selector,{timeout:8000});}
 try {
   // Search landing pages keep their URLs, self-canonicals and useful content.
@@ -79,16 +80,19 @@ try {
   assert.equal(await page.evaluate(()=>document.activeElement.id),'quick-name');
   await page.locator('#quick-phone').fill('9999900001');
   assert.equal(await page.locator('#quick-phone-error').count(),0);
-  await page.locator('[name=agree]').check();assert.equal(await page.locator('#quick-agree-error').count(),0);
+  // No checkbox (owner, 10 Dec 2026): the consent line sits above Send and Send names it.
+  assert.equal(await page.locator('[name=agree]').count(),0);
+  assert.match(await page.locator('#quick-consent').textContent(),/By sending, you confirm you are 18 or older/);
+  assert.equal(await page.locator('[data-analytics-form=quick] button[type=submit]').getAttribute('aria-describedby'),'quick-consent');
   await tick();
   const saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('vayasya-quick-apply')));
   assert.equal(saved.name,'Form Test');assert.equal(saved.phone,'9999900001');assert.equal('consent' in saved,false);assert.equal('agreed' in saved,false);
   // Restored silently (owner, 1 Dec 2026): no notice, no Resume or Clear draft.
   await page.reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Form Test');
   assert.equal(await page.locator('[data-draft-notice]').count(),0);
-  assert.equal(await page.locator('#quick-name').inputValue(),'Form Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');assert.equal(await page.locator('[name=agree]').isChecked(),false);
+  assert.equal(await page.locator('#quick-name').inputValue(),'Form Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
   await page.evaluate(()=>sessionStorage.removeItem('vayasya-quick-apply'));await page.reload();await visible('#quick-q-work');
-  console.log('Inline errors clear without stealing focus; drafts restore all text and require fresh consent');
+  console.log('Inline errors clear without stealing focus; the consent line sits above Send; drafts restore all text');
   // A response is lost after the application was accepted: the retry must
   // use the exact frozen payload, even after reloading the browser tab.
   await open('/en-in/jobs/apply'+complete);await fill();failSubmit=true;
@@ -116,9 +120,15 @@ try {
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('vayasya-quick-submission')),null);
   await send();await visible('.jobs-done h2');assert.equal(starts,expiredBefore+2);
   console.log('An expired ticket unlocks the form and the next Send starts afresh');
-  // The checkbox line opens /jobs/privacy in a new tab; Back to Apply there closes the tab, leaving the form as it was.
+  // The browser check never finishes: Send waits, then goes unchecked instead of failing.
+  await page.evaluate(()=>{sessionStorage.clear();localStorage.setItem('turnstile-silent','1');});await open('/en-in/jobs/apply'+complete);await fill();
+  const silentBefore=starts;await send();await page.locator('.jobs-done h2').waitFor({timeout:15000});
+  assert.equal(starts,silentBefore+1);assert.equal(startedBodies.at(-1).turnstileToken,'unchecked');
+  await page.evaluate(()=>localStorage.removeItem('turnstile-silent'));
+  console.log('A check that never finishes no longer stops the application: it goes unchecked');
+  // The consent line opens /jobs/privacy in a new tab; Back to Apply there closes the tab, leaving the form as it was.
   await page.evaluate(()=>sessionStorage.clear());await open('/en-in/jobs/apply'+complete);
-  const details=page.locator('#quick-keep a');
+  const details=page.locator('#quick-consent a');
   assert.equal(await details.getAttribute('href'),'/en-in/jobs/privacy');assert.equal(await details.getAttribute('target'),'_blank');
   await page.locator('#quick-name').fill('Draft Test');await page.locator('#quick-phone').fill('9999900001');await tick();
   const [notice]=await Promise.all([page.context().waitForEvent('page'),details.click()]);
@@ -130,7 +140,6 @@ try {
   assert.equal(await page.locator('main a[href="/en-in/privacy#job-seekers"]').count(),1);
   await page.locator('main a.jobs-submit').click();await page.waitForURL('**/en-in/jobs/apply**');await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Draft Test');
   assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
-  assert.equal(await page.locator('[name=agree]').isChecked(),false);
   // One no-fee line in the page (the form's footer), with no link off the form; the done screen says only what we do if the work fits.
   assert.match(await page.locator('main .quick-note').textContent(),/No fee to apply\./);
   assert.equal(await page.locator('main a[href*="fees-and-fraud"]').count(),0);

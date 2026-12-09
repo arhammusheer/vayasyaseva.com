@@ -81,11 +81,14 @@ const FADE_DEPTH = 1;
 type Phase = { name: "form" } | { name: "sending"; message: string; verifying?: true } | { name: "done"; ref: string };
 
 /**
- * How long Send waits for the browser check before saying it failed: the
- * check finishing on a slow connection, or a token being renewed. Once the
- * check asks for a tap, the person gets longer to make it.
+ * How long Send waits for the browser check (Turnstile): the check finishing
+ * on a slow connection, or a token being renewed. Once the check asks for a
+ * tap, the person gets longer to make it. After that the application goes
+ * anyway, unchecked, and the server rate-limits it like the agent routes
+ * (owner, 10 Dec 2026: 13 people lost in 11 days to a check that never
+ * finished; none of them had been asked to tap).
  */
-const CHECK_WAIT_MS = 15_000;
+const CHECK_WAIT_MS = 8_000;
 /**
  * A click on a waiting question rings the current one only when a second
  * click follows within this long (owner, 2 Dec 2026), so one stray click
@@ -94,7 +97,9 @@ const CHECK_WAIT_MS = 15_000;
  * two unrelated clicks do not.
  */
 const NUDGE_WINDOW_MS = 2_000;
-const TAP_WAIT_MS = 120_000;
+const TAP_WAIT_MS = 60_000;
+/** Sent in place of a token when the check gave none (the server then rate-limits the start). */
+const UNCHECKED = "unchecked";
 
 /**
  * The guided jobs form. Every question shows from the start, so the whole
@@ -135,7 +140,6 @@ export function QuickApply({
   const [confirmed, setConfirmed] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [agreed, setAgreed] = useState(false);
   const [failedChecks, setFailedChecks] = useState<string[] | null>(null);
   const [phase, setPhase] = useState<Phase>({ name: "form" });
   const { token: turnstileToken, box: turnstileBox, onReady: onVerificationReady, onError: onVerificationError, reset: resetTurnstile, fresh: freshToken, waitForToken, isChallenged, interactive, challenged } = useTurnstile("jobs_start", "quick", locale === "hi-IN" ? "hi" : "en");
@@ -274,7 +278,7 @@ export function QuickApply({
     if (!payload) return;
     // An interrupted send restores the exact request, rather than new edits.
     /* eslint-disable react-hooks/set-state-in-effect */
-    setName(payload.name ?? ""); setPhone(payload.phone); setAgreed(true);
+    setName(payload.name ?? ""); setPhone(payload.phone);
     setAnswers((payload.answers ?? {}) as Answers); setConfirmed(Object.keys(payload.answers ?? {}));
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [submission.attempt]);
@@ -282,16 +286,15 @@ export function QuickApply({
   const visibleChecks = useMemo(() => (failedChecks ?? []).filter((key) => {
     if (key === "name") return name.trim().length < 2;
     if (key === "phone") return !normaliseIndianMobile(phone);
-    if (key === "agree") return !agreed;
     if (key === "verification") return !turnstileToken && !submission.attempt;
     return true;
-  }), [failedChecks, name, phone, agreed, turnstileToken, submission.attempt]);
+  }), [failedChecks, name, phone, turnstileToken, submission.attempt]);
   const errorFor = (key: string) => visibleChecks.includes(key) ? (key === "name" ? t.errors.name : form.errors[key as keyof typeof form.errors]) : undefined;
-  const summaryChecks = visibleChecks.filter((key) => key !== "name" && key !== "phone" && key !== "agree");
+  const summaryChecks = visibleChecks.filter((key) => key !== "name" && key !== "phone");
   function clearDraft() {
     draft.clear(); submission.clear(); filePicker.clear();
     const defaults = pageAnswers(pageRole, pageHub);
-    setAnswers(defaults); setConfirmed(Object.keys(defaults)); setGiven(Object.keys(defaults)); setReopened([]); setName(""); setPhone(""); setAgreed(false); setMissingFiles(false); setFailedChecks(null);
+    setAnswers(defaults); setConfirmed(Object.keys(defaults)); setGiven(Object.keys(defaults)); setReopened([]); setName(""); setPhone(""); setMissingFiles(false); setFailedChecks(null);
     started.current = false;
     resetTurnstile();
     requestAnimationFrame(() => revealFormTarget(root.current?.querySelector<HTMLElement>(".quick-question") ?? null, { instant: true }));
@@ -321,8 +324,8 @@ export function QuickApply({
   useEffect(() => {
     if (phase.name === "done") return revealFormTarget(doneHeading.current, { instant: true });
     if (phase.name !== "form" || !failedChecks?.length) return;
-    const field = failedChecks?.find((key) => key === "name" || key === "phone" || key === "agree");
-    const target = field ? root.current?.querySelector<HTMLElement>(field === "agree" ? '[name="agree"]' : `#quick-${field}`) : errorSummary.current;
+    const field = failedChecks?.find((key) => key === "name" || key === "phone");
+    const target = field ? root.current?.querySelector<HTMLElement>(`#quick-${field}`) : errorSummary.current;
     return revealFormTarget(target ?? null);
   }, [phase.name, failedChecks]);
 
@@ -441,15 +444,15 @@ export function QuickApply({
    * A token for the start request. Send no longer fails while the check is
    * still running or renewing a token: it waits (CHECK_WAIT_MS), and longer
    * once the check asks for a tap (TAP_WAIT_MS, the box scrolled into view
-   * above). Null only when no token came at all.
+   * above). When no token comes at all, the application goes unchecked
+   * rather than failing (UNCHECKED).
    */
-  async function verification(): Promise<string | null> {
+  async function verification(): Promise<{ token: string; checked: boolean }> {
     const now = freshToken();
-    if (now) return now;
+    if (now) return { token: now, checked: true };
     setPhase({ name: "sending", message: form.sending, verifying: true });
-    const token = await waitForToken(CHECK_WAIT_MS);
-    if (token) return token;
-    return isChallenged() ? waitForToken(TAP_WAIT_MS) : null;
+    const token = (await waitForToken(CHECK_WAIT_MS)) ?? (isChallenged() ? await waitForToken(TAP_WAIT_MS) : null);
+    return token ? { token, checked: true } : { token: UNCHECKED, checked: false };
   }
 
   async function submit(event: React.FormEvent) {
@@ -457,7 +460,6 @@ export function QuickApply({
     const failed: string[] = [];
     if (name.trim().length < 2) failed.push("name");
     if (!normaliseIndianMobile(phone)) failed.push("phone");
-    if (!agreed) failed.push("agree");
     setFailedChecks(failed);
     if (failed.length) {
       track("job_form_error", { reason: "validation", checks: failed.join(","), challenged });
@@ -473,19 +475,17 @@ export function QuickApply({
     const path = splitLocalePath(window.location.pathname).path;
     const pagePath = isPagePath(path) ? path : null;
     let uploadFailed = null as string | null;
+    // Whether the browser check passed; "no" when the application went without it.
+    let checked: "yes" | "no" = "yes";
     try {
       let ref: string | null = null;
       // A start the server refuses for the check (a token that expired on
       // the way) is tried once more with a new token; every start resets the
       // widget, since a token works once.
       for (let tries = 0; ; tries++) {
-        const token = submission.attempt ? "" : await verification();
-        if (token === null) {
-          setFailedChecks(["verification"]);
-          setPhase({ name: "form" });
-          track("job_form_error", { reason: "validation", checks: "verification", challenged });
-          return;
-        }
+        const check = submission.attempt ? { token: "", checked: true } : await verification();
+        const token = check.token;
+        if (!check.checked) checked = "no";
         setPhase({ name: "sending", message: form.sending });
         try {
           ref = await submission.send({
@@ -525,6 +525,7 @@ export function QuickApply({
         home_state: (answers.home?.[0] && homeStateOf(answers.home[0])) ?? "none",
         ...formTiming("quick"),
         challenged,
+        checked,
       });
       trackConversion("jobApplication");
     } catch (error) {
@@ -714,20 +715,6 @@ export function QuickApply({
             />
             {errorFor("phone") && <p id="quick-phone-error" className="jobs-error" role="alert">{errorFor("phone")}</p>}
             <JobFilePicker locale={locale} picker={filePicker} disabled={locked} compact optionalLabel={t.details.optional} />
-            <label className="jobs-check mt-6">
-              <input type="checkbox" name="agree" aria-invalid={visibleChecks.includes("agree") || undefined} aria-describedby={errorFor("agree") ? "quick-agree-error quick-keep" : "quick-keep"} checked={agreed} onChange={(e) => setAgreed(e.target.checked)} disabled={locked} />
-              <span>{form.steps.phone.agree}</span>
-            </label>
-            {/* Straight under the box it is about, above the notice line. */}
-            {errorFor("agree") && <p id="quick-agree-error" className="jobs-error jobs-check-error" role="alert">{errorFor("agree")}</p>}
-            {/* The applicant notice opens in a new tab, so this form and its
-                answers stay as they are; the tab's draft covers a reload. */}
-            <p id="quick-keep" className="jobs-check-note">
-              {form.steps.phone.keep}{" "}
-              <a href={localePath("/jobs/privacy", locale)} target="_blank" rel="noopener" className="jobs-check-link underline underline-offset-4">
-                {form.steps.phone.details}&nbsp;<span aria-hidden="true">→</span>
-              </a>
-            </p>
             {summaryChecks.length > 0 && (
               <ul ref={errorSummary} id="quick-errors" tabIndex={-1} className="jobs-errors form-scroll-target" role="alert">
                 {summaryChecks.map((key) => form.errors[key as keyof typeof form.errors]).map((e) => (
@@ -735,7 +722,16 @@ export function QuickApply({
                 ))}
               </ul>
             )}
-            <button type="submit" className="jobs-submit mt-6" disabled={sending}>
+            {/* Sending is the agreement (no checkbox, owner 10 Dec 2026), so the
+                line sits straight above Send. The applicant notice opens in a
+                new tab, so this form and its answers stay as they are. */}
+            <p id="quick-consent" className="jobs-check-note mt-8">
+              {form.steps.phone.consent}{" "}
+              <a href={localePath("/jobs/privacy", locale)} target="_blank" rel="noopener" className="jobs-check-link underline underline-offset-4">
+                {form.steps.phone.details}&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            </p>
+            <button type="submit" className="jobs-submit mt-4" aria-describedby="quick-consent" disabled={sending}>
               {sending && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
               {submission.attempt ? form.retry : t.details.send}
             </button>

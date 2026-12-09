@@ -79,6 +79,15 @@ const meta = (ctx: SubmissionContext) => ({ idempotencyKey: ctx.idempotencyKey }
 type JobsStart = z.output<typeof jobsStartRequestSchema>;
 
 /**
+ * Starts whose Turnstile token failed (or never came: the form sends
+ * "unchecked" after waiting). They are no longer refused (owner, 10 Dec
+ * 2026: people lost to a check that never finished): they go on under the
+ * agent routes' rate limits, which already accept applications with no
+ * check at all, and the ticket says so (`checked: false`).
+ */
+const uncheckedStarts = new WeakSet<SubmissionContext>();
+
+/**
  * Step 1 of a jobs submission: checks Turnstile, issues the reference, and
  * returns one short-lived upload URL per declared file plus a signed ticket.
  * AI agents use /api/agent/jobs instead, which needs no Turnstile.
@@ -94,10 +103,16 @@ export const jobsStartRoute: SubmissionRoute<JobsStart> = {
   async verify(value, ctx) {
     const outcome = await checkTurnstile(value.turnstileToken, ctx.ip);
     if (outcome === "not_configured") return NextResponse.json({ error: "unavailable" }, { status: 503 });
-    if (outcome === "failed") return NextResponse.json({ error: "verification_failed", agentRoute: "/api/agent/jobs" }, { status: 403 });
+    if (outcome === "failed") {
+      uncheckedStarts.add(ctx);
+      console.warn("[JOBS START UNCHECKED]", { ip: ctx.ip });
+    }
     return null;
   },
-  handle: ({ source, locale, pageCluster, pagePath, role, hub, files }, ctx) => start(ctx, { source, locale, pageCluster, pagePath, role, hub }, files),
+  // Only unchecked starts are limited, exactly as /api/agent/jobs/start is.
+  screen: async (_value, ctx) => (uncheckedStarts.has(ctx) ? agentLimits(ctx) : { release: async () => {} }),
+  handle: ({ source, locale, pageCluster, pagePath, role, hub, files }, ctx) =>
+    start(ctx, { source, locale, pageCluster, pagePath, role, hub, ...(uncheckedStarts.has(ctx) ? { checked: false } : {}) }, files),
   fail: (error) => unavailable("jobs/start", error),
 };
 

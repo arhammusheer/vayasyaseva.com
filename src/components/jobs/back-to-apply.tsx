@@ -14,7 +14,7 @@ function jobsReferrer(): string | undefined {
 }
 
 /**
- * "Back to Apply" on /jobs/privacy. Reached from the form's checkbox line,
+ * "Back to Apply" on /jobs/privacy. Reached from the form's consent line,
  * which opens this page in a new tab: there it closes the tab, so the
  * person is back on the form they were filling, answers intact. In the
  * same tab it goes back (the form restores its draft). If the tab cannot

@@ -10,7 +10,7 @@ Keep these words out of reader copy: ಸ್ವೀಕರಿಸು, ಬಯಸು, 
 
 The loanwords ಫ್ಯಾಕ್ಟರಿ, ವೇರ್‌ಹೌಸ್, ಪ್ಯಾಕಿಂಗ್ and ಶಿಫ್ಟ್ read naturally. Keep them.
 
-Changing the consent checkbox (`agree` in `src/content/pages/jobs.ts`) or any `jobs-privacy.ts` text changes what applicants agree to: bump `TALENT_CONSENT_VERSION` in `src/lib/talent-intake/server.ts` in the same change. Until the owner signs off such a change, the privacy page and the checkbox keep their older wording (for example ಅರ್ಜಿ ಸಲ್ಲಿಸಲು, ಸಂಖ್ಯೆ).
+Changing the consent line above Send (`consent` in `src/content/pages/jobs.ts`) or any `jobs-privacy.ts` text changes what applicants agree to: bump `TALENT_CONSENT_VERSION` in `src/lib/talent-intake/server.ts` in the same change. Until the owner signs off such a change, the privacy page and the consent line keep their older wording (for example ಅರ್ಜಿ ಸಲ್ಲಿಸಲು, ಸಂಖ್ಯೆ).
 
 ## Terms
 

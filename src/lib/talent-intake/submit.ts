@@ -107,6 +107,8 @@ export async function forwardSubmission(
     page_cluster: payload.data.pageCluster ?? "none",
     area: areaSet(payload.data.answers?.area?.[0]),
     files: payload.data.attachments.length,
+    // Whether a browser check passed: never on the agent routes, and not on form tickets marked unchecked.
+    checked: channel === "agent" || draft.checked === false ? "no" : "yes",
     ...extras.firstTouch,
   });
   const body: JobsSubmitResponse = { ref: draft.ref };

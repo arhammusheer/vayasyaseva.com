@@ -15,23 +15,130 @@ import type { HolidayStateDetail } from "../types";
  * holidays was found. The First Amendment Act, 2025 (passed 10 Mar 2026,
  * per DIPR) was not read in its gazetted text.
  *
- * Left out: the lists. The 2027 list (Home Department notification No.
- * GAB/GEN/16/2010(Pt), 1 Oct 2026: 15 general holidays over 24 days, 58
- * restricted, 12 under the Negotiable Instruments Act) is read from the
- * Nagaland Gazette of 15 Oct 2026 on govtpress.nagaland.gov.in, but no
- * other publisher's copy of it was found to check it against. The 2026
- * list (No. GAB/GEN/16/2010 (Pt), 29 Oct 2025; DIPR noticed two
- * corrections) is in the Nagaland Gazette of 15 Dec 2025, Part IIA
- * (Annexures I to III, govtpress.nagaland.gov.in, found 9 Dec 2026), not
- * yet read.
+ * The 2027 list is Home Department notification No. GAB/GEN/16/2010(Pt)
+ * of 1 Oct 2026 in the Nagaland Gazette of 15 Oct 2026, Part IIA (pp. 4 to
+ * 6 of the Directorate's compilation on govtpress.nagaland.gov.in, a scan,
+ * read from page images on 10 Dec 2026, each date checked against its
+ * printed weekday): Annexure I, 15 general holidays over 24 days, one row
+ * per day; Annexure II, 58 restricted holidays, one row per day; Annexure
+ * III, 12 holidays under the Negotiable Instruments Act, all of them days
+ * already in Annexure I, so only the 1 April closing of bank accounts is a
+ * bank row. No other publisher carries Annexure II date for date:
+ * qppstudio agrees on every general holiday to August and TeamLease
+ * RegTech on the dates it names and the counts, so the restricted dates
+ * rest on the gazette alone.
+ *
+ * Left out: the 2026 list (No. GAB/GEN/16/2010 (Pt), 29 Oct 2025; DIPR
+ * noticed two corrections), in the Nagaland Gazette of 15 Dec 2025, Part
+ * IIA (Annexures I to III, govtpress.nagaland.gov.in, found 9 Dec 2026),
+ * not yet read.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "nagaland",
   name: "Nagaland",
-  lists: {},
-  expected: {
-    lastNotified: "29 October 2025",
-    note: "Nagaland notified its 2026 list on 29 October 2025 and its 2027 list on 1 October 2026, published in the Nagaland Gazette of 15 October 2026. This page will carry the 2027 dates once they are checked against other publishers.",
+  lists: {
+    2027: {
+      sourceId: "nl-hol-2027",
+      notified: "Home Department notification No. GAB/GEN/16/2010(Pt), 1 October 2026 (Nagaland Gazette, Part IIA, 15 October 2026)",
+      restrictedNote: "15 general holidays over 24 days, Christmas from 23 to 31 December among them; employees may take up to three days of the 58 restricted holidays, most of them tribal festivals. Banks close on 12 of the general holidays under the Negotiable Instruments Act (Christmas from 24 to 27 December) and on 1 April. Muslim holidays depend on the moon.",
+      holidays: [
+        { date: "2027-01-01", name: "New Year's Day", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-23", name: "Holi", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Milad-un-Nabi or Id-e-Milad (Prophet Mohammad's Birthday)", kind: "public" },
+        { date: "2027-08-25", name: "Janmashtami (Vaishnav)", kind: "public" },
+        { date: "2027-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
+        { date: "2027-10-08", name: "Dussehra (Durga Puja)", kind: "public" },
+        { date: "2027-10-09", name: "Dussehra (Durga Puja)", kind: "public" },
+        { date: "2027-10-29", name: "Diwali (Deepavali)", kind: "public" },
+        { date: "2027-11-14", name: "Guru Nanak's Birthday", kind: "public" },
+        { date: "2027-12-01", name: "State Inauguration Day", kind: "public" },
+        { date: "2027-12-23", name: "Christmas", kind: "public" },
+        { date: "2027-12-24", name: "Christmas", kind: "public" },
+        { date: "2027-12-25", name: "Christmas", kind: "public" },
+        { date: "2027-12-26", name: "Christmas", kind: "public" },
+        { date: "2027-12-27", name: "Christmas", kind: "public" },
+        { date: "2027-12-28", name: "Christmas", kind: "public" },
+        { date: "2027-12-29", name: "Christmas", kind: "public" },
+        { date: "2027-12-30", name: "Christmas", kind: "public" },
+        { date: "2027-12-31", name: "Christmas", kind: "public" },
+        { date: "2027-01-05", name: "Thuni (Chakhesang)", kind: "restricted" },
+        { date: "2027-01-07", name: "Chithuni (Mao)", kind: "restricted" },
+        { date: "2027-01-13", name: "Poang Lüm (Chang)", kind: "restricted" },
+        { date: "2027-01-13", name: "Aai-Sagi (Mech Kachari)", kind: "restricted" },
+        { date: "2027-01-15", name: "Sökrönye (Chakhesang)", kind: "restricted" },
+        { date: "2027-01-16", name: "Tsungkamneo (Yimkhiung)", kind: "restricted" },
+        { date: "2027-01-17", name: "Mimkut (Kuki)", kind: "restricted" },
+        { date: "2027-01-18", name: "Kuhlang-Nyi (Tikhir)", kind: "restricted" },
+        { date: "2027-01-20", name: "Khaozaosie-Hok-Ah (Khiamniungan)", kind: "restricted" },
+        { date: "2027-01-23", name: "Tsahyok-Nyi (Tikhir; women only)", kind: "restricted" },
+        { date: "2027-01-27", name: "Bishu (Kachari)", kind: "restricted" },
+        { date: "2027-02-11", name: "Basant Panchami / Sri Panchami", kind: "restricted" },
+        { date: "2027-02-18", name: "Totino", kind: "restricted" },
+        { date: "2027-02-25", name: "Sekrenyi (Angami)", kind: "restricted" },
+        { date: "2027-03-11", name: "Mileinyi (Zeliang)", kind: "restricted" },
+        { date: "2027-03-12", name: "Tsohsu (Sangtam)", kind: "restricted" },
+        { date: "2027-04-01", name: "Kündanglüm (Chang)", kind: "restricted" },
+        { date: "2027-04-01", name: "Aoleang (Konyak)", kind: "restricted" },
+        { date: "2027-04-02", name: "Aoleang (Konyak)", kind: "restricted" },
+        { date: "2027-04-01", name: "Phom Monyu", kind: "restricted" },
+        { date: "2027-04-02", name: "Phom Monyu", kind: "restricted" },
+        { date: "2027-04-03", name: "Holong Monglashi", kind: "restricted" },
+        { date: "2027-04-13", name: "Manipur New Year's Day", kind: "restricted" },
+        { date: "2027-04-15", name: "Vaisakhadi (Bengal) / Bahag Bihu (Assam)", kind: "restricted" },
+        { date: "2027-04-16", name: "Wungthsunyo (Yimkhiung)", kind: "restricted" },
+        { date: "2027-04-21", name: "Pochury Commemoration Day", kind: "restricted" },
+        { date: "2027-04-24", name: "Tsukhenie (Chakhesang)", kind: "restricted" },
+        { date: "2027-05-02", name: "Moatsu (Ao)", kind: "restricted" },
+        { date: "2027-05-03", name: "Woplong", kind: "restricted" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2027-06-06", name: "Phom Day", kind: "restricted" },
+        { date: "2027-06-16", name: "Muharram", kind: "restricted" },
+        { date: "2027-07-08", name: "Tuluni (Sumi)", kind: "restricted" },
+        { date: "2027-07-31", name: "Naknyulüm (Chang)", kind: "restricted" },
+        { date: "2027-08-01", name: "Tsungremmong (Ao)", kind: "restricted" },
+        { date: "2027-08-02", name: "Tsungremmong (Ao)", kind: "restricted" },
+        { date: "2027-08-07", name: "Biam (Khiamniungan)", kind: "restricted" },
+        { date: "2027-08-08", name: "Metumnyo (Yimkhiung)", kind: "restricted" },
+        { date: "2027-08-13", name: "Patriot's Day (Manipur)", kind: "restricted" },
+        { date: "2027-08-18", name: "Hunapungbi (Sangtam)", kind: "restricted" },
+        { date: "2027-08-28", name: "Khoupfhünyi (Angami)", kind: "restricted" },
+        { date: "2027-09-03", name: "Mungmung (Sangtam)", kind: "restricted" },
+        { date: "2027-09-06", name: "Black Day (Pochury)", kind: "restricted" },
+        { date: "2027-09-12", name: "Onam or Thiru Onam Day (Kerala)", kind: "restricted" },
+        { date: "2027-09-28", name: "Lao-Ong Mo (Konyak)", kind: "restricted" },
+        { date: "2027-10-05", name: "Tsokum (Khiamniungan)", kind: "restricted" },
+        { date: "2027-10-05", name: "Yemshe (Pochury)", kind: "restricted" },
+        { date: "2027-10-07", name: "Dussehra (Mahastami)", kind: "restricted" },
+        { date: "2027-10-09", name: "Tsonglak-Nyi (Tikhir)", kind: "restricted" },
+        { date: "2027-10-30", name: "Chaga Gadi (Liangmai)", kind: "restricted" },
+        { date: "2027-10-31", name: "Chaga Gadi (Liangmai)", kind: "restricted" },
+        { date: "2027-10-31", name: "Langsimnyi (Zeliang)", kind: "restricted" },
+        { date: "2027-10-31", name: "Bhai Duj", kind: "restricted" },
+        { date: "2027-11-01", name: "Chavang Kut (Kuki)", kind: "restricted" },
+        { date: "2027-11-04", name: "Apikimti (Sumi)", kind: "restricted" },
+        { date: "2027-11-05", name: "Apikimti (Sumi)", kind: "restricted" },
+        { date: "2027-11-05", name: "Ningol Chakoba (Manipur)", kind: "restricted" },
+        { date: "2027-11-06", name: "Tokhu Emong (Lotha)", kind: "restricted" },
+        { date: "2027-11-07", name: "Tokhu Emong (Lotha)", kind: "restricted" },
+        { date: "2027-11-14", name: "Ahuna (Sumi)", kind: "restricted" },
+        { date: "2027-11-15", name: "Ahuna (Sumi)", kind: "restricted" },
+        { date: "2027-11-21", name: "Wangala (Garo)", kind: "restricted" },
+        { date: "2027-11-24", name: "Guru Teg Bahadur's Martyrdom Day", kind: "restricted" },
+        { date: "2027-11-27", name: "Ngada (Rengma)", kind: "restricted" },
+        { date: "2027-11-28", name: "Ngada (Rengma)", kind: "restricted" },
+        { date: "2027-12-09", name: "Terhüni (Angami)", kind: "restricted" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+      ],
+      secondary: [
+        { publisher: "qppstudio", url: "https://www.qppstudio.net/public-holidays/india-nagaland.htm", agrees: "every general holiday from January to August 2027 and the 1 April bank closing" },
+        { publisher: "TeamLease RegTech", url: "https://teamleaseregtech.com/updates/article/61600/govt-of-nagaland-issued-a-notification-regarding-holidays-for-calendar/", agrees: "the seven general holidays it names, Christmas from 23 to 31 December, the 58 restricted holidays and the three an employee may take" },
+      ],
+    },
   },
   factory: {
     act: "Nagaland Shops and Establishments Act, 1982",
@@ -41,18 +148,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: [],
     workRule: "none",
   },
-  title: "Nagaland Holidays 2027: Shop and Factory Rules",
+  title: "Nagaland Holiday List 2027: Shop and Factory Rules",
   description:
-    "Nagaland's Shops Act sets no paid national or festival holidays: staff get one rest day in seven and up to 3 days' leave a year for religious ceremonies.",
+    "Nagaland's 2027 list: 15 general holidays over 24 days. The Shops Act sets no paid festival holidays: one rest day in seven and 3 days' religious leave.",
   heading: "Holidays in Nagaland, 2027.",
-  lede: "Nagaland's Shops Act gives no paid national or festival holidays. It gives every employee one whole day of rest a week and up to three days' leave a year for religious ceremonies, on days the employee picks.",
+  lede: "Nagaland's Shops Act gives no paid national or festival holidays. It gives every employee one whole day of rest a week and up to three days' leave a year for religious ceremonies, on days the employee picks. The state's 2027 list closes its offices for 15 general holidays over 24 days, nine of them at Christmas.",
   glance: [
     { label: "Paid festival holidays", note: "under the Shops Act", value: "None", key: true },
     { label: "Weekly rest", note: "in every seven days, without deduction", value: "1 day" },
     { label: "Religious leave", note: "days a year, the employee picks", value: "3" },
-    { label: "Annual leave with wages", note: "after 12 months' service", value: "16 days" },
+    { label: "General holidays in 2027", note: "state offices, over 24 days", value: "15" },
   ],
-  updatedFrom: "Nagaland's Shops and Establishments Act and its 2026 Ordinance",
+  updatedFrom: "Nagaland's 2027 notification, its Shops and Establishments Act and its 2026 Ordinance",
   rules: [
     {
       heading: "Shops and establishments",
@@ -90,15 +197,23 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Nagaland's 2027 holiday list out?",
-      answer: "Yes. The Home Department notified it on 1 October 2026 and it was published in the Nagaland Gazette of 15 October 2026. It closes state government offices; shops follow the Shops Act.",
+      answer: "Yes. The Home Department notified it on 1 October 2026 and it was published in the Nagaland Gazette of 15 October 2026: 15 general holidays over 24 days, Christmas from 23 to 31 December among them, and 58 restricted holidays, of which an employee may take three days. It closes state government offices; shops follow the Shops Act.",
     },
     {
       question: "What if an employee works on a holiday in Nagaland?",
       answer: "The Shops Act sets no holiday pay rule. Hours beyond ten a day or 48 a week are overtime, paid at twice the ordinary rate.",
     },
   ],
-  sourceIds: ["nl-shops-act-1982", "nl-shops-ordinance-2026", "osh-code-2020"],
+  sourceIds: ["nl-hol-2027", "nl-shops-act-1982", "nl-shops-ordinance-2026", "osh-code-2020"],
   sources: [
+    {
+      id: "nl-hol-2027",
+      title: "General holidays (Annexure I), restricted holidays (Annexure II) and public holidays under the Negotiable Instruments Act (Annexure III) for 2027, Nagaland Gazette, Part IIA, 15 October 2026, in the Directorate's compilation for October 2026 (pp. 4 to 6)",
+      number: "No. GAB/GEN/16/2010(Pt)",
+      date: "2026-10-01",
+      authority: "Home Department, Government of Nagaland",
+      url: "https://govtpress.nagaland.gov.in/wp-content/uploads/2026/11/15-October-GB-1_compressed.pdf",
+    },
     {
       id: "nl-shops-act-1982",
       title: "Nagaland Shops and Establishments Act, 1982 (section 11: weekly holidays and leave for religious purposes; section 13: annual leave with wages; section 14: wages during leave)",
@@ -116,6 +231,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://govtpress.nagaland.gov.in/wp-content/uploads/2026/11/15-October-GB-1_compressed.pdf",
     },
   ],
-  hub: { list: "Notified 1 Oct 2026", factory: "None: weekly rest and religious leave only" },
-  checked: "2026-12-09",
+  hub: { list: "15 holidays, notified 1 Oct 2026", factory: "None: weekly rest and religious leave only" },
+  checked: "2026-12-10",
 };

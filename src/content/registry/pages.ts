@@ -261,7 +261,7 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
   "nagaland",
 ]);
 /** Holiday pages changed after 2 Dec 2026 (every page was re-read then), by the date of the change. */
-const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: "2026-12-03", telangana: "2026-12-08", uttarakhand: "2026-12-08" };
+const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: "2026-12-03", telangana: "2026-12-08", uttarakhand: "2026-12-08", "west-bengal": "2026-12-10", rajasthan: "2026-12-10", puducherry: "2026-12-10", nagaland: "2026-12-10" };
 
 /**
  * Location pages (owner direction, 16 Oct 2026, publish as normal): drafts

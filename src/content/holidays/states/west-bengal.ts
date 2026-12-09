@@ -24,7 +24,17 @@ import type { HolidayStateDetail } from "../types";
  * lists, are left out. Read from the PDF text and an OCR, each date checked
  * against its printed weekday.
  *
- * Later changes, kept out of the list and named in its note: Id-ud-Zoha
+ * 2027: Finance (Audit) Department notification No. 4418-F(P2) of 3 Dec
+ * 2026, in the same three lists: List I, 28 public holidays under the
+ * Negotiable Instruments Act (with the 1 April closing, banks only);
+ * List II, 12 days state offices close (Karam Puja "to be notified later";
+ * left out); List III, four sectional holidays, shown as restricted. Read
+ * on 10 Dec 2026 from the PDF's OCR text layer and checked row by row
+ * against the page images, each date against its printed weekday; (**)
+ * days kept as printed, the Sunday festivals of note 2 and the footnoted
+ * days (#, ##, ###), which fall on days already in the lists, left out.
+ *
+ * 2026, later changes, kept out of the list and named in its note: Id-ud-Zoha
  * moved to 28 May, 26 and 27 May cancelled (1814-F(P2), 22 May 2026); 6 July
  * declared an NI Act holiday for Dr Syama Prasad Mookerjee's 125th birth
  * anniversary (2268-F(P2), 23 Jun 2026); Viswakarma Puja declared for
@@ -41,6 +51,63 @@ export const holidayState: HolidayStateDetail = {
   slug: "west-bengal",
   name: "West Bengal",
   lists: {
+    2027: {
+      sourceId: "wb-hol-2027",
+      notified: "Finance (Audit) Department notification No. 4418-F(P2), 3 December 2026",
+      restrictedNote:
+        "Lists I and II of the notification: 28 public holidays under the Negotiable Instruments Act, which close banks too, and 12 days state offices close under the Government's own orders; the four restricted rows are sectional holidays for the communities named. Days falling on a Sunday, Independence Day among them, are left out of the lists, and Karam Puja is to be notified later. Muslim holidays depend on the moon.",
+      holidays: [
+        { date: "2027-01-01", name: "New Year's Day", kind: "public" },
+        { date: "2027-01-12", name: "Birthday of Swami Vivekananda", kind: "public" },
+        { date: "2027-01-15", name: "Prakash Purab of Guru Gobind Singh Ji (Sikh employees only)", kind: "restricted" },
+        { date: "2027-01-23", name: "Netaji's Birthday", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-11", name: "Saraswati Puja (Sree Panchami)", kind: "public" },
+        { date: "2027-02-20", name: "Birthday of Bir Chilarai (North Bengal districts only)", kind: "public" },
+        { date: "2027-02-20", name: "Birthday of Guru Rabidas (his followers only)", kind: "restricted" },
+        { date: "2027-03-06", name: "Shivaratri", kind: "public" },
+        { date: "2027-03-10", name: "Eid-ul-Fitr", kind: "public" },
+        { date: "2027-03-22", name: "Doljatra", kind: "public" },
+        { date: "2027-03-23", name: "Holi (day after Doljatra)", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-03-27", name: "Easter Saturday (Christians only)", kind: "restricted" },
+        { date: "2027-04-01", name: "Yearly closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-14", name: "Birthday of Dr B. R. Ambedkar", kind: "public" },
+        { date: "2027-04-15", name: "Bengali New Year's Day (Nababarsha)", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2027-05-01", name: "May Day", kind: "public" },
+        { date: "2027-05-17", name: "Id-ud-Zoha (Bakrid)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "public" },
+        { date: "2027-06-16", name: "Muharram", kind: "public" },
+        { date: "2027-06-30", name: "Hul Diwas (Adibasi (Santhal) employees only)", kind: "restricted" },
+        { date: "2027-07-05", name: "Rathayatra", kind: "public" },
+        { date: "2027-07-06", name: "Birthday of Dr Syama Prasad Mookerjee", kind: "public" },
+        { date: "2027-07-13", name: "Birthday of Poet Bhanu Bhakt (Darjeeling and Kalimpong districts only)", kind: "public" },
+        { date: "2027-08-17", name: "Rakhi Bandhan", kind: "public" },
+        { date: "2027-08-25", name: "Janmastami", kind: "public" },
+        { date: "2027-09-17", name: "Viswakarma Puja", kind: "public" },
+        { date: "2027-09-29", name: "Mahalaya", kind: "public" },
+        { date: "2027-10-02", name: "Birthday of Gandhiji", kind: "public" },
+        { date: "2027-10-05", name: "Durga Puja, Maha Shashthi", kind: "public" },
+        { date: "2027-10-06", name: "Durga Puja, Maha Saptami", kind: "public" },
+        { date: "2027-10-07", name: "Durga Puja, Maha Astami", kind: "public" },
+        { date: "2027-10-08", name: "Durga Puja, Maha Nabami", kind: "public" },
+        { date: "2027-10-09", name: "Durga Puja, Maha Nabami", kind: "public" },
+        { date: "2027-10-11", name: "Additional day for Durga Puja", kind: "public" },
+        { date: "2027-10-15", name: "Lakshmi Puja", kind: "public" },
+        { date: "2027-10-28", name: "Kali Puja", kind: "public" },
+        { date: "2027-10-29", name: "Additional day for Kali Puja", kind: "public" },
+        { date: "2027-11-04", name: "Chhat Puja", kind: "public" },
+        { date: "2027-11-05", name: "Additional day for Chhat Puja", kind: "public" },
+        { date: "2027-11-15", name: "Birthday of Birsa Munda", kind: "public" },
+        { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "WBXPRESS", url: "https://wbxpress.com/holiday-list-west-bengal-government-employees-2027/", agrees: "every date in Lists I, II and III, the Sunday festivals, the bank closing and the notification number" },
+        { publisher: "WBPAY", url: "https://wbpay.in/en/orders/4418-fp2-west-bengal-holiday-list-2027/", agrees: "every date in Lists I, II and III, the Sunday festivals, the bank closing and the notification number and date" },
+      ],
+    },
     2026: {
       sourceId: "wb-hol-2026",
       notified: "Finance (Audit) Department notification No. 4188-F(P2), 27 November 2025",
@@ -107,10 +174,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "27 November 2025",
-    note: "West Bengal notified its 2026 list on 27 November 2025 and its 2027 list on 3 December 2026 (No. 4418-F(P2)). It will be added here once checked.",
-  },
   factory: {
     act: "West Bengal Shops and Establishments Act, 1963",
     national: 0,
@@ -119,18 +182,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: [],
     workRule: "double",
   },
-  title: "West Bengal Holidays 2027: Shop Rules and 2026 List",
+  title: "West Bengal Holiday List 2027: Shop Rules",
   description:
-    "West Bengal has no festival holidays Act. Shops close a day and a half a week and pay double for work on a notified national holiday. 2026 had 50 holidays.",
+    "West Bengal's 2027 list: 40 holidays for state offices. No festival holidays Act; shops close a day and a half a week and pay double on a national holiday.",
   heading: "Holidays in West Bengal, 2027.",
-  lede: "West Bengal has no Act giving factories or shops paid national and festival holidays; its Shops Act gives a day and a half off each week and pays twice the wages for work on a day the State notifies as a national holiday. The 2027 list for state offices came out on 3 December 2026 and will be added here once checked; the 2026 list closed them on 50 days.",
+  lede: "West Bengal has no Act giving factories or shops paid national and festival holidays; its Shops Act gives a day and a half off each week and pays twice the wages for work on a day the State notifies as a national holiday. The 2027 list closes state offices on 40 days, 28 of them public holidays under the Negotiable Instruments Act that close banks too.",
   glance: [
     { label: "Paid festival holidays", note: "no holidays Act", value: "None", key: true },
     { label: "Weekly holiday", note: "shops and establishments, with wages", value: "1½ days" },
     { label: "Working a national holiday", note: "a day the State has notified", value: "Twice the wages" },
-    { label: "Public holidays in 2026", note: "days, state offices", value: "50" },
+    { label: "Holidays in 2027", note: "days, state offices", value: "40" },
   ],
-  updatedFrom: "West Bengal's 2026 notification and its Shops and Establishments Act and Rules",
+  updatedFrom: "West Bengal's 2027 notification and its Shops and Establishments Act and Rules",
   rules: [
     {
       heading: "Shops and establishments",
@@ -172,10 +235,11 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is West Bengal's 2027 holiday list out?",
-      answer: "Yes. The Finance Department notified it on 3 December 2026 (No. 4418-F(P2)); it will be added here once checked. The 2026 list came on 27 November 2025 and the 2025 list on 22 November 2024. The 2026 list closed state offices on 50 days.",
+      answer: "Yes. The Finance Department notified it on 3 December 2026 (No. 4418-F(P2)): 28 public holidays under the Negotiable Instruments Act, 12 more days state offices close, and four sectional holidays. Karam Puja's date is to be notified later. The 2026 list came on 27 November 2025.",
     },
   ],
   sourceIds: [
+    "wb-hol-2027",
     "wb-hol-2026",
     "wb-hol-2026-bakrid",
     "wb-hol-2026-mookerjee",
@@ -186,6 +250,14 @@ export const holidayState: HolidayStateDetail = {
     "osh-code-2020",
   ],
   sources: [
+    {
+      id: "wb-hol-2027",
+      title: "List of holidays for 2027 (List I: public holidays under the Negotiable Instruments Act; List II: holidays under the State Government's orders; List III: sectional holidays)",
+      number: "No. 4418-F(P2)",
+      date: "2026-12-03",
+      authority: "Finance (Audit) Department, Government of West Bengal",
+      url: "https://finance.wb.gov.in/writereaddata/4418-F(P2).pdf",
+    },
     {
       id: "wb-hol-2026",
       title: "List of holidays for 2026 (List I: public holidays under the Negotiable Instruments Act; List II: holidays under the State Government's orders; List III: sectional holidays)",
@@ -243,6 +315,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.wb.gov.in/labour_main_api/storage/CMS/ActRules/2_%20West%20Bengal%20Shops%20%26%20Establishments%20Rule%2C%201964%281%29.pdf",
     },
   ],
-  hub: { list: "Notified; not here yet", factory: "None fixed: double pay on national days" },
-  checked: "2026-12-09",
+  hub: { list: "40 holidays, notified 3 Dec 2026", factory: "None fixed: double pay on national days" },
+  checked: "2026-12-10",
 };

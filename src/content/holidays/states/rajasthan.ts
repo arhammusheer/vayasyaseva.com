@@ -13,23 +13,86 @@ import type { HolidayStateDetail } from "../types";
  * Rajasthan Act giving factory or shop workers national and festival
  * holidays was found.
  *
- * The 2026 list is the General Administration (Group-6) Department's
- * notification of 16 Oct 2025, in the department's copy (an e-signed scan in
- * Hindi, read from the page images): 31 public and 19 optional holidays. No
- * 2027 list had been posted on 2 Dec 2026 (the department's orders page,
- * read that day, ends at an order of 23 Oct 2026).
+ * The lists are the General Administration (Group-6) Department's
+ * notifications in the department's copies (e-signed scans in Hindi, read
+ * from the page images, each date checked against its printed weekday):
+ * No. प.6(1)सा.प्र.वि./6/2026-5646 of 4 Dec 2026 for 2027 (33 public and
+ * 20 optional holidays; read 10 Dec 2026) and the notification of 16 Oct
+ * 2025 for 2026 (31 public and 19 optional).
  *
  * Left out: the bank holidays, which the Finance Department notifies
  * separately, the two local holidays each Collector declares, and note 4's
- * swap for Kota district (the day after Janmashtami instead).
- *
- * The 2027 list (No. प.6(1)सा.प्र.वि./6/2026-5646, 4 Dec 2026) is on the
- * department's orders page (Holidayorder-2027.pdf) and has not been read.
+ * swap for Kota district (the day after Janmashtami instead), repeated in
+ * the 2027 notification.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "rajasthan",
   name: "Rajasthan",
   lists: {
+    2027: {
+      sourceId: "rj-hol-2027",
+      notified: "General Administration (Group-6) Department notification No. P.6(1)Sa.Pra.Vi./6/2026-5646, 4 December 2026",
+      restrictedNote: "Each employee may take any two of the 20 optional holidays. Every Saturday and Sunday is also a public holiday for state offices, and each District Collector declares two local holidays. Muslim holidays depend on the moon.",
+      holidays: [
+        { date: "2027-01-15", name: "Guru Gobind Singh Jayanti", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-13", name: "Devnarayan Jayanti", kind: "public" },
+        { date: "2027-03-06", name: "Mahashivratri", kind: "public" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-22", name: "Holika Dahan", kind: "public" },
+        { date: "2027-03-23", name: "Dhulandi", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-04-07", name: "Cheti Chand", kind: "public" },
+        { date: "2027-04-11", name: "Mahatma Jyotiba Phule Jayanti", kind: "public" },
+        { date: "2027-04-14", name: "Dr Ambedkar Jayanti", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti (Mahavir Janma Kalyanak)", kind: "public" },
+        { date: "2027-05-08", name: "Parshuram Jayanti", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha", kind: "public" },
+        { date: "2027-06-07", name: "Maharana Pratap Jayanti", kind: "public" },
+        { date: "2027-06-16", name: "Muharram (Tazia)", kind: "public" },
+        { date: "2027-08-09", name: "World Tribal Day (Vishwa Adivasi Diwas)", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Barawafat (Id Milad-un-Nabi)", kind: "public" },
+        { date: "2027-08-17", name: "Raksha Bandhan", kind: "public" },
+        { date: "2027-08-25", name: "Shri Krishna Janmashtami", kind: "public" },
+        { date: "2027-09-04", name: "Ganesh Chaturthi", kind: "public" },
+        { date: "2027-09-10", name: "Ramdev Jayanti, Teja Dashami and Khejarli Shaheed Diwas", kind: "public" },
+        { date: "2027-09-30", name: "Navratra Sthapana and Maharaja Agrasen Jayanti", kind: "public" },
+        { date: "2027-10-02", name: "Mahatma Gandhi Jayanti", kind: "public" },
+        { date: "2027-10-07", name: "Durgashtami", kind: "public" },
+        { date: "2027-10-09", name: "Vijaya Dashami (Dussehra)", kind: "public" },
+        { date: "2027-10-29", name: "Deepawali", kind: "public" },
+        { date: "2027-10-30", name: "Govardhan Puja", kind: "public" },
+        { date: "2027-10-31", name: "Bhai Dooj", kind: "public" },
+        { date: "2027-11-14", name: "Guru Nanak Jayanti", kind: "public" },
+        { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+        { date: "2027-01-01", name: "Christian New Year's Day", kind: "restricted" },
+        { date: "2027-01-02", name: "Parshvanath Jayanti", kind: "restricted" },
+        { date: "2027-01-13", name: "Lohri", kind: "restricted" },
+        { date: "2027-01-23", name: "Shab-e-Barat", kind: "restricted" },
+        { date: "2027-02-19", name: "Vishwakarma Jayanti", kind: "restricted" },
+        { date: "2027-02-20", name: "Swami Ramcharan Jayanti", kind: "restricted" },
+        { date: "2027-02-20", name: "Guru Ravidas Jayanti", kind: "restricted" },
+        { date: "2027-02-23", name: "Gadge Maharaj Jayanti", kind: "restricted" },
+        { date: "2027-03-02", name: "Maharshi Dayanand Saraswati Jayanti", kind: "restricted" },
+        { date: "2027-03-05", name: "Jumat-ul-Vida", kind: "restricted" },
+        { date: "2027-04-14", name: "Vaisakhi", kind: "restricted" },
+        { date: "2027-05-03", name: "Sain Jayanti", kind: "restricted" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2027-07-18", name: "Guru Purnima", kind: "restricted" },
+        { date: "2027-08-24", name: "Thadri", kind: "restricted" },
+        { date: "2027-09-05", name: "Samvatsari", kind: "restricted" },
+        { date: "2027-09-14", name: "Anant Chaturdashi", kind: "restricted" },
+        { date: "2027-10-08", name: "Mahanavami", kind: "restricted" },
+        { date: "2027-10-18", name: "Karwa Chauth", kind: "restricted" },
+        { date: "2027-12-22", name: "Parshvanath Jayanti", kind: "restricted" },
+      ],
+      secondary: [
+        { publisher: "Patrika", url: "https://www.patrika.com/jaipur-news/rajasthan-government-holiday-calendar-2027-public-and-optional-holidays-list-21133106", date: "2026-12-09", agrees: "all 33 public and all 20 optional holidays" },
+        { publisher: "KollegeApply", url: "https://news.kollegeapply.com/news/rajasthan-government-holiday-calendar-2027-check-public-and-optional-holidays-pdf-here", date: "2026-12-05", agrees: "all 33 public and all 20 optional holidays, and the notification date" },
+      ],
+    },
     2026: {
       sourceId: "rj-hol-2026",
       notified: "General Administration (Group-6) Department notification No. P.6(1)Sa.Pra.Vi./6/2024-4471, 16 October 2025",
@@ -92,10 +155,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "16 October 2025",
-    note: "Rajasthan notified its 2026 list on 16 October 2025 and its 2027 list on 4 December 2026. It will be added here once checked.",
-  },
   factory: {
     act: "Rajasthan Shops and Commercial Establishments Act, 1958",
     national: 0,
@@ -104,18 +163,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: [],
     workRule: "none",
   },
-  title: "Rajasthan Holidays 2027: Factory and Shop Rules",
+  title: "Rajasthan Holiday List 2027: Factory and Shop Rules",
   description:
-    "Rajasthan's 2026 list: 31 public and 19 optional holidays. No state law sets festival holidays for factories or shops; the Shops Act gives a weekly day off.",
+    "Rajasthan's 2027 list: 33 public and 20 optional holidays. No state law sets festival holidays for factories or shops; the Shops Act gives a weekly day off.",
   heading: "Holidays in Rajasthan, 2027.",
-  lede: "Rajasthan has no law that gives factory or shop workers national and festival holidays; its Shops Act gives one paid weekly holiday. The state's 2026 list closed its offices on 31 days; the 2027 list came out on 4 December 2026 and will be added here once checked.",
+  lede: "Rajasthan has no law that gives factory or shop workers national and festival holidays; its Shops Act gives one paid weekly holiday. The state's 2027 list closes its offices on 33 holidays, 13 of them on a Saturday or Sunday, and has 20 optional holidays.",
   glance: [
-    { label: "Public holidays in 2026", note: "state offices", value: "31", key: true },
-    { label: "Optional holidays", note: "any two per employee", value: "19" },
+    { label: "Public holidays in 2027", note: "state offices", value: "33", key: true },
+    { label: "Optional holidays", note: "any two per employee", value: "20" },
     { label: "Factory and shop holidays by law", note: "national and festival", value: "None" },
     { label: "Weekly holiday", note: "for shop employees, with wages", value: "1 day" },
   ],
-  updatedFrom: "Rajasthan's 2026 notification and its Shops and Commercial Establishments Act",
+  updatedFrom: "Rajasthan's 2027 notification and its Shops and Commercial Establishments Act",
   rules: [
     {
       heading: "Shops and establishments",
@@ -155,11 +214,19 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Rajasthan's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 4 December 2026; it will be added here once checked. The 2026 list came on 16 October 2025, with 31 public and 19 optional holidays.",
+      answer: "Yes. The General Administration Department notified it on 4 December 2026: 33 public holidays, from Guru Gobind Singh Jayanti on 15 January to Christmas, and 20 optional holidays, of which each employee may take two. The 2026 list came on 16 October 2025.",
     },
   ],
-  sourceIds: ["rj-hol-2026", "rj-hol-shops-act-1958", "osh-code-2020"],
+  sourceIds: ["rj-hol-2027", "rj-hol-2026", "rj-hol-shops-act-1958", "osh-code-2020"],
   sources: [
+    {
+      id: "rj-hol-2027",
+      title: "Public and optional holidays in Rajasthan for calendar year 2027 (33 public, 20 optional)",
+      number: "No. P.6(1)Sa.Pra.Vi./6/2026-5646",
+      date: "2026-12-04",
+      authority: "General Administration (Group-6) Department, Government of Rajasthan",
+      url: "https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202612040240009977110Holidayorder-2027.pdf",
+    },
     {
       id: "rj-hol-2026",
       title: "Public and optional holidays in Rajasthan for calendar year 2026 (31 public, 19 optional)",
@@ -177,6 +244,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.rajasthan.gov.in/ActsAndRules.aspx",
     },
   ],
-  hub: { list: "Notified; not here yet", factory: "None set by law; weekly day off" },
-  checked: "2026-12-09",
+  hub: { list: "33 holidays, notified 4 Dec 2026", factory: "None set by law; weekly day off" },
+  checked: "2026-12-10",
 };

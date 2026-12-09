@@ -354,12 +354,29 @@ test('agent contact: 500 when Windmill does not take the lead', async () => {
 const jobsStart = { source: 'web', locale: 'en-IN', pageCluster: 'haridwar', pagePath: '/jobs/haridwar', role: 'packing', hub: null, files: [{ kind: 'image', mime: 'image/jpeg', size: 1000, name: 'cv.jpg' }] };
 const person = { phone: '9876543210', adult: true, consent: true, text: 'Two years packing.' };
 
-test('jobs start: 400, 403 without Turnstile, 200 with the reference, upload URLs and a ticket', async () => {
+// The ticket's signed body, read without checking the signature.
+const ticketBody = (ticket) => JSON.parse(Buffer.from(ticket.split('.')[0], 'base64url').toString('utf8'));
+
+test('jobs start: a failed or missing check goes through unchecked, limited like the agent routes (ten per IP in ten minutes)', async () => {
+  reset();
+  const ip = freshIp();
+  for (const token of ['fail', 'unchecked']) {
+    const r = await post(routes.jobsStartRoute, { body: { ...jobsStart, turnstileToken: token }, ip });
+    assert.equal(r.status, 200);
+    assert.equal(ticketBody(r.json.ticket).checked, false);
+  }
+  for (let i = 2; i < 10; i++) assert.equal((await post(routes.jobsStartRoute, { body: { ...jobsStart, turnstileToken: 'fail' }, ip })).status, 200);
+  const limited = await post(routes.jobsStartRoute, { body: { ...jobsStart, turnstileToken: 'fail' }, ip });
+  assert.equal(limited.status, 429);
+  // A passed check is never limited, from the same IP too.
+  const passed = await post(routes.jobsStartRoute, { body: { ...jobsStart, turnstileToken: 'pass' }, ip });
+  assert.equal(passed.status, 200);
+  assert.equal('checked' in ticketBody(passed.json.ticket), false);
+});
+
+test('jobs start: 400, 200 with the reference, upload URLs and a ticket', async () => {
   reset();
   assert.deepEqual((await post(routes.jobsStartRoute, { body: { source: 'web' } })).json, { error: 'invalid_request' });
-  const refused = await post(routes.jobsStartRoute, { body: { ...jobsStart, turnstileToken: 'fail' } });
-  assert.equal(refused.status, 403);
-  assert.deepEqual(refused.json, { error: 'verification_failed', agentRoute: '/api/agent/jobs' });
   const ok = await post(routes.jobsStartRoute, { body: { ...jobsStart, turnstileToken: 'pass' } });
   assert.equal(ok.status, 200);
   assert.match(ok.json.ref, /^VS-J-[A-Z0-9]{6}$/);

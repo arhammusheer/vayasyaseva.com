@@ -94,6 +94,8 @@ export interface BrowserEventProps {
     corrections: string;
     pastes: string;
     challenged: YesNo;
+    /** "no" when the browser check never gave a token and the application went unchecked. */
+    checked: YesNo;
   };
 
   // The business enquiry: the crew and compliance form, and the callback form (contact/).
@@ -157,6 +159,8 @@ export interface ServerEventProps {
     page_cluster: string;
     area: string;
     files: number;
+    /** "no" when the jobs form's browser check never passed (sent unchecked, rate limited). */
+    checked: YesNo;
   } & FirstTouch;
   /** request_type is left out by the agent route. */
   enquiry_received: { channel: string; cluster: string; qualified: YesNo; request_type?: string } & FirstTouch;
@@ -234,7 +238,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   job_form_submit: {
     purpose: "form-behaviour",
     sinks: [...TRACKED, "meta"],
-    props: { work: A, experience: A, questions: A, files: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A },
+    props: { work: A, experience: A, questions: A, files: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A, checked: A },
     consumers: ["form-funnel", "jobs-ads-board", "ga4-key-event", "area-intent-metrics"],
     meta: "SubmitApplication",
     adsConversion: "jobApplication",
@@ -306,7 +310,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   application_received: {
     purpose: "server-counts",
     sinks: SERVER,
-    props: { channel: A, form: A, role: A, hub: A, source: A, locale: A, cluster: A, page_cluster: A, area: A, files: A, ...FIRST_TOUCH },
+    props: { channel: A, form: A, role: A, hub: A, source: A, locale: A, cluster: A, page_cluster: A, area: A, files: A, checked: A, ...FIRST_TOUCH },
     consumers: ["jobs-ads-board", "area-intent-metrics"],
     source: "src/lib/talent-intake/submit.ts",
   },

@@ -375,7 +375,7 @@ export const pageEntries: readonly PageEntry[] = [
   // Retired 19 Oct 2026 (owner): the "Spot a fake offer" link drew applicants
   // away from the form. The no-fee line stays in the form's footer.
   { ...jobsPage("/jobs/fees-and-fraud", "static", 0.5, "yearly"), locales: RETIRED_REGIONAL, retiredTo: "/jobs" },
-  // What happens to an applicant's details, in plain words; the form's checkbox links here.
+  // What happens to an applicant's details, in plain words; the form's consent line above Send links here.
   { ...jobsPage("/jobs/privacy", "static", 0.4, "yearly"), locales: WITH_REGIONAL },
   ...JOB_ROLE_SLUGS.map((slug) => jobsPage(`/jobs/${slug}`, "job-role", 0.8)),
   // Candidate categories (freshers, 10th, 12th pass), linked from the jobs overview.

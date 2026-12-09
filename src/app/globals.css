@@ -1732,34 +1732,17 @@ a:hover > svg {
   padding: 6px;
   color: var(--muted-foreground);
 }
-.jobs-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 14px;
-  max-width: 55ch;
-  line-height: 1.5;
-  cursor: pointer;
-}
 .jobs-check-link {
   /* A taller hit area for the thumb without moving the line. */
   padding-block: 10px;
   margin-block: -10px;
 }
+/* The consent line straight above Send: sending is the agreement (no checkbox). */
 .jobs-check-note {
-  margin-top: 8px;
-  margin-left: 32px;
   max-width: 55ch;
   font-size: 0.875rem;
   line-height: 1.6;
   color: var(--muted-foreground);
-}
-.jobs-check input {
-  margin-top: 4px;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  accent-color: var(--gold-700);
 }
 .jobs-submit {
   display: inline-flex;
@@ -1802,11 +1785,6 @@ a:hover > svg {
 }
 .jobs-errors li + li {
   margin-top: 4px;
-}
-/* The agree box's message, under the box's text rather than below the notice line. */
-.jobs-check-error {
-  margin-top: 6px;
-  margin-left: 32px;
 }
 .jobs-done {
   padding-block: 12px 24px;
@@ -2822,8 +2800,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   opacity: 1;
 }
 /* Fields and errors the form scrolls to clear the bar too. */
-.quick-apply .form-scroll-target,
-.quick-apply .jobs-check input[type="checkbox"] {
+.quick-apply .form-scroll-target {
   scroll-margin-top: calc(var(--quick-step-top) - 64px);
 }
 @keyframes quick-reveal {
@@ -3462,9 +3439,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .form-scroll-target:focus:not(input):not(textarea):not(button) {
   outline: none;
-}
-.jobs-check input[type="checkbox"] {
-  scroll-margin-top: 24px;
 }
 
 .quick-pill:disabled,

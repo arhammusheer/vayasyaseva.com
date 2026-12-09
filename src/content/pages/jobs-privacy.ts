@@ -3,7 +3,7 @@ import type { JobsLocale } from "@/lib/i18n";
 /**
  * /jobs/privacy: the applicant notice in plain words, in each jobs
  * language. What we keep, who sees it, how long and how to remove it, then
- * three details. The jobs form's checkbox line links here (opening a new
+ * three details. The jobs form's consent line above Send links here (opening a new
  * tab, so the form stays put), and this is the one place on the jobs side
  * that talks about data. The English notice (/privacy#job-seekers) keeps
  * the full terms and governs; this page must not promise more than it does.

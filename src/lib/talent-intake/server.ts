@@ -31,10 +31,14 @@ const WEBHOOK_URL = process.env.TALENT_INTAKE_WEBHOOK_URL?.trim() || "https://ho
  * applicant notice at /jobs/privacy in each jobs language, with /privacy §10
  * still the governing text. 2026-10-19-v8: the checkbox line adds
  * "including on WhatsApp", since the reference now goes out on WhatsApp
- * first (SMS as the fallback), and /privacy §10 says so. Owner/counsel
- * sign-off pending.
+ * first (SMS as the fallback), and /privacy §10 says so. 2026-12-10-v9:
+ * the same terms, agreed by sending instead of a checkbox: the line above
+ * Send reads "By sending, you confirm you are 18 or older and agree that we
+ * keep your details for 12 months and may contact you about work, including
+ * on WhatsApp. Details →" (owner, 10 Dec 2026). Owner/counsel sign-off
+ * pending.
  */
-export const TALENT_CONSENT_VERSION = "2026-10-19-v8";
+export const TALENT_CONSENT_VERSION = "2026-12-10-v9";
 
 /** Upload links and tickets are short-lived. */
 const UPLOAD_URL_SECONDS = 15 * 60;
@@ -114,6 +118,8 @@ export interface Ticket {
   /** "agent" on tickets from /api/agent/jobs/start; missing means the jobs form. */
   channel?: IntakeChannel;
   agentName?: string | null;
+  /** false when the jobs form's browser check did not pass (sent unchecked, rate limited); missing means it passed. */
+  checked?: false;
   files: TicketFile[];
   exp: number;
 }

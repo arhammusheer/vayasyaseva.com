@@ -6,11 +6,12 @@ export interface JobsFormCopy {
   steps: {
     files: { title: string; hint: string; warning: string };
     /**
-     * One checkbox: 18 or older, and consent to be contacted. `keep` and
-     * `details` are the one line beside it: retention, and a link to
-     * /jobs/privacy that opens in a new tab so the form stays put.
+     * No checkbox (owner, 10 Dec 2026: an unticked box stopped applications):
+     * `consent` is the line just above Send, so sending is the agreement (18
+     * or older, kept 12 months, contact about work). `details` links it to
+     * /jobs/privacy in a new tab so the form stays put.
      */
-    phone: { title: string; placeholder: string; agree: string; keep: string; details: string };
+    phone: { title: string; placeholder: string; consent: string; details: string };
   };
   files: { camera: string; choose: string; remove: string; tooLarge: string; wrongType: string; tooMany: string };
   next: string;
@@ -23,7 +24,6 @@ export interface JobsFormCopy {
   sendingFile: (n: number, total: number, percent: number) => string;
   errors: {
     phone: string;
-    agree: string;
     verification: string;
     network: string;
     server: string;
@@ -115,8 +115,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         phone: {
           title: "Your mobile number",
           placeholder: "98765 43210",
-          agree: "I am 18 or older. Vayasya Seva may keep my details and contact me about work, including on WhatsApp.",
-          keep: "We keep your details for 12 months.",
+          consent: "By sending, you confirm you are 18 or older and agree that we keep your details for 12 months and may contact you about work, including on WhatsApp.",
           details: "Details",
         },
       },
@@ -137,7 +136,6 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       sendingFile: (n, total, percent) => `Sending file ${n} of ${total}… ${percent}%`,
       errors: {
         phone: "Enter a 10-digit mobile number.",
-        agree: "Please tick the box: you are 18 or older and agree that we can contact you.",
         verification: "Please wait a few seconds, then press Send again.",
         network: "The connection dropped. Check your signal and press Send again.",
         server: "Something went wrong on our side. Please try again in a few minutes.",
@@ -187,8 +185,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         phone: {
           title: "आपका मोबाइल नंबर",
           placeholder: "98765 43210",
-          agree: "मेरी उम्र 18 साल या उससे ज़्यादा है। Vayasya Seva मेरी जानकारी रख सकती है और काम के लिए मुझसे संपर्क कर सकती है, WhatsApp पर भी।",
-          keep: "हम आपकी जानकारी 12 महीने तक रखते हैं।",
+          consent: "भेजकर आप बताते हैं कि आपकी उम्र 18 साल या उससे ज़्यादा है, और आप सहमत हैं कि हम आपकी जानकारी 12 महीने तक रखें और काम के लिए आपसे संपर्क करें, WhatsApp पर भी।",
           details: "पूरी जानकारी",
         },
       },
@@ -209,7 +206,6 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       sendingFile: (n, total, percent) => `फ़ाइल ${n} / ${total} भेज रहे हैं… ${percent}%`,
       errors: {
         phone: "10 अंकों का मोबाइल नंबर लिखें।",
-        agree: "कृपया बॉक्स पर टिक करें: आपकी उम्र 18 साल या उससे ज़्यादा है और आप संपर्क के लिए सहमत हैं।",
         verification: "कुछ सेकंड रुकिए, फिर भेजें दबाइए।",
         network: "नेटवर्क चला गया। सिग्नल आने पर फिर से “भेजें” दबाएँ।",
         server: "हमारी तरफ़ से कुछ गड़बड़ हुई। कुछ मिनट बाद फिर से कोशिश करें।",
@@ -259,8 +255,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         phone: {
           title: "Aapka mobile number",
           placeholder: "98765 43210",
-          agree: "Meri umar 18 saal ya usse zyada hai. Vayasya Seva meri jaankari rakh sakti hai aur kaam ke liye mujhse contact kar sakti hai, WhatsApp par bhi.",
-          keep: "Hum aapki jaankari 12 mahine tak rakhte hain.",
+          consent: "Bhejkar aap batate hain ki aapki umar 18 saal ya usse zyada hai, aur aap sehmat hain ki hum aapki jaankari 12 mahine tak rakhein aur kaam ke liye aapse contact karein, WhatsApp par bhi.",
           details: "Poori jaankari",
         },
       },
@@ -281,7 +276,6 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       sendingFile: (n, total, percent) => `File ${n} / ${total} bhej rahe hain… ${percent}%`,
       errors: {
         phone: "10 digit ka mobile number likhein.",
-        agree: "Please box par tick karein: aapki umar 18 saal ya usse zyada hai aur aap contact ke liye sehmat hain.",
         verification: "Kuch second rukiye, phir Bhejein dabaiye.",
         network: "Network toot gaya. Signal dekhkar phir se Bhejein dabaiye.",
         server: "Hamari taraf se kuch gadbad hui. Kuch minute baad phir se try karein.",
@@ -331,8 +325,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         phone: {
           title: "ਤੁਹਾਡਾ ਮੋਬਾਈਲ ਨੰਬਰ",
           placeholder: "98765 43210",
-          agree: "ਮੇਰੀ ਉਮਰ 18 ਸਾਲ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੈ। Vayasya Seva ਮੇਰੀ ਜਾਣਕਾਰੀ ਰੱਖ ਸਕਦੀ ਹੈ ਅਤੇ ਕੰਮ ਲਈ ਮੇਰੇ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੀ ਹੈ, WhatsApp 'ਤੇ ਵੀ।",
-          keep: "ਅਸੀਂ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ 12 ਮਹੀਨੇ ਤੱਕ ਰੱਖਦੇ ਹਾਂ।",
+          consent: "ਭੇਜ ਕੇ ਤੁਸੀਂ ਦੱਸਦੇ ਹੋ ਕਿ ਤੁਹਾਡੀ ਉਮਰ 18 ਸਾਲ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੈ, ਅਤੇ ਤੁਸੀਂ ਸਹਿਮਤ ਹੋ ਕਿ ਅਸੀਂ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ 12 ਮਹੀਨੇ ਤੱਕ ਰੱਖੀਏ ਅਤੇ ਕੰਮ ਲਈ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੀਏ, WhatsApp 'ਤੇ ਵੀ।",
           details: "ਪੂਰੀ ਜਾਣਕਾਰੀ",
         },
       },
@@ -353,7 +346,6 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       sendingFile: (n, total, percent) => `ਫ਼ਾਈਲ ${n} / ${total} ਭੇਜ ਰਹੇ ਹਾਂ… ${percent}%`,
       errors: {
         phone: "10 ਅੰਕਾਂ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ ਲਿਖੋ।",
-        agree: "ਬਾਕਸ 'ਤੇ ਟਿੱਕ ਕਰੋ: ਤੁਹਾਡੀ ਉਮਰ 18 ਸਾਲ ਜਾਂ ਵੱਧ ਹੈ ਅਤੇ ਤੁਸੀਂ ਸੰਪਰਕ ਲਈ ਸਹਿਮਤ ਹੋ।",
         verification: "ਕੁਝ ਸਕਿੰਟ ਰੁਕੋ, ਫਿਰ “ਭੇਜੋ” ਦੁਬਾਰਾ ਦਬਾਓ।",
         network: "ਨੈੱਟ ਚਲਾ ਗਿਆ। ਸਿਗਨਲ ਵੇਖ ਕੇ “ਭੇਜੋ” ਦੁਬਾਰਾ ਦਬਾਓ।",
         server: "ਸਾਡੇ ਵੱਲੋਂ ਕੁਝ ਗੜਬੜ ਹੋ ਗਈ। ਕੁਝ ਮਿੰਟਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
@@ -403,8 +395,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         phone: {
           title: "ನಿಮ್ಮ ಮೊಬೈಲ್ ನಂಬರ್",
           placeholder: "98765 43210",
-          agree: "ನನಗೆ 18 ವರ್ಷ ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು. Vayasya Seva ನನ್ನ ಮಾಹಿತಿಯನ್ನು ಇಟ್ಟುಕೊಂಡು ಕೆಲಸದ ಬಗ್ಗೆ ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಬಹುದು, WhatsApp ನಲ್ಲಿಯೂ.",
-          keep: "ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ನಾವು 12 ತಿಂಗಳು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇವೆ.",
+          consent: "ಕಳುಹಿಸುವ ಮೂಲಕ, ನಿಮಗೆ 18 ವರ್ಷ ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ವಯಸ್ಸಾಗಿದೆ ಎಂದು ತಿಳಿಸುತ್ತೀರಿ, ಮತ್ತು ನಾವು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು 12 ತಿಂಗಳು ಇಟ್ಟುಕೊಂಡು ಕೆಲಸದ ಬಗ್ಗೆ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ಒಪ್ಪುತ್ತೀರಿ, WhatsApp ನಲ್ಲಿಯೂ.",
           details: "ಪೂರ್ಣ ಮಾಹಿತಿ",
         },
       },
@@ -425,7 +416,6 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
       sendingFile: (n, total, percent) => `ಫೈಲ್ ${n} / ${total} ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ… ${percent}%`,
       errors: {
         phone: "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ.",
-        agree: "ದಯವಿಟ್ಟು ಬಾಕ್ಸ್ ಟಿಕ್ ಮಾಡಿ: ನಿಮಗೆ 18 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಾಗಿದೆ, ಮತ್ತು ನಾವು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಲು ನೀವು ಒಪ್ಪಿದ್ದೀರಿ.",
         verification: "ಕೆಲವು ಸೆಕೆಂಡ್ ಕಾಯಿರಿ, ನಂತರ ಮತ್ತೆ “ಕಳುಹಿಸಿ” ಒತ್ತಿ.",
         network: "ನೆಟ್‌ವರ್ಕ್ ಕಟ್ ಆಯಿತು. ಸಿಗ್ನಲ್ ನೋಡಿ, ಮತ್ತೆ “ಕಳುಹಿಸಿ” ಒತ್ತಿ.",
         server: "ನಮ್ಮ ಕಡೆ ಏನೋ ತಪ್ಪಾಗಿದೆ. ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",

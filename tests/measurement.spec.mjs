@@ -95,7 +95,6 @@ async function apply(s, extra = "") {
   }, null, { timeout: 8000 });
   await s.page.locator("#quick-name").fill("Measure Test");
   await s.page.locator("#quick-phone").fill("9999900001");
-  await s.page.locator("[name=agree]").check();
   await s.page.locator("[data-analytics-form=quick] button[type=submit]").click();
   await s.page.locator(".jobs-done h2").waitFor({ timeout: 10000 });
   await s.page.waitForTimeout(300);

@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "@/components/i18n/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
+import type { VisitorContext } from "@/context/core";
+import { useVisitorContext } from "@/context/use-context";
+import { MARKETS, canonicalRegion } from "@/markets/index";
 
 /**
  * /resources, state first (owner pick, 10 Dec 2026), in the reference
@@ -15,9 +18,11 @@ import { Section } from "@/components/layout/section";
  * labels or reveals (docs/ai-slop-registry.md; owner, 10 Dec 2026).
  *
  * The state comes from a shared link (#punjab), then the reader's last
- * choice, then the IP region the proxy puts in the vs_geo cookie. With none
- * of those, or before the script runs, each topic opens its page for every
- * state.
+ * choice, then the visitor context (docs/visitor-context.md): the market it
+ * decided (a pick, an ad's tags, pages read) as its state, the IP's own
+ * state where that market spans several; then the IP state alone; then the
+ * vs_geo cookie before the context has loaded. With none of those, or
+ * before the script runs, each topic opens its page for every state.
  */
 
 export type ResourcesTopic = { hub: string; name: string; count: number };
@@ -35,6 +40,16 @@ const REGION_SLUGS: Record<string, string> = {
   TG: "telangana", TR: "tripura", UP: "uttar-pradesh", UK: "uttarakhand", UT: "uttarakhand", WB: "west-bengal",
 };
 
+/** The state the visitor context points to, as a slug here. */
+function contextState(ctx: VisitorContext | null): string | undefined {
+  if (!ctx) return undefined;
+  const ip = canonicalRegion(ctx.region.state);
+  const market = ctx.region.band !== "unknown" ? ctx.region.markets[0] : undefined;
+  const states: readonly string[] | undefined = market && Object.hasOwn(MARKETS, market) ? MARKETS[market as keyof typeof MARKETS].states : undefined;
+  const code = states?.length ? (ip && states.includes(ip) ? ip : states[0]) : ip;
+  return code ? REGION_SLUGS[code] : undefined;
+}
+
 function geoState(): string | undefined {
   const raw = document.cookie.split("; ").find((c) => c.startsWith("vs_geo="))?.slice(7);
   const [country, region] = decodeURIComponent(raw ?? "").split(".");
@@ -45,6 +60,9 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
   const [slug, setSlug] = useState<string>("");
   const selectId = useId();
   const known = (s: string | null | undefined) => (s && data.states.some((x) => x.slug === s) ? s : undefined);
+  const ctx = useVisitorContext();
+  // Set once the reader's link or last choice decided, or they picked: the context then stays out.
+  const settled = useRef(false);
 
   useEffect(() => {
     const fromHash = () => known(decodeURIComponent(window.location.hash.slice(1)));
@@ -52,13 +70,18 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
     try {
       stored = window.localStorage.getItem(STORE);
     } catch {}
-    const start = fromHash() ?? known(stored) ?? known(geoState());
+    const own = fromHash() ?? known(stored);
+    if (own) settled.current = true;
+    const start = own ?? known(geoState());
     // Read once on arrival: the link, the last choice and the cookie live only in the browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (start) setSlug(start);
     const onHash = () => {
       const h = fromHash();
-      if (h) setSlug(h);
+      if (h) {
+        settled.current = true;
+        setSlug(h);
+      }
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -66,7 +89,15 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The visitor context arrives after hydration; it outranks the cookie, never the reader.
+  useEffect(() => {
+    const guess = known(contextState(ctx));
+    if (!settled.current && guess) setSlug(guess);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctx]);
+
   const choose = (next: string) => {
+    settled.current = true;
     try {
       window.localStorage.setItem(STORE, next);
     } catch {}

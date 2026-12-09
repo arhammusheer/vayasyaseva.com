@@ -173,6 +173,7 @@ const DYNAMIC_ROUTE_KINDS = {
   "/minimum-wages/[state]": ["wage-state"],
   "/labour-welfare-fund/[state]": ["lwf-state"],
   "/professional-tax/[state]": ["pt-state"],
+  "/shops-and-establishments/[state]": ["se-state"],
   "/holidays/[state]": ["holiday-state"],
   "/locations/[cluster]": ["cluster-hub"],
   "/locations/[cluster]/[estate]": ["estate"],

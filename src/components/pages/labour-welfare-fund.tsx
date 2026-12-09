@@ -13,6 +13,7 @@ import { formatDate } from "@/content/wages";
 import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
+import { Phrase, wordy } from "@/components/reference/primitives";
 
 /**
  * /labour-welfare-fund: the Labour Welfare Fund of every state the wage
@@ -136,13 +137,22 @@ export function LabourWelfareFundPage() {
                         {f.name} <ArrowRight size={18} aria-hidden="true" />
                       </a>
                     )}
+                    {/* Phones drop the last two columns: who it covers and when, under the name. */}
+                    <span className="wage-phone-note">
+                      {f.row.applies}
+                      {f.due ? `. Due: ${f.due.detail ? `${f.due.when}, ${f.due.detail}` : f.due.when}` : ""}
+                    </span>
                   </th>
-                  <td>
-                    <strong>{share(f, f.row.worker)}</strong>
+                  <td className={wordy(share(f, f.row.worker)) ? "is-text" : undefined}>
+                    <strong>
+                      <Phrase text={share(f, f.row.worker)} />
+                    </strong>
                   </td>
-                  <td>{f.row.employer}</td>
-                  <td className="col-split">{f.row.applies}</td>
-                  <td className="col-split">{f.due ? (f.due.detail ? `${f.due.when}, ${f.due.detail}` : f.due.when) : ""}</td>
+                  <td className={wordy(f.row.employer) ? "is-text" : undefined}>
+                    <Phrase text={f.row.employer} />
+                  </td>
+                  <td className="col-split is-text">{f.row.applies}</td>
+                  <td className="col-split is-text">{f.due ? (f.due.detail ? `${f.due.when}, ${f.due.detail}` : f.due.when) : ""}</td>
                 </tr>
               ))}
             </tbody>

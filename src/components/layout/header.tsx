@@ -6,7 +6,7 @@ import { stayOnPage } from "@/components/navigation-progress";
 import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -25,7 +25,7 @@ import {
   type NavLink,
 } from "@/components/layout/nav-links";
 import { clusterById, linkable } from "@/content/registry";
-import { LOCATIONS_PATH, WAGE_HUB_PATH, WAGE_METHOD_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { LOCATIONS_PATH, RESOURCES_PATH, WAGE_METHOD_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
 import { siteConfig } from "@/content/site";
 import { track } from "@/lib/measurement/gateway";
 import { useVisitorContext } from "@/context/use-context";
@@ -108,16 +108,20 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const moreRef = useRef<HTMLDetailsElement>(null);
+  const topicsRef = useRef<HTMLDetailsElement>(null);
 
-  // The quick switch's "More" closes on Escape, a tap outside it, and a new
-  // page (the header stays mounted across client navigations).
+  // The quick switch's "More" and the reference bar's "More" close on
+  // Escape, a tap outside, and a new page (the header stays mounted across
+  // client navigations).
   useEffect(() => {
-    const more = moreRef.current;
-    if (!more) return;
-    more.open = false;
+    const menus = [moreRef.current, topicsRef.current].filter((m): m is HTMLDetailsElement => m !== null);
+    if (menus.length === 0) return;
+    for (const m of menus) m.open = false;
     const close = (event: Event) => {
-      if (!more.open) return;
-      if (event instanceof KeyboardEvent ? event.key === "Escape" : !more.contains(event.target as Node)) more.open = false;
+      for (const more of menus) {
+        if (!more.open) continue;
+        if (event instanceof KeyboardEvent ? event.key === "Escape" : !more.contains(event.target as Node)) more.open = false;
+      }
     };
     document.addEventListener("keydown", close);
     document.addEventListener("pointerdown", close);
@@ -154,8 +158,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
     const update = () => {
       frame = 0;
       const height = header.offsetHeight;
-      let covered = 0;
-      const mixed = [0, 0, 0];
+      // The surface under most of the bar, taken whole: a blend of two
+      // surfaces showed as a grey bar at every light/dark seam (audit, 10 Dec 2026).
+      let best = 0;
+      let under: number[] | null = null;
       let heroOverlap = 0;
       // Inner pages start below the header, so nothing sits under it at the
       // top; fill the gap with the surface directly beneath instead of white.
@@ -172,19 +178,20 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
           Math.min(height, rect.bottom) - Math.max(0, rect.top),
         );
         if (!overlap) continue;
-        covered += overlap;
-        color.forEach((channel, i) => (mixed[i] += channel * overlap));
+        if (overlap > best) {
+          best = overlap;
+          under = color;
+        }
         if (el.classList.contains("home-hero")) heroOverlap = overlap / height;
       }
-      const rgb = mixed.map((channel, i) =>
-        Math.round((channel + Math.max(0, height - covered) * fill[i]) / height),
-      );
+      const rgb = under ?? fill;
       const dark = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722 < 140;
       // Fully over the hero photo the header goes clear: no plate, no blur.
       const overHero = heroOverlap > 0.95;
       header.style.setProperty(
         "--header-surface",
-        `rgba(${rgb.join(",")},${overHero ? 0 : covered ? 0.94 : 1})`,
+        // Solid: the brand has no glass, and text ghosted through 94%.
+        `rgba(${rgb.join(",")},${overHero ? 0 : 1})`,
       );
       header.dataset.clear = String(overHero);
       // Inside the hero the bar has no plate, so instead of sliding its
@@ -311,15 +318,21 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const referenceRows: SheetRow[] = [];
   const partners = new Set(Object.values(REFERENCE_PAIRS));
   // The method page is one tap from the wage hub; the menu keeps to topics.
-  const topics = referenceLinks().filter((l) => l.href !== WAGE_METHOD_PATH);
+  // The index heads the list as "All resources", under the menu's title.
+  const topics = referenceLinks()
+    .filter((l) => l.href !== WAGE_METHOD_PATH)
+    .map((l) => (l.href === RESOURCES_PATH ? { ...l, label: "All resources" } : l));
   for (const l of topics) {
     if (partners.has(l.href)) continue;
     const partner = REFERENCE_PAIRS[l.href] && topics.find((p) => p.href === REFERENCE_PAIRS[l.href]);
     referenceRows.push({ links: partner ? [l, partner] : [l] });
   }
   const contactLink: AreaLink = { href: "/contact", label: "Contact", audience: "business" };
+  const referenceBar = referenceBarLinks();
   const nav: {
     bar: AreaLink[];
+    /** The reference bar's "More": the topics that do not fit the bar. */
+    barMore?: AreaLink[];
     doors: AreaLink[];
     title: string;
     sheet: SheetRow[];
@@ -351,9 +364,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         }
       : view === "reference"
         ? {
-            bar: referenceBarLinks(),
+            bar: referenceBar.main,
+            barMore: referenceBar.more,
             doors: [businessDoor, ...jobsDoorSlots],
-            title: "Labour law",
+            title: "Resources",
             sheet: referenceRows,
             groups: [],
             talk: { label: "Need help with compliance?", links: [{ ...contactLink, label: "Contact us" }] },
@@ -368,14 +382,13 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
             // The contact page has its own phone, email and form.
             talk: onContact ? undefined : { label: "Talk to us", links: [], email: true },
             more: [
-              { links: [{ href: WAGE_HUB_PATH, label: "Minimum wages and labour law" }] },
               { lead: work.lead, lang: doorLang, links: jobsDoors },
             ],
             cta: { href: "/contact", label: CREW_LABEL[pageLocale], lang: pageLang },
           };
   // In the reference header a topic hub stays current on the pages under it
   // (Haryana's LWF page marks Labour Welfare Fund; a state wage page, Minimum wages).
-  const hub = view === "reference" ? referenceBarLinks().find((l) => path.startsWith(`${l.href}/`))?.href : undefined;
+  const hub = view === "reference" ? [...referenceBar.main, ...referenceBar.more].find((l) => path.startsWith(`${l.href}/`))?.href : undefined;
   const current = (href: string) => (href === pathname || href === path || href === hub ? "page" : undefined);
   // Apply opens the decided market's jobs hub, else /jobs/apply. A jobs page
   // with the form on it (#apply: market, role and hub pages) scrolls to that
@@ -487,6 +500,14 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         {nav.bar.length > 0 && (
           <nav aria-label="Main navigation" className="desktop-nav">
             {grouped(nav.bar, SLOT_KINDS, "ctx-slot")}
+            {nav.barMore && nav.barMore.length > 0 && (
+              <details className="nav-more" ref={topicsRef} data-current={nav.barMore.some((l) => current(l.href)) || undefined}>
+                <summary>
+                  More <ChevronDown size={14} aria-hidden="true" />
+                </summary>
+                <div>{nav.barMore.map((l) => navLink(l))}</div>
+              </details>
+            )}
           </nav>
         )}
         <div className="header-end">

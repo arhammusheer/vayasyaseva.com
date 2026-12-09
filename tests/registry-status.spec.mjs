@@ -173,9 +173,10 @@ test("breadcrumbs follow the registry parent chain, home first; visible two leve
   const names = (path, locale, name) => breadcrumbTrail(path, locale, name).map((c) => c.name);
   assert.deepEqual(names("/brand", "en-IN", "Brand"), ["Home", "About", "Brand"]);
   assert.deepEqual(names("/vayasya-setu", "en-IN", "Vayasya Setu"), ["Home", "About", "Vayasya Setu"]);
-  // Guides sit in the reference section, under the wage hub (its header).
-  assert.deepEqual(names("/guides/new-labour-codes", "en-IN", "New labour codes"), ["Home", "Minimum wages", "New labour codes"]);
-  assert.deepEqual(names("/minimum-wages/how-we-check", "en-IN", "How we check"), ["Home", "Minimum wages", "How we check"]);
+  // Guides and topic hubs sit under the reference index, /resources (10 Dec 2026).
+  assert.deepEqual(names("/guides/new-labour-codes", "en-IN", "New labour codes"), ["Home", "Resources", "New labour codes"]);
+  assert.deepEqual(names("/labour-welfare-fund/haryana", "en-IN", "Haryana"), ["Home", "Resources", "Labour Welfare Fund", "Haryana"]);
+  assert.deepEqual(names("/minimum-wages/how-we-check", "en-IN", "How we check"), ["Home", "Resources", "Minimum wages", "How we check"]);
   // Home opens the English home, so it keeps its English name.
   const jobs = breadcrumbTrail("/jobs/packing", "hi-IN", "पैकिंग");
   assert.deepEqual(jobs, [

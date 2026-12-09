@@ -622,8 +622,9 @@ function OrderNumber({ value }: { value: string }) {
   return (
     <>
       {parts.map((part, i) => (
-        <span key={i} className={/\s/.test(part) ? undefined : "whitespace-nowrap"}>
-          {part}
+        <span key={i} className={/\s/.test(part) || part.length > 20 ? undefined : "whitespace-nowrap"}>
+          {/* A long run with no slash (Gujarat's "KHR-2023-27-LVD-…", 41 characters) may break after a hyphen. */}
+          {part.length > 20 && !/\s/.test(part) ? part.split(/(?<=-)/).map((bit, j) => <Fragment key={j}>{j > 0 && <wbr />}{bit}</Fragment>) : part}
           {i < parts.length - 1 && "/"}
           {i < parts.length - 1 && <wbr />}
         </span>
@@ -1051,8 +1052,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           downloads: data,
         })}
       />
-      <Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />
-      <PageHero title={wageHubCopy.heading(year)} lede={lede} footnote={<JobsLine link={{ href: "/jobs", label: x.seeJobs }} />} className={HERO_TIGHT} />
+      <PageHero crumbs={<Breadcrumbs path={WAGE_HUB_PATH} locale="en-IN" name={x.minimumWages} />} title={wageHubCopy.heading(year)} lede={lede} footnote={<JobsLine link={{ href: "/jobs", label: x.seeJobs }} />} className={HERO_TIGHT} />
       {/* The table right under the answer: no second heading, no gap to scroll past. */}
       <Section id="states" className="pt-6 sm:pt-10 lg:pt-12">
         <div className="wage-table-scroll">
@@ -1064,7 +1064,8 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
                 <th scope="col">
                   {x.hub.unskilled} <span className="wage-th-unit">{x.hub.perMonth}</span>
                 </th>
-                <th scope="col">{x.hub.semiSkilled}</th>
+                {/* Phones show unskilled and skilled: four figure columns overran 350px by 48px. */}
+                <th scope="col" className="col-split">{x.hub.semiSkilled}</th>
                 <th scope="col">{x.hub.skilled}</th>
                 <th scope="col" className="col-split">{x.hub.inForce}</th>
               </tr>
@@ -1088,7 +1089,7 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
                     <td>
                       <strong>{skillRange(table, "unskilled")}</strong>
                     </td>
-                    <td>{skillRange(table, "semi-skilled")}</td>
+                    <td className="col-split">{skillRange(table, "semi-skilled")}</td>
                     <td>{skillRange(table, "skilled")}</td>
                     <td className="col-split">
                       {formatShortDate(table.effectiveFrom)}
@@ -1147,8 +1148,8 @@ function WageHubPageHi({ all }: { all: readonly WageState[] }) {
   return (
     <>
       <JsonLd data={webPageSchema({ name: h.title(year), description: h.description(states), url: localePath(WAGE_HUB_PATH, "hi-IN"), inLanguage: "hi-IN" })} />
-      <Breadcrumbs path={WAGE_HUB_PATH} locale="hi-IN" name="न्यूनतम मज़दूरी" />
       <PageHero
+        crumbs={<Breadcrumbs path={WAGE_HUB_PATH} locale="hi-IN" name="न्यूनतम मज़दूरी" />}
         title={h.heading(year)}
         lede={h.lede}
         footnote={

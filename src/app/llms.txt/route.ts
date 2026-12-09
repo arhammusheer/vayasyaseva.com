@@ -78,6 +78,7 @@ const dataLine = citeExample
 const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
   ? [
       "## Reference",
+      `- [Labour law resources](${baseUrl}/en-in/resources): The index of the reference pages: EPF, ESIC, bonus, gratuity and the labour codes, then a grid of every state against minimum wages, holidays, Shops and Establishments, Professional Tax and Labour Welfare Fund, linking each state's page`,
       `- [Minimum wages by state](${baseUrl}/en-in${WAGE_HUB_PATH}): Current minimum wage rates for the states${central ? " and the central sphere" : ""} below, each entered from the ${central ? "government's" : "state's"} own notification, with the notification number, effective date and the date the figures were last updated`,
       ...wageStates
         .filter((s) => linkable(wageStatePath(s.state), "en-IN"))

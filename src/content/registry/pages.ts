@@ -28,6 +28,7 @@ import {
   PT_STATE_SLUGS,
   ptStatePath,
   SE_PATH,
+  RESOURCES_PATH,
   SE_STATE_SLUGS,
   seStatePath,
   type SeStateSlug,
@@ -457,7 +458,7 @@ export const pageEntries: readonly PageEntry[] = [
   // location pages show their own few and link to /faq#<group>.
   { path: "/faq", kind: "static", audience: "business", locales: EN, parent: "/", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", kind: "static", audience: "business", locales: EN, parent: "/", updated: CONTACT_CREW_FORM, changeFrequency: "yearly", priority: 0.9 },
-  { path: WAGE_HUB_PATH, kind: "wage-hub", audience: "mixed", locales: { ...EN, "hi-IN": WAGE_HI_STATUS }, parent: "/", updated: WAGE_HUB_UPDATED(), changeFrequency: "monthly", priority: 0.7 },
+  { path: WAGE_HUB_PATH, kind: "wage-hub", audience: "mixed", locales: { ...EN, "hi-IN": WAGE_HI_STATUS }, parent: RESOURCES_PATH, updated: WAGE_HUB_UPDATED(), changeFrequency: "monthly", priority: 0.7 },
   ...Object.entries(WAGE_STATE_STATUS).map(
     ([state, status]) =>
       ({
@@ -483,7 +484,7 @@ export const pageEntries: readonly PageEntry[] = [
   // pages' employer dues): "labour welfare fund" ~12,100 searches a month,
   // Haryana 2,900, Delhi 1,600 (Keyword Planner, 18 Oct 2026). Reference
   // layout; its trail runs from home, like the wage hub.
-  { path: LWF_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: STATUTORY_CHECKED, changeFrequency: "monthly", priority: 0.6 },
+  { path: LWF_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: STATUTORY_CHECKED, changeFrequency: "monthly", priority: 0.6 },
   // Haryana ("labour welfare fund haryana" ~2,900 a month) and Delhi (~1,600)
   // get pages of their own with what the hub has no room for: a worked
   // example, how to pay, late payment and penalties (src/content/lwf-states.ts).
@@ -494,13 +495,13 @@ export const pageEntries: readonly PageEntry[] = [
   // EPF, ESIC and Professional Tax for employers (18 Oct 2026, src/content/topics):
   // employer-side searches ~25,000 (EPF), ~15,000 (ESIC) and ~12,100
   // ("professional tax karnataka") a month. Reference layout, English only.
-  { path: "/epf", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/epf", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   // Statutory bonus (18 Oct 2026): "bonus calculation" peaks at 18,100 a month in
   // October, "payment of bonus act" at 14,800 (Keyword Planner).
-  { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/gratuity", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
-  { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-01", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/gratuity", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.5 },
   { path: "/professional-tax/karnataka", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/professional-tax", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   // Every other state that levies it (1 Dec 2026, src/content/pt): "professional
   // tax west bengal" and "… karnataka" ~12,100 a month, Maharashtra 9,900,
@@ -513,7 +514,10 @@ export const pageEntries: readonly PageEntry[] = [
   // 14,800 a month, "gumasta licence" 12,100, "shop and establishment
   // registration" 8,100, Telangana's "labour licence" 22,200 (Keyword Planner,
   // reports/2026-12-10 compliance search demand.md).
-  { path: SE_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
+  // The reference index (owner, 10 Dec 2026): every topic hub's parent, and
+  // the business bar's Resources. Pick a state, then a topic.
+  { path: RESOURCES_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.8 },
+  { path: SE_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
   ...SE_STATE_SLUGS.map(
     (state) =>
       ({ path: seStatePath(state), kind: "se-state", audience: "mixed", locales: { "en-IN": SE_REVIEW.has(state) ? "review" : "published" }, parent: SE_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
@@ -521,7 +525,7 @@ export const pageEntries: readonly PageEntry[] = [
   // Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays):
   // "holiday list 2026" peaked at 110,000 a month in October 2025, "holiday list
   // 2027" is rising (2,400 → 12,100); one page per government, the year in the title.
-  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-08", changeFrequency: "monthly", priority: 0.6 },
+  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-08", changeFrequency: "monthly", priority: 0.6 },
   // Every state and UT researched (2 Dec 2026); a page is published only where
   // its sources are stable and the monitor can watch for the next list. The
   // rest stay in review (built, noindex, unlinked) until they are.
@@ -539,7 +543,7 @@ export const pageEntries: readonly PageEntry[] = [
         kind: "guide",
         audience: guide.audience,
         locales: { "en-IN": guide.status },
-        parent: WAGE_HUB_PATH,
+        parent: RESOURCES_PATH,
         updated: GUIDES_WRITTEN,
         changeFrequency: "monthly",
         priority: 0.6,

@@ -36,6 +36,7 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/epf": { heading: "EPF for\nemployers.", description: "The ₹25,000 ceiling, the 12% split, due dates and contract workers." },
   "/esic": { heading: "ESIC for\nemployers.", description: "3.25% and 0.75% on wages up to ₹21,000, paid by the 15th." },
   "/professional-tax": { heading: "Professional Tax\nby state.", description: "The slabs in every state that levies it, and the ₹2,500 a year cap." },
+  "/resources": { heading: "Labour law\nresources.", description: "Minimum wages, holidays, Shops Act, Professional Tax and LWF by state; EPF, ESIC, bonus and gratuity." },
   "/shops-and-establishments": { heading: "Shops and\nEstablishments.", description: "Who registers in each state, the fee, how long it lasts, and the working day." },
   "/holidays": { heading: "Holidays\nin 2027.", description: "The government lists notified so far, and every state's factory holidays law." },
   "/professional-tax/karnataka": { heading: "Professional Tax\nin Karnataka.", description: "₹200 a month on ₹25,000 or more, ₹300 in February." },

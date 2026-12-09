@@ -185,6 +185,9 @@ export const PT_STATE_SLUGS = [
 ] as const;
 export type PtStateSlug = (typeof PT_STATE_SLUGS)[number];
 export const ptStatePath = (state: PtStateSlug) => `${PT_PATH}/${state}`;
+/** The index of the reference pages: every topic, by state (10 Dec 2026). */
+export const RESOURCES_PATH = "/resources";
+
 /** Shops and Establishments registration and working rules by state (10 Dec 2026, src/content/se). */
 export const SE_PATH = "/shops-and-establishments";
 /**

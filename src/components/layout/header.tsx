@@ -6,7 +6,7 @@ import { stayOnPage } from "@/components/navigation-progress";
 import Link from "@/components/i18n/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -25,7 +25,7 @@ import {
   type NavLink,
 } from "@/components/layout/nav-links";
 import { clusterById, linkable } from "@/content/registry";
-import { LOCATIONS_PATH, WAGE_HUB_PATH, WAGE_METHOD_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { LOCATIONS_PATH, RESOURCES_PATH, WAGE_METHOD_PATH, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
 import { siteConfig } from "@/content/site";
 import { track } from "@/lib/measurement/gateway";
 import { useVisitorContext } from "@/context/use-context";
@@ -108,16 +108,20 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const moreRef = useRef<HTMLDetailsElement>(null);
+  const topicsRef = useRef<HTMLDetailsElement>(null);
 
-  // The quick switch's "More" closes on Escape, a tap outside it, and a new
-  // page (the header stays mounted across client navigations).
+  // The quick switch's "More" and the reference bar's "More" close on
+  // Escape, a tap outside, and a new page (the header stays mounted across
+  // client navigations).
   useEffect(() => {
-    const more = moreRef.current;
-    if (!more) return;
-    more.open = false;
+    const menus = [moreRef.current, topicsRef.current].filter((m): m is HTMLDetailsElement => m !== null);
+    if (menus.length === 0) return;
+    for (const m of menus) m.open = false;
     const close = (event: Event) => {
-      if (!more.open) return;
-      if (event instanceof KeyboardEvent ? event.key === "Escape" : !more.contains(event.target as Node)) more.open = false;
+      for (const more of menus) {
+        if (!more.open) continue;
+        if (event instanceof KeyboardEvent ? event.key === "Escape" : !more.contains(event.target as Node)) more.open = false;
+      }
     };
     document.addEventListener("keydown", close);
     document.addEventListener("pointerdown", close);
@@ -311,15 +315,21 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
   const referenceRows: SheetRow[] = [];
   const partners = new Set(Object.values(REFERENCE_PAIRS));
   // The method page is one tap from the wage hub; the menu keeps to topics.
-  const topics = referenceLinks().filter((l) => l.href !== WAGE_METHOD_PATH);
+  // The index heads the list as "All resources", under the menu's title.
+  const topics = referenceLinks()
+    .filter((l) => l.href !== WAGE_METHOD_PATH)
+    .map((l) => (l.href === RESOURCES_PATH ? { ...l, label: "All resources" } : l));
   for (const l of topics) {
     if (partners.has(l.href)) continue;
     const partner = REFERENCE_PAIRS[l.href] && topics.find((p) => p.href === REFERENCE_PAIRS[l.href]);
     referenceRows.push({ links: partner ? [l, partner] : [l] });
   }
   const contactLink: AreaLink = { href: "/contact", label: "Contact", audience: "business" };
+  const referenceBar = referenceBarLinks();
   const nav: {
     bar: AreaLink[];
+    /** The reference bar's "More": the topics that do not fit the bar. */
+    barMore?: AreaLink[];
     doors: AreaLink[];
     title: string;
     sheet: SheetRow[];
@@ -351,9 +361,10 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         }
       : view === "reference"
         ? {
-            bar: referenceBarLinks(),
+            bar: referenceBar.main,
+            barMore: referenceBar.more,
             doors: [businessDoor, ...jobsDoorSlots],
-            title: "Labour law",
+            title: "Resources",
             sheet: referenceRows,
             groups: [],
             talk: { label: "Need help with compliance?", links: [{ ...contactLink, label: "Contact us" }] },
@@ -368,14 +379,13 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
             // The contact page has its own phone, email and form.
             talk: onContact ? undefined : { label: "Talk to us", links: [], email: true },
             more: [
-              { links: [{ href: WAGE_HUB_PATH, label: "Minimum wages and labour law" }] },
               { lead: work.lead, lang: doorLang, links: jobsDoors },
             ],
             cta: { href: "/contact", label: CREW_LABEL[pageLocale], lang: pageLang },
           };
   // In the reference header a topic hub stays current on the pages under it
   // (Haryana's LWF page marks Labour Welfare Fund; a state wage page, Minimum wages).
-  const hub = view === "reference" ? referenceBarLinks().find((l) => path.startsWith(`${l.href}/`))?.href : undefined;
+  const hub = view === "reference" ? [...referenceBar.main, ...referenceBar.more].find((l) => path.startsWith(`${l.href}/`))?.href : undefined;
   const current = (href: string) => (href === pathname || href === path || href === hub ? "page" : undefined);
   // Apply opens the decided market's jobs hub, else /jobs/apply. A jobs page
   // with the form on it (#apply: market, role and hub pages) scrolls to that
@@ -487,6 +497,14 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
         {nav.bar.length > 0 && (
           <nav aria-label="Main navigation" className="desktop-nav">
             {grouped(nav.bar, SLOT_KINDS, "ctx-slot")}
+            {nav.barMore && nav.barMore.length > 0 && (
+              <details className="nav-more" ref={topicsRef} data-current={nav.barMore.some((l) => current(l.href)) || undefined}>
+                <summary>
+                  More <ChevronDown size={14} aria-hidden="true" />
+                </summary>
+                <div>{nav.barMore.map((l) => navLink(l))}</div>
+              </details>
+            )}
           </nav>
         )}
         <div className="header-end">

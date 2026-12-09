@@ -1,5 +1,5 @@
 import { linkable } from "@/content/registry";
-import { WAGE_HUB_PATH, WAGE_METHOD_PATH, LWF_PATH, HOLIDAYS_PATH, guidePath, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
+import { WAGE_HUB_PATH, WAGE_METHOD_PATH, LWF_PATH, HOLIDAYS_PATH, SE_PATH, RESOURCES_PATH, guidePath, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
 import { JOBS_AREA_LABEL, orderedJobMarkets } from "@/context/surfaces";
 import { localePath, nearestLocalePath, type Locale } from "@/lib/i18n";
 import type { JobGroupId } from "@/content/pages/jobs";
@@ -12,12 +12,13 @@ import type { JobGroupId } from "@/content/pages/jobs";
 
 export type NavLink = { href: string; label: string; lang?: string };
 
-/** The four business pages in the business bar and menu. */
+/** The business pages in the business bar and menu; Resources opens the reference index (owner, 10 Dec 2026). */
 export const BUSINESS_LINKS: NavLink[] = [
   { href: "/services", label: "Services" },
   // The area slot: the decided market's buyer page replaces it (header.tsx).
   { href: "/locations", label: "Locations" },
   { href: "/compliance", label: "Compliance" },
+  { href: RESOURCES_PATH, label: "Resources" },
   { href: "/about", label: "About" },
 ];
 
@@ -48,29 +49,42 @@ export const WORK_DOOR: Record<Locale, { lead: string; label: string }> = {
  * Reference pages, listed once published. `long` is the footer's label
  * where the menu's would be unclear out of context.
  */
-const REFERENCE: (NavLink & { long?: string; bar?: true })[] = [
+const REFERENCE: (NavLink & { long?: string; short?: string; bar?: "main" | "more" })[] = [
   // One link per topic (owner, 18 Oct 2026: the footer had grown to 13).
   // State pages and the VDA tracker are one click away on their hub, their one home.
-  { href: WAGE_HUB_PATH, label: "Minimum wages", bar: true },
-  { href: LWF_PATH, label: "Labour Welfare Fund", bar: true },
-  { href: "/epf", label: "EPF", long: "EPF for employers", bar: true },
-  { href: "/esic", label: "ESIC", long: "ESIC for employers", bar: true },
-  { href: "/professional-tax", label: "Professional Tax", bar: true },
-  { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: true },
-  { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: true },
+  // The index first: the bar's Resources, the footer column's "All resources".
+  { href: RESOURCES_PATH, label: "Resources", long: "All resources", bar: "main" },
+  { href: WAGE_HUB_PATH, label: "Minimum wages", bar: "main" },
+  { href: LWF_PATH, label: "Labour Welfare Fund", bar: "more" },
+  { href: "/epf", label: "EPF", long: "EPF for employers", bar: "more" },
+  { href: "/esic", label: "ESIC", long: "ESIC for employers", bar: "more" },
+  { href: "/professional-tax", label: "Professional Tax", bar: "main" },
+  { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: "more" },
+  { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: "more" },
   { href: "/ctc-calculator", label: "CTC calculator", long: "What a worker costs" },
-  { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: true },
+  { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: "main" },
+  { href: SE_PATH, label: "Shops and Establishments", short: "Shop Act", long: "Shops and Establishments by state", bar: "main" },
   { href: guidePath("new-labour-codes"), label: "Labour codes guide" },
   { href: WAGE_METHOD_PATH, label: "How we check", long: "How we check minimum wages" },
 ];
 export const referenceLinks = (long = false): NavLink[] =>
   REFERENCE.filter((l) => linkable(l.href, "en-IN")).map((l) => ({ href: l.href, label: long ? (l.long ?? l.label) : l.label }));
 /**
- * The reference header's bar: every topic hub, so a reader on one topic can
- * reach the others (owner, 18 Oct 2026: it showed only Minimum wages). The
- * method page and guides stay in the menu and footer.
+ * The reference header's bar. Every topic hub stays one click from any
+ * reference page (owner, 18 Oct 2026: it showed only Minimum wages), but
+ * nine in a row was too many (owner, 10 Dec 2026): the index, then the four state-by-state
+ * topics with the most search demand sit in the bar (Holidays ~210k a month,
+ * Professional Tax 168k, Minimum wages 150k, Shops and Establishments 135k;
+ * Keyword Planner, 10 Dec 2026), the rest under "More". The method page and
+ * guides stay in the menu and footer.
  */
-export const referenceBarLinks = (): NavLink[] => REFERENCE.filter((l) => l.bar && linkable(l.href, "en-IN")).map((l) => ({ href: l.href, label: l.label }));
+export const referenceBarLinks = (): { main: NavLink[]; more: NavLink[] } => {
+  const shown = REFERENCE.filter((l) => l.bar && linkable(l.href, "en-IN"));
+  return {
+    main: shown.filter((l) => l.bar === "main").map((l) => ({ href: l.href, label: l.short ?? l.label })),
+    more: shown.filter((l) => l.bar === "more").map((l) => ({ href: l.href, label: l.label })),
+  };
+};
 
 /** The jobs header, menu and footer, in the page's language. */
 export const JOBS_NAV: Record<

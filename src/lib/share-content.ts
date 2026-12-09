@@ -9,9 +9,10 @@ import { JOB_ROLE_SLUGS, JOB_HUB_SLUGS, isJobRole, type JobRole } from "./talent
 import { locationCopyIn, locationPages } from "@/content/locations";
 import { servicePages } from "@/content/service-pages";
 import { ptStates } from "@/content/pt";
+import { seStates } from "@/content/se";
 import { lwfStates } from "@/content/lwf";
 import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
-import { HOLIDAY_STATE_SLUGS, LWF_STATE_SLUGS, PT_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath } from "@/content/registry/identifiers";
+import { HOLIDAY_STATE_SLUGS, LWF_STATE_SLUGS, PT_STATE_SLUGS, SE_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, seStatePath } from "@/content/registry/identifiers";
 
 export type ShareContent = { key: string; path: string; locale: Locale; variant: string; heading: string; description: string; eyebrow: string };
 export const shareKey = (path: string, locale: Locale, variant = "") => `${locale}:${path}:${variant}`;
@@ -36,6 +37,8 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/epf": { heading: "EPF for\nemployers.", description: "The ₹25,000 ceiling, the 12% split, due dates and contract workers." },
   "/esic": { heading: "ESIC for\nemployers.", description: "3.25% and 0.75% on wages up to ₹21,000, paid by the 15th." },
   "/professional-tax": { heading: "Professional Tax\nby state.", description: "The slabs in every state that levies it, and the ₹2,500 a year cap." },
+  "/resources": { heading: "Labour law\nresources.", description: "Minimum wages, holidays, Shops Act, Professional Tax and LWF by state; EPF, ESIC, bonus and gratuity." },
+  "/shops-and-establishments": { heading: "Shops and\nEstablishments.", description: "Who registers in each state, the fee, how long it lasts, and the working day." },
   "/holidays": { heading: "Holidays\nin 2027.", description: "The government lists notified so far, and every state's factory holidays law." },
   "/professional-tax/karnataka": { heading: "Professional Tax\nin Karnataka.", description: "₹200 a month on ₹25,000 or more, ₹300 in February." },
   "/labour-welfare-fund/haryana": { heading: "Labour Welfare Fund\nin Haryana.", description: "0.2% of wages up to ₹35 a month, twice that from the employer." },
@@ -61,6 +64,10 @@ for (const slug of PT_STATE_SLUGS) {
 for (const slug of LWF_STATE_SLUGS) {
   const d = lwfStates[slug];
   if (d.scheme && !COMMON[lwfStatePath(slug)]) COMMON[lwfStatePath(slug)] = { heading: `Labour Welfare Fund\nin ${d.name}.`, description: d.lede.split(". ")[0].replace(/\.$/, "") + "." };
+}
+for (const slug of SE_STATE_SLUGS) {
+  const d = seStates[slug];
+  COMMON[seStatePath(slug)] = { heading: `Shops and Establishments\nin ${d.name}.`, description: `Register: ${d.hub.register}. Fee: ${d.hub.fee}. ${d.hub.validity}.` };
 }
 for (const slug of HOLIDAY_STATE_SLUGS) {
   const d = holidayStates[slug];

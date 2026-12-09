@@ -28,6 +28,7 @@ export const BREADCRUMB_NAMES: Readonly<Record<string, { "en-IN": string } & Par
   "/locations/dehradun": { "en-IN": "Dehradun" },
   "/locations/visakhapatnam": { "en-IN": "Visakhapatnam" },
   "/locations/hyderabad": { "en-IN": "Hyderabad" },
+  "/resources": { "en-IN": "Resources" },
   "/minimum-wages": { "en-IN": "Minimum wages", "hi-IN": "न्यूनतम मज़दूरी" },
   "/labour-welfare-fund": { "en-IN": "Labour Welfare Fund" },
   "/epf": { "en-IN": "EPF" },
@@ -37,5 +38,6 @@ export const BREADCRUMB_NAMES: Readonly<Record<string, { "en-IN": string } & Par
   "/ctc-calculator": { "en-IN": "CTC calculator" },
   "/professional-tax": { "en-IN": "Professional Tax" },
   "/holidays": { "en-IN": "Holidays" },
+  "/shops-and-establishments": { "en-IN": "Shops and Establishments" },
   "/jobs": { "en-IN": "Jobs", "hi-IN": "नौकरी", "hi-Latn-IN": "Jobs", "pa-IN": "ਨੌਕਰੀਆਂ", "kn-IN": "ಉದ್ಯೋಗಗಳು" },
 };

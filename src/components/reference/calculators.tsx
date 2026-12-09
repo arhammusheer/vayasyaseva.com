@@ -1,6 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
+import { SE_ACTION_LABEL, seBandLabel, seTierFor } from "@/content/se/logic";
+import type { SeTier } from "@/content/se/types";
 import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
 
 /**
@@ -202,7 +204,7 @@ export function BonusCalculator({ places }: { places: BonusPlace[] }) {
           >
             {places.map((p, i) => (
               <option key={p.label} value={i}>
-                {p.label}: {inr(p.minimumWage)} minimum wage
+                {p.label}, {inr(Math.round(p.minimumWage))}
               </option>
             ))}
           </select>
@@ -241,8 +243,9 @@ export function BonusCalculator({ places }: { places: BonusPlace[] }) {
   );
 }
 
-export function GratuityCalculator({ places }: { places: BonusPlace[] }) {
-  const [place, setPlace] = useState(0);
+export function GratuityCalculator({ places, initial = 0 }: { places: BonusPlace[]; initial?: number }) {
+  // Opens on the figure's own example state, so the chart and the result agree.
+  const [place, setPlace] = useState(initial);
   const minimumWage = places[place]?.minimumWage ?? 0;
   const [wages, setWages] = useState(Math.round(minimumWage));
   const [years, setYears] = useState(6);
@@ -268,14 +271,15 @@ export function GratuityCalculator({ places }: { places: BonusPlace[] }) {
           >
             {places.map((p, i) => (
               <option key={p.label} value={i}>
-                {p.label}: {inr(p.minimumWage)} minimum wage
+                {p.label}, {inr(Math.round(p.minimumWage))}
               </option>
             ))}
           </select>
         </div>
         {/* Keyed by place, so the field shows the new state's minimum wage. */}
         <AmountField key={place} label="Last wages a month (basic + DA)" value={wages} onChange={setWages} presets={[Math.round(minimumWage), 25000, 40000]} />
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2">
+        {/* One column: the form sits in a narrow column on desktop, and two-up crushed the chips (audit, 10 Dec 2026). */}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
           <AmountField label="Years of service" prefix="" value={years} onChange={setYears} presets={[1, 5, 10]} format={(n) => `${n} yr`} />
           <AmountField label="And months" prefix="" value={months} onChange={(n) => setMonths(Math.min(n, 11))} presets={[0, 6, 7]} format={(n) => `${n} mo`} />
         </div>
@@ -413,6 +417,32 @@ export function LwfFixedCalculator({ scheme, dueLabel }: { scheme: LwfFixed; due
         )}
       </div>
       <Result rows={rows} total={["In a year", inr(r.year)]} note={`Paid ${dueLabel}. The employer deducts the workers' share from wages and deposits both.`} />
+    </div>
+  );
+}
+
+/**
+ * Shops and Establishments (/shops-and-establishments/<state>): the
+ * headcount in, what the Act asks of a business that size out (register,
+ * file an intimation, or nothing), with the band's fee, the deadline and
+ * how long it lasts. Every answer comes from the state's tiers.
+ */
+export function SeCalculator({ tiers, within, validity, note, presets }: { tiers: SeTier[]; within: string; validity: string; note: string; presets: number[] }) {
+  const [workers, setWorkers] = useState(presets[1] ?? presets[0]);
+  const t = seTierFor(tiers, workers);
+  const rows: [string, string][] =
+    t.action === "none"
+      ? [["Band", seBandLabel(t)]]
+      : [
+          ["Band", seBandLabel(t)],
+          ["Fee", t.fee],
+          ["When", within],
+          ...(t.action === "register" ? ([["Valid", validity]] as [string, string][]) : []),
+        ];
+  return (
+    <div className="ref-calc se-calc">
+      <AmountField label="Workers at the shop or office" prefix="" value={workers} onChange={setWorkers} presets={presets} format={(n) => `${n}`} />
+      <Result rows={rows} total={["What to do", SE_ACTION_LABEL[t.action]]} note={t.note ?? (t.action === "none" ? undefined : note)} />
     </div>
   );
 }

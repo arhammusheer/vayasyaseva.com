@@ -2,6 +2,7 @@ import type { WageStateSlug } from "@/content/registry/identifiers";
 import { holidaySources } from "@/content/holidays";
 import { lwfSources } from "@/content/lwf";
 import { ptSources } from "@/content/pt";
+import { seSources } from "@/content/se";
 
 /**
  * What an employer owes beyond the wage itself, by state, for the "Employer
@@ -674,7 +675,7 @@ const baseSources: StatutorySource[] = [
 ];
 
 /** The documents every reference page cites, the Professional Tax state pages' (src/content/pt) and the holiday pages' (src/content/holidays) included. */
-export const statutorySources: StatutorySource[] = [...baseSources, ...ptSources, ...holidaySources, ...lwfSources];
+export const statutorySources: StatutorySource[] = [...baseSources, ...ptSources, ...holidaySources, ...lwfSources, ...seSources];
 
 const wages: Deadline = { when: "7th", detail: "of the next month", what: "Wages, in full", sources: ["cow-2019"] };
 const epfEsic: Deadline = {

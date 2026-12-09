@@ -3,7 +3,7 @@ import { Section } from "@/components/layout/section";
 import { Doors } from "@/components/pages/minimum-wages";
 import { BonusCalculator, EpfCalculator, EsicCalculator, GratuityCalculator, KarnatakaPtCalculator, type BonusPlace } from "@/components/reference/calculators";
 import { BonusCalendar, EpfSplit, EsicPeriods, GratuityStairs, KarnatakaPtYear } from "@/components/reference/figures";
-import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
+import { Phrase, RefSection, RefWide, RuleGroups, TopicEnd, TopicHero, wordy } from "@/components/reference/primitives";
 import { wageDoors } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
 import { epfCeilingChange, epfTopic } from "@/content/topics/epf";
@@ -183,8 +183,17 @@ export function ProfessionalTaxHubPage() {
                   <td>
                     <span className={s.levied ? "ref-status" : "ref-status is-none"}>{s.levied ? "Yes" : "No"}</span>
                   </td>
-                  <td>{s.levied ? <strong>{s.amount}</strong> : s.amount}</td>
-                  <td className="col-split">{s.who}</td>
+                  <td className={!s.levied || wordy(s.amount) ? "is-text" : undefined}>
+                    {s.levied ? (
+                      <strong>
+                        <Phrase text={s.amount} />
+                      </strong>
+                    ) : (
+                      s.amount
+                    )}
+                    {s.who && <span className="wage-phone-note">{s.who}</span>}
+                  </td>
+                  <td className="col-split is-text">{s.who}</td>
                 </tr>
               ))}
             </tbody>
@@ -247,7 +256,7 @@ export function GratuityPage() {
         <GratuityStairs wage={shown.minimumWage} label={`${shown.label}'s unskilled minimum wage`} />
       </RefWide>
       <RefSection id="calculator" heading="Work it out." intro="On the wages last drawn, basic and DA. Pick the state for its unskilled minimum wage, or type the worker's own." subtle>
-        <GratuityCalculator places={places} />
+        <GratuityCalculator places={places} initial={Math.max(places.indexOf(shown), 0)} />
       </RefSection>
       <RefSection id="rules" heading="The rules.">
         <RuleGroups groups={t.rules} />

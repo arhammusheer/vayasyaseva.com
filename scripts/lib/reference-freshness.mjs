@@ -14,6 +14,8 @@ export async function referencePages() {
   const { karnatakaPtTopic, professionalTaxTopic } = await importTs("src/content/topics/professional-tax.ts");
   const { lwfStates } = await importTs("src/content/lwf/index.ts");
   const { holidayStates, HOLIDAY_YEAR } = await importTs("src/content/holidays/index.ts");
+  const { seStates } = await importTs("src/content/se/index.ts");
+  const { seTopic } = await importTs("src/content/topics/shops-and-establishments.ts");
   return {
     year: HOLIDAY_YEAR,
     pages: [
@@ -21,6 +23,8 @@ export async function referencePages() {
       { path: "/professional-tax/karnataka", name: "Professional Tax in Karnataka", checked: karnatakaPtTopic.checked },
       { path: "/professional-tax", name: "Professional Tax by state", checked: professionalTaxTopic.checked },
       ...Object.values(lwfStates).map((d) => ({ path: `/labour-welfare-fund/${d.slug}`, name: `Labour Welfare Fund in ${d.name}`, checked: d.checked ?? "2026-10-18" })),
+      ...Object.values(seStates).map((d) => ({ path: `/shops-and-establishments/${d.slug}`, name: `Shops and Establishments in ${d.name}`, checked: d.checked })),
+      { path: "/shops-and-establishments", name: "Shops and Establishments by state", checked: seTopic.checked },
       ...Object.values(holidayStates).map((d) => ({ path: `/holidays/${d.slug}`, name: `Holidays in ${d.name}`, checked: d.checked, holidayList: Boolean(d.lists?.[HOLIDAY_YEAR]) })),
     ],
   };

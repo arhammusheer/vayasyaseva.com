@@ -82,7 +82,7 @@ export function RefWide({ id, heading, intro, children }: { id: string; heading:
     <Section id={id} className="pt-10 sm:pt-14 lg:pt-16">
       <h2 className="ref-h2">{heading}</h2>
       {intro && <p className="ref-intro max-w-[62ch]!">{intro}</p>}
-      <div className="ref-wide mt-8">{children}</div>
+      {children && <div className="ref-wide mt-8">{children}</div>}
     </Section>
   );
 }
@@ -207,3 +207,27 @@ export function TopicEnd({ faqs, self, links, sources }: { faqs: { question: str
     </>
   );
 }
+
+/**
+ * A figure phrase for a table cell that may wrap: "₹60 a half-year" breaks
+ * only between words, never at the hyphen in "half-year", and the amount
+ * keeps its unit word ("₹60 a" stays with what follows only where it fits).
+ */
+export function Phrase({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\S*-\S*)/).map((part, i) =>
+        part.includes("-") && !/\s/.test(part) ? (
+          <span key={i} className="whitespace-nowrap">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+/** A table cell's text is words, not a figure: it sets in Hind (.is-text). */
+export const wordy = (text: string) => !/^[₹\d]/.test(text.trim());

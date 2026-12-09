@@ -515,7 +515,7 @@ export const wageDoors = {
    * their own, so those are named before "the rest of the state".
    */
   jobsIn: (market: string, stateWide: boolean, others: readonly string[], link: LinkItem): Door => ({
-    eyebrow: "LOOKING FOR WORK",
+    eyebrow: "Looking for work",
     heading: `Factory and warehouse jobs ${stateWide ? "across" : "in"} ${market}.`,
     text: `${stateWide && others.length ? `${andList([...others, "the rest of the state"])}. ` : ""}Full 8-hour shifts. There is no fee to apply.`,
     link,
@@ -523,14 +523,14 @@ export const wageDoors = {
   /** The hub covers several states, so its jobs door is the national jobs page, not one city's. Every published jobs hub, by name. */
   get jobsAll(): Door {
     return {
-      eyebrow: "LOOKING FOR WORK",
+      eyebrow: "Looking for work",
       heading: "Factory and warehouse jobs.",
       text: `In ${andList(jobMarkets().map((id) => marketName(id, "en-IN") ?? id))}. Full 8-hour shifts. There is no fee to apply.`,
       link: { href: "/jobs", label: "See jobs" },
     };
   },
   business: {
-    eyebrow: "HIRING FOR A UNIT",
+    eyebrow: "Hiring for a unit",
     heading: "Need a crew on your site?",
     text: "Tell us the work, the headcount and the shifts.",
     link: { href: "/contact", label: "Request a crew" },
@@ -542,7 +542,7 @@ export const wageDoors = {
    * them).
    */
   officialSource: (name: string, department: LinkItem & { heading?: string }): Door => ({
-    eyebrow: "OFFICIAL SOURCE",
+    eyebrow: "Official source",
     heading: department.heading ?? `${name} Labour Department.`,
     text: "Notifications, registrations and forms, from the government itself.",
     link: { href: department.href, label: department.label },
@@ -554,14 +554,14 @@ export const wageDoors = {
    * the state's markets with live buyer pages.
    */
   crewIn: (state: string, places: readonly string[], href: string): Door => ({
-    eyebrow: "FOR EMPLOYERS",
+    eyebrow: "For employers",
     heading: `Hiring in ${state}?`,
     text: `We supply crews in ${andList(places)}.`,
     link: { href, label: "Request a crew" },
   }),
   /** A neutral crew door, where no location page covers the state. */
   neutral: {
-    eyebrow: "FOR EMPLOYERS",
+    eyebrow: "For employers",
     heading: "Hiring for a unit?",
     text: "Tell us where your site is, and we'll say plainly whether we can staff it.",
     link: { href: "/contact", label: "Request a crew" },

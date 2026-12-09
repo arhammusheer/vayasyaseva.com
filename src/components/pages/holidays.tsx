@@ -43,7 +43,7 @@ function HolidayTable({ name, year, holidays }: { name: string; year: number; ho
   const kinds = new Set(sorted.map((h) => h.kind));
   return (
     <div className="wage-table-scroll mt-8">
-      <table className="wage-table is-index">
+      <table className="wage-table is-index holiday-table">
         <caption className="sr-only">
           Holidays in {name} in {year}
         </caption>
@@ -68,8 +68,12 @@ function HolidayTable({ name, year, holidays }: { name: string; year: number; ho
                   <time dateTime={h.date}>{date}</time>
                 </th>
                 <td>{weekday}</td>
-                <td>{h.kind === "public" ? <strong>{h.name}</strong> : h.name}</td>
-                {kinds.size > 1 && <td className="col-split">{KIND[h.kind]}</td>}
+                <td className="is-text">
+                  {h.kind === "public" ? <strong>{h.name}</strong> : h.name}
+                  {/* Phones drop the Kind column: say it under the name instead. */}
+                  {kinds.size > 1 && h.kind !== "public" && <span className="wage-phone-note">{KIND[h.kind]}</span>}
+                </td>
+                {kinds.size > 1 && <td className="col-split is-text">{KIND[h.kind]}</td>}
               </tr>
             );
           })}
@@ -276,9 +280,12 @@ export function HolidayHubPage() {
                         {r.name}
                       </Link>
                     </th>
-                    <td>{r.lists[HOLIDAY_YEAR] ? <strong>{r.hub.list}</strong> : r.hub.list}</td>
-                    <td className="col-split">{previous ? `${previous.holidays.filter((h) => h.kind === "public").length} holidays` : "Not online"}</td>
-                    <td className="col-split">{r.hub.factory}</td>
+                    <td className="is-text">
+                      {r.lists[HOLIDAY_YEAR] ? <strong>{r.hub.list}</strong> : r.hub.list}
+                      <span className="wage-phone-note">Factories: {r.hub.factory}</span>
+                    </td>
+                    <td className="col-split is-text">{previous ? `${previous.holidays.filter((h) => h.kind === "public").length} holidays` : "Not online"}</td>
+                    <td className="col-split is-text">{r.hub.factory}</td>
                   </tr>
                 );
               })}

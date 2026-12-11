@@ -40,7 +40,7 @@ export type Consumer =
 
 type YesNo = "yes" | "no";
 /** Where a link sits on the page (AnalyticsTracker zoneOf). */
-export type Zone = "picker" | "mobile_menu" | "header" | "footer" | "main";
+export type Zone = "picker" | "mobile_menu" | "header" | "footer" | "call_desk" | "main";
 /** The enquiry forms: the crew form (contact, or site_assessment from ?type=assessment), the compliance form and the callback form. */
 export type FormType = "contact" | "site_assessment" | "compliance_help" | "callback";
 /** Why a send failed on the way or at the server (failureOfStatus, src/lib/form-analytics.ts). */

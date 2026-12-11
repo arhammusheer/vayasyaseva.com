@@ -3039,6 +3039,293 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .quick-note:lang(hi):not(:lang(hi-Latn)) {
   line-height: 1.7;
 }
+/* Hiring lines on a jobs hub, for visitors from a poster or handbill
+   (src/components/jobs/call-desk.tsx; bootCss hides it for everyone else).
+   Phones: the block is the whole first screen on a warm full-bleed paper
+   band, the numbers in its upper part and "or fill the form" at its foot;
+   the hub's heading and form start below the fold. One gold button for
+   the first number, the other two marked 2 and 3 under "no answer? next".
+   8px radius like every button; big digits, because the number is what
+   people check before they tap. */
+.call-desk {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 460px;
+}
+.call-desk-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+/* Place and team on a gold register rule: whose number this is, in three words. */
+.call-desk-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-700);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.call-desk-kicker::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold-300);
+}
+.call-desk-title {
+  margin-bottom: 10px;
+  font-family: var(--stack-display);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.call-desk-title:lang(hi):not(:lang(hi-Latn)) {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.call-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 72px;
+  padding: 8px 18px 8px 11px;
+  border: 1px solid var(--gold-100);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(72 51 11 / 0.06);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.call-line:hover {
+  border-color: var(--gold-500);
+  transform: translateY(-1px);
+}
+.call-line:active {
+  transform: scale(0.985);
+}
+.call-line:focus-visible,
+.call-desk-form:focus-visible {
+  outline: 2px solid var(--gold-700);
+  outline-offset: 2px;
+}
+.call-line-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--gold-50);
+  color: var(--gold-700);
+}
+.call-line-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.call-line-number {
+  font-family: var(--font-anek), var(--stack-display);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 2 and 3: the order, in gold display numerals. */
+.call-line-mark {
+  color: var(--gold-600);
+  font-family: var(--font-anek), var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+.call-line-first {
+  min-height: 92px;
+  border-color: var(--gold-500);
+  background: var(--gold-500);
+  color: #111111;
+  box-shadow: 0 16px 30px -18px rgb(143 104 24 / 0.85);
+}
+.call-line-first:hover {
+  border-color: var(--gold-400);
+  background: var(--gold-400);
+}
+.call-line-first .call-line-icon {
+  width: 54px;
+  height: 54px;
+  background: #111111;
+  color: var(--gold-400);
+}
+.call-line-first .call-line-icon svg {
+  width: 24px;
+  height: 24px;
+  transform-origin: 50% 50%;
+  animation: call-ring 5s ease-in-out 1.2s infinite;
+}
+.call-line-first .call-line-number {
+  font-size: 31px;
+}
+/* The first line has the room for its verb: under the number, not beside it. */
+.call-line-first {
+  grid-template-rows: auto auto;
+  row-gap: 6px;
+  align-content: center;
+}
+.call-line-first .call-line-icon {
+  grid-row: 1 / span 2;
+}
+.call-line-first .call-line-number {
+  align-self: end;
+}
+.call-line-first .call-line-mark {
+  grid-column: 2;
+  align-self: start;
+  color: var(--gold-950);
+  font-family: var(--stack-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* "Or fill the form" lands on the hub heading: html's scroll-padding
+   clears the sticky header, this adds a little air. */
+.quick-title {
+  scroll-margin-top: 14px;
+}
+/* "No answer? Next one": three words and an arrow between 1 and 2. */
+.call-desk-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  font-weight: 500;
+}
+.call-desk-next svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-700);
+}
+/* The way down to the form: a full-width outline button, the size of the
+   header's Apply, with the arrow saying where it goes. */
+.call-desk-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  margin-top: 28px;
+  border: 1px solid #111111;
+  border-radius: 8px;
+  background: var(--background);
+  color: #111111;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.call-desk-form:active {
+  transform: scale(0.985);
+}
+.call-desk-form svg {
+  width: 18px;
+  height: 18px;
+  animation: call-nudge 2.4s ease-in-out 2s infinite;
+}
+/* A short ring every few seconds: the eye goes to the first number. */
+@keyframes call-ring {
+  0%,
+  14%,
+  100% {
+    transform: rotate(0);
+  }
+  2%,
+  6%,
+  10% {
+    transform: rotate(-14deg);
+  }
+  4%,
+  8%,
+  12% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes call-nudge {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-line-first .call-line-icon svg,
+  .call-desk-form svg {
+    animation: none;
+  }
+}
+/* Phones and tablets: one full screen under the 58px header, on a warm
+   paper band that bleeds to both edges (box-shadow + clip-path keep the
+   column's width). Rows: space, the numbers, more space, the form button;
+   the numbers sit in the upper part (2:3), not dead centre. */
+@media (max-width: 1023px) {
+  .call-desk {
+    display: grid;
+    grid-template-rows: minmax(16px, 2fr) auto minmax(28px, 3fr) auto;
+    min-height: calc(100svh - 58px);
+    margin-top: -6px;
+    padding-bottom: 20px;
+    background: var(--gold-50);
+    box-shadow: 0 0 0 100vmax var(--gold-50);
+    clip-path: inset(0 -100vmax);
+    border-bottom: 1px solid var(--gold-100);
+  }
+  .call-desk::before {
+    content: "";
+  }
+  .call-desk-form {
+    grid-row: 4;
+    margin-top: 0;
+  }
+}
+/* Wide screens: the form sits beside the lines already. */
+@media (min-width: 1024px) {
+  .call-desk {
+    margin-block: 8px 56px;
+  }
+  .call-desk-title {
+    font-size: 34px;
+  }
+  .call-desk-form {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .call-line {
+    column-gap: 12px;
+    padding-right: 14px;
+  }
+  .call-line-number {
+    font-size: 23px;
+  }
+  .call-line-first .call-line-number {
+    font-size: 26px;
+  }
+  .call-desk-title {
+    font-size: 26px;
+  }
+}
+
 /* The form's anchor (#apply): clear the sticky header when scrolled to. */
 .quick-anchor {
   scroll-margin-top: 16px;

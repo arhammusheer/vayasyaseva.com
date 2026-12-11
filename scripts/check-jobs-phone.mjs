@@ -19,6 +19,10 @@
 //   has JobPosting markup, or an opening's page has more than one;
 // - the WhatsApp number shows at all (digits, tel: or wa.me): it sends the
 //   acknowledgements and takes replies only (src/content/whatsapp-number.ts).
+//
+// The one exception: tel: links to the hiring lines a jobs hub shows to
+// poster and handbill visitors (src/content/jobs-call-lines.ts, owner 11 Dec
+// 2026). Any other tel: link on these pages still fails.
 import { fileURLToPath } from "node:url";
 
 const SITE = "https://www.vayasyaseva.com";
@@ -31,6 +35,8 @@ const JOBS_404_PROBES = ["en-in", "hi-in", "hi-latn-in", "pa-in", "kn-in"].map((
 
 const { businessPhone } = await import("../src/content/business-contact.ts");
 const { WHATSAPP_NUMBER } = await import("../src/content/whatsapp-number.ts");
+const { CALL_DESKS } = await import("../src/content/jobs-call-lines.ts");
+const HIRING_LINES = new Set(CALL_DESKS.flatMap((d) => d.lines));
 
 /** Ten digits with any spacing or punctuation between them: 72920 14101, 72920-14101, 7292014101. */
 const spaced = (digits) => new RegExp(digits.split("").join("[\\s\\u00a0().\\-]*"));
@@ -62,7 +68,9 @@ function jsonLdBlocks(html) {
 /** Where a phone shows up in a text, if anywhere. */
 export function phoneIn(text, { tel = true } = {}) {
   const found = [];
-  if (tel && /href=["']?tel:|\btel:\+?\d/i.test(text)) found.push("tel: link");
+  // tel: links other than the hiring lines (tel:+91 and ten digits).
+  const tels = [...text.matchAll(/\btel:([+\d][\d\s().-]*)/gi)].map(([, n]) => n.replace(/\D/g, "").slice(-10));
+  if (tel && (tels.some((n) => !HIRING_LINES.has(n)) || /href=["']?tel:(?![+\d])/i.test(text))) found.push("tel: link");
   if (digitsPattern.test(text)) found.push("phone digits");
   if (whatsappPattern.test(text)) found.push("WhatsApp number");
   return found;

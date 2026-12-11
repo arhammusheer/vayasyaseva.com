@@ -31,6 +31,8 @@ function pageViewUrl(pathname: string) {
 
 function zoneOf(el: Element): Zone {
   if (el.closest(".language-choices")) return "picker";
+  // A jobs hub's hiring lines (CallDesk): a call from a poster or handbill.
+  if (el.closest(".call-desk")) return "call_desk";
   if (el.closest("[role=dialog]")) return "mobile_menu";
   if (el.closest("header")) return "header";
   if (el.closest("footer")) return "footer";

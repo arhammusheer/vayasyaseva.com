@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { FaqSection } from "@/components/sections/faq-section";
 import { QuickApply } from "@/components/jobs/quick-apply";
+import { CallDesk } from "@/components/jobs/call-desk";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { JsonLd, pageUrl, webPageSchema } from "@/lib/structured-data";
 import { jobsCopy } from "@/content/pages/jobs";
@@ -41,8 +42,9 @@ export function jobClusterMetadata(slug: string, locale: Locale) {
 /**
  * The Haridwar jobs landing (PLAN §5.3), the one form page every Apply link
  * opens: the form on the first screen, then three questions. Role links
- * live on /jobs, not under the role chips. No phone anywhere: this is a jobs
- * page. No list of open jobs either (owner, 1 Dec 2026: a short list reads
+ * live on /jobs, not under the role chips. No business phone: this is a
+ * jobs page. A visitor from a poster or handbill sees the hiring lines
+ * first (CallDesk, owner 11 Dec 2026); everyone else never does. No list of open jobs either (owner, 1 Dec 2026: a short list reads
  * as "only these", and puts people off applying); the openings are on /jobs
  * and their own pages.
  */
@@ -71,7 +73,11 @@ export function JobClusterPage({ slug, locale }: { slug: string; locale: Locale 
         <div className="site-shell grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Breadcrumbs path={clusterPath(c.slug)} locale={locale} name={c.name} />
-            <h1 className="quick-title">{c.heading}</h1>
+            {!paused && <CallDesk market={c.slug} place={c.name} locale={locale} />}
+            {/* #jobs-heading: CallDesk's "or fill the form" lands here, heading and form in view. */}
+            <h1 id="jobs-heading" className="quick-title">
+              {c.heading}
+            </h1>
             <p className="quick-lede">{c.lede}</p>
           </div>
           {/* #apply: the header's Apply scrolls here. A paused hub (PLAN §8.3)

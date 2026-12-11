@@ -19,6 +19,7 @@ import { LOCALE_CODES, collectData, contextTables } from "./tables";
 import { MARKET_IDS } from "@/markets/index";
 import { JOB_ROLE_SLUGS } from "@/lib/talent-intake/rules";
 import { JOB_GROUP_ROLES } from "@/content/pages/jobs";
+import { CALL_DESKS } from "@/content/jobs-call-lines";
 
 import { LEGACY_CHOICE_KEY, SESSION_KEY } from "./keys";
 
@@ -26,20 +27,32 @@ let script: string | undefined;
 
 export function bootScript(): string {
   if (script) return script;
-  const data = JSON.stringify({ t: contextTables(), d: collectData(), c: LOCALE_CODES }).replace(/</g, "\\u003c");
+  const d = collectData();
+  // The print campaigns that show a jobs hub's hiring lines (jobs-call-lines.ts):
+  // the session's arrival key holds the arrival parameters joined by "|".
+  const k = { i: d.arrivalParams.indexOf("utm_campaign"), m: Object.fromEntries(CALL_DESKS.flatMap((desk) => desk.campaigns.map((c) => [c, desk.market]))) };
+  const data = JSON.stringify({ t: contextTables(), d, c: LOCALE_CODES, k }).replace(/</g, "\\u003c");
   script = `(function(){try{var R=${resolveContext.toString()},C=${collectSignals.toString()},A=${contextAttributes.toString()},D=${data};
 var ss=null,lc=null;try{ss=JSON.parse(sessionStorage.getItem(${JSON.stringify(SESSION_KEY)})||"null")}catch(e){}
 try{lc=JSON.parse(localStorage.getItem(${JSON.stringify(LEGACY_CHOICE_KEY)})||"null")}catch(e){}
 var o=C({now:Date.now(),pathname:location.pathname,search:location.search,cookie:document.cookie,session:ss,legacyChoice:lc,languages:navigator.languages||[navigator.language||""],random:Math.random()},D.d);
 try{sessionStorage.setItem(${JSON.stringify(SESSION_KEY)},JSON.stringify(o.session))}catch(e){}
-var x=R(o.signals,D.t),a=A(x,{locale:o.locale,market:o.signals.page.market},D.c),h=document.documentElement;for(var k in a)h.setAttribute(k,a[k]);
+var h=document.documentElement,dc=D.k.m[(((o.session&&o.session.arrival)||"").split("|")[D.k.i]||"").toLowerCase()];if(dc)h.setAttribute("data-call-desk",dc);
+var x=R(o.signals,D.t),a=A(x,{locale:o.locale,market:o.signals.page.market},D.c);for(var k in a)h.setAttribute(k,a[k]);
 window.__vsctx={pathname:location.pathname,search:location.search,ctx:x,signals:o.signals}}catch(e){}})();`;
   return script;
 }
 
 let css: string | undefined;
 export const bootCss = () =>
-  (css ??= contextCss(MARKET_IDS, {
-    roles: JOB_ROLE_SLUGS,
-    groups: Object.fromEntries(Object.entries(JOB_GROUP_ROLES).flatMap(([g, roles]) => roles.map((r) => [r, g]))),
-  }));
+  (css ??=
+    contextCss(MARKET_IDS, {
+      roles: JOB_ROLE_SLUGS,
+      groups: Object.fromEntries(Object.entries(JOB_GROUP_ROLES).flatMap(([g, roles]) => roles.map((r) => [r, g]))),
+    }) +
+    // A hub's hiring lines show only in a session its print campaign started.
+    // Where it shows, the hub's breadcrumb steps aside so the numbers lead.
+    CALL_DESKS.map((desk) => {
+      const m = JSON.stringify(desk.market);
+      return `html:not([data-call-desk=${m}]) .call-desk[data-m=${m}]{display:none}html[data-call-desk=${m}] .quick-top:has(.call-desk[data-m=${m}]) .crumbs{display:none}`;
+    }).join(""));

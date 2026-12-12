@@ -18,6 +18,8 @@ export const adsConversions = {
   jobApplication: "AzNfCOO8nI4dEO_X_-lE",
   // Secondary in Google Ads: recorded, not used for bidding on the jobs campaigns.
   businessEnquiry: "hotZCK2HrY4dEO_X_-lE",
+  // "Hiring line tap (site)": a tap on a call desk's hiring line (primary, owner 12 Dec 2026).
+  hiringLineTap: "v1B5CInZ78odEO_X_-lE",
 } as const;
 export type AdsConversion = keyof typeof adsConversions;
 

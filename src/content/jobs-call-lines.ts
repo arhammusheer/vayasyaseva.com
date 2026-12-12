@@ -1,6 +1,7 @@
 /**
- * The hiring lines printed material sends job seekers to (owner, 11 Dec
- * 2026): posters and handbills scan to a jobs hub, almost always on a phone,
+ * The hiring lines printed material and the market's Search ads send job
+ * seekers to (owner, 11 Dec 2026; ads 12 Dec 2026): posters and handbills
+ * scan to a jobs hub, almost always on a phone,
  * and the first thing that page shows is these numbers, in this order, each
  * one tap from the dialler (order revised 12 Dec 2026). Staff mobiles, not the business line
  * (business-contact.ts), so no names on the page.
@@ -17,7 +18,7 @@
 export interface CallDesk {
   /** The jobs hub (market id) that shows the block. */
   market: string;
-  /** utm_campaign values of the printed material that lands there. */
+  /** utm_campaign values of the printed material and ads that land there. */
   campaigns: readonly string[];
   /** Ten-digit Indian mobiles, first choice first. */
   lines: readonly string[];
@@ -26,7 +27,7 @@ export interface CallDesk {
 export const CALL_DESKS: readonly CallDesk[] = [
   {
     market: "haridwar",
-    campaigns: ["haridwar_naukri"],
+    campaigns: ["haridwar_naukri", "jobs_haridwar"],
     lines: ["8860574517", "8869020388", "9045512778"],
   },
 ];

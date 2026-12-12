@@ -23,9 +23,9 @@ const COPY: Record<JobsLocale, { team: string; title: string; call: string; next
   "kn-IN": { team: "ನೇಮಕಾತಿ ತಂಡ", title: "ಕೆಲಸಕ್ಕಾಗಿ ಕರೆ ಮಾಡಿ", call: "ಕರೆ ಮಾಡಿ", next: "ಉತ್ತರ ಇಲ್ಲವೇ? ಮುಂದಿನದು", form: "ಅಥವಾ ಫಾರ್ಮ್ ತುಂಬಿ" },
 };
 
-function Line({ digits, label, mark, first }: { digits: string; label: string; mark: string; first?: boolean }) {
+function Line({ digits, label, mark, n, first }: { digits: string; label: string; mark: string; n: number; first?: boolean }) {
   return (
-    <a className={first ? "call-line call-line-first" : "call-line"} href={telLine(digits)} aria-label={`${label}: ${displayLine(digits)}`}>
+    <a className={first ? "call-line call-line-first" : "call-line"} href={telLine(digits)} data-line={n} aria-label={`${label}: ${displayLine(digits)}`}>
       <span className="call-line-icon" aria-hidden="true">
         <Phone strokeWidth={2.25} />
       </span>
@@ -52,7 +52,7 @@ export function CallDesk({ market, place, locale }: { market: string; place: str
           </span>
         </p>
         <p className="call-desk-title">{t.title}</p>
-        <Line digits={first} label={t.call} mark={t.call} first />
+        <Line digits={first} label={t.call} mark={t.call} n={1} first />
         {rest.length > 0 && (
           <p className="call-desk-next">
             {t.next}
@@ -60,7 +60,7 @@ export function CallDesk({ market, place, locale }: { market: string; place: str
           </p>
         )}
         {rest.map((line, i) => (
-          <Line key={line} digits={line} label={t.call} mark={String(i + 2)} />
+          <Line key={line} digits={line} label={t.call} mark={String(i + 2)} n={i + 2} />
         ))}
       </div>
       <a className="call-desk-form" href="#jobs-heading">

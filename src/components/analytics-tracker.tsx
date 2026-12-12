@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { FORM_STEP_EVENT, rememberAdClick, track, trackDraft, trackPage } from "@/lib/measurement/gateway";
+import { FORM_STEP_EVENT, rememberAdClick, track, trackConversion, trackDraft, trackPage } from "@/lib/measurement/gateway";
 import { campaignOf, rememberFirstTouch } from "@/lib/measurement/attribution";
 import type { Zone } from "@/lib/measurement/catalogue/events";
 import { safeAnalyticsPath } from "@/lib/analytics-pages";
@@ -45,7 +45,10 @@ function trackLink(link: HTMLAnchorElement) {
   if (href.startsWith("tel:")) {
     // A call desk's line says its place in the desk's order (data-line), never the number.
     const line = link.dataset.line;
-    return track("contact_click", { method: "phone", zone: zoneOf(link), ...(line ? { line } : {}) });
+    const zone = zoneOf(link);
+    // A hiring line is a job lead for the Search ads that land on the call desk.
+    if (zone === "call_desk") trackConversion("hiringLineTap");
+    return track("contact_click", { method: "phone", zone, ...(line ? { line } : {}) });
   }
   if (href.startsWith("mailto:")) return track("contact_click", { method: "email", zone: zoneOf(link) });
   let url: URL;

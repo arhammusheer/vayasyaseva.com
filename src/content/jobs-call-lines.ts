@@ -2,7 +2,7 @@
  * The hiring lines printed material sends job seekers to (owner, 11 Dec
  * 2026): posters and handbills scan to a jobs hub, almost always on a phone,
  * and the first thing that page shows is these numbers, in this order, each
- * one tap from the dialler. Staff mobiles, not the business line
+ * one tap from the dialler (order revised 12 Dec 2026). Staff mobiles, not the business line
  * (business-contact.ts), so no names on the page.
  *
  * The block shows only in a session that a campaign listed here started
@@ -27,12 +27,12 @@ export const CALL_DESKS: readonly CallDesk[] = [
   {
     market: "haridwar",
     campaigns: ["haridwar_naukri"],
-    lines: ["9837282127", "9045512778", "8869020388"],
+    lines: ["8860574517", "8869020388", "9045512778"],
   },
 ];
 
 export const callDeskFor = (market: string) => CALL_DESKS.find((d) => d.market === market);
 
-/** 98372 82127: how people read a mobile number aloud. */
+/** 88605 74517: how people read a mobile number aloud. */
 export const displayLine = (digits: string) => `${digits.slice(0, 5)} ${digits.slice(5)}`;
 export const telLine = (digits: string) => `tel:+91${digits}`;

@@ -42,7 +42,11 @@ function zoneOf(el: Element): Zone {
 /** A contact tap, a file (on this site or the CDN) or another site; internal links send nothing (the next page view says it). */
 function trackLink(link: HTMLAnchorElement) {
   const href = link.getAttribute("href") ?? "";
-  if (href.startsWith("tel:")) return track("contact_click", { method: "phone", zone: zoneOf(link) });
+  if (href.startsWith("tel:")) {
+    // A call desk's line says its place in the desk's order (data-line), never the number.
+    const line = link.dataset.line;
+    return track("contact_click", { method: "phone", zone: zoneOf(link), ...(line ? { line } : {}) });
+  }
   if (href.startsWith("mailto:")) return track("contact_click", { method: "email", zone: zoneOf(link) });
   let url: URL;
   try {

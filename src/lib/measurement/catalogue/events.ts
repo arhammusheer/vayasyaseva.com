@@ -131,7 +131,8 @@ export interface BrowserEventProps {
   form_abandon: { form: string; last_field: string; filled: string; empty: string; errors: string; tried_send: YesNo; form_seconds: number };
 
   // Links (AnalyticsTracker's one click listener).
-  contact_click: { method: "phone" | "email" | "whatsapp"; zone: Zone };
+  /** line: which hiring line on a jobs hub's call desk was tapped, "1" to "3" in the desk's order. */
+  contact_click: { method: "phone" | "email" | "whatsapp"; zone: Zone; line?: string };
   file_download: { file: string };
   outbound_click: { domain: string };
 
@@ -276,7 +277,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
     source: TRACKER,
   },
 
-  contact_click: { purpose: "basic-counts", sinks: [...TRACKED, "meta"], props: { method: A, zone: A }, consumers: ["ga4-key-event", "jobs-ads-board"], meta: "Contact", source: TRACKER },
+  contact_click: { purpose: "basic-counts", sinks: [...TRACKED, "meta"], props: { method: A, zone: A, line: A }, consumers: ["ga4-key-event", "jobs-ads-board"], meta: "Contact", source: TRACKER },
   file_download: { purpose: "basic-counts", sinks: TRACKED, props: { file: A }, consumers: [], source: TRACKER },
   outbound_click: { purpose: "basic-counts", sinks: TRACKED, props: { domain: P }, consumers: [], source: TRACKER },
 

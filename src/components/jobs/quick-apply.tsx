@@ -470,6 +470,9 @@ export function QuickApply({
     // Only the questions that applied: the intake stores them as data.
     const sent = cleanQuickAnswers({ ...Object.fromEntries(active.map((s) => [s.id, answers[s.id] ?? []])), home: answers.area?.length ? (answers.home ?? []) : [] });
 
+    // A photo picked just before Send may still be shrinking: send the finished list.
+    setPhase({ name: "sending", message: form.sending });
+    const files = await filePicker.settled();
     const declared = declareFiles(files);
     // The page the form sits on, without its locale segment (/jobs/haridwar).
     const path = splitLocalePath(window.location.pathname).path;
@@ -494,7 +497,7 @@ export function QuickApply({
             resetVerification: resetTurnstile,
             upload: async (uploads) => {
               try {
-                await uploadAll(uploads, files.map((f) => f.file), declared.map((d) => d.kind), (n, total, percent) => setPhase({ name: "sending", message: form.sendingFile(n, total, percent) }));
+                await uploadAll(uploads, files.map((f) => f.body), declared.map((d) => d.kind), (n, total, percent) => setPhase({ name: "sending", message: form.sendingFile(n, total, percent) }));
               } catch (error) {
                 // The hook reports any failure as "network"; keep which upload failed for the error event.
                 if (error instanceof UploadFailed) uploadFailed = error.kind;
@@ -517,6 +520,7 @@ export function QuickApply({
         experience: answers.experience?.[0] ?? "none",
         questions: active.length,
         files: files.length,
+        files_resized: files.filter((f) => f.resized).length,
         // The market the application files under, and where the area answers came from.
         cluster: submissionCluster(cluster, answers as QuickAnswers),
         area_source: areaSource,

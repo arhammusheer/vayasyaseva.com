@@ -13,7 +13,7 @@ export interface JobsFormCopy {
      */
     phone: { title: string; placeholder: string; consent: string; details: string };
   };
-  files: { camera: string; choose: string; remove: string; tooLarge: string; wrongType: string; tooMany: string };
+  files: { camera: string; choose: string; remove: string; tooLarge: string; unreadable: string; wrongType: string; tooMany: string };
   next: string;
   retry: string;
   retryNotice: string;
@@ -124,6 +124,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         choose: "Choose files",
         remove: "Remove",
         tooLarge: "is too large",
+        unreadable: "could not be opened. Pick it again or take a new photo.",
         wrongType: "can't be sent (use a photo, PDF or Word file)",
         tooMany: "You can send up to 7 files.",
       },
@@ -194,6 +195,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         choose: "फ़ाइल चुनें",
         remove: "हटाएँ",
         tooLarge: "बहुत बड़ी है",
+        unreadable: "खुल नहीं पाई। फिर से चुनें या नई फ़ोटो लें।",
         wrongType: "नहीं भेजी जा सकती (फ़ोटो, PDF या Word फ़ाइल भेजें)",
         tooMany: "ज़्यादा से ज़्यादा 7 फ़ाइलें भेज सकते हैं।",
       },
@@ -264,6 +266,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         choose: "File chunein",
         remove: "Hatayein",
         tooLarge: "bahut badi hai",
+        unreadable: "khul nahi paayi. Dobara chunein ya nayi photo lein.",
         wrongType: "nahi bheji ja sakti (photo, PDF ya Word file bhejein)",
         tooMany: "Zyada se zyada 7 files bhej sakte hain.",
       },
@@ -334,6 +337,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         choose: "ਫ਼ਾਈਲ ਚੁਣੋ",
         remove: "ਹਟਾਓ",
         tooLarge: "ਬਹੁਤ ਵੱਡੀ ਹੈ",
+        unreadable: "ਖੁੱਲ੍ਹ ਨਹੀਂ ਸਕੀ। ਦੁਬਾਰਾ ਚੁਣੋ ਜਾਂ ਨਵੀਂ ਫ਼ੋਟੋ ਲਓ।",
         wrongType: "ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕਦੀ (ਫ਼ੋਟੋ, PDF ਜਾਂ Word ਫ਼ਾਈਲ ਭੇਜੋ)",
         tooMany: "ਵੱਧ ਤੋਂ ਵੱਧ 7 ਫ਼ਾਈਲਾਂ ਭੇਜ ਸਕਦੇ ਹੋ।",
       },
@@ -404,6 +408,7 @@ export const jobsCopy: Record<JobsLocale, JobsCopy> = {
         choose: "ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ",
         remove: "ತೆಗೆದುಹಾಕಿ",
         tooLarge: "ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ",
+        unreadable: "ತೆರೆಯಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಆರಿಸಿ ಅಥವಾ ಹೊಸ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
         wrongType: "ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ (ಫೋಟೋ, PDF ಅಥವಾ Word ಫೈಲ್ ಕಳುಹಿಸಿ)",
         tooMany: "7 ಫೈಲ್‌ಗಳವರೆಗೆ ಕಳುಹಿಸಬಹುದು.",
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { jobsLocale } from "@/lib/i18n";
 import { FileText, ImageIcon, Paperclip, X } from "lucide-react";
 import { track } from "@/lib/measurement/gateway";
@@ -8,6 +8,7 @@ import { jobsCopy } from "@/content/pages/jobs";
 import type { Locale } from "@/lib/i18n";
 import { ATTACHMENT_MIME, INTAKE_LIMITS, type AttachmentKind } from "@/lib/talent-intake/rules";
 import type { JobsStartResponse } from "@/lib/talent-intake/contract";
+import { prepareUpload } from "@/lib/prepare-upload";
 
 /**
  * Photos and documents on the jobs forms (/jobs, the role pages and
@@ -30,21 +31,25 @@ const FILE_ACCEPT = "image/jpeg,image/png,image/webp,application/pdf,.pdf,.doc,.
 export interface PickedFile {
   file: File;
   kind: AttachmentKind;
+  /** The type of `body`: image/jpeg once a photo has been shrunk. */
   mime: string;
+  /** The exact bytes that will be uploaded (src/lib/prepare-upload.ts). */
+  body: Blob;
+  resized: boolean;
 }
 
-function classify(file: File): PickedFile | null {
+function classify(file: File): { kind: AttachmentKind; mime: string } | null {
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
   const mime = file.type || EXTENSION_TYPES[ext] || "";
   for (const kind of ["image", "document"] as const) {
-    if (ATTACHMENT_MIME[kind].test(mime)) return { file, kind, mime };
+    if (ATTACHMENT_MIME[kind].test(mime)) return { kind, mime };
   }
   return null;
 }
 
-/** What /api/jobs/start is told about each file, in upload order. */
+/** What /api/jobs/start is told about each file, in upload order: the size of the bytes we send, never File.size. */
 export function declareFiles(files: PickedFile[]) {
-  return files.map((f) => ({ kind: f.kind, mime: f.mime, size: f.file.size, name: f.file.name.slice(0, 200) }));
+  return files.map((f) => ({ kind: f.kind, mime: f.mime, size: f.body.size, name: f.file.name.slice(0, 200) }));
 }
 
 /** PUT with progress (fetch can't report upload progress), three attempts. */
@@ -94,33 +99,84 @@ export async function uploadAll(
 /** The picked files and the message for any that were turned away. */
 export function useJobFiles(locale: Locale, onAdd?: () => void) {
   const t = jobsCopy[jobsLocale(locale)].form;
-  const [files, setFiles] = useState<PickedFile[]>([]);
+  const [files, setFilesState] = useState<PickedFile[]>([]);
   const [error, setError] = useState<string | null>(null);
+  // Names of files still being read or shrunk, shown greyed in the list.
+  const [preparing, setPreparing] = useState<string[]>([]);
+  // The latest list and the running preparation, for a send that starts mid-way.
+  const latest = useRef<PickedFile[]>([]);
+  const pending = useRef<Promise<void>>(Promise.resolve());
+
+  function setFiles(next: PickedFile[]) {
+    latest.current = next;
+    setFilesState(next);
+  }
+
+  function reject(reason: "wrong_type" | "too_large" | "too_many" | "unreadable", kind: string) {
+    track("job_form_error", { reason: "file_rejected", checks: reason, file_kind: kind });
+  }
 
   function add(list: FileList | null) {
     onAdd?.();
     setError(null);
     if (!list) return;
-    const next = [...files];
-    const problems: string[] = [];
-    for (const file of Array.from(list)) {
-      const picked = classify(file);
-      const reject = !picked ? "wrong_type" : file.size > INTAKE_LIMITS.maxBytes[picked.kind] ? "too_large" : next.length >= MAX_FILES ? "too_many" : null;
-      if (reject) track("job_form_error", { reason: "file_rejected", checks: reject, file_kind: picked?.kind ?? "unknown" });
-      if (!picked) problems.push(`${file.name} ${t.files.wrongType}`);
-      else if (file.size > INTAKE_LIMITS.maxBytes[picked.kind]) problems.push(`${file.name} ${t.files.tooLarge}`);
-      else if (next.length >= MAX_FILES) problems.push(t.files.tooMany);
-      else next.push(picked);
-    }
-    setFiles(next);
-    if (problems.length) setError([...new Set(problems)].join(" "));
+    const picked = Array.from(list);
+    setPreparing((p) => [...p, ...picked.map((f) => f.name)]);
+    // One file at a time, after any earlier batch: a decoded camera photo is tens of MB.
+    const run = pending.current.then(async () => {
+      const problems: string[] = [];
+      for (const file of picked) {
+        try {
+          const type = classify(file);
+          if (!type) {
+            reject("wrong_type", "unknown");
+            problems.push(`${file.name} ${t.files.wrongType}`);
+            continue;
+          }
+          if (latest.current.length >= MAX_FILES) {
+            reject("too_many", type.kind);
+            problems.push(t.files.tooMany);
+            continue;
+          }
+          let ready: PickedFile;
+          try {
+            const prepared = await prepareUpload(file, type.kind, type.mime);
+            ready = { file, kind: type.kind, ...prepared };
+          } catch {
+            reject("unreadable", type.kind);
+            problems.push(`${file.name} ${t.files.unreadable}`);
+            continue;
+          }
+          // The limit applies to what is sent: a big photo that shrank below it is fine.
+          if (ready.body.size > INTAKE_LIMITS.maxBytes[ready.kind]) {
+            reject("too_large", ready.kind);
+            problems.push(`${file.name} ${t.files.tooLarge}`);
+            continue;
+          }
+          setFiles([...latest.current, ready]);
+        } finally {
+          setPreparing((p) => {
+            const i = p.indexOf(file.name);
+            return i < 0 ? p : [...p.slice(0, i), ...p.slice(i + 1)];
+          });
+        }
+      }
+      if (problems.length) setError([...new Set(problems)].join(" "));
+    });
+    pending.current = run.catch(() => {});
   }
 
   return {
     files,
     error,
+    preparing,
     add,
-    remove: (index: number) => setFiles(files.filter((_, j) => j !== index)),
+    /** The list once every picked file is ready: what a send must use. */
+    settled: async () => {
+      await pending.current;
+      return latest.current;
+    },
+    remove: (index: number) => setFiles(latest.current.filter((_, j) => j !== index)),
     clear: () => setFiles([]),
   };
 }
@@ -157,6 +213,15 @@ export function JobFilePicker({
               <button type="button" aria-label={`${t.files.remove} ${f.file.name}`} onClick={() => picker.remove(i)} disabled={disabled}>
                 <X size={16} aria-hidden="true" />
               </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {picker.preparing.length > 0 && (
+        <ul className="jobs-file-list opacity-60" aria-busy="true">
+          {picker.preparing.map((name, i) => (
+            <li key={`${name}-${i}`}>
+              <span className="truncate">{name}</span>
             </li>
           ))}
         </ul>

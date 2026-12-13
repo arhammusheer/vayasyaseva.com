@@ -201,6 +201,16 @@ export async function fetchAll(urls, fetcher) {
   return out;
 }
 
+/**
+ * A document response without its body: the description runMonitor compares
+ * (text already clipped, as stored) and a copy of the first KB for the
+ * plausibility check, so the body can be collected right away.
+ */
+export function reduceDocument({ body, ...res }) {
+  const doc = describeDocument(body);
+  return { ...res, head: Buffer.from(body.subarray(0, 1024)), doc: { ...doc, text: clipText(doc.text) } };
+}
+
 const PDF_URL = /\.pdf(?:$|[?#])/i;
 
 /**
@@ -211,7 +221,7 @@ const PDF_URL = /\.pdf(?:$|[?#])/i;
 function implausible(target, res, prev, links, allCount) {
   if (target.kind === "document") {
     const wasPdf = prev?.sha256 ? (prev.pdf ?? prev.pages != null) : PDF_URL.test(target.url);
-    const isPdf = res.body.subarray(0, 1024).includes("%PDF-");
+    const isPdf = (res.head ?? res.body).subarray(0, 1024).includes("%PDF-");
     if (wasPdf && !isPdf) return /text\/html/i.test(res.contentType ?? "") ? "an HTML page instead of the PDF" : "not a PDF any more";
     return null;
   }
@@ -413,10 +423,15 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
   const newDocs = [];
   const guarded = hostBreaker(fetcher);
   const bundles = new Map();
-  const fetched = await fetchAll(
-    [...new Set(targets.map((t) => t.url))],
-    guarded,
-  );
+  // A cited document is reduced to what the comparison reads (hash, size, pages, clipped text, first KB)
+  // as soon as it arrives, and its body let go: fetchAll holds every response until the last host is done,
+  // and with ~500 PDFs that outgrew the pod's 768Mi (OOM-killed daily from 9 Dec 2026).
+  const documentOnly = new Set(targets.filter((t) => t.kind === "document").map((t) => t.url));
+  for (const t of targets) if (t.kind !== "document") documentOnly.delete(t.url);
+  const fetched = await fetchAll([...new Set(targets.map((t) => t.url))], async (url) => {
+    const res = await guarded(url);
+    return res.ok && res.body && documentOnly.has(url) ? reduceDocument(res) : res;
+  });
 
   for (const target of targets) {
     const key = targetKey(target);
@@ -502,7 +517,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
     }
 
     if (target.kind === "document") {
-      const doc = describeDocument(res.body);
+      const doc = res.doc ?? describeDocument(res.body);
       const baseline = prev?.sha256 ?? target.expectedSha256;
       const next = { ...base, sha256: doc.sha256, pdf: doc.isPdf, bytes: doc.bytes, pages: doc.pages, textSha256: doc.textSha256, text: clipText(doc.text) };
       sources[key] = next;

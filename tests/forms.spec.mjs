@@ -4,7 +4,7 @@ const origin=process.env.FORM_TEST_ORIGIN ?? 'http://localhost:3000';
 const browser=await chromium.launch({...process.env.PLAYWRIGHT_CHROME ? {executablePath:process.env.PLAYWRIGHT_CHROME} : {}});
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
 const errors=[];
-let starts=0, startedBodies=[], submits=[], failSubmit=false, expireSubmit=false, failUpload=false, resumes=0;
+let starts=0, startedBodies=[], uploadSizes=[], submits=[], failSubmit=false, expireSubmit=false, failUpload=false, resumes=0;
 await context.addInitScript(() => {
   const widgets=new Map();
   window.widgetStats={rendered:0,removed:0,resets:0};
@@ -27,7 +27,7 @@ await context.route('**/api/jobs/start',r=>{
   r.fulfill({json:{ref,ticket:'ticket-'+starts,uploads:body.files.map((f,i)=>({key:String(i),url:'https://upload.example.test/'+i,headers:{'Content-Type':f.mime}}))}});
 });
 await context.route('**/api/jobs/resume',r=>{resumes++;r.fulfill({json:{ref:'VS-J-'+String(starts).padStart(6,'0'),ticket:'ticket-'+starts,uploads:[{key:'0',url:'https://upload.example.test/0',headers:{'Content-Type':'image/png'}}]}});});
-await context.route('https://upload.example.test/**',r=>r.fulfill({status:failUpload?503:200,body:''}));
+await context.route('https://upload.example.test/**',r=>{if(!failUpload)uploadSizes.push(r.request().postDataBuffer()?.length ?? 0);r.fulfill({status:failUpload?503:200,body:''});});
 await context.route('**/api/jobs/submit',r=>{submits.push(r.request().postDataJSON()); if(failSubmit){failSubmit=false;return r.abort();}if(expireSubmit){expireSubmit=false;return r.fulfill({status:410,json:{error:'expired'}});}return r.fulfill({status:202,json:{ref:'VS-J-'+String(starts).padStart(6,'0')}});});
 const contactBodies=[];
 await context.route('**/api/contact',r=>{contactBodies.push(r.request().postDataJSON());r.fulfill({json:{success:true,caseId:'REQ-20261016-1A2B3C4D'}});});
@@ -113,6 +113,17 @@ try {
   failUpload=true;const uploadBefore=starts;await send();await page.locator('[data-retry-notice]').waitFor({timeout:15000});
   failUpload=false;await send();await visible('.jobs-done h2');assert.equal(starts,uploadBefore+1);assert.equal(resumes,1);
   console.log('Upload retries renew URLs while preserving the original application reference');
+  // A camera photo is shrunk in the browser, and /api/jobs/start is told the size of the bytes actually sent
+  // (a wrong File.size from an Android picker cost an applicant four 413s on 13 Dec 2026). Send is pressed
+  // straight after picking, so it must wait for the photo instead of leaving it out.
+  await open('/en-in/jobs/apply'+complete);await fill();
+  const photo=await page.evaluate(async()=>{const c=document.createElement('canvas');c.width=4800;c.height=3600;const x=c.getContext('2d');const img=x.createImageData(c.width,c.height);const d=new Uint32Array(img.data.buffer);for(let i=0;i<d.length;i++)d[i]=(Math.random()*0xffffff)|0xff000000;x.putImageData(img,0,0);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.97));return Array.from(new Uint8Array(await b.arrayBuffer()));});
+  const photoBytes=Buffer.from(photo);assert.ok(photoBytes.length>10*1024*1024,'test photo is above the 10 MB limit: '+photoBytes.length);
+  const photoBefore=starts;await page.locator('input[type=file]').setInputFiles({name:'camera.jpg',mimeType:'image/jpeg',buffer:photoBytes});await send();await visible('.jobs-done h2');
+  assert.equal(starts,photoBefore+1);const declaredPhoto=startedBodies.at(-1).files;
+  assert.equal(declaredPhoto.length,1);assert.equal(declaredPhoto[0].mime,'image/jpeg');assert.equal(declaredPhoto[0].size,uploadSizes.at(-1));
+  assert.ok(declaredPhoto[0].size<photoBytes.length/2,'photo shrunk: '+declaredPhoto[0].size);
+  console.log(`A ${(photoBytes.length/1048576).toFixed(1)} MB camera photo picked just before Send is shrunk to ${(declaredPhoto[0].size/1048576).toFixed(1)} MB and declared at its exact size`);
   // An expired ticket can never succeed: the form unlocks and the next Send starts a new application.
   await open('/en-in/jobs/apply'+complete);await fill();expireSubmit=true;
   const expiredBefore=starts;await send();await page.locator('#quick-errors').waitFor();assert.match(await page.locator('#quick-errors').textContent(),/timed out/);

@@ -86,6 +86,8 @@ export interface BrowserEventProps {
     experience: string;
     questions: number;
     files: number;
+    /** How many of the files were photos shrunk in the browser before upload (src/lib/prepare-upload.ts). */
+    files_resized: number;
     cluster: string;
     area_source: string;
     band: string;
@@ -241,7 +243,7 @@ export const EVENTS: { readonly [E in EventId]: Spec<EventProps[E]> } = {
   job_form_submit: {
     purpose: "form-behaviour",
     sinks: [...TRACKED, "meta"],
-    props: { work: A, experience: A, questions: A, files: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A, checked: A },
+    props: { work: A, experience: A, questions: A, files: A, files_resized: A, cluster: A, area_source: A, band: A, home_state: P, form_seconds: A, corrections: A, pastes: A, challenged: A, checked: A },
     consumers: ["form-funnel", "jobs-ads-board", "ga4-key-event", "area-intent-metrics"],
     meta: "SubmitApplication",
     adsConversion: "jobApplication",

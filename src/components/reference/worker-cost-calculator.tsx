@@ -53,8 +53,8 @@ const listed = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 
 type Catalogue = { id: string; label: string; nature: Nature; basis: Basis; value: number; group: string };
 
-const WAGES = "Counted as wages";
-const LEFT_OUT = "Left out of wages";
+const WAGES = "Part of wages";
+const LEFT_OUT = "Excluded from wages";
 /** Pay components and where each starts: the old presets' first amounts (10 Dec 2026). */
 const PAY_CATALOGUE: Catalogue[] = [
   { id: "special", label: "Special allowance", nature: "wages", basis: "basicDa", value: 5, group: WAGES },
@@ -429,7 +429,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
                       {rupees(amountOf(c.id))}
                     </output>
                   </div>
-                  {fixed ? <p className="ctc-counts-all">Counts for every due</p> : <CountsFor name={c.label} counts={c.counts} nature={c.nature} onChange={(counts) => setComponent(c.id, { counts })} />}
+                  {fixed ? <p className="ctc-counts-all">Applicable for all</p> : <CountsFor name={c.label} counts={c.counts} nature={c.nature} onChange={(counts) => setComponent(c.id, { counts })} />}
                 </li>
               );
             })}
@@ -437,7 +437,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
           <AddPicker
             button="Add a pay component"
             placeholder="Find one, or type a name"
-            ownHint="Counted as wages"
+            ownHint="Part of wages"
             options={PAY_CATALOGUE.filter((c) => !addedIds.has(c.id)).map((c) => ({ id: c.id, label: c.label, group: c.group, hint: `${c.basis === "basicDa" ? `${c.value}% of basic + ${daShort}` : c.basis === "otHours" ? "Hours at double rate" : c.value ? `₹${c.value} a month` : "₹ a month"}` }))}
             onPick={addComponent}
           />

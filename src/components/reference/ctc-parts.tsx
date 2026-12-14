@@ -61,11 +61,11 @@ export function Amount({
 
 export const SCHEME_LABELS: Record<Scheme, string> = { epf: "EPF", esic: "ESIC", bonus: "Bonus", gratuity: "Gratuity", leave: "Leave pay" };
 const SCHEME_TITLES: Record<Scheme, string> = {
-  epf: "wages for EPF",
-  esic: "wages for ESIC",
-  bonus: "wages for bonus",
-  gratuity: "wages for gratuity",
-  leave: "a day's pay for leave and holidays",
+  epf: "PF wages",
+  esic: "ESI wages",
+  bonus: "bonus wages",
+  gratuity: "gratuity wages",
+  leave: "the day's pay for leave and holidays",
 };
 
 export const differsFromLaw = (counts: Counts, nature: Nature) => {
@@ -73,14 +73,14 @@ export const differsFromLaw = (counts: Counts, nature: Nature) => {
   return SCHEMES.some((k) => counts[k] !== law[k]);
 };
 
-/** The ticks: which dues a component counts for. Pressed is counted. */
+/** The ticks: which dues a component is applicable for, as payroll marks a pay head ("PF applicable"). Pressed is applicable. */
 export function CountsFor({ name, counts, nature, onChange }: { name: string; counts: Counts; nature: Nature; onChange: (c: Counts) => void }) {
   const off = differsFromLaw(counts, nature);
   return (
     <div className="ctc-counts">
-      <div className="ctc-ticks" role="group" aria-label={`What ${name || "this pay"} counts for`}>
+      <div className="ctc-ticks" role="group" aria-label={`What ${name || "this pay"} is applicable for`}>
         <span className="ctc-ticks-label" aria-hidden="true">
-          Counts for
+          Applicable for
         </span>
         {SCHEMES.map((k) => (
           <button
@@ -88,7 +88,7 @@ export function CountsFor({ name, counts, nature, onChange }: { name: string; co
             type="button"
             className="ctc-tick"
             aria-pressed={counts[k]}
-            title={`${counts[k] ? "Counted in" : "Left out of"} ${SCHEME_TITLES[k]}`}
+            title={`${counts[k] ? "Included in" : "Excluded from"} ${SCHEME_TITLES[k]}`}
             onClick={() => onChange({ ...counts, [k]: !counts[k] })}
           >
             {SCHEME_LABELS[k]}
@@ -97,7 +97,7 @@ export function CountsFor({ name, counts, nature, onChange }: { name: string; co
       </div>
       {off && (
         <p className="ctc-counts-off">
-          Not as the labour codes count it ·{" "}
+          Differs from the labour codes ·{" "}
           <button type="button" className="ctc-link" onClick={() => onChange(lawCounts(nature))}>
             Reset
           </button>
@@ -124,7 +124,7 @@ export function AddPicker({
   button: string;
   placeholder: string;
   options: PickOption[];
-  /** What a component of the reader's own starts as, e.g. "Counted as wages". */
+  /** What a component of the reader's own starts as, e.g. "Part of wages". */
   ownHint: string;
   onPick: (choice: { option?: PickOption; name: string }) => void;
 }) {

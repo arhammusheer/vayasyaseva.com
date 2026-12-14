@@ -552,7 +552,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
 
         <details className="ctc-worker">
           <summary>
-            <span>From the worker&apos;s pay</span>
+            <span>Employee deductions</span>
             <span>
               In-hand <b>{rupees(r.inHand)}</b>
             </span>

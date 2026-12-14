@@ -75,7 +75,7 @@ const REFERENCE: (NavLink & { long?: string; short?: string; bar?: "main" | "mor
   { href: "/esic", label: "ESIC", long: "ESIC for employers", bar: "more", group: "same" },
   { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: "more", group: "same" },
   { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: "more", group: "same" },
-  { href: "/ctc-calculator", label: "CTC calculator", long: "What a worker costs", bar: "more", group: "tool" },
+  { href: "/ctc-calculator", label: "CTC calculator", bar: "more", group: "tool" },
   { href: guidePath("new-labour-codes"), label: "Labour codes guide" },
   { href: WAGE_METHOD_PATH, label: "How we check", long: "How we check minimum wages" },
 ];

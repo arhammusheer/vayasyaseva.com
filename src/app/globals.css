@@ -7727,10 +7727,17 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .res-cols {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px 96px;
+    gap: 48px 64px;
+  }
+}
+@media (min-width: 1024px) {
+  /* The state's topics, the same-everywhere topics, the tools (owner, 14 Dec 2026). */
+  .res-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 64px;
   }
   .res-list li {
     font-size: 24px;

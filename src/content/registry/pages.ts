@@ -501,7 +501,7 @@ export const pageEntries: readonly PageEntry[] = [
   { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   // What one worker costs (10 Dec 2026): the minimum wage, the dues and the
   // cost a day; the bridge from the wage pages to a crew enquiry.
-  { path: "/ctc-calculator", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/ctc-calculator", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-14", changeFrequency: "monthly", priority: 0.7 },
   { path: "/gratuity", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.5 },
@@ -519,7 +519,7 @@ export const pageEntries: readonly PageEntry[] = [
   // reports/2026-12-10 compliance search demand.md).
   // The reference index (owner, 10 Dec 2026): every topic hub's parent, and
   // the business bar's Resources. Pick a state, then a topic.
-  { path: RESOURCES_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-10", changeFrequency: "monthly", priority: 0.8 },
+  { path: RESOURCES_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-14", changeFrequency: "monthly", priority: 0.8 },
   { path: SE_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
   ...SE_STATE_SLUGS.map(
     (state) =>

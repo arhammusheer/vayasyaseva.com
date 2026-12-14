@@ -11,15 +11,19 @@ import type { TopicPage } from "./types";
  * Built because reference readers (two thirds of the site's visits, Umami,
  * Dec 2026) almost never reached the business pages: a buyer pricing a
  * crew wants the day's cost, which is how we price.
+ *
+ * 14 Dec 2026: configurable pay components ("Applicable for" EPF, ESIC,
+ * bonus, gratuity, leave pay) and the CTC annexure as the result; listed
+ * under Tools on /resources and marked up as a free web application.
  */
 export const ctcTopic: TopicPage = {
   path: "/ctc-calculator",
-  title: "CTC Calculator for Workers: Cost a Month and a Day",
+  title: "CTC Calculator for Workers: Salary Breakup and Cost a Day",
   description:
-    "Work out what one worker costs: the state's minimum wage, your allowances, EPF, ESIC, bonus, leave with wages and holidays, ending in a daily cost per worker.",
+    "Free CTC calculator for India: build the salary structure, mark each component PF, ESI, bonus or gratuity applicable, and get the CTC breakup, in-hand and cost a day.",
   breadcrumb: "CTC calculator",
   heading: "What one worker costs.",
-  lede: "Start from the state's minimum wage, add the allowances you pay, and keep the dues that apply. The calculator ends in what a worker costs you each day.",
+  lede: "Start from the state's minimum wage, add the pay components you pay and mark what each is applicable for. The breakup ends in what a worker costs you each day.",
   // No figures in the hero: the calculator is the answer (owner, 10 Dec 2026).
   glance: [],
   updatedFrom: "the labour codes and each state's own notifications",
@@ -29,7 +33,8 @@ export const ctcTopic: TopicPage = {
       rows: [
         { label: "Wages", text: "Basic pay, dearness allowance (VDA) and retaining allowance, and any other pay that is not on the Codes' list of exclusions, such as a special or attendance allowance. EPF, ESIC, bonus and gratuity are worked out on wages." },
         { label: "Left out", text: "House rent allowance, conveyance, overtime, commission, and allowances for the job's own expenses such as washing or uniforms. Bonus and the employer's own PF are not pay at all." },
-        { label: "Half of pay", text: "If the left-out allowances come to more than half of all pay, the part above half is counted as wages. A structure with a small basic and large allowances does not lower the dues." },
+        { label: "50% rule", text: "If the left-out allowances come to more than half of all pay, the part above half is counted as wages. A structure with a small basic and large allowances does not lower the dues." },
+        { label: "Your structure", text: "Each component is marked applicable or not for EPF, ESIC, bonus, gratuity and leave pay, starting where the labour codes put it. Change a mark to match your payroll; the calculator shows where it differs from the codes." },
         { label: "Minimum wage", text: "Compared with wages: basic and VDA, and other pay that counts. A large HRA does not make up for a basic below the notified rate." },
       ],
     },
@@ -48,8 +53,9 @@ export const ctcTopic: TopicPage = {
     {
       heading: "How to read the result",
       rows: [
-        { label: "A day", text: "The month's cost divided by 26 working days, the way the wage pages count a month. Overtime, canteen, transport and the contractor's own costs are not in it unless you add them." },
-        { label: "In-hand", text: "Pay less the worker's PF, ESIC, professional tax and welfare fund share. Income tax is not worked out." },
+        { label: "The breakup", text: "A is gross pay; B the employer's EPF, ESIC and welfare fund; C the provisions for bonus, gratuity, leave and holidays; D any other costs you add, such as insurance or uniforms. CTC is A + B + C + D." },
+        { label: "A day", text: "The month's cost divided by the days paid, 26 unless you change it, the way the wage pages count a month. Overtime, canteen, transport and the contractor's own costs are not in it unless you add them." },
+        { label: "In-hand", text: "Gross pay less the employee deductions: the worker's PF, ESIC, professional tax and welfare fund share, and any others you add. A bonus paid monthly is added. Income tax is not worked out." },
         { label: "Rounding", text: "EPF to the nearest rupee and ESIC up to the next rupee, as each scheme requires; yearly sums are shown as a month's share." },
       ],
     },
@@ -61,7 +67,11 @@ export const ctcTopic: TopicPage = {
     },
     {
       question: "How do I work out the daily cost of a worker?",
-      answer: "Divide the month's cost to the employer by 26, the working days in a month. The calculator does this after adding the statutory dues, so the daily figure is what each manday costs.",
+      answer: "Divide the month's cost to the employer by the days paid in a month, usually 26. The calculator does this after adding the statutory dues and any other costs, so the daily figure is what each manday costs.",
+    },
+    {
+      question: "Which salary components are PF applicable?",
+      answer: "Basic, DA and any pay not on the labour codes' list of exclusions, such as a special, attendance or night-shift allowance. HRA, conveyance, overtime, commission and allowances for the job's own expenses are excluded, until the excluded pay passes half of all pay. ESIC, bonus and gratuity follow the same wages.",
     },
     {
       question: "Does HRA count for PF?",
@@ -78,5 +88,18 @@ export const ctcTopic: TopicPage = {
     { href: "/epf", label: "EPF for employers" },
     { href: "/bonus", label: "Statutory bonus" },
   ],
-  checked: "2026-12-10",
+  checked: "2026-12-14",
+  calculator: {
+    name: "CTC calculator for workers",
+    alternateName: ["Salary breakup calculator", "Worker cost calculator"],
+    featureList: [
+      "Minimum wage by state, zone and skill as basic and VDA",
+      "Pay components a month, a day, as a percentage of basic or basic + DA, or as overtime hours",
+      "Each component marked applicable for EPF, ESIC, bonus, gratuity and leave pay",
+      "The labour codes' 50% wage rule",
+      "EPF, ESIC, bonus, gratuity, leave with wages, paid holidays, professional tax and labour welfare fund",
+      "CTC breakup a month and a year, with in-hand pay and the cost a day",
+      "Copy the breakup to Excel",
+    ],
+  },
 };

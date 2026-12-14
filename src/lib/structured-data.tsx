@@ -504,8 +504,35 @@ function guideCitation(source: GuideSource) {
  * by the visible "Updated" line and citing the documents it lists. The topic,
  * not the company, is what the page is about, so no `about: Organization`.
  */
-export function topicSchema(page: { url: string; headline: string; description: string; checked: string; sources: StatutorySource[] }) {
+/**
+ * A page whose answer is a calculator (/ctc-calculator, 14 Dec 2026): a free
+ * WebApplication, the page's main entity, with the rules as its article.
+ * No rating or review: the page shows none.
+ */
+export type CalculatorFacts = { name: string; alternateName?: string[]; featureList: string[] };
+
+export function topicSchema(page: { url: string; headline: string; description: string; checked: string; sources: StatutorySource[]; calculator?: CalculatorFacts }) {
   const url = pageUrl(page.url);
+  const app = page.calculator && {
+    "@type": "WebApplication",
+    "@id": `${url}#calculator`,
+    name: page.calculator.name,
+    ...(page.calculator.alternateName ? { alternateName: page.calculator.alternateName } : {}),
+    description: page.description,
+    url,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Payroll calculator",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    featureList: page.calculator.featureList,
+    inLanguage: "en-IN",
+    dateModified: page.checked,
+    provider: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": `${url}#webpage` },
+  };
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -519,8 +546,9 @@ export function topicSchema(page: { url: string; headline: string; description: 
         publisher: { "@id": ORG_ID },
         inLanguage: "en-IN",
         dateModified: page.checked,
-        mainEntity: { "@id": `${url}#article` },
+        mainEntity: { "@id": app ? `${url}#calculator` : `${url}#article` },
       },
+      ...(app ? [app] : []),
       {
         "@type": "Article",
         "@id": `${url}#article`,

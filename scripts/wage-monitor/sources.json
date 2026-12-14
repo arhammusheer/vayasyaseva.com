@@ -143,6 +143,11 @@
           "url": "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2025/04/2025041461612759.pdf",
           "name": "U.P. Labour Welfare Fund Rules, 1972",
           "topic": "lwf"
+        },
+        {
+          "url": "https://uplabour.gov.in/MediaGallery/Documents/UP-IR-CODE%20Rules_2026%201178-36-02-20261394213.pdf",
+          "name": "Uttar Pradesh Industrial Relations Rules, 2026 (No. 1178/36-2-2026-1394213, Gazette Extraordinary 16 October 2026)",
+          "topic": "codes"
         }
       ],
       "pages": [
@@ -897,6 +902,16 @@
         "topic": "epf"
       },
       {
+        "url": "https://egazette.gov.in/WriteReadData/2026/278112.pdf",
+        "name": "ESIC wage ceiling under the Code: ₹21,000 a month, and ₹25,000 for a person with a disability, from 21 November 2026, S.O. 6339(E)",
+        "topic": "esic"
+      },
+      {
+        "url": "https://egazette.gov.in/WriteReadData/2026/278111.pdf",
+        "name": "ESIC exempted employee under the Code: wages as in rule 52 of the ESI (Central) Rules, 1950, from 21 November 2026, S.O. 6338(E)",
+        "topic": "esic"
+      },
+      {
         "url": "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2026/09/EPFO_Wage_Ceiling_FAQs.pdf",
         "name": "EPFO: wage ceiling FAQs",
         "topic": "epf"
@@ -1481,8 +1496,8 @@
         "topic": "lwf"
       },
       {
-        "url": "https://kla.kar.nic.in/council/house/bills/157/03eng.pdf",
-        "name": "Karnataka Labour Welfare Fund (Amendment) Bill, 2025, as passed by the Legislative Assembly: ten or more persons in section 2(4)(iii); online payment in section 7A(3)",
+        "url": "https://klwb.karnataka.gov.in/uploads/10%20and%20above%20gazatte%20copy_1796800577.pdf",
+        "name": "Karnataka Labour Welfare Fund (Amendment) Act, 2025: ten or more persons in section 2(4)(iii); online payment channels or a demand draft in section 7A(3); in force at once (the Board's gazette copy, with the 2024 amending Act on the amounts)",
         "topic": "lwf"
       },
       {
@@ -1988,6 +2003,16 @@
       {
         "url": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/921_2_2026.pdf",
         "name": "Bihar Shops and Establishments (Regulation of Employment and Conditions of Service) (Repeal) Act, 2026 (repeals the 2025 Act and Ordinance 1 of 2026), Bihar Gazette Extraordinary 921",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://gad.gujarat.gov.in/personnel/Images/pdf/general_holidays_2027.pdf",
+        "name": "Gujarat: public holidays for 2027 for State Government offices, No. GS/34/2026/GAD/PBH/e-file/1/2026/4611/Protocol, 4 November 2026 (Part I)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://gad.gujarat.gov.in/personnel/Images/pdf/general_holidays_2026.pdf",
+        "name": "Gujarat: public holidays for 2026 for State Government offices, No. GS/22/2025/JSR/2025/509/GH, 27 November 2025 (Part I)",
         "topic": "holidays"
       },
       {

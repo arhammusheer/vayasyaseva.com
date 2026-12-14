@@ -162,6 +162,22 @@ const baseSources: StatutorySource[] = [
     url: "https://pmvbry-cdn.epfindia.gov.in/wp-content/uploads/2026/09/EPFO_Wage_Ceiling_FAQs.pdf",
   },
   {
+    id: "esic-ceiling-2026",
+    title: "ESIC wage ceiling under the Code: ₹21,000 a month, and ₹25,000 for a person with a disability, from 21 November 2026",
+    number: "S.O. 6339(E)",
+    date: "2026-11-20",
+    authority: "Ministry of Labour and Employment",
+    url: "https://egazette.gov.in/WriteReadData/2026/278112.pdf",
+  },
+  {
+    id: "esic-exempt-2026",
+    title: "ESIC exempted employee under the Code: wages as in rule 52 of the ESI (Central) Rules, 1950, from 21 November 2026",
+    number: "S.O. 6338(E)",
+    date: "2026-11-20",
+    authority: "Ministry of Labour and Employment",
+    url: "https://egazette.gov.in/WriteReadData/2026/278111.pdf",
+  },
+  {
     id: "epf-ceiling-2026-may",
     title: "EPF wage ceiling of ₹15,000 a month under the Code (superseded by S.O. 5109(E))",
     number: "S.O. 2702(E)",
@@ -711,7 +727,7 @@ const esic: DueRow = {
   applies: "10+ employees; wages up to ₹21,000 a month",
   worker: "0.75%",
   employer: "3.25%",
-  sources: ["css-2020", "ss-central-rules-2026", "esic-contribution", "esi-regs-2026"],
+  sources: ["css-2020", "esic-ceiling-2026", "ss-central-rules-2026", "esic-contribution", "esi-regs-2026"],
 };
 /**
  * The U.P. Labour Welfare Fund Act, 1965 (in force in Uttarakhand as
@@ -813,7 +829,7 @@ export const employerDues: Partial<Record<WageStateSlug, StateDues>> = {
       epf,
       esic,
       { name: "Professional Tax", topic: "pt", applies: "Wages of ₹25,000 a month or more", worker: "₹200 a month, ₹300 in February", employer: "Deducts and pays it", sources: ["ka-pt-act", "ka-pt-2025"] },
-      { name: "Labour Welfare Fund", topic: "lwf", applies: "Factories, 20+ contract workers, shops with more than 50", worker: "₹50 a year", employer: "₹100 a year", sources: ["ka-lwf-2025"] },
+      { name: "Labour Welfare Fund", topic: "lwf", applies: "Factories, 20+ contract workers, shops with 10 or more", worker: "₹50 a year", employer: "₹100 a year", sources: ["ka-lwf-2025", "ka-lwf-amendment-2026"] },
       bonusRow,
       gratuityRow,
     ],

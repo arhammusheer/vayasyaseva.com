@@ -277,6 +277,18 @@ export const guideSources: readonly GuideSource[] = [
     retrievedOn: CHECKED,
   },
   {
+    id: "up-ir-rules",
+    kind: "rules",
+    title: "Uttar Pradesh Industrial Relations Rules, 2026 (Uttar Pradesh Gazette, Extraordinary; the Labour Department's copy)",
+    number: "1178/36-2-2026-1394213",
+    date: "2026-10-16",
+    authority: "Shram Anubhag-2, Government of Uttar Pradesh",
+    jurisdiction: "Uttar Pradesh",
+    url: "https://uplabour.gov.in/MediaGallery/Documents/UP-IR-CODE%20Rules_2026%201178-36-02-20261394213.pdf",
+    language: "hi",
+    retrievedOn: "2026-12-14",
+  },
+  {
     id: "up-osh-rules",
     kind: "rules",
     title: "Uttar Pradesh Occupational Safety, Health and Working Conditions Rules, 2026 (Uttar Pradesh Gazette, Extraordinary)",

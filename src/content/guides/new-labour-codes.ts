@@ -6,7 +6,7 @@
  * /guides/contract-labour-act (docs/guide-drafts/contract-labour-act.md).
  *
  * Status checked against the Gazette of India and state gazettes on
- * 16 October 2026 (sources.ts). Every legal statement keeps its [[source]]
+ * 16 October 2026, and the state table on 14 December 2026 (sources.ts). Every legal statement keeps its [[source]]
  * marker: the page lists each section's sources at its foot, not after
  * each sentence. Section numbers behind the citations, for the reviewer:
  *   Code on Wages: s.2(y) wages and the one-half proviso; s.5 minimum wage
@@ -32,8 +32,8 @@ export const newLabourCodes: Guide = {
   h1: "The new labour codes, explained for employers.",
   lede: "All four labour codes have been in force since 21 November 2025. The central rules followed on 8 May 2026. States are still finishing their own rules, so check your state before you change anything.",
   published: null,
-  updated: "2026-10-16",
-  checkedOn: "2026-10-16",
+  updated: "2026-12-14",
+  checkedOn: "2026-12-14",
   review: null,
   facts: [
     { label: "In force from", value: "21 November 2025", cite: "so-5322" },
@@ -217,7 +217,7 @@ export const newLabourCodes: Guide = {
         { type: "h3", text: "State rules we have confirmed" },
         {
           type: "table",
-          caption: "Final and proposed state rules under the four Codes, as checked on 16 October 2026",
+          caption: "Final and proposed state rules under the four Codes, as checked on 14 December 2026",
           columns: ["State", "Code on Wages", "Industrial Relations", "Social Security", "OSH"],
           rows: [
             {
@@ -231,7 +231,7 @@ export const newLabourCodes: Guide = {
             },
             {
               head: "Uttar Pradesh",
-              cells: ["Final, 12 August 2026[[up-wages-rules]]", "Not seen in the state gazette", "Final, 27 August 2026[[up-ss-rules]]", "Final, 27 August 2026[[up-osh-rules]]"],
+              cells: ["Final, 12 August 2026[[up-wages-rules]]", "Final, 16 October 2026[[up-ir-rules]]", "Final, 27 August 2026[[up-ss-rules]]", "Final, 27 August 2026[[up-osh-rules]]"],
             },
           ],
         },
@@ -269,6 +269,7 @@ export const newLabourCodes: Guide = {
     "uk-ir-rules",
     "uk-acts-rules",
     "up-wages-rules",
+    "up-ir-rules",
     "up-ss-rules",
     "up-osh-rules",
   ],

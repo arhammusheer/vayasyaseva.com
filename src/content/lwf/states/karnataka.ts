@@ -1,14 +1,18 @@
 import type { LwfStateDetail } from "@/content/lwf-states";
 
 /**
- * Karnataka, read against the documents on 1 Dec 2026: the Karnataka Labour
+ * Karnataka, read against the documents on 14 Dec 2026: the Karnataka Labour
  * Welfare Fund Act, 1965 (PRS copy: s.2(2), s.2(4), s.7A, s.7B, s.17); the
  * amending Act of 2024 (Karnataka Act 5 of 2025, Gazette Part IVA No. 19,
  * 10 Jan 2025: ₹50, ₹100 and ₹50 in s.7A(2)); the Board's press note of
- * 5 Dec 2025 (who pays, 1 to 15 January, online only, 12% and 18%); and LA
- * Bill 68 of 2025 as passed by the Assembly (ten or more persons in
- * s.2(4)(iii)). The 2025 amendment's commencement is not in any document
- * read, so the page gives its text and no date.
+ * 5 Dec 2025 (who pays, 1 to 15 January, online only, 12% and 18%); and the
+ * Karnataka Labour Welfare Fund (Amendment) Act, 2025 (Karnataka Act 5 of
+ * 2026, notification DPAL 82 Shasana 2025, Gazette Extraordinary Part IVA
+ * No. 12, 7 Jan 2026, in force at once): s.2(4)(iii) "ten or more persons"
+ * for "more than fifty persons", and s.7A(3) online payment channels (net
+ * banking, NEFT, RTGS, UPI) or a demand draft for a cheque or crossed draft.
+ * The Board posted the gazette copy (both amending Acts in one file) about
+ * 9 Dec 2026; our copy is on cdn.vayasyaseva.com.
  */
 export const lwfState: LwfStateDetail = {
   slug: "karnataka",
@@ -41,8 +45,8 @@ export const lwfState: LwfStateDetail = {
       heading: "Who it covers",
       rows: [
         { label: "Establishments", text: "Factories, plantations, workshops and motor omnibus services. The Board counts factories with 10 or more workers using power, or 20 or more without, and contractors with 20 or more contract workers." },
-        { label: "Shops and offices", text: "Shops, commercial establishments, societies and trusts carrying on a business that employed more than fifty persons on any working day in the last twelve months. Government establishments that are not factories are left out." },
-        { label: "Change in progress", text: "The Karnataka Labour Welfare Fund (Amendment) Bill, 2025, as passed by the Legislative Assembly, lowers that threshold to ten or more persons. Ask the Board whether it applies to your establishment yet." },
+        { label: "Shops and offices", text: "Shops, commercial establishments, societies and trusts carrying on a business that employed ten or more persons on any working day in the last twelve months. Government establishments that are not factories are left out." },
+        { label: "Since 7 January 2026", text: "Karnataka Act 5 of 2026 lowered the threshold for shops and societies from more than fifty persons to ten or more, in force from its publication in the Gazette on 7 January 2026." },
         { label: "Who counts", text: "Every employee on the register on 31 December: anyone employed for wages, skilled or unskilled, manual or clerical." },
       ],
     },
@@ -57,8 +61,8 @@ export const lwfState: LwfStateDetail = {
     {
       heading: "When",
       rows: [
-        { label: "Payment", text: "Both shares for the calendar year, between 1 and 15 January of the next year. The contribution for 2025 was due by 15 January 2026." },
-        { label: "How", text: "Online only, on the Karnataka Labour Welfare Board's payment portal." },
+        { label: "Payment", text: "Both shares for the calendar year, between 1 and 15 January of the next year. The contribution for 2026 is due by 15 January 2027." },
+        { label: "How", text: "The Act, as amended in 2026, allows net banking, NEFT, RTGS, UPI or a demand draft. The Board takes contributions online, on its payment portal." },
         { label: "Paid late", text: "After a demand notice of up to 30 days, simple interest of 12% a year for the first three months and 18% a year after that. Unpaid sums can be recovered as arrears of land revenue." },
       ],
     },
@@ -78,10 +82,10 @@ export const lwfState: LwfStateDetail = {
     },
     {
       question: "Do shops in Karnataka pay the Labour Welfare Fund?",
-      answer: "Yes, above the Act's headcount threshold: more than fifty persons in the printed Act. A 2025 amending Bill passed by the Legislative Assembly lowers it to ten or more persons, so check with the Board.",
+      answer: "Yes, when the shop employed ten or more persons on any working day in the last twelve months. Karnataka Act 5 of 2026 lowered the threshold from more than fifty, from 7 January 2026.",
     },
   ],
-  sources: ["ka-lwf-2025", "ka-lwf-press-2025", "ka-lwf-act", "ka-lwf-bill-2025"],
+  sources: ["ka-lwf-2025", "ka-lwf-amendment-2026", "ka-lwf-press-2025", "ka-lwf-act"],
   documents: [
     {
       id: "ka-lwf-press-2025",
@@ -100,13 +104,14 @@ export const lwfState: LwfStateDetail = {
       url: "https://prsindia.org/files/bills_acts/acts_states/karnataka/1965/1965KR15.pdf",
     },
     {
-      id: "ka-lwf-bill-2025",
-      title: "Karnataka Labour Welfare Fund (Amendment) Bill, 2025, as passed by the Legislative Assembly: ten or more persons in section 2(4)(iii); online payment in section 7A(3)",
-      number: "LA Bill No. 68 of 2025",
-      date: "2025-12-12",
-      authority: "Karnataka Legislative Council",
-      url: "https://kla.kar.nic.in/council/house/bills/157/03eng.pdf",
+      id: "ka-lwf-amendment-2026",
+      title: "Karnataka Labour Welfare Fund (Amendment) Act, 2025: ten or more persons in section 2(4)(iii); online payment channels or a demand draft in section 7A(3); in force at once (the Board's gazette copy, with the 2024 amending Act on the amounts)",
+      number: "Karnataka Act No. 5 of 2026 (DPAL 82 Shasana 2025)",
+      date: "2026-01-07",
+      authority: "Karnataka Gazette Extraordinary, Part IVA No. 12",
+      url: "https://klwb.karnataka.gov.in/uploads/10%20and%20above%20gazatte%20copy_1796800577.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/lwf/karnataka/ka-lwf-act-2026-9e16ff34.pdf",
     },
   ],
-  checked: "2026-12-01",
+  checked: "2026-12-14",
 };

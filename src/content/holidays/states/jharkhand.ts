@@ -22,9 +22,12 @@ import type { HolidayStateDetail } from "../types";
  * state e-Gazette, which serves them only through its search form, so the
  * source points at that form. Festivals the notification names as falling
  * on a Sunday (not declared, but holidays where Sunday is a working day)
- * are in restrictedNote, not in the list. No 2027 list was on the e-Gazette
- * on 9 Dec 2026 (search, Personnel Department); TeamLease reports one
- * (No. 10/सा०अव०-03-04/2026 का.7024, about 25 Nov 2026).
+ * are in restrictedNote, not in the list. The 2027 list is reported as
+ * notified: No. 10/सा०अव०-03-04/2026 का.7024, about 25 Nov 2026 (TeamLease,
+ * 25 Nov; DCPSOL, 1 Dec: 23 gazetted holidays and 18 by executive order).
+ * No government copy was found: the e-Gazette's list of published
+ * notifications (8 Dec back to 13 Oct 2026, read 14 Dec 2026) has no
+ * holiday notification from Personnel, so no 2027 dates are carried.
  *
  * Left out: the 1976 Act's casual and sick leave beyond the seven days of
  * s.4, and any Jharkhand amendment to the Schedule or to s.12-A (none found
@@ -95,7 +98,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "10 December 2025",
-    note: "Jharkhand notified its 2026 list on 10 December 2025. The 2027 list had not been notified on 2 December 2026.",
+    note: "Jharkhand notified its 2026 list on 10 December 2025. Its 2027 list is reported as notified (No. 7024, about 25 November 2026), but no government copy was online on 14 December 2026.",
   },
   factory: {
     act: "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976, as continued in Jharkhand",
@@ -109,7 +112,7 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Jharkhand factories give 8 paid holidays a year: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 festivals the workers pick. Shops give 3 national and 5 festival days.",
   heading: "Holidays in Jharkhand, 2027.",
-  lede: "Factories and plantations give eight paid holidays a year: 26 January, 1 May, 15 August, 2 October and four festivals each worker picks from the Act's list. Shops give three national holidays and five festival days. The state's 2027 list for its offices is not out yet.",
+  lede: "Factories and plantations give eight paid holidays a year: 26 January, 1 May, 15 August, 2 October and four festivals each worker picks from the Act's list. Shops give three national holidays and five festival days. The state's 2027 list for its offices is reported as notified, but no government copy is online yet.",
   glance: [
     { label: "Factory holidays", note: "a year, with wages", value: "8", key: true },
     { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
@@ -164,7 +167,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Jharkhand's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 10 December 2025, and three amendments followed for the polling day, Ram Navami and Bakrid. The factory and shop holidays do not wait for it.",
+      answer: "It is reported as notified, as No. 7024 of about 25 November 2026, but no government copy was online on 14 December 2026, so we do not list its dates yet. The 2026 list came on 10 December 2025, and three amendments followed for the polling day, Ram Navami and Bakrid. The factory and shop holidays do not wait for it.",
     },
   ],
   sourceIds: ["jh-hol-2026", "jh-hol-act-1976", "jh-hol-shops-act-1953", "osh-code-2020"],
@@ -197,6 +200,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/Jharkhand_ShopEstablishment_Act.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-09",
+  hub: { list: "Reported, not online", factory: "8 a year: 4 fixed, 4 festival" },
+  checked: "2026-12-14",
 };

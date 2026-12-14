@@ -328,7 +328,9 @@
    "language": "kn",
    "sha256": "a577f885df0f8186b13bb7687871907fcb2b48aa174db594f6b28a9d4584ec29",
    "sizeKb": 782,
-   "retrievedOn": "2026-11-19"
+   "retrievedOn": "2026-11-19",
+   "copy": "https://cdn.vayasyaseva.com/sources/karnataka/ka-2017-spinning-a577f885.pdf",
+   "copyKb": 782
   },
   {
    "id": "ka-2017-dyeing",
@@ -343,7 +345,9 @@
    "language": "kn",
    "sha256": "029c3208c6a27f9e12a1067a2a20f7e3daf02492dc43f265c8189683683d2282",
    "sizeKb": 6796,
-   "retrievedOn": "2026-11-19"
+   "retrievedOn": "2026-11-19",
+   "copy": "https://cdn.vayasyaseva.com/sources/karnataka/ka-2017-dyeing-029c3208.pdf",
+   "copyKb": 1139
   }
  ],
  "tables": [

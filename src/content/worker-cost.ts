@@ -17,9 +17,10 @@
  *   DA and every other payment except the listed exclusions (HRA,
  *   conveyance, overtime, commission, special expenses of the job and so
  *   on); where the exclusions are more than half of all pay, the part
- *   above half counts as wages. Worked out for each scheme on what that
- *   scheme leaves out, so a structure set up otherwise is still held to
- *   half of pay (switchable).
+ *   above half counts as wages (the "50% rule"). Worked out for each scheme
+ *   on what that scheme leaves out, so a structure set up otherwise is
+ *   still held to half of pay. Not switchable: the owner found the switch
+ *   confusing, and the codes leave no choice (14 Dec 2026).
  * - Leave with wages (OSH Code s.32): one day for every 20 days worked, at
  *   the day's full-time earnings without overtime or bonus. Worked on 26
  *   days a month, that is 1.3 days, or one twentieth of the month's pay.
@@ -100,8 +101,6 @@ export type StateRules = {
 export type CostSettings = {
   /** Days paid in a month: per-day pay, the day's rate for leave and holidays, overtime and the cost a day. */
   days: number;
-  /** The labour codes' half-of-pay rule, for each scheme on what it leaves out. */
-  halfRule: boolean;
   epf: boolean;
   /** On PF wages up to the ₹25,000 ceiling, or on all of them (both shares; EPS and EDLI stay on the ceiling). */
   epfOn: "ceiling" | "full";
@@ -132,7 +131,6 @@ export type CostSettings = {
 export function defaultSettings(rules: StateRules): CostSettings {
   return {
     days: COST_DAYS_A_MONTH,
-    halfRule: true,
     epf: true,
     epfOn: "ceiling",
     pension: true,
@@ -208,7 +206,7 @@ export function workerCost(pay: PayComponent[], minimumWage: number, rules: Stat
   // Each scheme's wages: what it counts, plus what it leaves out above half of pay.
   const base = (scheme: Scheme) => {
     const counted = sum(lines.filter((p) => p.counts[scheme]).map((p) => p.amount));
-    const addedBack = scheme !== "leave" && s.halfRule ? paise(Math.max(0, gross - counted - gross / 2)) : 0;
+    const addedBack = scheme !== "leave" ? paise(Math.max(0, gross - counted - gross / 2)) : 0;
     return { counted, addedBack, wages: paise(counted + addedBack) };
   };
   const bases = Object.fromEntries(SCHEMES.map((k) => [k, base(k)])) as Record<Scheme, ReturnType<typeof base>>;
@@ -262,8 +260,9 @@ export function workerCost(pay: PayComponent[], minimumWage: number, rules: Stat
     { id: "esic", amount: esicDue ? esi.employer : 0, on: s.esic, due: esicDue, why: esicDue ? undefined : esiWages > 0 ? `Not due on ESIC wages above ${limit(ESIC_LIMIT)}` : "Nothing counts for ESIC" },
     { id: "bonus", amount: bonusMonth, on: s.bonus, due: bonusDue, why: bonusDue ? undefined : bonusWages > 0 ? `Not due on bonus wages above ${limit(BONUS_ELIGIBLE_UP_TO)}` : "Nothing counts for bonus" },
     { id: "gratuity", amount: paise(((bases.gratuity.wages / COST_DAYS_A_MONTH) * 15) / 12), on: s.gratuity, due: bases.gratuity.wages > 0 },
-    { id: "leave", amount: paise((dayPay * leaveDays) / 12), on: s.leave, due: dayPay > 0 && leaveDays > 0 },
-    { id: "holidays", amount: paise((dayPay * holidayDays) / 12), on: s.holidays, due: holidayDays > 0 && dayPay > 0 },
+    // Days set to 0 by hand cost nothing but keep the row and its options (owner, 14 Dec 2026: clearing the field hid both).
+    { id: "leave", amount: paise((dayPay * leaveDays) / 12), on: s.leave, due: dayPay > 0 },
+    { id: "holidays", amount: paise((dayPay * holidayDays) / 12), on: s.holidays, due: dayPay > 0 && (Boolean(rules.holidays) || s.holidayDays !== undefined) },
     { id: "lwf", amount: lwfEmployer, on: s.lwf, due: Boolean(rules.lwf) },
   ];
   const worker: Charge[] = [

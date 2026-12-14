@@ -100,8 +100,6 @@ test('each component counts where its ticks say, and each scheme holds to half o
   const big = { ...special, value: 14000 };
   const r2 = w.workerCost(pay(10000, 0, [big]), 10000, {}, w.defaultSettings({}));
   assert.equal(r2.bases.epf.addedBack, 2000, '₹14,000 left out against half of ₹24,000');
-  const r3 = w.workerCost(pay(10000, 0, [big]), 10000, {}, { ...w.defaultSettings({}), halfRule: false });
-  assert.equal(r3.bases.epf.wages, 10000, 'the half-of-pay rule switched off');
 });
 
 test('components a day, a share of basic + DA, and hours of overtime; days paid move the day rate', () => {
@@ -141,4 +139,13 @@ test('costs the employer adds and deductions from pay, a month or a year', () =>
   const base = w.workerCost(pay(15000, 0), 15000, {}, w.defaultSettings({}));
   assert.equal(r.onTop, base.onTop + 250);
   assert.equal(r.inHand, base.inHand - 300);
+});
+
+test('leave and holiday days cleared to 0 cost nothing but stay due, so their options stay open', () => {
+  const rules = { holidays: 8 };
+  const r = w.workerCost(pay(15000, 0), 15000, rules, { ...w.defaultSettings(rules), leaveDays: 0, holidayDays: 0 });
+  assert.deepEqual([charge(r.employer, 'leave').due, charge(r.employer, 'leave').amount], [true, 0]);
+  assert.deepEqual([charge(r.employer, 'holidays').due, charge(r.employer, 'holidays').amount], [true, 0]);
+  const none = w.workerCost(pay(15000, 0), 15000, {}, w.defaultSettings({}));
+  assert.equal(charge(none.employer, 'holidays').due, false, 'no holidays law and none set by hand');
 });

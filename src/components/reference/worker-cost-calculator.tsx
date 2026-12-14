@@ -259,7 +259,6 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
     if (same) same.schemes.push(k);
     else baseGroups.push({ schemes: [k], wages: b.wages, addedBack: b.addedBack });
   }
-  const anyLeftOut = SCHEMES.some((k) => k !== "leave" && r.bases[k].counted < r.gross - 0.004);
 
   // Phones: the bar at the bottom carries the day's cost while the inputs are
   // on screen, and leaves when the breakup itself is, or the calculator is past.
@@ -396,7 +395,19 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
                       ) : (
                         <input id={nameId} className="ctc-name" aria-label="Name of this pay" placeholder="Name of the payment" value={c.label} onChange={(e) => setComponent(c.id, { label: e.target.value })} />
                       )}
-                      {explained && <small>{explained}</small>}
+                      {(explained || !fixed) && (
+                        <small>
+                          {explained}
+                          {!fixed && (
+                            <>
+                              {explained && " · "}
+                              <button type="button" className="ctc-link" aria-label={`Remove ${c.label || "this pay"}`} onClick={() => removeComponent(c.id)}>
+                                Remove
+                              </button>
+                            </>
+                          )}
+                        </small>
+                      )}
                     </div>
                     <div className="ctc-qty">
                       <Amount
@@ -415,15 +426,8 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
                       </select>
                     </div>
                     <output className="ctc-comp-amount" aria-label={`${c.label || "This pay"} a month`}>
-                      {c.basis === "month" ? "" : rupees(amountOf(c.id))}
+                      {rupees(amountOf(c.id))}
                     </output>
-                    {fixed ? (
-                      <span aria-hidden="true" />
-                    ) : (
-                      <button type="button" className="ctc-remove" aria-label={`Remove ${c.label || "this pay"}`} onClick={() => removeComponent(c.id)}>
-                        ×
-                      </button>
-                    )}
                   </div>
                   {fixed ? <p className="ctc-counts-all">Counts for every due</p> : <CountsFor name={c.label} counts={c.counts} nature={c.nature} onChange={(counts) => setComponent(c.id, { counts })} />}
                 </li>
@@ -455,20 +459,15 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
           </dl>
           {baseGroups
             .filter((g) => g.addedBack > 0)
-            .map((g) => (
-              <p key={g.schemes.join()} className="ctc-note">
-                {rupees(g.addedBack)} of what {listed(g.schemes.map((k) => (k === "bonus" || k === "gratuity" ? SCHEME_LABELS[k].toLowerCase() : SCHEME_LABELS[k])))} leave{g.schemes.length === 1 ? "s" : ""} out counts as wages: what is left out may not be more than half of pay.
-              </p>
-            ))}
-          {anyLeftOut && (
-            <label className="ctc-rule">
-              <input type="checkbox" className="ctc-check" checked={settings.halfRule} onChange={() => flip("halfRule")} />
-              <span>
-                Hold each due to the half-of-pay rule
-                <small>The labour codes: pay left out of wages counts as wages past half of all pay.</small>
-              </span>
-            </label>
-          )}
+            .map((g) => {
+              // Named plainly, only when it bites: the components left out came to more than half of pay (owner, 14 Dec 2026).
+              const leftOut = r.lines.filter((l) => !l.counts[g.schemes[0]] && l.amount > 0).map((l) => (!l.label ? "other pay" : /^\p{Lu}\p{Ll}/u.test(l.label) ? l.label[0].toLowerCase() + l.label.slice(1) : l.label));
+              return (
+                <p key={g.schemes.join()} className="ctc-note">
+                  {listed(leftOut)} come to more than half of pay, so {rupees(g.addedBack)} of {leftOut.length === 1 ? "it" : "them"} counts as wages for {listed(g.schemes.map((k) => (k === "bonus" || k === "gratuity" ? SCHEME_LABELS[k].toLowerCase() : SCHEME_LABELS[k])))}. This is the labour codes&apos; 50% rule.
+                </p>
+              );
+            })}
           {r.belowMinimum && (
             <p className="ctc-note is-warn">
               Wages are below {state.name}&apos;s minimum of {rupees(rate.monthly)}. Allowances left out of wages do not make up the difference.
@@ -741,9 +740,17 @@ function DaysField({ label, value, law, lawLabel, onChange }: { label: string; v
 }
 
 function ExtraRow({ line, onChange, onRemove, register }: { line: ExtraLine; onChange: (p: Partial<ExtraLine>) => void; onRemove: () => void; register: (lineId: string, el: HTMLInputElement | null) => void }) {
+  const month = line.per === "year" ? line.amount / 12 : line.amount;
   return (
-    <li className="ctc-extra">
-      {/-own-\d+$/.test(line.id) ? <input className="ctc-name" aria-label="Name" placeholder="Name" value={line.label} onChange={(e) => onChange({ label: e.target.value })} /> : <span className="ctc-extra-name">{line.label}</span>}
+    <li className="ctc-extra ctc-comp-main">
+      <div className="ctc-comp-name">
+        {/-own-\d+$/.test(line.id) ? <input className="ctc-name" aria-label="Name" placeholder="Name" value={line.label} onChange={(e) => onChange({ label: e.target.value })} /> : <span>{line.label}</span>}
+        <small>
+          <button type="button" className="ctc-link" aria-label={`Remove ${line.label || "this line"}`} onClick={onRemove}>
+            Remove
+          </button>
+        </small>
+      </div>
       <div className="ctc-qty">
         <Amount
           label={`${line.label || "Amount"}, ${line.per === "year" ? "a year" : "a month"}`}
@@ -756,9 +763,9 @@ function ExtraRow({ line, onChange, onRemove, register }: { line: ExtraLine; onC
           <option value="year">a year</option>
         </select>
       </div>
-      <button type="button" className="ctc-remove" aria-label={`Remove ${line.label || "this line"}`} onClick={onRemove}>
-        ×
-      </button>
+      <output className="ctc-comp-amount" aria-label={`${line.label || "This line"} a month`}>
+        {due(month)}
+      </output>
     </li>
   );
 }

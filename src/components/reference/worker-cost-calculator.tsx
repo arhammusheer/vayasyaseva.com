@@ -28,11 +28,12 @@ import type { CostState } from "@/content/worker-cost-states";
 import { AddPicker, Amount, CountsFor, SCHEME_LABELS, rupees, type PickOption } from "./ctc-parts";
 
 /**
- * /ctc-calculator, laid out as a worksheet and a receipt (owner's pick of
+ * /ctc-calculator, laid out as a worksheet and a breakup (owner's pick of
  * four mockups, 10 Dec 2026, mockups/ctc/option-a.html): the inputs on the
- * left as quiet rows, and on the right a receipt that lists the pay and each
- * due kept, ending in the cost a day. On phones the receipt follows the
- * inputs and a bar pinned to the bottom keeps the day's cost in view.
+ * left as quiet rows, and on the right the CTC annexure as HR sets out a
+ * salary structure, ending in the cost a day (the owner chose the annexure
+ * over the receipt, 14 Dec 2026). On phones the annexure follows the inputs
+ * and a bar pinned to the bottom keeps the day's cost in view.
  *
  * The configurator (owner, 14 Dec 2026): each pay component is worked out
  * its own way (a month, a day, a share of basic or basic + DA, hours of
@@ -45,7 +46,7 @@ import { AddPicker, Amount, CountsFor, SCHEME_LABELS, rupees, type PickOption } 
  * something.
  */
 
-/** A day's due of a few paise a month reads "under ₹1", not "₹0". */
+/** A due of a few paise a month reads "under ₹1", not "₹0". */
 const due = (n: number) => (n > 0 && n < 0.5 ? "under ₹1" : rupees(n));
 const two = (n: number) => Math.round(n * 100) / 100;
 const listed = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
@@ -92,17 +93,12 @@ const LABELS: Record<ChargeId, string> = {
   lwf: "Welfare fund",
   pt: "Professional tax",
 };
-/** "gratuity", but "EPF". */
-const inSentence = (id: ChargeId) => (LABELS[id] === LABELS[id].toUpperCase() ? LABELS[id] : LABELS[id].toLowerCase());
-
 const BONUS_RATES = [100 / 12, 10, 15, 20];
 const pct = (r: number) => (Math.abs(r - 100 / 12) < 0.001 ? "8.33%" : `${r}%`);
 const DAY_CHOICES = [22, 24, 25, 26, 27, 30];
 
 const noSubscribe = () => () => {};
 const askedState = () => new URLSearchParams(window.location.search).get("state");
-/** The result's form while the owner compares them (14 Dec 2026): ?result=annexure or ?result=both. */
-const askedResult = () => new URLSearchParams(window.location.search).get("result");
 
 type Choice = { slug: string; zone: string; skill: string };
 type Own = Partial<Pick<PayComponent, "basis" | "value">>;
@@ -112,7 +108,6 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
   const ctx = useVisitorContext();
   // Until the reader picks: the wage page's ?state=, else the visitor's own state, else the first. The server renders the first.
   const asked = useSyncExternalStore(noSubscribe, askedState, () => null);
-  const resultForm = useSyncExternalStore(noSubscribe, askedResult, () => null);
   const visitorRaw = ctx?.region.state?.replace(/^IN-/, "");
   const visitor = visitorRaw && (REGION_ALIASES[visitorRaw] ?? visitorRaw);
   const start = states.find((s) => s.slug === asked) ?? states.find((s) => s.region === visitor) ?? states[0];
@@ -140,20 +135,6 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
     focusNext.current = null;
   });
 
-  /* eslint-disable react-hooks/set-state-in-effect -- temporary demo fill; the server HTML has none, so it waits for the client. */
-  useEffect(() => {
-    // While the owner compares the result's forms (14 Dec 2026): ?demo=1 fills one example. Goes with ?result=.
-    if (new URLSearchParams(window.location.search).get("demo") !== "1") return;
-    setExtras([
-      { id: "hra-1", label: "HRA", basis: "basicDa", value: 10, nature: "excluded", counts: lawCounts("excluded") },
-      { id: "attendance-2", label: "Attendance allowance", basis: "day", value: 20, nature: "wages", counts: lawCounts("wages") },
-      { id: "overtime-3", label: "Overtime", basis: "otHours", value: 8, nature: "overtime", counts: lawCounts("overtime") },
-    ]);
-    setCosts([{ id: "costs-uniform-4", label: "Uniform and safety shoes", amount: 1800, per: "year" }]);
-    setFlipped({ gratuity: true });
-    seq.current = 4;
-  }, []);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   /** Each amount field by its line, so a line just added can take the focus. */
   const register = (lineId: string, el: HTMLInputElement | null) => {
@@ -267,8 +248,6 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
   // A charge the state does not levy at all is named once under the list, not shown as an empty row.
   const levied = (c: Charge) => (c.id === "pt" ? Boolean(state.rules.pt) : c.id === "lwf" ? Boolean(state.rules.lwf) : c.id === "holidays" ? Boolean(state.rules.holidays) : true);
   const absent = [!state.rules.pt && "professional tax", !state.rules.lwf && "regular welfare fund contribution", !state.rules.holidays && "holidays law of its own"].filter(Boolean) as string[];
-  const kept = r.employer.filter((c) => levied(c) && c.on && c.due);
-  const left = r.employer.filter((c) => levied(c) && c.due && !c.on);
   const where = [state.skills.find((k) => k.id === skill)?.label, state.name].join(", ");
   const zoneName = state.zones.length > 1 ? state.zones.find((z) => z.id === zone)?.name : undefined;
 
@@ -283,7 +262,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
   const anyLeftOut = SCHEMES.some((k) => k !== "leave" && r.bases[k].counted < r.gross - 0.004);
 
   // Phones: the bar at the bottom carries the day's cost while the inputs are
-  // on screen, and leaves when the receipt itself is, or the calculator is past.
+  // on screen, and leaves when the breakup itself is, or the calculator is past.
   const rootRef = useRef<HTMLDivElement>(null);
   const receiptRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState({ calculator: false, receipt: false, passed: false });
@@ -299,7 +278,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
             if (e.target !== receipt) next.calculator = e.isIntersecting;
             else {
               next.receipt = e.isIntersecting;
-              // Scrolled past the receipt: the reader has the answer; the rules follow.
+              // Scrolled past the breakup: the reader has the answer; the rules follow.
               next.passed = !e.isIntersecting && e.boundingClientRect.top < 0;
             }
           }
@@ -342,58 +321,6 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
         return undefined;
     }
   };
-
-  const receipt = (
-    <div className="ctc-receipt" ref={resultForm === "annexure" ? undefined : receiptRef} aria-live="polite">
-      <p className="ctc-receipt-where">
-        <strong>{where}</strong>
-        {zoneName && <span>{zoneName}</span>}
-      </p>
-      <div className="ctc-bar" aria-hidden="true">
-        <span className="is-pay" style={{ flexGrow: r.gross }} />
-        {kept.map((c) => (
-          <span key={c.id} className={`is-${c.id}`} style={{ flexGrow: c.amount }} />
-        ))}
-        {r.costs.map((c) => (
-          <span key={c.id} className="is-extra" style={{ flexGrow: c.month }} />
-        ))}
-      </div>
-      <dl className="ctc-receipt-lines">
-        <div>
-          <dt>
-            <i className="is-pay" aria-hidden="true" />
-            Pay
-          </dt>
-          <dd>{rupees(r.gross)}</dd>
-        </div>
-        {kept.map((c) => (
-          <div key={c.id}>
-            <dt>
-              <i className={`is-${c.id}`} aria-hidden="true" />
-              {LABELS[c.id]}
-            </dt>
-            <dd>{due(c.amount)}</dd>
-          </div>
-        ))}
-        {r.costs.map((c) => (
-          <div key={c.id}>
-            <dt>
-              <i className="is-extra" aria-hidden="true" />
-              {c.label || "Other cost"}
-            </dt>
-            <dd>{due(c.month)}</dd>
-          </div>
-        ))}
-      </dl>
-      {left.length > 0 && <p className="ctc-receipt-left">Not added: {left.map((c) => inSentence(c.id)).join(", ")}</p>}
-      <div className="ctc-receipt-month">
-        <span>Cost a month</span>
-        <strong>{rupees(r.month)}</strong>
-        <small>{rupees(r.year)} a year</small>
-      </div>
-      <DayAndCrew r={r} />
-    </div>
-  );
 
   return (
     <div className="ctc" ref={rootRef}>
@@ -649,26 +576,13 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
       </div>
 
       <aside className="ctc-side" aria-label="What this worker costs">
-        {resultForm === "annexure" ? (
-          <div ref={receiptRef}>
-            <Annexure r={r} where={where} zoneName={zoneName} labels={LABELS} levied={levied} />
-          </div>
-        ) : (
-          receipt
-        )}
-        <p className="ctc-side-note">
-          In-hand <strong>{rupees(r.inHand)}</strong> a month, after the worker&apos;s own share.
-        </p>
+        <div ref={receiptRef}>
+          <Annexure r={r} where={where} zoneName={zoneName} labels={LABELS} levied={levied} />
+        </div>
         <p className="ctc-side-note">
           Minimum wage from the table &ldquo;{state.table.title}&rdquo;, in force from {state.table.from}. <Link href={state.path}>Every rate in {state.place}</Link>
         </p>
       </aside>
-
-      {resultForm === "both" && (
-        <div className="ctc-annexure-wide">
-          <Annexure r={r} where={where} zoneName={zoneName} labels={LABELS} levied={levied} wide />
-        </div>
-      )}
 
       <div className="ctc-dock" data-hidden={!docked || undefined} aria-hidden="true">
         <p>
@@ -686,7 +600,7 @@ export function WorkerCostCalculator({ states }: { states: CostState[] }) {
 function DayAndCrew({ r }: { r: WorkerCost }) {
   return (
     <>
-      <p className="ctc-day">
+      <p className="ctc-day" aria-live="polite">
         <strong>{rupees(r.day)}</strong>
         <span>a day, per worker</span>
       </p>
@@ -706,7 +620,7 @@ function DayAndCrew({ r }: { r: WorkerCost }) {
  * employer's contributions (B), provisions (C) and other costs (D), CTC,
  * then the worker's deductions and in-hand; a month and a year.
  */
-function Annexure({ r, where, zoneName, labels, levied, wide }: { r: WorkerCost; where: string; zoneName?: string; labels: Record<ChargeId, string>; levied: (c: Charge) => boolean; wide?: boolean }) {
+function Annexure({ r, where, zoneName, labels, levied }: { r: WorkerCost; where: string; zoneName?: string; labels: Record<ChargeId, string>; levied: (c: Charge) => boolean }) {
   const [copied, setCopied] = useState(false);
   const counted = (c: Charge) => levied(c) && c.on && c.due;
   const contributions = r.employer.filter((c) => counted(c) && (c.id === "epf" || c.id === "esic" || c.id === "lwf"));
@@ -745,11 +659,11 @@ function Annexure({ r, where, zoneName, labels, levied, wide }: { r: WorkerCost;
     }
   };
   return (
-    <div className={`ctc-annexure${wide ? " is-wide" : ""}`}>
+    <div className="ctc-annexure">
       <div className="ctc-annexure-head">
-        <p className="ctc-receipt-where">
-          <strong>{wide ? "CTC breakup" : where}</strong>
-          <span>{wide ? where : zoneName}</span>
+        <p className="ctc-annexure-where">
+          <strong>{where}</strong>
+          {zoneName && <span>{zoneName}</span>}
         </p>
         <button type="button" className="ctc-copy" onClick={copy}>
           {copied ? "Copied" : "Copy for Excel"}
@@ -783,7 +697,7 @@ function Annexure({ r, where, zoneName, labels, levied, wide }: { r: WorkerCost;
           )}
         </tbody>
       </table>
-      {!wide && <DayAndCrew r={r} />}
+      <DayAndCrew r={r} />
     </div>
   );
 }

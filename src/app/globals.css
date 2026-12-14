@@ -7185,97 +7185,18 @@ html:has(#apply) .ctx-apply .header-contact svg {
   color: var(--foreground);
 }
 
-/* The receipt. */
-.ctc-receipt {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--background);
-}
-.ctc-receipt-where {
+/* The breakup's heading: where the rate is from. */
+.ctc-annexure-where {
   display: flex;
   flex-direction: column;
   font-size: 14px;
   color: var(--muted-foreground);
 }
-.ctc-receipt-where strong {
+.ctc-annexure-where strong {
   font-family: var(--stack-display);
   font-size: 19px;
   font-weight: 500;
   color: var(--neutral-900);
-}
-.ctc-bar {
-  display: flex;
-  height: 10px;
-  margin: 18px 0 14px;
-  border-radius: 2px;
-  overflow: hidden;
-  gap: 2px;
-}
-.ctc-bar > span {
-  transition: flex-grow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.ctc .is-pay { background: var(--neutral-900); }
-.ctc .is-epf { background: var(--gold-600); }
-.ctc .is-esic { background: var(--gold-500); }
-.ctc .is-bonus { background: var(--gold-400); }
-.ctc .is-leave { background: var(--gold-300); }
-.ctc .is-holidays { background: var(--gold-200); }
-.ctc .is-gratuity { background: var(--gold-400); }
-.ctc .is-lwf { background: var(--gold-100); }
-.ctc .is-extra { background: var(--neutral-300); }
-.ctc-receipt-lines > div {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 5px 0;
-}
-.ctc-receipt-lines dt {
-  display: flex;
-  flex: 1;
-  align-items: baseline;
-  gap: 10px;
-}
-.ctc-receipt-lines dt::after {
-  content: "";
-  flex: 1;
-  min-width: 16px;
-  border-bottom: 1px dotted var(--neutral-300);
-  transform: translateY(-5px);
-}
-.ctc-receipt-lines i {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-.ctc-receipt-lines dd {
-  font-variant-numeric: tabular-nums;
-}
-.ctc-receipt-left {
-  margin: 4px 0 0 20px;
-  font-size: 14px;
-  color: var(--neutral-400);
-}
-.ctc-receipt-month {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-weight: 500;
-}
-.ctc-receipt-month strong {
-  font-size: 18px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.ctc-receipt-month small {
-  grid-column: 2;
-  justify-self: end;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--muted-foreground);
 }
 .ctc-day {
   display: flex;
@@ -7388,18 +7309,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-radius: 8px;
   font-size: 15px;
 }
-/* The CTC annexure (?result=annexure, ?result=both): the salary structure as HR sets it out. */
+/* The CTC annexure: the salary structure as HR sets it out (owner's pick over the receipt, 14 Dec 2026). */
 .ctc-annexure {
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--background);
-}
-.ctc-annexure-wide {
-  min-width: 0;
-}
-.ctc-annexure.is-wide {
-  max-width: 760px;
 }
 .ctc-annexure-head {
   display: flex;
@@ -7472,12 +7387,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .ctc-annexure {
     padding: 22px 16px;
   }
-  .ctc-receipt {
-    padding: 22px 20px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ctc-bar > span,
   .ctc-dock,
   .ctc-add > span {
     transition: none;
@@ -7492,9 +7403,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .ctc-side {
     position: sticky;
     top: 88px;
-  }
-  .ctc-annexure-wide {
-    grid-column: 1 / -1;
   }
   .ctc-dock {
     display: none;

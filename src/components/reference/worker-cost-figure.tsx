@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { Section } from "@/components/layout/section";
 import { costStateOf, startingRate } from "@/content/worker-cost-states";
-import { defaultSwitches, minimumPay, workerCost, type ChargeId } from "@/content/worker-cost";
+import { defaultSettings, minimumPay, workerCost, type ChargeId } from "@/content/worker-cost";
 import type { WageStateSlug } from "@/content/registry/identifiers";
 
 /**
@@ -28,7 +28,7 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
   const state = costStateOf(slug);
   if (!state) return null;
   const rate = startingRate(state);
-  const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSwitches(state.rules));
+  const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSettings(state.rules));
   const parts = [
     { key: "pay", name: "Minimum wage", amount: r.gross },
     ...r.employer.filter((c) => c.on && c.due && c.amount >= 1 && NAMES[c.id]).map((c) => ({ key: c.id, name: NAMES[c.id]!, amount: c.amount })),

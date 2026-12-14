@@ -6587,6 +6587,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   margin-top: 48px;
 }
 .ctc-block > h2,
+.ctc-block-head > h2,
 .ctc-worker > summary {
   font-family: var(--stack-display);
   font-size: 22px;
@@ -6627,31 +6628,276 @@ html:has(#apply) .ctx-apply .header-contact svg {
   color: var(--foreground);
 }
 
-/* Pay: label, amount, remove. Space between rows, no lines. */
-.ctc-pay {
+/* Pay components (owner, 14 Dec 2026): the name and how it is worked out, the
+   amount with its basis, the month's amount, remove; then the ticks for what it
+   counts for. Two lines on a narrow column, one on a wide one. */
+.ctc-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.ctc-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.ctc-days select {
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 15px;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+.ctc-comps,
+.ctc-extras {
+  container-type: inline-size;
+}
+.ctc-comps {
   margin-top: 8px;
 }
-.ctc-pay-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 176px) 36px;
-  gap: 12px;
-  align-items: center;
-  padding: 8px 0;
+.ctc-comp {
+  padding: 16px 0;
 }
-.ctc-pay-name {
+.ctc-comp + .ctc-comp {
+  border-top: 1px solid var(--border);
+}
+.ctc-comp-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name name" "qty amount";
+  gap: 10px 12px;
+  align-items: center;
+}
+.ctc-comp-name {
+  grid-area: name;
   display: flex;
   flex-direction: column;
   min-width: 0;
   font-weight: 500;
   line-height: 1.35;
 }
-.ctc-pay-name small,
-.ctc-due label small {
+.ctc-comp-name small,
+.ctc-due-text > small {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.45;
   color: var(--muted-foreground);
 }
+.ctc-comp-main > .ctc-qty {
+  grid-area: qty;
+}
+.ctc-comp-amount {
+  grid-area: amount;
+  min-width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width: 540px) {
+  .ctc-comp-main {
+    grid-template-columns: minmax(0, 1fr) 236px 88px;
+    grid-template-areas: "name qty amount";
+  }
+}
+.ctc-qty {
+  display: flex;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  background: var(--background);
+}
+.ctc-qty:focus-within {
+  border-color: var(--foreground);
+}
+.ctc-qty:has(:focus-visible) {
+  outline: 2px solid var(--gold-700);
+  outline-offset: 1px;
+}
+.ctc .ctc-qty > select:focus-visible,
+.ctc .ctc-qty > .ctc-money:focus-within {
+  outline: none;
+}
+.ctc-qty > .ctc-money {
+  flex: 1 1 88px;
+  min-width: 72px;
+  height: 46px;
+  border: 0;
+  border-radius: 8px 0 0 8px;
+}
+.ctc-qty > select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 156px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0 8px 8px 0;
+  background: var(--neutral-50);
+  font-size: 14px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.ctc-qty > select:hover {
+  color: var(--foreground);
+}
+.ctc-counts {
+  margin-top: 10px;
+}
+.ctc-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ctc-ticks-label {
+  margin-right: 4px;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+.ctc-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: var(--neutral-500);
+}
+.ctc-tick::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 3px;
+  background: var(--background) center / 10px 10px no-repeat;
+}
+.ctc-tick[aria-pressed="true"] {
+  border-color: var(--neutral-300);
+  color: var(--foreground);
+}
+.ctc-tick[aria-pressed="true"]::before {
+  border-color: var(--neutral-900);
+  background-color: var(--neutral-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ctc-tick:hover {
+  border-color: var(--neutral-400);
+}
+.ctc-counts-off {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--warning);
+}
+.ctc .ctc-counts-off .ctc-link {
+  color: var(--warning);
+  text-decoration-color: currentColor;
+}
+.ctc-counts-all {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+/* "+ Add …": a search box over the list, in the flow of the page. */
+.ctc-pick {
+  max-width: 440px;
+  margin: 4px 0 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+.ctc-pick-field {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  font-size: 16px;
+}
+.ctc-pick-list {
+  max-height: 340px;
+  margin-top: 6px;
+  overflow-y: auto;
+}
+.ctc-pick-group {
+  display: block;
+  padding: 10px 12px 4px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.ctc-pick-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.ctc-pick-option[aria-selected="true"] {
+  background: var(--neutral-50);
+}
+.ctc-pick-option small {
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.ctc-pick-empty {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+/* Each due's own options, under it. */
+.ctc-opts {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 14px 36px;
+  padding: 4px 0 4px 16px;
+  border-left: 2px solid var(--border);
+}
+.ctc-opt-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
+}
+.ctc-opts .ctc-choices {
+  margin: 0;
+}
+.ctc-opt-days {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.ctc-opt-days .ctc-money {
+  width: 112px;
+}
+.ctc-opt-days small {
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+
+/* The employer's other costs and the worker's other deductions. */
+.ctc-extras {
+  margin-top: 4px;
+}
+.ctc-extra {
+  padding: 8px 0 8px 36px;
+}
+
 .ctc-link {
   font-size: inherit;
   color: var(--foreground);
@@ -6769,32 +7015,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ctc-add:hover {
   background: var(--neutral-50);
 }
-.ctc-add-list {
-  max-width: 380px;
-  margin: 4px 0 8px;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.ctc-add-list button {
-  display: flex;
-  width: 100%;
-  min-height: 44px;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 10px 12px;
-  border-radius: 6px;
-  text-align: left;
-}
-.ctc-add-list button:hover {
-  background: var(--neutral-50);
-}
-.ctc-add-list small {
-  font-size: 14px;
-  color: var(--muted-foreground);
-  white-space: nowrap;
-}
 .ctc-sums {
   margin-top: 12px;
 }
@@ -6837,13 +7057,16 @@ html:has(#apply) .ctx-apply .header-contact svg {
   align-items: start;
   padding: 10px 0;
 }
-.ctc-due label {
+.ctc-due-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+.ctc-due-text > label {
   font-weight: 500;
   line-height: 1.35;
 }
-.ctc-due label[for] {
+.ctc-due-text > label[for] {
   cursor: pointer;
 }
 .ctc-check {
@@ -6872,7 +7095,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 13px;
   color: var(--neutral-400);
 }
-.ctc-dues > li.is-off label,
+.ctc-dues > li.is-off .ctc-due-text > label,
 .ctc-dues > li.is-off .ctc-due-amount {
   font-weight: 400;
   color: var(--muted-foreground);
@@ -6919,96 +7142,18 @@ html:has(#apply) .ctx-apply .header-contact svg {
   color: var(--foreground);
 }
 
-/* The receipt. */
-.ctc-receipt {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--background);
-}
-.ctc-receipt-where {
+/* The breakup's heading: where the rate is from. */
+.ctc-annexure-where {
   display: flex;
   flex-direction: column;
   font-size: 14px;
   color: var(--muted-foreground);
 }
-.ctc-receipt-where strong {
+.ctc-annexure-where strong {
   font-family: var(--stack-display);
   font-size: 19px;
   font-weight: 500;
   color: var(--neutral-900);
-}
-.ctc-bar {
-  display: flex;
-  height: 10px;
-  margin: 18px 0 14px;
-  border-radius: 2px;
-  overflow: hidden;
-  gap: 2px;
-}
-.ctc-bar > span {
-  transition: flex-grow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.ctc .is-pay { background: var(--neutral-900); }
-.ctc .is-epf { background: var(--gold-600); }
-.ctc .is-esic { background: var(--gold-500); }
-.ctc .is-bonus { background: var(--gold-400); }
-.ctc .is-leave { background: var(--gold-300); }
-.ctc .is-holidays { background: var(--gold-200); }
-.ctc .is-gratuity { background: var(--gold-400); }
-.ctc .is-lwf { background: var(--gold-100); }
-.ctc-receipt-lines > div {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 5px 0;
-}
-.ctc-receipt-lines dt {
-  display: flex;
-  flex: 1;
-  align-items: baseline;
-  gap: 10px;
-}
-.ctc-receipt-lines dt::after {
-  content: "";
-  flex: 1;
-  min-width: 16px;
-  border-bottom: 1px dotted var(--neutral-300);
-  transform: translateY(-5px);
-}
-.ctc-receipt-lines i {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-.ctc-receipt-lines dd {
-  font-variant-numeric: tabular-nums;
-}
-.ctc-receipt-left {
-  margin: 4px 0 0 20px;
-  font-size: 14px;
-  color: var(--neutral-400);
-}
-.ctc-receipt-month {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  font-weight: 500;
-}
-.ctc-receipt-month strong {
-  font-size: 18px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.ctc-receipt-month small {
-  grid-column: 2;
-  justify-self: end;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--muted-foreground);
 }
 .ctc-day {
   display: flex;
@@ -7121,20 +7266,86 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-radius: 8px;
   font-size: 15px;
 }
+/* The CTC annexure: the salary structure as HR sets it out (owner's pick over the receipt, 14 Dec 2026). */
+.ctc-annexure {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+.ctc-annexure-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ctc-copy {
+  flex: none;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--neutral-300);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.ctc-copy:hover {
+  border-color: var(--neutral-500);
+}
+.ctc-annexure table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ctc-annexure thead th {
+  padding: 0 0 8px 12px;
+  border-bottom: 1px solid var(--neutral-900);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: right;
+  color: var(--muted-foreground);
+}
+.ctc-annexure tbody th {
+  padding: 4px 0;
+  font-weight: 400;
+  text-align: left;
+}
+.ctc-annexure td {
+  padding: 4px 0 4px 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.ctc-annexure .is-head th {
+  padding-top: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--neutral-900);
+}
+.ctc-annexure .is-sub > * {
+  border-top: 1px solid var(--border);
+  font-weight: 500;
+}
+.ctc-annexure .is-total > * {
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}
+.ctc-annexure .is-grand > * {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-top: 1px solid var(--neutral-900);
+  border-bottom: 1px solid var(--neutral-900);
+  font-size: 15.5px;
+  font-weight: 600;
+}
 @media (max-width: 420px) {
-  .ctc-pay-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 132px) 32px;
-    gap: 8px;
-  }
   .ctc-remove {
     width: 32px;
   }
-  .ctc-receipt {
-    padding: 22px 20px;
+  .ctc-annexure {
+    padding: 22px 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ctc-bar > span,
   .ctc-dock,
   .ctc-add > span {
     transition: none;

@@ -24,6 +24,10 @@ import {
   wageStatePath,
 } from "@/content/registry/identifiers";
 import { localePath } from "@/lib/i18n";
+import { costStates } from "@/content/worker-cost-states";
+
+/** States the CTC calculator can open at (its ?state=). */
+const costStateSlugs = () => costStates().map((s) => s.slug as string);
 import { pageMetadata } from "@/lib/metadata";
 
 /**
@@ -36,7 +40,7 @@ import { pageMetadata } from "@/lib/metadata";
  */
 
 const TITLE = "Labour Law Resources for Employers in India, by State";
-const DESCRIPTION = "Every labour law reference page in one place: minimum wages, holidays, Shops and Establishments, Professional Tax and Labour Welfare Fund by state, plus EPF, ESIC, bonus and gratuity.";
+const DESCRIPTION = "Every labour law reference page in one place: minimum wages, holidays, Shops and Establishments, Professional Tax and Labour Welfare Fund by state, EPF, ESIC, bonus and gratuity, and a CTC calculator.";
 
 export const resourcesMetadata = () =>
   pageMetadata({ title: TITLE, description: DESCRIPTION, alternates: { canonical: localePath(RESOURCES_PATH, "en-IN") }, locale: "en-IN" });
@@ -48,6 +52,18 @@ const NATIONAL = [
   { href: "/bonus", label: "Bonus" },
   { href: "/gratuity", label: "Gratuity" },
   { href: guidePath("new-labour-codes"), label: "Labour codes" },
+];
+
+/**
+ * Tools (owner, 14 Dec 2026): the CTC calculator first, opened at the
+ * reader's state where it has one, then each topic's own calculator.
+ */
+const TOOLS = [
+  { href: "/ctc-calculator", label: "CTC calculator", note: "Salary breakup and cost a day", stated: true },
+  { href: "/epf#calculator", label: "EPF calculator" },
+  { href: "/esic#calculator", label: "ESIC calculator" },
+  { href: "/bonus#calculator", label: "Bonus calculator" },
+  { href: "/gratuity#calculator", label: "Gratuity calculator" },
 ];
 
 type Column = {
@@ -120,6 +136,7 @@ function routerData(): ResourcesData {
       count: rows.filter((r) => r.cells[i] !== "none" && r.cells[i] !== "gap").length,
     })),
     states: rows,
+    tools: TOOLS.filter((t) => linkable(t.href.split("#")[0], "en-IN")).map((t) => ({ href: t.href, label: t.label, note: t.note, states: t.stated ? costStateSlugs() : undefined })),
     national: NATIONAL.filter((l) => linkable(l.href, "en-IN")).sort((a, b) => (INDIA_TOPIC_DEMAND[b.href] ?? 0) - (INDIA_TOPIC_DEMAND[a.href] ?? 0)),
   };
 }

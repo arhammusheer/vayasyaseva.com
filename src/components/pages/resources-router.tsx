@@ -12,7 +12,8 @@ import { MARKETS, canonicalRegion } from "@/markets/index";
  * /resources, state first (owner pick, 10 Dec 2026), in the reference
  * pages' own parts: the page hero with the state as a labelled select, then
  * that state's answer for each topic, then the topics that are the same in
- * every state, then every state as a link. Each state's topics run in order
+ * every state, then the tools (calculators, owner 14 Dec 2026), then every
+ * state as a link. Each state's topics run in order
  * of its own search demand. Decluttered (owner, 10 Dec 2026: "an index and
  * routing page", "branded, minimal and sleek"): small gold labels over plain
  * lists, no rules, the topic's name as the link under its state's label
@@ -31,7 +32,9 @@ import { MARKETS, canonicalRegion } from "@/markets/index";
 export type ResourcesTopic = { hub: string; name: string; count: number };
 /** `order`: the topics' indexes, most searched in this state first. */
 export type ResourcesState = { slug: string; name: string; cells: (string | "none" | "gap")[]; order: number[] };
-export type ResourcesData = { topics: ResourcesTopic[]; states: ResourcesState[]; national: { href: string; label: string }[] };
+/** A calculator; `states`: the states it can open at (?state=), for the reader's state. */
+export type ResourcesTool = { href: string; label: string; note?: string; states?: string[] };
+export type ResourcesData = { topics: ResourcesTopic[]; states: ResourcesState[]; national: { href: string; label: string }[]; tools: ResourcesTool[] };
 
 const STORE = "vs-resources-state";
 
@@ -183,6 +186,24 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
                   <Link href={n.href}>{n.label}</Link>
                 </li>
               ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="res-label">Tools</h2>
+            <ul className="res-list">
+              {data.tools.map((t) => {
+                // The CTC calculator opens at the reader's state, where it has one.
+                const at = state && t.states?.includes(state.slug) ? `${t.href}?state=${state.slug}` : t.href;
+                return (
+                  <li key={t.href}>
+                    <Link href={at}>
+                      {t.label}
+                      {at !== t.href && <span className="sr-only"> for {place}</span>}
+                    </Link>
+                    {t.note && <span>{t.note}</span>}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

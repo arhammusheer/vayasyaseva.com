@@ -26,6 +26,8 @@ export type TopicPage = {
   /** The rules, in a few named groups. */
   rules: { heading: string; rows: TopicRow[] }[];
   faqs: { question: string; answer: string }[];
+  /** A page whose answer is a calculator: marked up as a free web application (structured-data.tsx). */
+  calculator?: { name: string; alternateName?: string[]; featureList: string[] };
   /** statutorySources ids, in the order they are listed. */
   sources: string[];
   /** Internal links at the foot: other reference pages. */

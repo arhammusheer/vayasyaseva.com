@@ -45,6 +45,7 @@ function Schema({ topic }: { topic: TopicPage }) {
           url: localePath(topic.path, "en-IN"),
           checked: topic.checked,
           sources: topic.sources.flatMap((id) => statutorySources.filter((s) => s.id === id)),
+          calculator: topic.calculator,
         })}
       />
       <JsonLd data={faqSchema(topic.faqs)} />

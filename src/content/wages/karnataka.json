@@ -7,7 +7,7 @@
   "basis": "The 22 May 2026 notification sets the variable dearness allowance once a year, from 1 April, from the average consumer price index of the previous calendar year, so the next VDA is due on 1 April 2027. No October revision is due."
  },
  "checked": {
-  "on": "2026-11-19"
+  "on": "2026-12-19"
  },
  "sources": [
   {
@@ -42,6 +42,23 @@
    "retrievedOn": "2026-10-16",
    "copy": "https://cdn.vayasyaseva.com/sources/karnataka/ka-2026-05-sheet-88d717c0.pdf",
    "copyKb": 106
+  },
+  {
+   "id": "ka-2026-11-librarians",
+   "kind": "order",
+   "title": "Inclusion order: librarians and library supervisors added to the highly skilled column of the single notification's job classification (Schedule 5, Sl. No. 147); no rate changes",
+   "number": "LD 411 LWA 2023 (Part-6)",
+   "date": "2026-11-21",
+   "authority": "Labour Department (Minimum Wages), Government of Karnataka",
+   "legalBasis": "Amends the classification in Schedule 5 of notification LD 411 LWA 2023 of 22 May 2026, by order and in the name of the Governor of Karnataka; the Compiler, Karnataka Gazette, is asked to publish it in the e-Gazette.",
+   "url": "https://karmikaspandana.karnataka.gov.in/uploads/%E0%B2%97%E0%B3%8D%E0%B2%B0%E0%B2%82%E0%B2%A5%E0%B2%AA%E0%B2%BE%E0%B2%B2%E0%B2%95%E0%B2%B0%20%E0%B2%B8%E0%B3%87%E0%B2%B0%E0%B3%8D%E0%B2%AA%E0%B2%A1%E0%B3%86%20%20%E0%B2%86%E0%B2%A6%E0%B3%87%E0%B2%B6_1797330391.pdf",
+   "listing": "https://karmikaspandana.karnataka.gov.in/47/minimum-wages-final-notification/en",
+   "language": "kn",
+   "sha256": "fdf74c48f265676733aafe2ecde81f3eded0dbf5e80f90ff362ebe5de6a07a49",
+   "sizeKb": 1359,
+   "retrievedOn": "2026-12-19",
+   "copy": "https://cdn.vayasyaseva.com/sources/karnataka/ka-2026-11-librarians-fdf74c48.pdf",
+   "copyKb": 142
   },
   {
    "id": "ka-shops-2026-04",
@@ -358,7 +375,8 @@
    "appliesTo": "The 61 employments in Annexure 1 and the 18 added to the schedule in Annexure 3 of the 22 May 2026 notification, including engineering and fabrication, automobile engineering, construction, shops and commercial establishments, hotels, hospitals, security and office staff through agencies, e-commerce and courier, and any employment not in the schedule. Annexure 2 sets higher rates for scavenging, power plants, foundries and fertiliser and pesticide units, and 19 piece-rated employments, including garments, agriculture and plantations, keep their earlier notifications until a committee revises them.",
    "sources": [
     "ka-2026-05",
-    "ka-2026-05-sheet"
+    "ka-2026-05-sheet",
+    "ka-2026-11-librarians"
    ],
    "effectiveFrom": "2026-05-22",
    "zones": [
@@ -608,6 +626,7 @@
   }
  ],
  "verification": [
+  "2026-12-19: hand check after the listing karmikaspandana.karnataka.gov.in/47/ gained a row, '21-11-2026 Minimum Wages Notification for librarians' (file uploaded 15 December 2026, 2 scanned pages in Kannada, sha256 fdf74c48...7a49, read by eye): inclusion order No. ಕಾಇ 411 ಎಲ್ ಡಬ್ಲ್ಯೂಎ 2023 (ಭಾಗ-6) of 21.11.2026, signed Hemavathi B. for the Labour Department (Minimum Wages), adds the posts 'Librarian / Library supervisor' to the highly skilled column at Sl. No. 147 of Schedule 5 of LD 411 LWA 2023 of 22 May 2026. No rate changes. /54/ (drafts), /64/ (2026-27 rate sheets) and /31/ (CPI) unchanged; the two 10-12-2026 circulars on /50/ concern the Shops Act. All 21 cited files match their sha256. The Labour Minister told the Legislative Council on 9 December 2026 that the notification continued in force (daijiworld.com, secondary).",
   "2026-11-19: 30 December 2017 rates entered for spinning mills and cloth dyeing, which the 3 June 2026 order makes apply again after quashing KE 2 LWA 2023. Sources on karmikaspandana.karnataka.gov.in/47/: 'Spinning Mills-30-12-2017.pdf' (KAE 21 LMW 2017 of 30 December 2017, Karnataka Gazette Part IVA of 1 March 2018, 7 pages, sha256 a577f885...) and 'Cloth Dyeing and Printing.pdf' (KAE 29 LMW 2017 of 30 December 2017, 9 pages, sha256 029c3208...). Both read from page images (the Kannada text layer is garbled; its figures were checked against the images). Both use one scale, four zones (BBMP; other city corporations; district headquarters; all other areas), month and day rates: highly skilled 15423.40/14688.95/13989.48/13323.31 (593.21/564.96/538.06/512.44 a day), skilled 14021.27/13353.59/12717.71/12112.10 (539.28/513.60/489.14/465.85), semi-skilled 12746.61/12139.63/11561.55/11011.00 (490.25/466.91/444.68/423.50), unskilled 11587.83/11036.03/10510.50/10010.00 (445.69/424.46/404.25/385.00); managers and equivalent posts 16423.00/15688.00/14989.00/14323.00 (631.00/603.38/576.50/550.88); other office posts and drivers on the four skill rates. Condition 1 of each: a variable DA of 4 paise a day for each CPI point above 6,537 (the 2016 average), worked out every 1 April from the previous calendar year's average; monthly VDA = points x rate x 30, day VDA = that / 26. With the 2026-27 index the Labour Department's sheets use (10,328), the VDA is 3,791 points, ₹4,549.20 a month, ₹174.97 a day: worked out by us, not read from a department sheet for these notifications. The totals equal those of the 2017 shops notification (KAE 20 LMW 2017) already in this file, which the department's 2026-27 sheet prints. Silk's 2017 notification (KAE 21 LMW 2017 (E), 'Textiles.pdf', sha256 da70d753...) is not entered: it has one zone, its own day and month scale, and adds 10% to the total wage two years after issue, with no stated rule for the VDA after that step-up.",
   "2026-11-19: hand check after the monitor's first listing read (4 November 2026) counted every link as new. karmikaspandana.karnataka.gov.in/47/ lists 125 items, newest the two 22-05-2026 entries (uploaded 1 June 2026); /54/ lists 37, newest the 11-04-2025 draft; /64/ lists 81 rate sheets, all uploaded 24 March to 7 April 2026; the home page's news still leads with the single notification. Nothing about wages published after 3 November 2026; all 19 cited files re-downloaded with matching sha256. SGCMS's newest Karnataka wage post is still the 25 May 2026 one. No final ruling on and no stay of the 22 May 2026 notification found.",
   "2026-11-19: court status corrected. Writ Appeals 1684-1685/2026 are not about the 22 May 2026 notification. WA 1684/2026 (Karnataka Textile Mills Association and Clothing Manufacturers Association of India v. Garment and Textile Workers Union) was dismissed on 1 October 2026 by D K Singh and H. Shanthi Bhushan JJ (judgment read in full; LiveLaw's copy, livelaw.in/pdf_upload/2026/10/09/minimum-wages-705414.pdf, 28 pages, digitally signed, sha256 039d94aa...). It confirms Justice Anant Ramanath Hegde's order of 3 June 2026 in WP 18020/2023 with WP 14466, 17959 and 17984/2023 (67 pages, digitally signed; read from a copy at fhwzizvulsqxfzkaqeia.supabase.co, sha256 7b11de7f..., not the court's own site; case, judge, date and result match lawtext.in's listing, 2026 LawText (KAR) (06) 6, and the appeal's account). The operative order quashes notification KE 2 LWA 2023 of 17 January 2023 (spinning mills, silk textiles, cloth dyeing and printing) and entitles those workers to the rates of the three notifications of 30 December 2017 until revised, with 6% interest on unpaid wages; it holds the garments notification KE 1 LWA 2023 of 17 January 2023 to be quashed (para 42) and directs a fresh garments revision from the draft of 22 February 2018 within six months, effective from a date within five years of 21 February 2014. The garments rate sheet prints the number as 'KAE 1 LWA20223'; it is KE 1 LWA 2023 in the judgments. The four groups built on those notifications carry `quashed` and stay, marked, for reference. WA 1685/2026 was not found; the 30 December 2017 rates are not entered yet.",

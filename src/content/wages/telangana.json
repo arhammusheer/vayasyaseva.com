@@ -60,7 +60,7 @@
     }
    ],
    "daily": "derived",
-   "dailyRule": "The order divides the monthly rate by 26, a figure that includes the rest day. Pay is rounded to the nearest 50 paise.",
+   "dailyRule": "The order divides the monthly rate by 26, a figure that includes the rest day. The day rates here are that division, rounded up to the paisa; the order rounds the final pay to the nearest 50 paise.",
    "basicLabel": "Basic minimum rate",
    "vdaLabel": "VDA",
    "vdaNote": "The order links these basic rates to the state consumer price index at 443 points (2001 = 100) and adds ₹33.86 a month for each point above that, declared by the Commissioner of Labour from 1 April and 1 October. No VDA had been declared under the order when we checked, so the figures here are the basic rates alone.",

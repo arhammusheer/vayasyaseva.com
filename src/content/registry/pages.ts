@@ -133,13 +133,13 @@ const TRACKING_NOTICE = "2026-11-28";
 export const WAGE_STATE_UPDATED: Readonly<Partial<Record<WageStateSlug, string>>> = {
   uttarakhand: "2026-11-19",
   "uttar-pradesh": "2026-11-19",
-  delhi: "2026-12-08",
-  karnataka: "2026-11-19",
+  delhi: "2026-12-19",
+  karnataka: "2026-12-19",
   haryana: "2026-11-19",
   punjab: "2026-11-29",
   "andhra-pradesh": "2026-11-19",
   telangana: "2026-11-24",
-  central: "2026-11-29",
+  central: "2026-12-19",
   gujarat: "2026-11-29",
 };
 /**
@@ -156,7 +156,7 @@ export const WAGE_STATE_PUBLISHED: Readonly<Partial<Record<WageStateSlug, string
   "andhra-pradesh": "2026-10-22",
   karnataka: "2026-11-01",
   telangana: "2026-11-24",
-  central: "2026-11-29",
+  central: "2026-12-19",
   gujarat: "2026-11-29",
 };
 /** The hub went up with the first three states; the VDA tracker on 18 October 2026. */

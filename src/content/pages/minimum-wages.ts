@@ -711,7 +711,9 @@ export const wageUi = {
       `On ${date} the High Court quashed notification ${replaced} for this work (${court}). Until the government revises it, workers are entitled to the rates of the earlier notification ${own}, shown here.`,
     unpublished: (number: string, date: string, vda: string) =>
       `The labour department cites notification ${number} of ${date} for this work but has not put it on its website; the 2019 notification it replaced is the one still listed there. The minimum is the basic wage in notification ${number} plus the VDA of ${vda}.`,
-    notification: (number: string, date: string) => `Notification ${number} of ${date}`,
+    /** The group's instrument by its kind: a Labour Commissioner's order or letter is not a notification. */
+    notification: (number: string, date: string, kind: "notification" | "order" | "corrigendum" = "notification") =>
+      `${{ notification: "Notification", order: "Order", corrigendum: "Corrigendum" }[kind]} ${number} of ${date}`,
     perMonth: "A month",
     plusVda: (vda: string) => `Basic wage plus VDA of ${vda}.`,
     /** "Basic wage plus VDA: 1,433 points (1,958 − 525) at ₹6.40 a point." */

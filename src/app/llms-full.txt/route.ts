@@ -71,10 +71,17 @@ ${centralLine}${dayLines}The figures are entered by hand from each state's own n
 `;
 }
 
+/** The corpus text was last edited on this date; the wage sections follow each state's last check. */
+const CORPUS_EDITED = "2026-12-19";
+
+function lastUpdated(): string {
+  return [CORPUS_EDITED, ...wageStates.map((s) => s.checked.on)].sort().at(-1)!;
+}
+
 function buildDocument(): string {
   return `# Vayasya Seva Private Limited - AI Exploration Corpus
 
-Last updated: 2026-10-16
+Last updated: ${lastUpdated()}
 Canonical website: ${baseUrl}
 
 ## What we are

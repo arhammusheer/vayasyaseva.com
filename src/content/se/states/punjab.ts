@@ -180,7 +180,7 @@ export const seState: SeStateDetail = {
     {
       id: "pb-se-365-days-2026",
       title: "Exemption of all shops and establishments from section 9 and section 10(1): open on all 365 days of the year",
-      number: "No. Labour-LabOPSCA/2/2024-5L/455",
+      number: "No. LabOPSCA/2/2024-5L/453",
       date: "2026-09-24",
       authority: "Labour Department, Punjab",
       url: "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/6e1b2b17-7956-4e0d-a7be-172fa6dad104_exemption%20from%20the%20provisions%20of%20section%209%20and%20section%2010%281%29.pdf",

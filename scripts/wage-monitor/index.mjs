@@ -32,7 +32,7 @@ import { importTs, root } from "../lib/register-ts.mjs";
 import { archiveNote, archivingFetcher } from "./archive.mjs";
 import { CHECKS_KEY, checksDocument, checksNote, listingChecks } from "./checks.mjs";
 import { recheckEvent, referenceDue, referencePages } from "../lib/reference-freshness.mjs";
-import { BARE_USER_AGENT, BROWSER_USER_AGENT, LOCATION_CHECK_DAYS, buildTargets, fetchSource, istDate, legacyTlsFetch, lenientHttpFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
+import { BARE_USER_AGENT, BROWSER_USER_AGENT, LOCATION_CHECK_DAYS, RELAY_FETCH, buildTargets, fetchSource, istDate, legacyTlsFetch, lenientHttpFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
 import { r2FromEnv } from "./r2.mjs";
 import { githubClient, monitorFailedEvent, renderSummary, reportEvents, reportToHub } from "./report.mjs";
 import { hubFromEnv, parseNotify } from "../lib/notify-hub.mjs";
@@ -129,7 +129,7 @@ async function main() {
       ...(bare.has(host) && { userAgent: BARE_USER_AGENT }),
       ...(legacy.has(host) && { fetchImpl: legacyTlsFetch }),
       ...(lenient.has(host) && { fetchImpl: lenientHttpFetch }),
-      ...(relayed.has(host) && { fetchImpl: viaRelay }),
+      ...(relayed.has(host) && { ...RELAY_FETCH, fetchImpl: viaRelay }),
     });
   };
   // With R2_ARCHIVE_* set, every PDF fetched is also kept in the archive (archive.mjs).

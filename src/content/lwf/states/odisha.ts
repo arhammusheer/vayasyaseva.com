@@ -87,11 +87,11 @@ export const lwfState: LwfStateDetail = {
   documents: [
     {
       id: "od-lwf-act",
-      title: "Odisha Labour Welfare Fund Act, 2005 (section 2: who it covers; section 10: contributions), with the 2015 Rules appended (Labour Directorate copy)",
+      title: "Odisha Labour Welfare Fund Act, 2005 (section 2: who it covers; section 10: contributions)",
       number: "Orissa Act 14 of 2005",
       date: "2005-11-28",
-      authority: "Labour Directorate, Odisha",
-      url: "https://labdirodisha.gov.in/sites/default/files/labouract/actrule.pdf",
+      authority: "Government of Odisha (India Code)",
+      url: "https://indiacode.gov.in/server/api/core/bitstreams/8142bf61-0fe1-41ac-b790-0cb21b41e53b/content",
     },
     {
       id: "od-lwf-rules",

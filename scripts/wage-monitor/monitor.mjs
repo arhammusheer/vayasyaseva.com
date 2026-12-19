@@ -4,7 +4,7 @@
 // tests run it against fixtures; fetchSource is the real one. No GitHub here.
 import https from "node:https";
 import { constants as cryptoConstants } from "node:crypto";
-import { clipText, describeDocument, diffLines, documentLinks, htmlText, linkKey, sha256, spaBundleLinks, spaLinkId, spaScript, withFigures, wpDocumentLinks } from "./extract.mjs";
+import { clipText, decodeEntities, describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, linkKey, sha256, spaBundleLinks, spaLinkId, spaScript, withFigures, wpDocumentLinks } from "./extract.mjs";
 
 export const STATE_VERSION = 1;
 /** A source that fails on this many consecutive days is an alert. */
@@ -59,8 +59,8 @@ export const targetKey = (t) => {
  * sorted (pages that reorder their text are stable). `ignore` drops lines that match but are not
  * news, such as a lead page's state menu and category tags.
  */
-export const pageLines = (html, match, ignore = null) =>
-  [...new Set(htmlText(html).split("\n").map((l) => l.trim()).filter((l) => l && match.test(l) && !ignore?.test(l)))].sort();
+export const pageLines = (html, match, ignore = null, { raw = false } = {}) =>
+  [...new Set((raw ? decodeEntities(html) : htmlText(html)).split("\n").map((l) => (raw ? l.replace(/\s+/g, " ") : l).trim()).filter((l) => l && match.test(l) && !ignore?.test(l)))].sort();
 
 /**
  * A Telangana High Court case, read from the cause list site's case lookup
@@ -107,6 +107,12 @@ const USER_AGENT = "vayasyaseva.com wage source monitor (+https://vayasyaseva.co
  * whose support ID changes on every request (read as a changed gazette every day, 13 to 19 Dec 2026).
  */
 export const BROWSER_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+/**
+ * The user agent for sources.json `bareUserAgentHosts`: labour.rajasthan.gov.in's firewall answers both ours and
+ * the whole browser string with a 730-byte "This page can't be displayed" page, and the page itself to a bare
+ * "Mozilla/5.0" (Dec 2026).
+ */
+export const BARE_USER_AGENT = "Mozilla/5.0";
 /** Per request, body included. A host that hangs costs this once per run (see fetchAll). */
 export const TIMEOUT_MS = 45_000;
 
@@ -128,31 +134,35 @@ export async function fetchSource(url, { attempts = 2, retryDelayMs = 5_000, fet
 }
 
 /**
- * A fetch for hosts whose TLS needs legacy renegotiation (siidcul.com,
- * punjabassembly.gov.in): browsers and curl allow it, Node's fetch refuses
- * with ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED. Only the hosts listed in
- * sources.json `legacyTlsHosts` use it. Follows up to five redirects; the
- * response has the fields fetchSource reads.
+ * A fetch over node:https with extra request options, for hosts Node's fetch cannot read; the response has the
+ * fields fetchSource reads and up to five redirects are followed. legacyTlsFetch: hosts whose TLS needs legacy
+ * renegotiation (siidcul.com, punjabassembly.gov.in; sources.json `legacyTlsHosts`): browsers and curl allow it,
+ * fetch refuses with ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED. lenientHttpFetch: hosts whose server breaks
+ * HTTP/1.1 framing (sources.json `lenientHttpHosts`): mptax.mp.gov.in's Oracle Application Server 10g writes each
+ * chunk size with a trailing space ("7b \r\n"), which fetch rejects as "Invalid character in chunk size" (Dec 2026).
  */
-export function legacyTlsFetch(url, { headers = {}, signal } = {}, redirects = 5) {
-  return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers, signal, secureOptions: cryptoConstants.SSL_OP_LEGACY_SERVER_CONNECT }, (res) => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
-        res.resume();
-        resolve(legacyTlsFetch(new URL(res.headers.location, url).href, { headers, signal }, redirects - 1));
-        return;
-      }
-      const chunks = [];
-      res.on("data", (c) => chunks.push(c));
-      res.on("end", () => {
-        const body = Buffer.concat(chunks);
-        resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, headers: { get: (k) => res.headers[k.toLowerCase()] ?? null }, arrayBuffer: async () => body });
+const httpsGetFetch = (requestOptions) =>
+  function get(url, { headers = {}, signal } = {}, redirects = 5) {
+    return new Promise((resolve, reject) => {
+      const req = https.get(url, { headers, signal, ...requestOptions }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+          res.resume();
+          resolve(get(new URL(res.headers.location, url).href, { headers, signal }, redirects - 1));
+          return;
+        }
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () => {
+          const body = Buffer.concat(chunks);
+          resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, headers: { get: (k) => res.headers[k.toLowerCase()] ?? null }, arrayBuffer: async () => body });
+        });
+        res.on("error", reject);
       });
-      res.on("error", reject);
+      req.on("error", (error) => reject(Object.assign(new Error(error.message), { cause: { code: error.code } })));
     });
-    req.on("error", (error) => reject(Object.assign(new Error(error.message), { cause: { code: error.code } })));
-  });
-}
+  };
+export const legacyTlsFetch = httpsGetFetch({ secureOptions: cryptoConstants.SSL_OP_LEGACY_SERVER_CONNECT });
+export const lenientHttpFetch = httpsGetFetch({ insecureHTTPParser: true });
 
 /**
  * A fetch through the monitor's relay (relay/worker.mjs, a Cloudflare
@@ -346,7 +356,7 @@ export function coverageProblems(wageStates, registry, citedUrls = []) {
     if (!TOPICS[t.topic]) problems.push(`${t.url}: unknown topic "${t.topic}"`);
     // A tshc-case page is structured data, read whole into lines (tshcCaseLines); any other page needs a pattern.
     if (t.kind === "page" && !t.match && t.format !== "tshc-case") problems.push(`${t.url}: a page needs a match pattern (the lines to compare)`);
-    if (t.format && !["spa-bundle", "wp-documents", "tshc-case"].includes(t.format)) problems.push(`${t.url}: unknown format "${t.format}"`);
+    if (t.format && !["spa-bundle", "wp-documents", "tshc-case", "lb-content", "raw-lines"].includes(t.format)) problems.push(`${t.url}: unknown format "${t.format}"`);
   }
   return problems;
 }
@@ -473,7 +483,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
         lines =
           target.format === "tshc-case"
             ? tshcCaseLines(body).filter((l) => !target.match || new RegExp(target.match, "i").test(l))
-            : pageLines(body, new RegExp(target.match, "i"), target.ignore ? new RegExp(target.ignore, "i") : null);
+            : pageLines(body, new RegExp(target.match, "i"), target.ignore ? new RegExp(target.ignore, "i") : null, { raw: target.format === "raw-lines" });
         // A lead page (allowEmpty: a compliance firm's latest posts) may have nothing on a state this week,
         // but a page with no text at all is a refused request (AscentHR sends an empty 200), not a quiet week.
         if (!htmlText(body).trim()) bogus = "the page came back empty";
@@ -494,7 +504,9 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
             ? (m) => wpDocumentLinks(html, target.publicBase, m)
             : target.format === "spa-bundle"
               ? (m) => spaBundleLinks(html, target.publicBase, m)
-              : (m) => documentLinks(html, target.url, m);
+              : target.format === "lb-content"
+                ? (m) => lbContentLinks(html, target.publicBase, m)
+                : (m) => documentLinks(html, target.url, m);
         const all = parse();
         allCount = all.length;
         links = target.match ? parse(new RegExp(target.match, "i")) : all;

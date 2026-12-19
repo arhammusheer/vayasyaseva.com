@@ -71,6 +71,31 @@ export function wpDocumentLinks(body, publicBase, match) {
   return [...found.values()].sort((a, b) => a.url.localeCompare(b.url));
 }
 
+/**
+ * A Labour Bureau content API listing (labourbureau.gov.in became a single-page app in December 2026; its lists
+ * come from lb-web-api/api/v1/public/content/document as JSON, so its HTML has no links). One entry per item with
+ * a file: `publicBase` (the API's media address) + its mediaUuid + "?inline=1", the address of the site's own
+ * "View" link, labelled "publishedOn: title".
+ */
+export function lbContentLinks(body, publicBase, match) {
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  const found = new Map();
+  for (const item of Array.isArray(data?.data?.items) ? data.data.items : []) {
+    const f = item?.fields ?? {};
+    if (!f.mediaUuid || !item?.title) continue;
+    const url = `${new URL(encodeURIComponent(f.mediaUuid), publicBase).href}?inline=1`;
+    const label = `${f.publishedOn ? `${f.publishedOn}: ` : ""}${decodeEntities(String(item.title)).replace(/\s+/g, " ").trim()}`.slice(0, 300);
+    if (match && !match.test(label) && !match.test(String(f.fileName ?? ""))) continue;
+    found.set(url, { url, label });
+  }
+  return [...found.values()].sort((a, b) => a.url.localeCompare(b.url));
+}
+
 /** The single-page app's main script, from its HTML shell: `<script src="/static/js/main.<hash>.js">`. */
 export function spaScript(html, baseUrl) {
   const m = /<script\b[^>]*\bsrc\s*=\s*["']([^"']*\/static\/js\/main\.[0-9a-f]+\.js)["']/i.exec(html);

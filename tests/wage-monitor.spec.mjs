@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { deflateSync } from 'node:zlib';
 import { importTs, root } from '../scripts/lib/register-ts.mjs';
-import { describeDocument, diffLines, documentLinks, htmlText, sha256, spaBundleLinks, spaLinkId, spaScript, wpDocumentLinks } from '../scripts/wage-monitor/extract.mjs';
+import { describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, sha256, spaBundleLinks, spaLinkId, spaScript, wpDocumentLinks } from '../scripts/wage-monitor/extract.mjs';
 import { ARCHIVED, buildTargets, coverageProblems, fetchSource, fingerprint, istDate, locationTargets, pageLines, registryProblems, relayFetch, runMonitor, targetKey, tshcCaseLines } from '../scripts/wage-monitor/monitor.mjs';
 import { extractPdfText, parseCMap } from '../scripts/wage-monitor/pdf-text.mjs';
 import { recheckEvent, referenceDue } from '../scripts/lib/reference-freshness.mjs';
@@ -1047,4 +1047,25 @@ test('registryProblems checks follow patterns and knows only compare "text"', ()
   const problems = registryProblems([], bad);
   assert.ok(problems.some((p) => /invalid follow pattern/.test(p)));
   assert.ok(problems.some((p) => /compare "bytes"/.test(p)));
+});
+
+test("the Labour Bureau's content API is read as a listing: one link per file, its site's View address, labelled by date and title", () => {
+  const BASE = 'https://labourbureau.gov.in/lb-web-api/api/v1/public/media/';
+  const json = JSON.stringify({ data: { items: [
+    { title: 'VDA orders October 2026', fields: { mediaUuid: 'f86e2318-1841-4c69-9f5d-965213c09d74', publishedOn: '2026-09-30', fileName: 'VDA-orders-October-2026.pdf' } },
+    { title: 'CPI-IW for October 2026 &amp; press release', fields: { mediaUuid: 'aaaa', publishedOn: '2026-11-28' } },
+    { title: 'A notice with no file', fields: {} },
+  ] } });
+  const all = lbContentLinks(json, BASE);
+  assert.equal(all.length, 2);
+  assert.ok(all.some((l) => l.url === `${BASE}f86e2318-1841-4c69-9f5d-965213c09d74?inline=1` && l.label === '2026-09-30: VDA orders October 2026'));
+  assert.ok(all.some((l) => l.label === '2026-11-28: CPI-IW for October 2026 & press release'));
+  assert.deepEqual(lbContentLinks(json, BASE, /\bVDA\b/i).map((l) => l.label), ['2026-09-30: VDA orders October 2026']);
+  assert.deepEqual(lbContentLinks('<html>shell</html>', BASE), [], 'the HTML shell is no listing');
+});
+
+test('a raw-lines page reads data inside scripts, which the visible text drops', () => {
+  const html = '<html><body><p>Holidays</p><script>const h = [\n{ "date": "2027-01-14", "note": ["Bhogi"] },\n{ "date": "2027-01-15", "note": ["Sankranti"] }\n];</script></body></html>';
+  assert.deepEqual(pageLines(html, /"date": "2027-/i), []);
+  assert.deepEqual(pageLines(html, /"date": "2027-/i, null, { raw: true }), ['{ "date": "2027-01-14", "note": ["Bhogi"] },', '{ "date": "2027-01-15", "note": ["Sankranti"] }']);
 });

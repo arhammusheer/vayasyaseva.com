@@ -68,7 +68,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "5 December 2025",
-    note: "Maharashtra notified its 2026 list on 5 December 2025. The 2027 list had not been notified on 9 December 2026.",
+    note: "Maharashtra notified its 2026 list on 5 December 2025. The 2027 list had not been notified on 19 December 2026.",
   },
   factory: {
     act: "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
@@ -129,7 +129,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Maharashtra's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 5 December 2025, with 24 public holidays and Bhaubeej. The government's list is for its own offices; shops and establishments fix their four agreed holidays themselves before the year starts.",
+      answer: "Not on 19 December 2026. The 2026 list came on 5 December 2025, with 24 public holidays and Bhaubeej. The government's list is for its own offices; shops and establishments fix their four agreed holidays themselves before the year starts.",
     },
   ],
   sourceIds: ["mh-hol-se-act-2017", "mh-hol-2026", "osh-code-2020"],
@@ -152,5 +152,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "Shops: 8 a year, 4 fixed, 4 agreed" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

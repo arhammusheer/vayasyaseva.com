@@ -19,8 +19,8 @@ import type { HolidayStateDetail } from "../types";
  * Negotiable Instruments Act G.O.Rt.No.1716 of the same day, read in the
  * Gazette (No. 216, misdated 18 August 2025 on its masthead), from which
  * the two weekday bank-only days come (1 April; May Day). The Bakrid change
- * (G.O.Rt.No.717, 22 May 2026, Gazette No. 107) is in restrictedNote; the
- * list keeps the date as notified. Left out: the Hyderabad-area holiday of
+ * (G.O.Rt.No.717, 22 May 2026, Gazette No. 107) is applied to its row and
+ * named in restrictedNote (19 Dec 2026). Left out: the Hyderabad-area holiday of
  * 25 September 2026 for the Ganesh immersion (G.O.Rt.No.1396), a local
  * holiday. Every date agrees with Keka and greytHR.
  *
@@ -139,7 +139,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-04-20", name: "Basava Jayanthi", kind: "restricted" },
         { date: "2026-05-01", name: "May Day", kind: "bank" },
         { date: "2026-05-01", name: "Buddha Purnima", kind: "restricted" },
-        { date: "2026-05-27", name: "Eid-ul-Azha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Eid-ul-Azha (Bakrid) (moved from 27 May)", kind: "public" },
         { date: "2026-06-04", name: "Eid-e-Ghadeer", kind: "restricted" },
         { date: "2026-06-25", name: "9th Moharram", kind: "restricted" },
         { date: "2026-06-26", name: "Moharram", kind: "public" },
@@ -169,8 +169,8 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-26", name: "Birthday of Hazrath Ali", kind: "restricted" },
       ],
       secondary: [
-        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/telangana", agrees: "all 27 general and 26 optional holidays and the G.O. number" },
-        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-telangana/holidays/2026/", agrees: "every date it gives: 23 general and 4 optional holidays" },
+        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/telangana", agrees: "all 27 general and 26 optional holidays as first notified (Bakrid on 27 May) and the G.O. number" },
+        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-telangana/holidays/2026/", agrees: "every date it gives, as first notified: 23 general and 4 optional holidays" },
       ],
     },
   },
@@ -297,5 +297,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "27 holidays, notified 28 Nov 2026", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

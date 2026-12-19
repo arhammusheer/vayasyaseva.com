@@ -65,7 +65,7 @@ export const holidayState: HolidayStateDetail = {
     2026: {
       sourceId: "gj-hol-2026",
       notified: "General Administration Department notification No. GS/22/2025/JSR/2025/509/GH, 27 November 2025 (Part I)",
-      restrictedNote: "23 public holidays for state government offices, also followed by state undertakings, boards, corporations and panchayat offices. Not declared, because they fall on a Sunday: Maha Shivratri (15 February), Parshuram Jayanti (19 April) and Diwali (8 November). The optional and bank holidays are in later parts of the notification, which GAD has not posted.",
+      restrictedNote: "24 public holidays for state government offices (23 rows in the notification: Independence Day and Parsi New Year (Pateti) share 15 August), also followed by state undertakings, boards, corporations and panchayat offices. Not declared, because they fall on a Sunday: Maha Shivratri (15 February), Parshuram Jayanti (19 April) and Diwali (8 November). The optional and bank holidays are in later parts of the notification, which GAD has not posted.",
       holidays: [
         { date: "2026-01-14", name: "Makar Sankranti", kind: "public" },
         { date: "2026-01-26", name: "Republic Day", kind: "public" },
@@ -93,8 +93,8 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-25", name: "Christmas", kind: "public" },
       ],
       secondary: [
-        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/gujarat", agrees: "all 23 public holidays and the three on a Sunday" },
-        { publisher: "Sakshi Post", url: "https://www.sakshipost.com/news/education/gujarat-public-holidays-2026-state-governments-full-list-optional-public-holidays", date: "2025-12-16", agrees: "all 23 public holidays and the three on a Sunday" },
+        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/gujarat", agrees: "all 24 public holidays (23 rows) and the three on a Sunday" },
+        { publisher: "Sakshi Post", url: "https://www.sakshipost.com/news/education/gujarat-public-holidays-2026-state-governments-full-list-optional-public-holidays", date: "2025-12-16", agrees: "all 24 public holidays (23 rows) and the three on a Sunday" },
       ],
     },
   },
@@ -184,5 +184,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "18 holidays, notified 4 Nov 2026", factory: "8 a year: 3 national, 5 festival" },
-  checked: "2026-12-14",
+  checked: "2026-12-19",
 };

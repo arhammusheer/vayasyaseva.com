@@ -122,7 +122,7 @@ export const holidayState: HolidayStateDetail = {
         { label: "How many", text: "Nine paid holidays a calendar year: 26 January, 1 May, 15 August and 2 October, and five festivals." },
         { label: "Who picks the festivals", text: "The employer proposes five festivals to the Inspector in Form I and puts up a Form II notice for the workers. Workers or their union can send objections to the Inspector within 15 days, and the Inspector specifies the festivals." },
         { label: "Changing them", text: "The employer, or the workers, propose a change to the Inspector in Form IV." },
-        { label: "The Inspector", text: "For factories, the Directorate of Industrial Safety and Health; workers denied a holiday can complain to its Deputy or Joint Director." },
+        { label: "The Inspector", text: "For factories, the Directorate of Industrial Safety and Health: its Deputy or Joint Director in each area is the Inspector under the Act and decides questions about holidays." },
       ],
     },
     {
@@ -195,5 +195,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "24 holidays, notified 6 Oct 2026", factory: "9 a year: 4 national, 5 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

@@ -26,7 +26,10 @@ import type { HolidayStateDetail } from "../types";
  * Also left out, as neither was found on gad.assam.gov.in or with a
  * number: Id-ul-Zuha moved to 28 May and 9 April (polling day) made an NI
  * Act holiday, both reported by the Sentinel (March and May 2026).
- * No 2027 list had been notified on 9 Dec 2026.
+ * The 2027 list was reported as notified on 16 Dec 2026 (NE Now and The
+ * Sentinel: 37 holidays and 39 restricted); the General Administration
+ * Department's copy was not on gad.assam.gov.in on 19 Dec 2026, so no 2027
+ * rows are shown.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "assam",
@@ -121,7 +124,7 @@ export const holidayState: HolidayStateDetail = {
   },
   expected: {
     lastNotified: "17 November 2025",
-    note: "Assam notified its 2026 list on 17 November 2025. The 2027 list had not been notified on 9 December 2026.",
+    note: "Assam notified its 2026 list on 17 November 2025. The 2027 list was reported as notified on 16 December 2026 (NE Now, The Sentinel), but the government's copy was not online on 19 December 2026, so it is not shown yet.",
   },
   factory: {
     act: "Assam Shops and Establishments Act, 2022",
@@ -135,7 +138,7 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Assam's shops and establishments give 8 paid festival holidays a year: 26 Jan, 15 Aug, 2 Oct and 5 agreed. Working one earns double wages and another day off.",
   heading: "Holidays in Assam, 2027.",
-  lede: "Shops and establishments in Assam give eight paid festival holidays a year: 26 January, 15 August, 2 October and five agreed with employees before the year begins. The state's 2027 list for its offices is not out yet; the 2026 list is below.",
+  lede: "Shops and establishments in Assam give eight paid festival holidays a year: 26 January, 15 August, 2 October and five agreed with employees before the year begins. The state's 2027 list for its offices was reported as notified on 16 December 2026 and goes up here when the government's copy is online; the 2026 list is below.",
   glance: [
     { label: "Shop festival holidays", note: "a year, with wages", value: "8", key: true },
     { label: "Fixed days", note: "26 Jan, 15 Aug, 2 Oct", value: "3" },
@@ -182,7 +185,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Assam's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The General Administration Department notified the 2026 list on 17 November 2025: 35 holidays and 39 restricted holidays. The list closes state government offices; shops agree their five festival days with employees before the year begins whether or not it is out.",
+      answer: "It was reported as notified on 16 December 2026 (NE Now, The Sentinel), but the government's copy was not online on 19 December 2026; the list goes up here once it is. The General Administration Department notified the 2026 list on 17 November 2025: 35 holidays and 39 restricted holidays. The list closes state government offices; shops agree their five festival days with employees before the year begins whether or not it is out.",
     },
   ],
   sourceIds: ["as-hol-2026", "as-hol-shops-act-2022", "as-hol-shops-amend-2026", "osh-code-2020"],
@@ -212,6 +215,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.assam.gov.in/sites/default/files/public_utility/THE%20ASSAM%20SHOPS%20AND%20ESTABLISHMENT%20%28Amendment%29%20Act%2C%202026_compressed.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "8 a year: 3 fixed, 5 festival (shops)" },
-  checked: "2026-12-09",
+  hub: { list: "Reported 16 Dec 2026, not online", factory: "8 a year: 3 fixed, 5 festival (shops)" },
+  checked: "2026-12-19",
 };

@@ -17,7 +17,9 @@ import type { HolidayStateDetail } from "../types";
  * of 6 Aug 2026 (Labour and Employment Department, Law Department's copy).
  *
  * 2026: Government Order No. 1894-JK(GAD) of 2025, 12 Dec 2025 (Annexures A
- * and B), read in the scan on obps.jk.gov.in and in GAD's own copy, with
+ * and B), read in GAD's own copy (its order search; the obps.jk.gov.in scan
+ * once cited now serves the 2025 Negotiable Instruments Act order, No.
+ * 2194-JK(GAD) of 2024, so it was dropped on 19 Dec 2026), with
  * Orders No. 323-JK(GAD) of 2026 (12 Mar 2026: Jumat-ul-Vida to 13 March),
  * 1528-JK(GAD) of 2026 (16 Sep 2026: Mela Pat to 17 and 18 September) and
  * 1614-JK(GAD) of 2026 (7 Oct 2026: Urs Sheikh Noor-ud-Din Sahib to
@@ -179,11 +181,11 @@ export const holidayState: HolidayStateDetail = {
   sources: [
     {
       id: "jk-hol-2026",
-      title: "List of holidays for the calendar year 2026 (Annexure A: 28 holidays throughout the Union territory; Annexure B: provincial, local and restricted holidays), in the copy on the J&K building permission portal",
+      title: "List of holidays for the calendar year 2026 (Annexure A: 28 holidays throughout the Union territory; Annexure B: provincial, local and restricted holidays), on the General Administration Department's order search (search by order subject 'List of holidays for the calendar year-2026', order date 12/12/2025, then open the order)",
       number: "Government Order No. 1894-JK(GAD) of 2025",
       date: "2025-12-12",
       authority: "General Administration Department, Government of Jammu and Kashmir",
-      url: "https://obps.jk.gov.in/BPAMSClient/HomePageHtml/HolidayOrder.pdf",
+      url: "https://jkgad.nic.in/En/SearchOrder.aspx",
     },
     {
       id: "jk-hol-act-1974",
@@ -227,5 +229,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "Expected December", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

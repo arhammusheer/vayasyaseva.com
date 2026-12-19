@@ -11,16 +11,21 @@ import type { HolidayStateDetail } from "../types";
  * Extraordinary No. 359) from ss.15 and 16 for all shops and establishments
  * except liquor shops.
  *
- * No 2027 list had been notified on 2 Dec 2026 (rechecked that day). The
- * 2026 list, read on 2 Dec 2026, is the GAD notification of 4 Dec 2025 in
+ * The 2027 list was notified on 11 Dec 2026, as TeamLease RegTech reported it
+ * (two notifications: the offices list, File No. 53/866/GAD/CN/2026/7021-7064,
+ * and the Negotiable Instruments Act list, No. 53/866/GAD/CN/2026/7065-7108);
+ * no government copy was online on 19 Dec 2026 (delhi.gov.in's circulars,
+ * the Directorate of Education's circular list), so no 2027 rows are shown.
+ * The 2026 list, read on 2 Dec 2026, is the GAD notification of 4 Dec 2025 in
  * the Directorate of Education's copy (18 holidays, 33 restricted; read
  * from the scan's text layer). Later GAD notifications, named
  * in the list's note and not added as rows: 14 Apr 2026 for Dr B.R.
- * Ambedkar's birthday (Delhi Gazette Extraordinary No. 99 of 13 Apr 2026),
- * Id-ul-Zuha moved to 28 May (No. 53/849/GAD/CN/2026 of 26 May 2026, the
- * Directorate of Education's copy) and 16 Nov 2026 for Chhath Puja
+ * Ambedkar's birthday (Delhi Gazette Extraordinary No. 99 of 13 Apr 2026)
+ * and 16 Nov 2026 for Chhath Puja
  * (No. 53/876/GAD/CN/2026 of 9 Nov 2026, read in the Directorate's circular
- * list; its download link is a session URL, so it is not cited).
+ * list; its download link is a session URL, so it is not cited). The move
+ * of Id-ul-Zuha to 28 May (No. 53/849/GAD/CN/2026 of 26 May 2026, the
+ * Directorate of Education's copy) is applied to its row (19 Dec 2026).
  * Left out: the notification extending the 1965 Act to Delhi (not found),
  * the notification naming the three national holidays under s.16(2), and
  * who decides festival-holiday disputes in Delhi (the Rules name Punjab's
@@ -41,7 +46,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-05-01", name: "Buddha Purnima", kind: "public" },
-        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Id-ul-Zuha (Bakrid) (moved from 27 May)", kind: "public" },
         { date: "2026-06-26", name: "Muharram", kind: "public" },
         { date: "2026-08-15", name: "Independence Day", kind: "public" },
         { date: "2026-08-26", name: "Milad-un-Nabi or Id-e-Milad (Birthday of Prophet Mohammad)", kind: "public" },
@@ -89,14 +94,14 @@ export const holidayState: HolidayStateDetail = {
       restrictedNote:
         "Each employee can take any two of the 33 restricted holidays. Later notifications added holidays on 14 April (Dr B.R. Ambedkar's birthday) and 16 November (Chhath Puja), and moved Id-ul-Zuha to 28 May.",
       secondary: [
-        { publisher: "MySarkariNaukri", url: "https://www.mysarkarinaukri.com/en/delhi-government-holiday-list/", date: "2026-09-01", agrees: "all 18 holidays and the 17 restricted holidays it lists" },
-        { publisher: "Hono", url: "https://www.hono.ai/holiday/delhi-holiday-2026", agrees: "all 18 holidays and the 16 restricted holidays it lists" },
+        { publisher: "MySarkariNaukri", url: "https://www.mysarkarinaukri.com/en/delhi-government-holiday-list/", date: "2026-09-01", agrees: "all 18 holidays as first notified (Id-ul-Zuha on 27 May) and the 17 restricted holidays it lists" },
+        { publisher: "Hono", url: "https://www.hono.ai/holiday/delhi-holiday-2026", agrees: "all 18 holidays as first notified (Id-ul-Zuha on 27 May) and the 16 restricted holidays it lists" },
       ],
     },
   },
   expected: {
     lastNotified: "4 December 2025",
-    note: "Delhi notified its 2026 list on 4 December 2025. The 2027 list had not been notified on 2 December 2026.",
+    note: "Delhi notified its 2026 list on 4 December 2025. The 2027 list was notified on 11 December 2026, as TeamLease RegTech reported it, but the government's copy was not online on 19 December 2026, so it is not shown yet.",
   },
   factory: {
     act: "Punjab Industrial Establishments Act, 1965, as in force in Delhi",
@@ -110,7 +115,7 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Delhi factories give 7 paid holidays a year: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers by 30 November, and twice the wages for working one.",
   heading: "Holidays in Delhi, 2027.",
-  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers. Delhi's 2027 list for its offices is not out yet.",
+  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers. Delhi's 2027 list for its offices was notified on 11 December 2026 and goes up here when the government's copy is online.",
   glance: [
     { label: "Factory holidays", note: "a year, with wages", value: "7", key: true },
     { label: "Fixed days", note: "and at least 4 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
@@ -162,7 +167,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Delhi's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 4 December 2025, with 18 holidays and 33 restricted holidays. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
+      answer: "It was notified on 11 December 2026, as TeamLease RegTech reported it, but the government's copy was not online on 19 December 2026; the list goes up here once it is. The 2026 list came on 4 December 2025, with 18 holidays and 33 restricted holidays. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
     },
   ],
   sourceIds: ["dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
@@ -216,6 +221,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://www.edudel.nic.in/upload/upload_2025_26/CoOrdinationBranch_ChangeintheDateofHoliday_dt_26052026_109_13.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-09",
+  hub: { list: "Notified 11 Dec 2026, not online", factory: "7 a year: 3 national, 4 festival" },
+  checked: "2026-12-19",
 };

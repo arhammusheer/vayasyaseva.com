@@ -20,10 +20,24 @@ import type { HolidayStateDetail } from "../types";
  * holidays (1 April; Buddha Purnima, 1 May). Left out, as the notification
  * excludes them: the eight festivals falling on a Saturday or Sunday
  * (named in restrictedNote), and Schedule IV's special days, which are not
- * holidays. The change of Id-ul-Zuha to 28 May (notification of 25 May
- * 2026) is in restrictedNote; the list keeps the date as notified. Every
- * date agrees with greytHR and Simpliance. Haryana's chief secretary's
- * listing had no 2027 list on 2 Dec 2026.
+ * holidays. Id-ul-Zuha is listed on 28 May (19 Dec 2026), the date the
+ * notification of 25 May 2026 (hr-hol-2026-bakrid) moved it to from
+ * 27 May; restrictedNote says so. Every date agrees with greytHR and
+ * Simpliance, which both keep Id-ul-Zuha on 27 May as first notified.
+ *
+ * The 2027 list (No. 28/67/2008-1HR-I, 16 Dec 2026) is read on 19 Dec 2026
+ * from the government's scan on csharyana.gov.in (5 pages, listed on the
+ * chief secretary's Notifications and Orders page on 16 Dec 2026; signed
+ * by Anurag Rastogi, Chief Secretary, on 15 Dec, the endorsements by the
+ * Superintendent, Human Resources-I, on 16 Dec), the page images read
+ * directly. Listed, as for 2026: Schedule I's 18 gazetted holidays on
+ * working days, Schedule II's 14 restricted, and the one weekday Schedule
+ * III day that is not an office holiday (1 April). Left out, as the
+ * notification excludes them: the ten festivals falling on a Saturday or
+ * Sunday (named in restrictedNote), and Schedule IV's 21 special days,
+ * which are not holidays. Every printed weekday agrees with its date.
+ * Every date agrees with Simpliance and with Karmasandhan (16 Dec 2026),
+ * which also hosts a scan of the same notification.
  *
  * Left out: casual and sick leave (the department's summary and the Act's
  * text differ on sick leave), and the 20-worker threshold for shops (seen
@@ -33,10 +47,54 @@ export const holidayState: HolidayStateDetail = {
   slug: "haryana",
   name: "Haryana",
   lists: {
+    2027: {
+      sourceId: "hr-hol-2027",
+      notified: "Human Resources Department notification No. 28/67/2008-1HR-I, 16 December 2026",
+      restrictedNote: "Employees, outsourced employees among them, may take any three of the 14 restricted holidays. Ten festivals fall on a Saturday or Sunday, when offices are closed, and are not listed: Guru Ravidas Jayanti, Maha Shivratri, Parshuram Jayanti, Shaheed Udham Singh's Martyrdom Day, Independence Day, Mahatma Gandhi Jayanti, Dussehra, Vishvakarma Day, Guru Nanak Dev Ji's Gurpurab and Christmas. Banks also close on 1 April. Dates of Islamic festivals depend on the moon.",
+      holidays: [
+        { date: "2027-01-15", name: "Shri Guru Gobind Singh's Jayanti", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-11", name: "Basant Panchami / Sir Chhotu Ram Jayanti", kind: "public" },
+        { date: "2027-03-02", name: "Maharishi Dayanand Saraswati Jayanti (with State Celebration)", kind: "restricted" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-23", name: "Holi / Shaheedi Diwas (Martyrdom Day of Bhagat Singh, Rajguru and Sukhdev)", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "restricted" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", kind: "bank" },
+        { date: "2027-04-14", name: "Dr B.R. Ambedkar Jayanti / Vaisakhi", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2027-05-24", name: "Maharishi Kashyap Jayanti", kind: "restricted" },
+        { date: "2027-06-07", name: "Maharana Pratap Jayanti", kind: "public" },
+        { date: "2027-06-08", name: "Guru Arjan Dev's Martyrdom Day", kind: "restricted" },
+        { date: "2027-06-16", name: "Muharram", kind: "restricted" },
+        { date: "2027-06-18", name: "Sant Kabir Jayanti", kind: "public" },
+        { date: "2027-08-04", name: "Hariyali Teej", kind: "restricted" },
+        { date: "2027-08-15", name: "Milad-un-Nabi (Id-e-Milad)", kind: "restricted" },
+        { date: "2027-08-17", name: "Raksha Bandhan", kind: "public" },
+        { date: "2027-08-25", name: "Janmashtami", kind: "public" },
+        { date: "2027-09-23", name: "Shaheedi Diwas / Haryana War Heroes' Martyrdom Day", kind: "public" },
+        { date: "2027-09-30", name: "Maharaja Agrasen Jayanti", kind: "public" },
+        { date: "2027-10-15", name: "Maharishi Valmiki Jayanti", kind: "public" },
+        { date: "2027-10-18", name: "Karva Chauth", kind: "restricted" },
+        { date: "2027-10-29", name: "Diwali", kind: "public" },
+        { date: "2027-10-30", name: "Goverdhan Puja", kind: "restricted" },
+        { date: "2027-11-01", name: "Haryana Day", kind: "public" },
+        { date: "2027-11-04", name: "Chhath Puja", kind: "restricted" },
+        { date: "2027-12-03", name: "Guru Tegh Bahadur's Martyrdom Day", kind: "restricted" },
+        { date: "2027-12-24", name: "Guru Brahmanand Jayanti", kind: "restricted" },
+        { date: "2027-12-26", name: "Shaheed Udham Singh Jayanti", kind: "restricted" },
+      ],
+      secondary: [
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/haryana/2027", agrees: "all 18 gazetted holidays on working days, the 14 restricted and 1 April" },
+        { publisher: "Karmasandhan", url: "https://www.karmasandhan.com/haryana-holiday-list-2027/", date: "2026-12-16", agrees: "all 18 gazetted holidays on working days, the 14 restricted, 1 April and the notification number" },
+      ],
+    },
     2026: {
       sourceId: "hr-hol-2026",
       notified: "Human Resources Department notification No. 28/67/2008-1HR-I, 16 December 2025",
-      restrictedNote: "Employees may take any three of the 13 restricted holidays. Eight festivals fall on a Saturday or Sunday, when offices are closed, and are not listed: Guru Ravidas Jayanti, Maha Shivratri, Id-ul-Fitr, Parshuram Jayanti, Independence Day, Maharaja Agrasen Jayanti, Haryana Day and Diwali. A notification of 25 May 2026 moved Id-ul-Zuha to Thursday, 28 May.",
+      restrictedNote: "Employees may take any three of the 13 restricted holidays. Eight festivals fall on a Saturday or Sunday, when offices are closed, and are not listed: Guru Ravidas Jayanti, Maha Shivratri, Id-ul-Fitr, Parshuram Jayanti, Independence Day, Maharaja Agrasen Jayanti, Haryana Day and Diwali. A notification of 25 May 2026 moved Id-ul-Zuha from Wednesday, 27 May to Thursday, 28 May, for offices and under the Negotiable Instruments Act.",
       holidays: [
         { date: "2026-01-23", name: "Sir Chhotu Ram Jayanti / Basant Panchami", kind: "public" },
         { date: "2026-01-26", name: "Republic Day", kind: "public" },
@@ -51,7 +109,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-05-01", name: "Buddha Purnima", kind: "restricted" },
         { date: "2026-05-01", name: "Buddha Purnima (Negotiable Instruments Act)", kind: "bank" },
         { date: "2026-05-25", name: "Maharishi Kashyap Jayanti", kind: "restricted" },
-        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Id-ul-Zuha (Bakrid) (moved from 27 May)", kind: "public" },
         { date: "2026-06-17", name: "Maharana Pratap Jayanti", kind: "public" },
         { date: "2026-06-18", name: "Guru Arjan Dev's Martyrdom Day", kind: "restricted" },
         { date: "2026-06-26", name: "Muharram", kind: "restricted" },
@@ -75,14 +133,10 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-26", name: "Shaheed Udham Singh Jayanti", kind: "restricted" },
       ],
       secondary: [
-        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-haryana/holidays/2026/", agrees: "all 20 gazetted holidays on working days, the 13 restricted and 1 April" },
-        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/haryana/2026", agrees: "all 20 gazetted holidays on working days, the 13 restricted and 1 April" },
+        { publisher: "greytHR", url: "https://www.greythr.com/wiki/acts/st-haryana/holidays/2026/", agrees: "all 20 gazetted holidays on working days, the 13 restricted and 1 April, with Id-ul-Zuha on 27 May, the date before the notification of 25 May 2026 moved it" },
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/haryana/2026", agrees: "all 20 gazetted holidays on working days, the 13 restricted and 1 April, with Id-ul-Zuha on 27 May, the date before the notification of 25 May 2026 moved it" },
       ],
     },
-  },
-  expected: {
-    lastNotified: "16 December 2025",
-    note: "Haryana notified its 2026 list on 16 December 2025. The 2027 list had not been notified on 2 December 2026.",
   },
   factory: {
     act: "Punjab Industrial Establishments Act, 1965, as in Haryana",
@@ -92,18 +146,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: ["26 January", "15 August", "2 October"],
     workRule: "double-or-substitute",
   },
-  title: "Haryana Holidays 2027: Factory and Shop Rules",
+  title: "Haryana Holiday List 2027: 18 Holidays, Factories",
   description:
-    "Haryana factories and shops give 8 paid holidays a year: 26 Jan, 15 Aug, 2 Oct and 5 festivals. Who picks the festivals, by when, and the pay for working one.",
+    "Haryana's 2027 list: 18 gazetted holidays on working days and 14 restricted. Factories and shops give 8 paid holidays: 26 Jan, 15 Aug, 2 Oct and 5 festivals.",
   heading: "Holidays in Haryana, 2027.",
-  lede: "Factories give eight paid holidays a year: 26 January, 15 August, 2 October and five festivals the employer settles with the workers before 30 November. Shops give eight as well. Haryana's 2027 list for its offices is not out yet; the 2026 list is below.",
+  lede: "The state's 2027 list closes its offices on 18 gazetted holidays that fall on working days, with 14 restricted ones. Factories follow a different rule: eight paid holidays a year, 26 January, 15 August, 2 October and five festivals the employer settles with the workers before 30 November. Shops give eight as well.",
   glance: [
-    { label: "Factory holidays", note: "a year, with wages", value: "8", key: true },
+    { label: "Gazetted holidays in 2027", note: "state offices, on working days", value: "18", key: true },
+    { label: "Factory holidays", note: "a year, with wages", value: "8" },
     { label: "Fixed days", note: "and 5 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Festivals fixed by", note: "with the workers' representatives", value: "30 Nov" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Haryana's 2026 notification and the Punjab Holidays Act and Shops Act as they apply in Haryana",
+  updatedFrom: "Haryana's 2027 and 2026 notifications and the Punjab Holidays Act and Shops Act as they apply in Haryana",
   rules: [
     {
       heading: "Factories",
@@ -147,11 +201,11 @@ export const holidayState: HolidayStateDetail = {
       answer: "In a factory the worker chooses twice the average daily wage, or that wage and a paid substitute holiday within 90 days. In a shop the employee is paid double the normal hourly rate.",
     },
     {
-      question: "Is Haryana's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 16 December 2025, with 20 gazetted holidays on working days and 13 restricted. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
+      question: "How many government holidays are there in Haryana in 2027?",
+      answer: "18 gazetted holidays on working days, and 14 restricted holidays, of which an employee may take three. Ten more festivals fall on a Saturday or Sunday and are not counted. The Human Resources Department notified them by No. 28/67/2008-1HR-I of 16 December 2026. The list closes state government offices; factories follow the eight holidays above.",
     },
   ],
-  sourceIds: ["hr-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "hr-hol-shops-act", "hr-hol-2026", "hr-hol-2026-bakrid", "osh-code-2020"],
+  sourceIds: ["hr-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "hr-hol-shops-act", "hr-hol-2027", "hr-hol-2026", "hr-hol-2026-bakrid", "osh-code-2020"],
   sources: [
     {
       id: "hr-hol-act-1965",
@@ -170,6 +224,14 @@ export const holidayState: HolidayStateDetail = {
       url: "https://hrylabour.gov.in/staticdocs/labourActpdfdocs/The_Punjab_Shops_and_Commercial_Establishments_Act_and_Rules.doc",
     },
     {
+      id: "hr-hol-2027",
+      title: "Public holidays in Haryana Government offices during 2027 (Schedule I: gazetted; II: restricted; III: Negotiable Instruments Act; IV: special days)",
+      number: "No. 28/67/2008-1HR-I",
+      date: "2026-12-16",
+      authority: "Human Resources Department, Government of Haryana",
+      url: "https://csharyana.gov.in/wp-content/uploads/2026/12/Declaration-of-Holidays.pdf",
+    },
+    {
       id: "hr-hol-2026",
       title: "Public holidays in Haryana Government offices during 2026 (Schedule I: gazetted; II: restricted; III: Negotiable Instruments Act)",
       number: "No. 28/67/2008-1HR-I",
@@ -186,6 +248,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://csharyana.gov.in/WriteReadData/Notifications-%26-Orders/Human-Resources-I/15990.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "8 a year: 3 national, 5 festival" },
-  checked: "2026-12-09",
+  hub: { list: "18 holidays, notified 16 Dec 2026", factory: "8 a year: 3 national, 5 festival" },
+  checked: "2026-12-19",
 };

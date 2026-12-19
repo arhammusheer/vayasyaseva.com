@@ -16,10 +16,12 @@ import type { HolidayStateDetail } from "../types";
  * as it uses 29 twice) with G.O.Rt.No.2232 for banks; 2026, G.O.Rt.No.2276
  * of 4 Dec 2025 (24 general, 21 optional) with G.O.Rt.No.2277 for banks.
  * Bank rows are the weekday days that are not office holidays (1 April;
- * May Day in 2026). The 2026 list keeps its dates as notified; the later
- * G.O.s moving four Muslim festivals by a day and adding Maharnavami are in
- * restrictedNote. Left out: the 2026 changes to optional holidays (G.O.s
- * 421, 553, 1176) and the bank-only Kanuma order (G.O. 32). 2026 dates
+ * May Day in 2026). The 2026 list applies the later G.O.s (19 Dec 2026):
+ * four Muslim festivals moved by a day (Nos. 612, 1006, 1176, 1674; No. 1176
+ * also moves the 9th Moharram optional holiday to 25 June) and Maharnavami
+ * added (No. 2015); restrictedNote names them. Left out: the other 2026
+ * changes to optional holidays (G.O.s 421, 553) and the bank-only Kanuma
+ * order (G.O. 32). 2026 dates
  * agree with Sakshi Post and Oneindia; 2027 dates with APTeachers and SkyC
  * Media. Left out: 2026 and 2027 zone orders for factories and shops (none
  * found).
@@ -98,7 +100,7 @@ export const holidayState: HolidayStateDetail = {
     2026: {
       sourceId: "ap-hol-2026",
       notified: "General Administration (Political.B) Department G.O.Rt.No.2276, 4 December 2025, and G.O.Rt.No.2277 of the same day for banks",
-      restrictedNote: "Employees could take up to five of the 21 optional holidays. Later G.O.s moved Ramzan to 21 March (No. 612), Bakrid to 28 May (No. 1006), Moharrum to 26 June (No. 1176) and Milad-un-Nabi to 26 August (No. 1674), and made Maharnavami, 19 October, a general holiday (No. 2015), with the second Saturday, 14 November, a working day in its place.",
+      restrictedNote: "Employees could take up to five of the 21 optional holidays. The dates shown are as later G.O.s changed them: Ramzan to 21 March (No. 612), Bakrid to 28 May (No. 1006), Moharrum to 26 June and the 9th Moharram optional holiday to 25 June (No. 1176), Milad-un-Nabi to 26 August (No. 1674), and Maharnavami, 19 October, added as a general holiday (No. 2015), with the second Saturday, 14 November, a working day in its place.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
         { date: "2026-01-03", name: "Birthday of Hazrath Ali", kind: "restricted" },
@@ -114,7 +116,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-13", name: "Jamatul Veda", kind: "restricted" },
         { date: "2026-03-15", name: "Shab-e-Qadar", kind: "restricted" },
         { date: "2026-03-19", name: "Ugadi", kind: "public" },
-        { date: "2026-03-20", name: "Eid-ul-Fitr (Ramzan)", kind: "public" },
+        { date: "2026-03-21", name: "Eid-ul-Fitr (Ramzan) (moved from 20 March)", kind: "public" },
         { date: "2026-03-27", name: "Srirama Navami", kind: "public" },
         { date: "2026-03-31", name: "Mahaveer Jayanthi", kind: "restricted" },
         { date: "2026-04-01", name: "Annual closing day", kind: "bank" },
@@ -124,22 +126,23 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-04-20", name: "Basava Jayanthi", kind: "restricted" },
         { date: "2026-05-01", name: "May Day", kind: "bank" },
         { date: "2026-05-01", name: "Buddha Purnima", kind: "restricted" },
-        { date: "2026-05-27", name: "Eid-ul-Adha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Eid-ul-Adha (Bakrid) (moved from 27 May)", kind: "public" },
         { date: "2026-06-03", name: "Eid-e-Gadeer", kind: "restricted" },
-        { date: "2026-06-16", name: "Moharram", kind: "restricted" },
-        { date: "2026-06-25", name: "Moharrum (Shahadat Imam Hussain)", kind: "public" },
+                { date: "2026-06-25", name: "9th Moharram (moved from 16 June)", kind: "restricted" },
+        { date: "2026-06-26", name: "Moharrum (Shahadat Imam Hussain) (moved from 25 June)", kind: "public" },
         { date: "2026-07-16", name: "Ratha Yatra", kind: "restricted" },
         { date: "2026-08-04", name: "Arbayeen (Chahallum)", kind: "restricted" },
         { date: "2026-08-15", name: "Independence Day", kind: "public" },
         { date: "2026-08-15", name: "Parsi New Year's Day", kind: "restricted" },
         { date: "2026-08-21", name: "Vara Lakshmi Vratham", kind: "public" },
-        { date: "2026-08-25", name: "Milad-un-Nabi", kind: "public" },
+        { date: "2026-08-26", name: "Milad-un-Nabi (moved from 25 August)", kind: "public" },
         { date: "2026-09-04", name: "Sri Krishnaashtami", kind: "public" },
         { date: "2026-09-14", name: "Vinayaka Chavithi", kind: "public" },
         { date: "2026-09-22", name: "Yaz Dahum Shareef", kind: "restricted" },
         { date: "2026-10-02", name: "Mahatma Gandhi Jayanthi", kind: "public" },
         { date: "2026-10-10", name: "Mahalaya Amavasya", kind: "restricted" },
         { date: "2026-10-18", name: "Durgashtami", kind: "public" },
+        { date: "2026-10-19", name: "Maharnavami (added by G.O.Rt.No.2015)", kind: "public" },
         { date: "2026-10-20", name: "Vijaya Dasami", kind: "public" },
         { date: "2026-10-27", name: "Birthday of Hazrath Syed Mohammed Juvanpuri Mahdi", kind: "restricted" },
         { date: "2026-11-08", name: "Deepavali", kind: "public" },
@@ -149,8 +152,8 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-26", name: "Boxing Day", kind: "restricted" },
       ],
       secondary: [
-        { publisher: "Sakshi Post", url: "https://www.sakshipost.com/news/andhrapradesh/andhra-pradesh-holiday-list-2026-general-optional-holidays-475533", date: "2025-12-13", agrees: "all 24 general and 21 optional holidays as G.O. 2276 notified them" },
-        { publisher: "Oneindia", url: "https://www.oneindia.com/india/andhra-holidays-list-for-2026-full-list-of-state-govt-holidays-for-the-year-7944802.html", date: "2025-12-17", agrees: "all 24 general and 21 optional holidays as G.O. 2276 notified them" },
+        { publisher: "Sakshi Post", url: "https://www.sakshipost.com/news/andhrapradesh/andhra-pradesh-holiday-list-2026-general-optional-holidays-475533", date: "2025-12-13", agrees: "all 24 general and 21 optional holidays as G.O. 2276 first notified them, before the later G.O.s" },
+        { publisher: "Oneindia", url: "https://www.oneindia.com/india/andhra-holidays-list-for-2026-full-list-of-state-govt-holidays-for-the-year-7944802.html", date: "2025-12-17", agrees: "all 24 general and 21 optional holidays as G.O. 2276 first notified them, before the later G.O.s" },
       ],
     },
   },
@@ -326,5 +329,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "23 holidays, notified 30 Nov 2026", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

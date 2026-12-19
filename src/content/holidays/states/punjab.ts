@@ -14,13 +14,40 @@ import type { HolidayStateDetail } from "../types";
  * the Punjabi text, then the English): 31 public holidays, Saturdays and
  * Sundays among them as the notification lists them, and 27 restricted
  * (the Shaheedi Sabha one spans 26 and 27 December). Every date agrees with
- * Keka; Simpliance leaves out the 26 and 27 December restricted days. The
- * Id-ul-Zuha move (No. 06/01/2025-2PP3/248, 25 May 2026) is named in the
- * note as TeamLease, Babushahi and PTC News report it. Left out: the four second-half-day holidays for Nagar
- * Kirtan (occasions without dates; restrictedNote says so). The date for
- * Sri Guru Gobind Singh Ji's birthday was "to be announced later"; no later
- * notification was read. punjab.gov.in still linked the 2026 list on 2 Dec
- * 2026.
+ * Keka; Simpliance leaves out the 26 and 27 December restricted days. Both
+ * give Id-ul-Zuha on 27 May, as notified. Notification No.
+ * 06/01/2025-2PP3/248 of 25 May 2026 moved it to Thursday, 28 May, and the
+ * row shows 28 May (19 Dec 2026). That notification was not found on the
+ * e-Gazette, punjab.gov.in or a publisher's page on 19 Dec 2026, so it is
+ * not cited as a source; TeamLease, Babushahi and PTC News report it, and
+ * Haryana moved the day the same way. Left out: the four
+ * second-half-day holidays for Nagar Kirtan (occasions without dates;
+ * restrictedNote says so). The date for Sri Guru Gobind Singh Ji's birthday
+ * was "to be announced later"; no later notification was read.
+ * punjab.gov.in still linked the 2026 list on 2 Dec 2026.
+ *
+ * The 2027 list (No. 06/03/2026-2PP3/551, 15 Oct 2026, signed on 13 Oct
+ * by K A P Sinha, Chief Secretary) is read on 19 Dec 2026 from the Punjab
+ * Government Gazette, Part I, No. 44 of 30 Oct 2026, pp. 2029-2035 (an
+ * 8-page file: the contents page, the English text on pp. 2029-2031, the
+ * Punjabi on pp. 2032-2035), the page images read at 400 dpi with the
+ * Punjabi tables checked against the English. The Department of Printing
+ * and Stationery's e-Gazette (dsa.punjab.gov.in/EGazette) lists it as
+ * request 92869 and serves the file only through its search screen, with
+ * no link a reader can open; the Indian Gazettes archive (Servants of
+ * Knowledge) mirrors it, byte for byte the same file, and that copy is
+ * cited. punjab.gov.in had no 2027 list on 19 Dec 2026. The schedule
+ * lists all Saturdays and Sundays and 32 holidays, 11 of them on a
+ * Saturday or Sunday, all listed as notified; Note 1 gives 27 restricted
+ * holidays (the Shaheedi Sabha one spans 26, 27 and 29 December), two of
+ * which an employee may take. Every printed weekday agrees with its date.
+ * Left out, and named in restrictedNote: Note 2's four second-half-day
+ * holidays for a Nagar Kirtan or Shobha Yatra on 15 occasions without
+ * dates, and Note 3, which opens offices at 11 AM on Raksha Bandhan,
+ * Tuesday 17 August. Every date agrees with Simpliance; Sarkari Jobs
+ * (13 Dec 2026) has every public holiday and the restricted ones up to
+ * 16 October, where its table stops. No 2027 Negotiable Instruments Act
+ * notification for banks was found.
  *
  * Left out: the 2025 Shops Act amendment (20 or more workers), whose text
  * was not read, and the exemption of continuous-process industries from the
@@ -30,10 +57,82 @@ export const holidayState: HolidayStateDetail = {
   slug: "punjab",
   name: "Punjab",
   lists: {
+    2027: {
+      sourceId: "pb-hol-2027",
+      notified: "Department of Personnel notification No. 06/03/2026-2PP3/551, 15 October 2026, Punjab Government Gazette Part I, 30 October 2026",
+      restrictedNote: "All Saturdays and Sundays are holidays too, and 11 of the 32 public holidays fall on one. Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names, from the birthday of Sri Guru Gobind Singh Ji to Christmas. On Raksha Bandhan, Tuesday 17 August, offices open at 11 AM. Dates of Islamic festivals depend on the moon.",
+      holidays: [
+        { date: "2027-01-01", name: "New Year's Day", kind: "restricted" },
+        { date: "2027-01-13", name: "Lohri", kind: "restricted" },
+        { date: "2027-01-15", name: "Birthday of Sri Guru Gobind Singh Ji", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-01-27", name: "Nirvan Diwas of Bhagwan Adinath Ji", kind: "restricted" },
+        { date: "2027-02-11", name: "Basant Panchami / Birthday of Satguru Ram Singh Ji", kind: "restricted" },
+        { date: "2027-02-20", name: "Birthday of Sri Guru Ravidas Ji", kind: "public" },
+        { date: "2027-03-06", name: "Maha Shivaratri", kind: "public" },
+        { date: "2027-03-08", name: "International Women's Day", kind: "restricted" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-23", name: "Holi", kind: "public" },
+        { date: "2027-03-23", name: "Shaheedi Diwas of Shaheed-e-Azam Bhagat Singh, Sukhdev and Rajguru", kind: "public" },
+        { date: "2027-03-23", name: "Hola Mohalla", kind: "restricted" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-04-08", name: "Birthday of Sri Guru Nabha Dass Ji", kind: "public" },
+        { date: "2027-04-14", name: "Vaisakhi", kind: "public" },
+        { date: "2027-04-14", name: "Birthday of Dr B.R. Ambedkar", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2027-05-01", name: "May Day", kind: "public" },
+        { date: "2027-05-08", name: "Birthday of Lord Parshuram Ji", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2027-06-08", name: "Martyrdom Day of Sri Guru Arjan Dev Ji", kind: "public" },
+        { date: "2027-06-14", name: "Nirjala Ekadashi", kind: "restricted" },
+        { date: "2027-06-16", name: "Muharram", kind: "restricted" },
+        { date: "2027-06-18", name: "Kabir Jayanti", kind: "public" },
+        { date: "2027-06-29", name: "Death Anniversary of Maharaja Ranjit Singh Ji", kind: "restricted" },
+        { date: "2027-07-31", name: "Martyrdom Day of Shaheed Udham Singh", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Birthday of Prophet Mohammad Sahib (Milad-un-Nabi or Id-e-Milad)", kind: "restricted" },
+        { date: "2027-08-25", name: "Janam Ashtami", kind: "public" },
+        { date: "2027-09-01", name: "Pehla Parkash Utsav Sri Guru Granth Sahib Ji", kind: "restricted" },
+        { date: "2027-09-04", name: "Samvatsari Diwas", kind: "restricted" },
+        { date: "2027-09-05", name: "Birthday of Baba Jiwan Singh Ji", kind: "restricted" },
+        { date: "2027-09-09", name: "Birthday of Baba Sri Chand Ji", kind: "restricted" },
+        { date: "2027-09-12", name: "Saragarhi Day", kind: "restricted" },
+        { date: "2027-09-14", name: "Anant Chaturdashi", kind: "restricted" },
+        { date: "2027-09-28", name: "Birthday of S. Bhagat Singh Ji", kind: "restricted" },
+        { date: "2027-09-30", name: "Maharaja Agrasen Jayanti", kind: "public" },
+        { date: "2027-10-02", name: "Birthday of Mahatma Gandhi Ji", kind: "public" },
+        { date: "2027-10-09", name: "Dussehra", kind: "public" },
+        { date: "2027-10-15", name: "Birthday of Maharishi Valmiki Ji", kind: "public" },
+        { date: "2027-10-16", name: "Birthday of Baba Banda Singh Ji Bahadur", kind: "restricted" },
+        { date: "2027-10-17", name: "Birthday of Sri Guru Ram Dass Ji", kind: "restricted" },
+        { date: "2027-10-18", name: "Karva Chauth", kind: "restricted" },
+        { date: "2027-10-29", name: "Diwali", kind: "public" },
+        { date: "2027-10-30", name: "Vishwakarma Day", kind: "public" },
+        { date: "2027-10-30", name: "Goverdhan Puja", kind: "restricted" },
+        { date: "2027-10-31", name: "Guru Gaddi Diwas Sri Guru Granth Sahib Ji", kind: "restricted" },
+        { date: "2027-11-01", name: "New Punjab Day", kind: "restricted" },
+        { date: "2027-11-04", name: "Chhath Puja", kind: "restricted" },
+        { date: "2027-11-10", name: "Birthday of Sant Namdev Ji", kind: "restricted" },
+        { date: "2027-11-14", name: "Birthday of Sri Guru Nanak Dev Ji", kind: "public" },
+        { date: "2027-11-16", name: "Martyrdom Day of S. Kartar Singh Sarabha Ji", kind: "public" },
+        { date: "2027-12-03", name: "Martyrdom Day of Sri Guru Tegh Bahadur Ji", kind: "public" },
+        { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+        { date: "2027-12-26", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "restricted" },
+        { date: "2027-12-27", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "restricted" },
+        { date: "2027-12-28", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "public" },
+        { date: "2027-12-29", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "restricted" },
+      ],
+      secondary: [
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/punjab/2027", agrees: "all 32 public and 27 restricted holidays, the Shaheedi Sabha days of 26, 27 and 29 December among them" },
+        { publisher: "Sarkari Jobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/punjab/", date: "2026-12-13", agrees: "all 32 public holidays, the notification number and the restricted holidays up to 16 October, where its table stops" },
+      ],
+    },
     2026: {
       sourceId: "pb-hol-2026",
       notified: "Department of Personnel notification No. 06/01/2025-2PP3/781, 26 November 2025",
-      restrictedNote: "Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names. The date for the birthday of Sri Guru Gobind Singh Ji was to be announced later. Notification No. 06/01/2025-2PP3/248 of 25 May 2026 moved Id-ul-Zuha to Thursday, 28 May.",
+      restrictedNote: "Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names. The date for the birthday of Sri Guru Gobind Singh Ji was to be announced later. Notification No. 06/01/2025-2PP3/248 of 25 May 2026 moved Id-ul-Zuha from Wednesday, 27 May to Thursday, 28 May.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "restricted" },
         { date: "2026-01-13", name: "Lohri", kind: "restricted" },
@@ -56,7 +155,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-04-19", name: "Birthday of Lord Parshuram Ji", kind: "public" },
         { date: "2026-05-01", name: "May Day", kind: "public" },
         { date: "2026-05-01", name: "Buddha Purnima", kind: "restricted" },
-        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Id-ul-Zuha (Bakrid) (moved from 27 May)", kind: "public" },
         { date: "2026-06-18", name: "Martyrdom Day of Sri Guru Arjan Dev Ji", kind: "public" },
         { date: "2026-06-25", name: "Nirjala Ekadashi", kind: "restricted" },
         { date: "2026-06-26", name: "Muharram", kind: "restricted" },
@@ -96,14 +195,10 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-28", name: "Shaheedi Sabha, Sri Fatehgarh Sahib", kind: "public" },
       ],
       secondary: [
-        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/punjab", agrees: "all 31 public and 27 restricted holidays and the notification number" },
-        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/punjab/2026", agrees: "every public date, and every restricted date but the Shaheedi Sabha days of 26 and 27 December" },
+        { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/punjab", agrees: "all 31 public and 27 restricted holidays and the notification number, with Id-ul-Zuha on 27 May, the date before notification No. 06/01/2025-2PP3/248 moved it" },
+        { publisher: "Simpliance", url: "https://www.simpliance.in/India/LEI/holiday_list/punjab/2026", agrees: "every public date, with Id-ul-Zuha on 27 May as first notified, and every restricted date but the Shaheedi Sabha days of 26 and 27 December" },
       ],
     },
-  },
-  expected: {
-    lastNotified: "26 November 2025",
-    note: "Punjab notified its 2026 list on 26 November 2025. The 2027 list had not been notified on 2 December 2026.",
   },
   factory: {
     act: "Punjab Industrial Establishments Act, 1965",
@@ -113,18 +208,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: ["26 January", "15 August", "2 October"],
     workRule: "double-or-substitute",
   },
-  title: "Punjab Holidays 2027: Factory and Shop Rules",
+  title: "Punjab Holiday List 2027: 32 Holidays, Factories",
   description:
-    "Punjab factories give 7 paid holidays a year: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers by 30 November. Shops give 6. Pay for working one.",
+    "Punjab's 2027 list: 32 public and 27 restricted holidays. Factories give 7 paid holidays: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers.",
   heading: "Holidays in Punjab, 2027.",
-  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers before 30 November. Shops give six. Punjab's 2027 list for its offices is not out yet; the 2026 list is below.",
+  lede: "The state's 2027 list closes its offices on 32 public holidays, with 27 restricted ones. Factories follow a different rule: seven paid holidays a year, 26 January, 15 August, 2 October and four festivals the employer settles with the workers before 30 November. Shops give six.",
   glance: [
-    { label: "Factory holidays", note: "a year, with wages", value: "7", key: true },
+    { label: "Public holidays in 2027", note: "state offices", value: "32", key: true },
+    { label: "Factory holidays", note: "a year, with wages", value: "7" },
     { label: "Fixed days", note: "and 4 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Shop holidays", note: "3 national, 3 festival", value: "6" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Punjab's 2026 notification, its Holidays Act and Rules and its Shops Act",
+  updatedFrom: "Punjab's 2027 and 2026 notifications, its Holidays Act and Rules and its Shops Act",
   rules: [
     {
       heading: "Factories",
@@ -169,11 +264,11 @@ export const holidayState: HolidayStateDetail = {
       answer: "In a factory the worker chooses twice the average daily wage, or that wage and a paid substitute holiday within 90 days. In a shop the employee is paid double the normal hourly rate.",
     },
     {
-      question: "Is Punjab's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 26 November 2025, with 31 public and 27 restricted holidays. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
+      question: "How many government holidays are there in Punjab in 2027?",
+      answer: "32 public holidays, 11 of them on a Saturday or Sunday, and 27 restricted holidays, of which an employee may take two, with four second-half days for a Nagar Kirtan or Shobha Yatra. The Department of Personnel notified them by No. 06/03/2026-2PP3/551 of 15 October 2026. The list closes state government offices; factories follow the seven holidays above.",
     },
   ],
-  sourceIds: ["pb-hol-act-1965", "pb-hol-rules-1966", "pb-hol-shops-act-1958", "pb-hol-2026", "osh-code-2020"],
+  sourceIds: ["pb-hol-act-1965", "pb-hol-rules-1966", "pb-hol-shops-act-1958", "pb-hol-2027", "pb-hol-2026", "osh-code-2020"],
   sources: [
     {
       id: "pb-hol-act-1965",
@@ -200,6 +295,14 @@ export const holidayState: HolidayStateDetail = {
       url: "https://pblabour.gov.in/pbLabourStaticSiteAdmin/uploads/c1399003-2f18-47f7-aa68-40816537d97c_punjab_shops_and_commercial_establishments_act_1958.pdf",
     },
     {
+      id: "pb-hol-2027",
+      title: "Public holidays in offices under the Punjab Government during 2027, with the restricted holidays (English and Punjabi), Punjab Government Gazette Part I, No. 44 of 30 October 2026, pp. 2029-2035 (the Gazette as the Indian Gazettes archive mirrors it; the same file the Department of Printing and Stationery's e-Gazette serves without a direct link)",
+      number: "No. 06/03/2026-2PP3/551",
+      date: "2026-10-15",
+      authority: "Department of Personnel, Government of Punjab",
+      url: "https://egazette.servantsofknowledge.in/details/in.gazette.punjabdsa.2026-10-30.92869/pdf/",
+    },
+    {
       id: "pb-hol-2026",
       title: "Public holidays in offices under the Punjab Government during 2026, with the restricted holidays (Punjabi and English)",
       number: "No. 06/01/2025-2PP3/781",
@@ -208,6 +311,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://punjab.gov.in/wp-content/uploads/2025/12/Calender-2026.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-09",
+  hub: { list: "32 holidays, notified 15 Oct 2026", factory: "7 a year: 3 national, 4 festival" },
+  checked: "2026-12-19",
 };

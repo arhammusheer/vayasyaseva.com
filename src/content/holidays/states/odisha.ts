@@ -20,7 +20,9 @@ import type { HolidayStateDetail } from "../types";
  * Disaster Management Department's site; every row read from the page
  * image. "Muhharram" is shown as Muharram, "X-Mas Day" as Christmas Day.
  * The 2027 list's second secondary, dcpsol, was replaced on 2 Dec 2026 by
- * Odisha Calendar, which gives every date.
+ * Odisha Calendar, which gives every date. Its 2026 page now redirects to
+ * the site's home page, so it was dropped from the 2026 list on 19 Dec
+ * 2026 (Keka and MySarkariNaukri remain).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "odisha",
@@ -117,7 +119,6 @@ export const holidayState: HolidayStateDetail = {
         "A state government employee may take one of the nine optional holidays (Annexure II). Six more festivals, Maha Shivratri and Diwali among them, fall on a Sunday or second Saturday and are not declared separately.",
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/odisha", agrees: "all 29 holidays, the 9 optional holidays and the notification number" },
-        { publisher: "Odisha Calendar", url: "https://odishacalendar.com/odisha-govt-calendar-2026/", date: "2026-03-26", agrees: "all 29 holidays and the 9 optional holidays" },
         { publisher: "MySarkariNaukri", url: "https://www.mysarkarinaukri.com/en/odisha-government-holidays/", date: "2026-09-01", agrees: "all 29 holidays and the 9 optional holidays" },
       ],
     },
@@ -239,5 +240,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "29 holidays, notified 30 Oct 2026", factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

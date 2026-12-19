@@ -22,9 +22,12 @@ import type { HolidayStateDetail } from "../types";
  * 21 Oct 2025 (23 general holidays, 9 restricted), a scan read by eye, with
  * corrigenda No. GAA.78/2025/44 of 21 May 2026 (Id-ul-Zuha to 28 May) and
  * No. GAA.78/2025/47 of 5 Oct 2026 (Maha Navami and Maha Dashami to 20 and
- * 21 October), all from meghalaya.gov.in, applied to the rows. Left out:
- * the office order adding 28, 29 and 31 Dec 2026 (Sentinel Assam, 4 Dec
- * 2026), not yet on meghalaya.gov.in.
+ * 21 October), all from meghalaya.gov.in, applied to the rows; and the
+ * office order No. GAA.33/98/Pt/100 of 4 Dec 2026 (meghalaya.gov.in's
+ * circulars, a scan read by eye on 19 Dec 2026), which closes offices and
+ * courts on 28, 29 and 31 Dec 2026 as compensatory holidays, with offices
+ * open on Saturday 27 Feb, 13 Mar and 27 Mar 2027 in their place (the
+ * Sentinel reported it on 4 Dec 2026).
  *
  * Left out of the lists, named in their notes: the special holiday on
  * 22 June (Rev. Thomas Jones Day, seven districts only) and the up to three
@@ -43,7 +46,7 @@ export const holidayState: HolidayStateDetail = {
       sourceId: "ml-hol-2027",
       notified: "General Administration (A) Department notification No. GAA.87/2026/18, 15 October 2026",
       restrictedNote:
-        "Each employee may take any 2 of the 10 restricted holidays. 22 June is a special holiday for Rev. Thomas Jones Day in seven districts of the Khasi and Jaintia Hills and Ri-Bhoi, and each Deputy Commissioner may declare up to three local holidays. All the general holidays except 27 December are also holidays under the Negotiable Instruments Act.",
+        "Each employee may take any 2 of the 10 restricted holidays. 22 June is a special holiday for Rev. Thomas Jones Day in seven districts of the Khasi and Jaintia Hills and Ri-Bhoi, and each Deputy Commissioner may declare up to three local holidays. All the general holidays except 27 December are also holidays under the Negotiable Instruments Act. Offices and courts open on Saturday 27 February, 13 March and 27 March 2027, in place of the compensatory holidays of 28, 29 and 31 December 2026 (office order of 4 December 2026).",
       holidays: [
         { date: "2027-01-01", name: "New Year's Day", kind: "public" },
         { date: "2027-01-26", name: "Republic Day", kind: "public" },
@@ -86,9 +89,9 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "ml-hol-2026",
-      notified: "General Administration (A) Department notification No. GAA.78/2025/23, 21 October 2025, with corrigenda No. GAA.78/2025/44, 21 May 2026, and No. GAA.78/2025/47, 5 October 2026",
+      notified: "General Administration (A) Department notification No. GAA.78/2025/23, 21 October 2025, with corrigenda No. GAA.78/2025/44, 21 May 2026, and No. GAA.78/2025/47, 5 October 2026, and office order No. GAA.33/98/Pt/100, 4 December 2026",
       restrictedNote:
-        "Each employee may take any 2 of the 9 restricted holidays. The corrigendum of 21 May 2026 moved Id-ul-Zuha from 27 to 28 May; that of 5 October 2026 moved Maha Navami and Maha Dashami from 19 and 20 October to 20 and 21 October. 22 June was a special holiday for Rev. Thomas Jones Day in seven districts, and each Deputy Commissioner could declare up to three local holidays.",
+        "Each employee may take any 2 of the 9 restricted holidays. The corrigendum of 21 May 2026 moved Id-ul-Zuha from 27 to 28 May; that of 5 October 2026 moved Maha Navami and Maha Dashami from 19 and 20 October to 20 and 21 October. The office order of 4 December 2026 added 28, 29 and 31 December as compensatory holidays, with offices open on Saturday 27 February, 13 March and 27 March 2027 instead. 22 June was a special holiday for Rev. Thomas Jones Day in seven districts, and each Deputy Commissioner could declare up to three local holidays.",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "public" },
         { date: "2026-01-26", name: "Republic Day", kind: "public" },
@@ -121,7 +124,10 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-25", name: "Christmas Festival", kind: "public" },
         { date: "2026-12-26", name: "Christmas Festival", kind: "public" },
         { date: "2026-12-27", name: "Christmas Festival", kind: "public" },
+        { date: "2026-12-28", name: "Compensatory holiday (office order of 4 December 2026)", kind: "public" },
+        { date: "2026-12-29", name: "Compensatory holiday (office order of 4 December 2026)", kind: "public" },
         { date: "2026-12-30", name: "Death Anniversary of U Kiang Nongbah", kind: "public" },
+        { date: "2026-12-31", name: "Compensatory holiday (office order of 4 December 2026)", kind: "public" },
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/meghalaya", agrees: "all 23 general and 9 restricted dates, with the corrigendum's 20 and 21 October; its general table keeps Id-ul-Zuha on 27 May, its bank table has 28 May" },
@@ -192,7 +198,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "The Shops Act sets no holiday pay rule for working on 26 January, 1 May, 15 August or 2 October. It pays overtime at twice the ordinary rate of wages.",
     },
   ],
-  sourceIds: ["ml-hol-2027", "ml-hol-2026", "ml-hol-2026-bakrid", "ml-hol-2026-corrigendum", "ml-shops-act-2003", "osh-code-2020"],
+  sourceIds: ["ml-hol-2027", "ml-hol-2026", "ml-hol-2026-bakrid", "ml-hol-2026-corrigendum", "ml-hol-2026-compensatory", "ml-shops-act-2003", "osh-code-2020"],
   sources: [
     {
       id: "ml-hol-2027",
@@ -227,6 +233,14 @@ export const holidayState: HolidayStateDetail = {
       url: "https://www.meghalaya.gov.in/sites/default/files/circulars/GAA_78_2025_47.pdf",
     },
     {
+      id: "ml-hol-2026-compensatory",
+      title: "Office order: all State Government offices and Revenue and Magisterial Courts closed on 28, 29 and 31 December 2026 as compensatory holidays, and open on 27 February, 13 March and 27 March 2027 in their place",
+      number: "No. GAA.33/98/Pt/100",
+      date: "2026-12-04",
+      authority: "General Administration Department, Government of Meghalaya",
+      url: "https://meghalaya.gov.in/sites/default/files/circulars/GAA_33_98_Pt_100.pdf",
+    },
+    {
       id: "ml-shops-act-2003",
       title: "Meghalaya Shops and Establishment Act, 2003, with the Amendment Act, 2025 appended (section 13: leave for religious ceremonies; section 14: paid holidays on 26 January, 1 May, 15 August and 2 October)",
       number: "Meghalaya Act 4 of 2004",
@@ -236,5 +250,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "23 holidays, notified 15 Oct 2026", factory: "4 a year for shops: national days only" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

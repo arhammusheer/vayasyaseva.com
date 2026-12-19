@@ -100,6 +100,8 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/bihar", agrees: "all 34 public and 22 restricted dates and the notification number" },
+        { publisher: "SarkariJobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/bihar/", date: "2026-12-13", agrees: "all 34 public and 22 restricted dates, 1 April for banks, and the notification's number and date" },
+        { publisher: "factoHR", url: "https://factohr.com/holiday-list-in-india/bihar/", agrees: "all 34 public dates and 1 April for banks (its restricted list is partial)" },
       ],
     },
     2026: {
@@ -166,6 +168,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/bihar", agrees: "every date and notification 15401, with Chitragupta Puja on 10 November, the date before notification 20490 moved it" },
+        { publisher: "Sakshi Post", url: "https://www.sakshipost.com/news/national/bihar-government-holiday-list-2026-released-check-full-schedule-475768", date: "2025-12-19", agrees: "all 11 Schedule 1 holidays (Chitragupta Puja on 10 November, as first notified) and all 22 restricted holidays; it does not list the Negotiable Instruments Act days" },
       ],
     },
   },
@@ -295,5 +298,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "34 holidays, notified 15 Oct 2026", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

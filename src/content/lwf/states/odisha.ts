@@ -67,7 +67,7 @@ export const lwfState: LwfStateDetail = {
   ],
   pay: {
     text: "The Odisha Labour Welfare Board takes deposits through State Bank of India's SB Collect (state Odisha, Odisha Labour Welfare Board, category 'Sums to be deposited for Labour Welfare'), or by NEFT or RTGS to its account.",
-    link: { href: "https://www.onlinesbi.co.in", label: "SBI online (SB Collect)" },
+    link: { href: "https://sbcollect.sbi.bank.in/sbicollect/icollecthome.htm", label: "SBI Collect" },
   },
   faqs: [
     {

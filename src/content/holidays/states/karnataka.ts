@@ -199,7 +199,7 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "How many government holidays are there in Karnataka in 2027?",
-      answer: "18 general holidays and 19 restricted holidays, of which a state employee may take two. The Department of Personnel and Administrative Reforms notified the list on 21 November 2026. Six more festivals fall on a Sunday or a second or fourth Saturday and are not listed. The list closes state government offices; factories and shops follow the 10 holidays above.",
+      answer: "18 general holidays and 19 restricted holidays, of which a state employee may take two. The Department of Personnel and Administrative Reforms notified the list on 21 November 2026. Seven more festivals, on six days, fall on a Sunday or a second or fourth Saturday and are not listed. The list closes state government offices; factories and shops follow the 10 holidays above.",
     },
   ],
   sourceIds: ["ka-hol-act-1963", "ka-hol-rules-1964", "ka-hol-2027", "ka-hol-2026", "ka-hol-2026-valmiki", "osh-code-2020"],
@@ -249,5 +249,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "18 holidays, notified 21 Nov 2026", factory: "10 a year: 5 fixed, 5 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

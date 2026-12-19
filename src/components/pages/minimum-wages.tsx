@@ -579,7 +579,7 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
                           <p className="wage-source">
                             {addsVda(g) && vda ? `${s.plusVda(vda)} ` : ""}
                             {g.linkedTo && cpi ? `${pointsLine(g)} ` : ""}
-                            {s.notification(g.number, date)}.{" "}
+                            {s.notification(g.number, date, source?.number === g.number ? source.kind : undefined)}.{" "}
                             {source && (
                               <a href={source.copy ?? source.url} hrefLang={langTag(source.language)}>
                                 {x.file(fileKind(source.url), source.language, source.copyKb ? formatSize(source.copyKb) : source.sizeKb ? formatSize(source.sizeKb) : null)}

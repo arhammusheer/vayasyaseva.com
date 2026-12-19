@@ -12,8 +12,8 @@ import type { PtStateDetail } from "../types";
  * The monthly deposit date is rule 14(3), from the 2021 amendment (the last
  * day of the next month). The lump sum (checked 1 Dec 2026, cross-checked
  * against TeamLease RegTech and the Tribune): the 2025 amending Act adds
- * Schedule entry 3, ₹2,200 a year for those who opt, and s.6(4), due by
- * 30 April; the First Amendment Rules 2025 (G.S.R.174, in force on
+ * Schedule entry 3, ₹2,200 a year for those who opt, and s.10(4) (inserted
+ * by its s.4), due by 30 April; the First Amendment Rules 2025 (G.S.R.174, in force on
  * publication, 7 Nov 2025) add rule 14(4) and rules 22 and 23 (opt in or
  * out in Form PSDT-17 or PSDT-18 by 31 March). Both are on the department's
  * portal in one file.
@@ -87,7 +87,7 @@ export const ptState: PtStateDetail = {
   sources: [
     {
       id: "pb-pt-psdt-2025",
-      title: "Punjab State Development Tax (Amendment) Act, 2025 (the ₹2,200 lump sum, Schedule entry 3, and s.6(4): due by 30 April) and the First Amendment Rules, 2025 (rules 14(4), 22 and 23: opting in or out in Forms PSDT-17 and PSDT-18 by 31 March), as the department publishes them together",
+      title: "Punjab State Development Tax (Amendment) Act, 2025 (the ₹2,200 lump sum, Schedule entry 3, and s.10(4): due by 30 April) and the First Amendment Rules, 2025 (rules 14(4), 22 and 23: opting in or out in Forms PSDT-17 and PSDT-18 by 31 March), as the department publishes them together",
       number: "G.S.R.174/P.A.11/2018/S.23/Amd.(3)/2025",
       date: "2025-11-07",
       authority: "Department of Excise and Taxation, Punjab",

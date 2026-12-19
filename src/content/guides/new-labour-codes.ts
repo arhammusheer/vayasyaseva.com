@@ -60,7 +60,7 @@ export const newLabourCodes: Guide = {
             {
               head: "Code on Social Security, 2020",
               cells: [
-                "Nine Acts, including the ESI Act, the Payment of Gratuity Act and the Maternity Benefit Act. Repeal of the EPF Act was not part of the November 2025 notification.[[code-ss]][[so-5319]]",
+                "Nine Acts, including the EPF Act, the ESI Act, the Payment of Gratuity Act and the Maternity Benefit Act, all repealed from 21 November 2025.[[code-ss]][[so-5319]][[so-5936]]",
                 "PF, ESIC, gratuity and maternity benefit under one law. Gratuity for fixed-term employees.",
               ],
             },
@@ -204,7 +204,7 @@ export const newLabourCodes: Guide = {
       blocks: [
         {
           type: "p",
-          text: "The Central Government brought the four Codes into force on 21 November 2025, through four Gazette notifications that day.[[so-5322]][[so-5320]][[so-5319]][[so-5321]] The Industrial Relations Code and the OSH Code came into force in full. Some sections of the Code on Wages and the Code on Social Security were left for later notifications, and the EPF Act's repeal has not yet been notified.[[so-5322]][[so-5319]]",
+          text: "The Central Government brought the four Codes into force on 21 November 2025, through four Gazette notifications that day.[[so-5322]][[so-5320]][[so-5319]][[so-5321]] The Industrial Relations Code and the OSH Code came into force in full. The orders for the Code on Wages and the Code on Social Security leave out only the provisions already in force from earlier notifications. A corrigendum of 19 December 2025 made clear that the Social Security order covers section 164(1) too, so the EPF Act and the other eight Acts stand repealed from 21 November 2025, with the Code's savings for schemes and actions under them.[[so-5322]][[so-5319]][[so-5936]]",
         },
         {
           type: "p",
@@ -254,6 +254,7 @@ export const newLabourCodes: Guide = {
     "so-5322",
     "so-5320",
     "so-5319",
+    "so-5936",
     "so-5321",
     "pib-codes-effective",
     "code-wages",

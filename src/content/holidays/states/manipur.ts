@@ -16,14 +16,108 @@ import type { HolidayStateDetail } from "../types";
  * scan on manipur.gov.in. Every Annexure III day is also a general holiday
  * except 1 April, shown as a bank row. Annexure II's own footnote puts
  * Tarpon Houba on 29 September; its table, kept here, says 27 September
- * (a Sunday, as the table states). The 2027 order (22 Oct 2026, per
- * TeamLease RegTech) was not on any government site on 2 Dec 2026, so 2027
- * is left out.
+ * (a Sunday, as the table states).
+ *
+ * The 2027 list is GAD notification No. LIB-101/1/2022-GAD-GAD (Part 1) of
+ * 22 Oct 2026, read on 19 Dec 2026 in the Manipur Gazette Extraordinary
+ * No. 243 of 27 Oct 2026 (7 pages, text layer), from the state e-Gazette
+ * (egazettemanipur.mn.gov.in). That host is new to this page: the 2026
+ * order came from manipur.gov.in, which had no 2027 copy. Annexure I has 29
+ * general holidays, Imoinu (19 January) and Gaan-Ngai (20 January) now
+ * separate days; Annexure II has 35 restricted, of which an employee may
+ * take two; Annexure III has 22 days under the Negotiable Instruments Act,
+ * every one a general holiday too except 1 April, shown as a bank row.
+ * Para 3 lets the hill districts and the Manipur Bhawans swap Sl. 16 of
+ * Annexure I, Kang (Rathajatra), for a local holiday with approval by
+ * 31 January 2027 and keep Kang as a restricted holiday. Independence Day
+ * and Milad-un-Nabi share 15 August (a Sunday), one row as notified. Every
+ * printed weekday agrees with the calendar. SarkariJobs agrees with all 29
+ * general, 35 restricted and 22 Negotiable Instruments Act days; factoHR
+ * with the 29 general holidays and 1 April (it does not list the
+ * restricted). TeamLease RegTech gives the counts only, and AscentHR's post
+ * could not be read (it blocks automated fetches).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "manipur",
   name: "Manipur",
   lists: {
+    2027: {
+      sourceId: "mn-hol-2027",
+      notified: "General Administration Department notification No. LIB-101/1/2022-GAD-GAD (Part 1), 22 October 2026",
+      restrictedNote:
+        "An employee may take two of the 35 restricted holidays. Annexure III makes 22 of the days public holidays under the Negotiable Instruments Act, all of them general holidays too except 1 April, which closes banks only. The hill districts and the Manipur Bhawans may swap Kang (Rathajatra) for a local holiday with the government's approval by 31 January 2027, and keep Kang as a restricted holiday. Islamic festival dates depend on the moon.",
+      holidays: [
+        { date: "2027-01-01", name: "New Year's Day", kind: "public" },
+        { date: "2027-01-09", name: "Death Anniversary of Maharaja Gambhir Singh", kind: "public" },
+        { date: "2027-01-14", name: "Uttarayan / Makar Sankranti", kind: "restricted" },
+        { date: "2027-01-19", name: "Imoinu", kind: "public" },
+        { date: "2027-01-20", name: "Gaan-Ngai", kind: "public" },
+        { date: "2027-01-23", name: "Netaji's Birthday", kind: "restricted" },
+        { date: "2027-01-24", name: "Shab-e-Barat", kind: "restricted" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-11", name: "Saraswati Puja", kind: "restricted" },
+        { date: "2027-02-15", name: "Lui-Ngai-Ni", kind: "public" },
+        { date: "2027-02-20", name: "Zomi Namni", kind: "restricted" },
+        { date: "2027-02-25", name: "Players' Day", kind: "restricted" },
+        { date: "2027-03-05", name: "Jamat-ul-Vida", kind: "restricted" },
+        { date: "2027-03-07", name: "Shivaratri / Shab-e-Qadr", kind: "restricted" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-22", name: "Yaoshang (Doljatra)", kind: "public" },
+        { date: "2027-03-23", name: "Yaoshang (second day)", kind: "public" },
+        { date: "2027-03-25", name: "Yaosang (fourth day)", kind: "restricted" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-03-27", name: "Bijoy Govinda Halankar", kind: "restricted" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-05", name: "Baruni", kind: "restricted" },
+        { date: "2027-04-07", name: "Sajibu Nongmapanba (Cheiraoba)", kind: "public" },
+        { date: "2027-04-07", name: "Hun-Thadou Cultural Festival", kind: "restricted" },
+        { date: "2027-04-11", name: "177th Death Anniversary of Maharaja Nara Singh", kind: "restricted" },
+        { date: "2027-04-13", name: "Kongba Leithong Phatpa", kind: "restricted" },
+        { date: "2027-04-14", name: "Cheiraoba", kind: "public" },
+        { date: "2027-04-15", name: "Shilhenba", kind: "restricted" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "restricted" },
+        { date: "2027-04-23", name: "Khongjom Day", kind: "public" },
+        { date: "2027-05-01", name: "May Day (Labour Day)", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "restricted" },
+        { date: "2027-06-16", name: "Muharram", kind: "restricted" },
+        { date: "2027-07-05", name: "Kang (Rathajatra)", kind: "public" },
+        { date: "2027-07-13", name: "Kanglen (Punarjatra)", kind: "restricted" },
+        { date: "2027-07-15", name: "Harisayan", kind: "restricted" },
+        { date: "2027-07-28", name: "Akheri Chahar Shumba", kind: "restricted" },
+        { date: "2027-08-12", name: "Jhulon Houba", kind: "restricted" },
+        { date: "2027-08-13", name: "Patriot's Day", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day / Milad-un-Nabi", kind: "public" },
+        { date: "2027-08-17", name: "Jhulon Loiba", kind: "restricted" },
+        { date: "2027-08-25", name: "Janmashtami", kind: "public" },
+        { date: "2027-09-08", name: "Radha Ashtami", kind: "restricted" },
+        { date: "2027-09-11", name: "Heikru Hidongba", kind: "restricted" },
+        { date: "2027-09-17", name: "Tarpon Houba", kind: "restricted" },
+        { date: "2027-09-30", name: "Jananeta Irawat's Birthday", kind: "public" },
+        { date: "2027-09-30", name: "Tarpon Loiba", kind: "restricted" },
+        { date: "2027-10-01", name: "Mera Chaoren Houba", kind: "public" },
+        { date: "2027-10-02", name: "Gandhi Jayanti", kind: "public" },
+        { date: "2027-10-08", name: "Durga Ashtami (Bor Numit)", kind: "public" },
+        { date: "2027-10-10", name: "Kwak Jatra (Dussehra)", kind: "restricted" },
+        { date: "2027-10-15", name: "Mera Houchongba", kind: "public" },
+        { date: "2027-10-17", name: "Kuki Rising Day", kind: "restricted" },
+        { date: "2027-10-29", name: "Diwali (Deepavali)", kind: "public" },
+        { date: "2027-10-30", name: "Chaga Ngee / Govardhan Puja", kind: "restricted" },
+        { date: "2027-10-31", name: "Ningol Chakkouba", kind: "public" },
+        { date: "2027-11-01", name: "Kut", kind: "public" },
+        { date: "2027-11-06", name: "Gosta Ashtami", kind: "restricted" },
+        { date: "2027-11-14", name: "Guru Nanak's Birthday / Mera Waphukpa", kind: "restricted" },
+        { date: "2027-12-12", name: "Nupi Lal", kind: "public" },
+        { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
+        { date: "2027-12-25", name: "Christmas", kind: "public" },
+        { date: "2027-12-26", name: "Post Christmas", kind: "restricted" },
+        { date: "2027-12-31", name: "New Year's Eve", kind: "restricted" },
+      ],
+      secondary: [
+        { publisher: "SarkariJobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/manipur/", date: "2026-12-13", agrees: "all 29 general holidays, the 35 restricted and the 22 Negotiable Instruments Act days" },
+        { publisher: "factoHR", url: "https://factohr.com/holiday-list-in-india/manipur", date: "2026-12-14", agrees: "all 29 general holidays and the 1 April bank closing" },
+      ],
+    },
     2026: {
       sourceId: "mn-hol-2026",
       notified: "General Administration Department order No. LIB-101/1/2022-GAD-GAD (Part 1), 24 November 2025",
@@ -101,10 +195,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "24 November 2025",
-    note: "Manipur notified its 2026 list on 24 November 2025. The 2027 order was reported as issued on 22 October 2026, but no government site carried it on 2 December 2026.",
-  },
   factory: {
     act: "Manipur Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2021",
     national: 3,
@@ -113,18 +203,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: ["26 January", "15 August", "2 October"],
     workRule: "none",
   },
-  title: "Manipur Holidays 2027: Factory and Shop Rules",
+  title: "Manipur Holiday List 2027: 29 Holidays, Shop Rules",
   description:
-    "Manipur shops and establishments with 10 or more workers give 8 paid holidays: 26 Jan, 15 Aug, 2 Oct and 5 festivals agreed before the year. 2026 list in full.",
+    "Manipur's 2027 list: 29 general and 35 restricted holidays, Imoinu and Gaan-Ngai among them. Shops with 10 or more workers give 8 paid festival holidays.",
   heading: "Holidays in Manipur, 2027.",
-  lede: "Shops and establishments with ten or more workers give eight paid festival holidays a year: Republic Day, Independence Day, Gandhi Jayanti and five festivals agreed with the workers before the year begins. The state's 2027 list was not online on 2 December 2026; the 2026 list is below.",
+  lede: "The state's 2027 list closes its offices on 29 general holidays, Imoinu and Gaan-Ngai among them, with 35 restricted ones. Shops and establishments with ten or more workers follow a different rule: eight paid festival holidays a year, Republic Day, Independence Day, Gandhi Jayanti and five festivals agreed with the workers before the year begins.",
   glance: [
-    { label: "Paid festival holidays", note: "a year, shops and establishments", value: "8", key: true },
+    { label: "General holidays in 2027", note: "state offices", value: "29", key: true },
+    { label: "Shop festival holidays", note: "a year, with wages, 10 or more workers", value: "8" },
     { label: "Fixed days", note: "Republic Day, Independence Day, Gandhi Jayanti", value: "26 Jan, 15 Aug, 2 Oct" },
     { label: "Other five", note: "agreed between employer and workers", value: "Before the year" },
-    { label: "Covered", note: "shops and establishments", value: "10 or more workers" },
   ],
-  updatedFrom: "Manipur's 2026 holiday order and its Shops and Establishments Act, 2021",
+  updatedFrom: "Manipur's 2027 and 2026 holiday orders and its Shops and Establishments Act, 2021",
   rules: [
     {
       heading: "Factories",
@@ -165,12 +255,20 @@ export const holidayState: HolidayStateDetail = {
       answer: "No. Manipur has no Act on national and festival holidays for factories, and its Shops Act does not cover factory premises or establishments under the Factories Act.",
     },
     {
-      question: "Is Manipur's 2027 holiday list out?",
-      answer: "The 2027 order was reported as issued on 22 October 2026, but no government site carried it on 2 December 2026. The 2026 list, ordered on 24 November 2025, had 28 general holidays and 35 restricted holidays.",
+      question: "How many government holidays are there in Manipur in 2027?",
+      answer: "29 general holidays, Imoinu on 19 January and Gaan-Ngai on 20 January among them, and 35 restricted holidays, of which an employee may take two. The General Administration Department notified them on 22 October 2026, in the Manipur Gazette of 27 October. The list closes state government offices; shops follow the eight festival holidays above, and Manipur has no holidays Act for factories.",
     },
   ],
-  sourceIds: ["mn-hol-2026", "mn-shops-act-2021", "osh-code-2020"],
+  sourceIds: ["mn-hol-2027", "mn-hol-2026", "mn-shops-act-2021", "osh-code-2020"],
   sources: [
+    {
+      id: "mn-hol-2027",
+      title: "List of general, restricted and public holidays for 2027 (Annexure I: 29 general holidays; Annexure II: 35 restricted; Annexure III: 22 public holidays under the Negotiable Instruments Act), Manipur Gazette Extraordinary No. 243 of 27 October 2026 (the state e-Gazette's copy)",
+      number: "No. LIB-101/1/2022-GAD-GAD (Part 1)",
+      date: "2026-10-22",
+      authority: "General Administration Department, Government of Manipur",
+      url: "https://egazettemanipur.mn.gov.in/OPENFILE1.aspx?ID=243%2FEG%2F2026-27%2F27-10-2026+%28E.G.%29+&etype=SPECIAL",
+    },
     {
       id: "mn-hol-2026",
       title: "List of general, restricted and public holidays for 2026 (Annexure I: 28 general holidays; Annexure II: 35 restricted; Annexure III: 21 public holidays under the Negotiable Instruments Act)",
@@ -188,6 +286,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://manipur.gov.in/wp-content/uploads/2026/04/Manipur-Shops-and-Establishments-Regulation-of-Employment-and-Conditions-of-Service-Act-2021.pdf",
     },
   ],
-  hub: { list: "Not online", factory: "8 a year in shops: 3 national, 5 festival" },
-  checked: "2026-12-09",
+  hub: { list: "29 holidays, notified 22 Oct 2026", factory: "8 a year in shops: 3 national, 5 festival" },
+  checked: "2026-12-19",
 };

@@ -13,11 +13,11 @@ import type { HolidayStateDetail } from "../types";
  * 2025 (paras 1 to 11, Annexure I: 17 holidays, Annexure II: 34 restricted
  * holidays), a scan of the signed O.M. in the copy the CAG's office in Tamil
  * Nadu posts (cag.gov.in, served from its CDN; dopt.gov.in renders its
- * documents with script only). Later changes, kept out of the list and
- * named in its note: 14 Apr 2026 declared a holiday for Dr B.R. Ambedkar's
- * birthday (O.M. No. 12/4/2020-JCA of 9 Apr 2026, India Post's copy) and
- * Id-ul-Zuha in Delhi moved to 28 May (DoPT O.M. of 22 May 2026, read in
- * ICMR's circular of 25 May 2026).
+ * documents with script only). Later changes: Id-ul-Zuha in Delhi moved
+ * to 28 May (DoPT O.M. of 22 May 2026, read in ICMR's circular of 25 May
+ * 2026), applied to its row (19 Dec 2026); and 14 Apr 2026 declared a
+ * holiday for Dr B.R. Ambedkar's birthday (O.M. No. 12/4/2020-JCA of 9 Apr
+ * 2026, India Post's copy), for all central offices, named in the note.
  *
  * Left out: the state-wise lists of the Central Government Employees Welfare
  * Coordination Committees (the 3 variable holidays outside Delhi), found
@@ -99,7 +99,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-05-01", name: "Buddha Purnima", kind: "public" },
-        { date: "2026-05-27", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2026-05-28", name: "Id-ul-Zuha (Bakrid) (moved from 27 May)", kind: "public" },
         { date: "2026-06-26", name: "Muharram", kind: "public" },
         { date: "2026-08-15", name: "Independence Day", kind: "public" },
         { date: "2026-08-26", name: "Milad-un-Nabi or Id-e-Milad (Birthday of Prophet Mohammad)", kind: "public" },
@@ -145,11 +145,11 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
       ],
       restrictedNote:
-        "Each employee can take any two of the 34 restricted holidays, which are listed for offices in Delhi and New Delhi. Later O.M.s declared 14 April (Dr B.R. Ambedkar's birthday) a holiday for all central government offices and moved Id-ul-Zuha in Delhi and New Delhi to 28 May.",
+        "Each employee can take any two of the 34 restricted holidays, which are listed for offices in Delhi and New Delhi. Later O.M.s declared 14 April (Dr B.R. Ambedkar's birthday) a holiday for all central government offices, and moved Id-ul-Zuha in Delhi and New Delhi from 27 to 28 May, the date shown.",
       secondary: [
-        { publisher: "StaffNews", url: "https://www.staffnews.in/2025/07/list-of-holidays-2026-closed-holidays.html", date: "2025-07-06", agrees: "all 17 holidays" },
+        { publisher: "StaffNews", url: "https://www.staffnews.in/2025/07/list-of-holidays-2026-closed-holidays.html", date: "2025-07-06", agrees: "all 17 holidays as first notified (Id-ul-Zuha on 27 May)" },
         { publisher: "StaffNews", url: "https://www.staffnews.in/2025/07/list-of-holidays-2026-restricted-holidays.html", date: "2025-07-06", agrees: "all 34 restricted holidays" },
-        { publisher: "GConnect", url: "https://www.gconnect.in/news/holidays-to-be-observed-in-central-government-offices-during-the-year-2026.html", date: "2025-07-07", agrees: "all 17 holidays, all 34 restricted holidays and the O.M.'s date" },
+        { publisher: "GConnect", url: "https://www.gconnect.in/news/holidays-to-be-observed-in-central-government-offices-during-the-year-2026.html", date: "2025-07-07", agrees: "all 17 holidays as first notified (Id-ul-Zuha on 27 May), all 34 restricted holidays and the O.M.'s date" },
       ],
     },
   },
@@ -241,5 +241,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "17 holidays, notified 16 Jul 2026", factory: "None: each state's Act applies" },
-  checked: "2026-12-09",
+  checked: "2026-12-19",
 };

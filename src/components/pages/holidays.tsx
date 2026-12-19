@@ -238,6 +238,10 @@ export function HolidayHubPage() {
   const rows = HOLIDAY_STATE_SLUGS.filter((key) => linkable(holidayStatePath(key), "en-IN"))
     .map((key) => ({ key, ...holidayStates[key] }))
     .sort((a, b) => (a.key === "central" ? -1 : b.key === "central" ? 1 : a.name.localeCompare(b.name)));
+  // The lead year's lists shown, recounted from the state files (19 Dec 2026).
+  const glance = t.glance.map((g) =>
+    g.label === `${HOLIDAY_YEAR} lists here` ? { ...g, value: String(rows.filter((r) => r.lists[HOLIDAY_YEAR]).length), note: `of the ${rows.length} governments here` } : g,
+  );
   return (
     <>
       <JsonLd
@@ -250,7 +254,7 @@ export function HolidayHubPage() {
         })}
       />
       <JsonLd data={faqSchema(t.faqs)} />
-      <TopicHero path={t.path} breadcrumb={t.breadcrumb} heading={t.heading} lede={t.lede} glance={t.glance} checked={t.checked} updatedFrom={t.updatedFrom} />
+      <TopicHero path={t.path} breadcrumb={t.breadcrumb} heading={t.heading} lede={t.lede} glance={glance} checked={t.checked} updatedFrom={t.updatedFrom} />
       <Section id="states" className="pt-10 sm:pt-14 lg:pt-16">
         <div className="wage-table-scroll">
           <table className="wage-table is-index">

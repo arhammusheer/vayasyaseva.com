@@ -14,7 +14,7 @@ import { wageStatePath } from "@/content/registry/identifiers";
 
 const RULES_LINK = { href: wageStatePath("karnataka"), label: "Karnataka minimum wages" };
 
-const KA_DUES = "Professional Tax is ₹200 a month on wages of ₹25,000 or more, and the Labour Welfare Fund is ₹50 from the worker and ₹100 from the employer each year.";
+const KA_DUES = "Professional Tax is ₹200 a month on wages of ₹25,000 or more (₹300 in February), and the Labour Welfare Fund is ₹50 from the worker and ₹100 from the employer each year.";
 
 const wagesFaq = (zone: string): FaqItem => ({
   question: "Which minimum wage and rules apply?",

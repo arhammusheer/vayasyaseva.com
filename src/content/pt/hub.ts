@@ -76,7 +76,7 @@ export const ptHubSources: StatutorySource[] = [
   {
     id: "jk-pt-2021",
     title: "Certificate that no taxes on professions, trades, callings and employments are charged in the Union Territory of Jammu and Kashmir",
-    number: "Certificate No. 47",
+    number: "No. GST/Rate/II/838/057",
     date: "2021-10-18",
     authority: "Commissioner of State Taxes, Jammu and Kashmir",
     url: "https://jkcomtax.gov.in/pdf/propertytax.pdf",

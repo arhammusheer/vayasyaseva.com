@@ -165,7 +165,7 @@
           "Agents"
         ],
         "summary": "Apply for work for a job seeker, text only (AI agents)",
-        "description": "Open route for AI agents and assistants: no CAPTCHA, no key. One request sends a text application. Ask the person for their details in conversation, tell them they must be 18 or older and that Vayasya Seva never charges a fee for a job, and get their agreement before sending. To include files, use /api/agent/jobs/start instead.",
+        "description": "Open route for AI agents and assistants: no CAPTCHA, no key. One request sends a text application. Ask the person for their details in conversation, tell them they must be 18 or older and that Vayasya Seva charges no fee for a job, and get their agreement before sending. To include files, use /api/agent/jobs/start instead.",
         "operationId": "agentSubmitJobApplication",
         "security": [],
         "requestBody": {

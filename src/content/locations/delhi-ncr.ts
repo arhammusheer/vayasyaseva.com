@@ -8,15 +8,14 @@ import type { LocationCopy } from "./types";
  * No tenant names, registrations, headcount or shift patterns are claimed.
  */
 
-const HR_WAGE = { label: "Haryana minimum wage notification No. 2/25/26-2 Lab, 9 Apr 2026 (gazette copy)", url: "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/04/HAMWA2026Sep4.pdf" };
+const HR_WAGE = { label: "Haryana Labour Department: minimum wage notification No. 2/25/26-2 Lab., 9 Apr 2026", url: "https://storage.hrylabour.gov.in/uploads/labour_laws/Y2026/April/W2/D09/1775725409.pdf" };
 const HR_ENFORCE = { label: "Haryana Labour Department: order to enforce minimum wages, 5 Oct 2026", url: "https://storage.hrylabour.gov.in/uploads/labour_laws/Y2026/Oct/W1/D05/1791186016.pdf" };
 const UP_WAGE = { label: "UP Labour Department: minimum wage order No. 374/36-2-2026-2041256, 17 Apr 2026", url: "https://uplabour.gov.in/MediaGallery/TickerScrolls/document-34.pdf" };
+const UP_VDA = { label: "UP Labour Commissioner: variable dearness allowance from 1 Oct 2026, No. I/1498869/2026-2041256, 21 Oct 2026", url: "https://uplabour.gov.in/lc/MediaGallery/TickerScrolls/MinWages_VDAin74sheduledemploymentdated21-10-2026.pdf" };
 const DL_WAGE = { label: "Delhi Labour Department: minimum wage order of 15 Apr 2025", url: "https://labour.delhi.gov.in/sites/default/files/Labour/generic_multiple_files/da15april2025.pdf" };
 const DL_RATES = { label: "Delhi Labour Department: current minimum wage rates", url: "https://labour.delhi.gov.in/labour/current-minimum-wage-rate" };
-const HR_LWF = { label: "SCC Online: Haryana Labour Welfare Fund contribution revised, 2026", url: "https://www.scconline.com/blog/post/2026/05/11/haryana-labour-welfare-fund-contribution-revised-2026/" };
-const DL_LWF = { label: "greytHR: Delhi Labour Welfare Fund rules", url: "https://www.greythr.com/wiki/acts/delhi-labour-welfare-fund-rules" };
-const HR_LOCAL_HC = { label: "LiveLaw: High Court strikes down Haryana's 75% local quota, 17 Nov 2023", url: "https://www.livelaw.in/high-court/punjab-and-haryana-high-court/punjab-haryana-high-court-struck-down-75-reservation-for-haryana-domicile-in-private-sector-unconstitutional-242457" };
-const HR_LOCAL_SC = { label: "LiveLaw: Supreme Court notice on Haryana's appeal, Feb 2024", url: "https://www.livelaw.in/top-stories/supreme-court-haryana-government-punjab-and-haryana-high-court-75-percent-domicile-quota-unconstitutional-248522" };
+const HR_LWF = { label: "Haryana Labour Welfare Board: contribution ceiling from 1 January 2026 (copy of the signed notice, hosted by SGCMS)", url: "https://www.sgcms.com/regulatory-updates/wp-content/uploads/2026/05/Haryana-LWF-Revised-Rates.pdf" };
+const DL_LWF = { label: "Delhi Labour Welfare Board: constitution of the Labour Welfare Fund for Delhi", url: "https://dlwb.delhi.gov.in/dlwb/constitution-labour-welfare-fund-national-capital-territory-delhi-notification-ii" };
 const GRAP = { label: "Commission for Air Quality Management: Graded Response Action Plan", url: "https://caqm.nic.in/index1.aspx?lsid=4217&lev=2&lid=4216&langid=1" };
 
 const RULE_LINKS = {
@@ -67,7 +66,7 @@ export const delhiNcrPages: LocationCopy[] = [
         category: "commercial",
       },
     ],
-    sources: [HR_WAGE, HR_ENFORCE, UP_WAGE, DL_WAGE, DL_RATES, GRAP, HR_LWF, DL_LWF, HR_LOCAL_HC, HR_LOCAL_SC, { label: "DPCC response in NGT Appeal No. 39 of 2026 (Delhi industrial areas and unit counts)", url: "https://www.greentribunal.gov.in/sites/default/files/news_updates/RESPONSE%20BY%20DPCC%20IN%20APPEAL%20NO.%2039%20of%202026%20HARJEET%20SINGH%20VS%20DPCC%20and%20ORS.pdf" }],
+    sources: [HR_WAGE, HR_ENFORCE, UP_WAGE, UP_VDA, DL_WAGE, DL_RATES, GRAP, HR_LWF, DL_LWF, { label: "DPCC response in NGT Appeal No. 39 of 2026 (Delhi industrial areas and unit counts)", url: "https://www.greentribunal.gov.in/sites/default/files/news_updates/RESPONSE%20BY%20DPCC%20IN%20APPEAL%20NO.%2039%20of%202026%20HARJEET%20SINGH%20VS%20DPCC%20and%20ORS.pdf" }],
     // Drafts pending native review (docs/hindi-glossary.md).
     translations: {
       "hi-IN": {
@@ -194,8 +193,6 @@ export const delhiNcrPages: LocationCopy[] = [
       HR_WAGE,
       HR_ENFORCE,
       HR_LWF,
-      HR_LOCAL_HC,
-      HR_LOCAL_SC,
       { label: "Swarajya: proposed Gurugram metro expansion (secondary)", url: "https://swarajyamag.com/amp/story/news-brief/gurugrams-rs-10000-crore-metro-dream-takes-shape-with-36-km-expansion-plan" },
     ],
     // Drafts pending native review (docs/hindi-glossary.md).
@@ -307,6 +304,7 @@ export const delhiNcrPages: LocationCopy[] = [
     ],
     sources: [
       UP_WAGE,
+      UP_VDA,
       // GNIDA's own site stopped answering (Oct 2026); the CAG audit gives January 1991, the Ecotech sectors and Surajpur.
       { label: "CAG: performance audit of GNIDA, Report No. 4 of 2023", url: "https://cag.gov.in/ag1/uttar-pradesh/en/audit-report/details/122410" },
       { label: "MSME-DI: District profile, Gautam Buddha Nagar (2012–13)", url: "https://dcmsme.gov.in/old/dips/DIP%20Report%20Gautam%20Budh%20Nagar.pdf" },
@@ -433,6 +431,7 @@ export const delhiNcrPages: LocationCopy[] = [
       { label: "UPSDM: Ghaziabad district skill plan", url: "https://www.upsdm.gov.in/Content/WebAssets/DSDP/GHAZIABAD.pdf" },
       HR_WAGE,
       UP_WAGE,
+      UP_VDA,
       HR_LWF,
       { label: "Swarajya: Namo Bharat corridor fully open (secondary)", url: "https://swarajyamag.com/amp/story/infrastructure/indias-first-rrts-fully-operational-as-pm-modi-dedicates-final-26-km-of-82-km-delhimeerut-namo-bharat-corridor-to-nation" },
     ],

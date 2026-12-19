@@ -22,12 +22,29 @@ import type { HolidayStateDetail } from "../types";
  * state e-Gazette, which serves them only through its search form, so the
  * source points at that form. Festivals the notification names as falling
  * on a Sunday (not declared, but holidays where Sunday is a working day)
- * are in restrictedNote, not in the list. The 2027 list is reported as
- * notified: No. 10/सा०अव०-03-04/2026 का.7024, about 25 Nov 2026 (TeamLease,
- * 25 Nov; DCPSOL, 1 Dec: 23 gazetted holidays and 18 by executive order).
- * No government copy was found: the e-Gazette's list of published
- * notifications (8 Dec back to 13 Oct 2026, read 14 Dec 2026) has no
- * holiday notification from Personnel, so no 2027 dates are carried.
+ * are in restrictedNote, not in the list. The gazette numbers (542 and 572
+ * of 2025; 64, 373 and 279 of 2026) were read off the copies on 19 Dec 2026.
+ *
+ * The 2027 list is Personnel Department notification No. 10/सा०अव०-03-04/2026
+ * का०-7024 of 25 Nov 2026, Jharkhand Gazette Extraordinary No. 571 of
+ * 2 Dec 2026 (6 pages, Hindi), read on 19 Dec 2026 from the e-Gazette's
+ * copy: its notification search (Personnel, Administrative Reforms &
+ * Rajbhasha Department, notification number 7024) lists it as gazette 571,
+ * pages 1 to 6, dated 25/11/2026. It was not in the recent-notifications
+ * list read on 14 Dec 2026. The PDF is typeset, not scanned; its text layer
+ * drops Devanagari conjuncts, so names were read from the rendered pages
+ * and dates and weekdays from both. Schedule 1 (23 holidays under the
+ * Negotiable Instruments Act) and Schedule 2 (18 under executive orders)
+ * are listed as public, Schedule 3's one day (1 April, not for government
+ * offices) as bank. Every printed weekday agrees with the calendar. As in
+ * 2026, the festivals the notes name as falling on a Sunday (15 August
+ * Independence Day and Milad-un-Nabi, 14 November Guru Nanak Jayanti,
+ * 12 September Karma Puja (Phulkhonsi), 31 October Bhaiya Dooj and
+ * Chitragupta Puja) are in restrictedNote, not in the list. Note ii keeps
+ * the five-day week in the Secretariat and the six-day week in field
+ * offices. factoHR agrees with every date and schedule, 1 April and the
+ * Sunday festivals included; SarkariJobs with all 23 and 18 (it leaves out
+ * 1 April). DCPSOL and TeamLease RegTech give the number and counts only.
  *
  * Left out: the 1976 Act's casual and sick leave beyond the seven days of
  * s.4, and any Jharkhand amendment to the Schedule or to s.12-A (none found
@@ -37,6 +54,70 @@ export const holidayState: HolidayStateDetail = {
   slug: "jharkhand",
   name: "Jharkhand",
   lists: {
+    2027: {
+      sourceId: "jh-hol-2027",
+      notified: "Personnel, Administrative Reforms and Rajbhasha Department notification No. 10/सा०अव०-03-04/2026 का०-7024, 25 November 2026",
+      restrictedNote:
+        "23 holidays under the Negotiable Instruments Act, 18 more under executive orders that close state government and revenue offices, and the 1 April bank closing for banks only. Four days fall on a Sunday and were not declared separately: Independence Day and Milad-un-Nabi (15 August), Karma Puja (Phulkhonsi, 12 September), Bhaiya Dooj and Chitragupta Puja (31 October) and Guru Nanak Jayanti (14 November); they are holidays where Sunday is a working day. Islamic festival dates depend on the moon.",
+      holidays: [
+        { date: "2027-01-12", name: "Sohrai", kind: "public" },
+        { date: "2027-01-13", name: "Sohrai (Khuntaw)", kind: "public" },
+        { date: "2027-01-14", name: "Makar Sankranti", kind: "public" },
+        { date: "2027-01-23", name: "Subhas Chandra Bose Jayanti", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-11", name: "Basant Panchami", kind: "public" },
+        { date: "2027-02-20", name: "Sant Ravidas Jayanti", kind: "public" },
+        { date: "2027-03-06", name: "Maha Shivaratri", kind: "public" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-22", name: "Holika Dahan", kind: "public" },
+        { date: "2027-03-23", name: "Holi", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-09", name: "Sarhul", kind: "public" },
+        { date: "2027-04-10", name: "Sarhul (Phulkhonsi)", kind: "public" },
+        { date: "2027-04-14", name: "Ambedkar Jayanti", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2027-05-01", name: "Labour Day", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima / Pandit Raghunath Murmu's Birthday", kind: "public" },
+        { date: "2027-06-16", name: "Muharram", kind: "public" },
+        { date: "2027-06-30", name: "Hul Diwas", kind: "public" },
+        { date: "2027-07-05", name: "Rath Yatra", kind: "public" },
+        { date: "2027-08-09", name: "Vishwa Adivasi Diwas", kind: "public" },
+        { date: "2027-08-17", name: "Raksha Bandhan", kind: "public" },
+        { date: "2027-08-25", name: "Janmashtami", kind: "public" },
+        { date: "2027-09-04", name: "Ganesh Chaturthi", kind: "public" },
+        { date: "2027-09-11", name: "Karma Puja", kind: "public" },
+        { date: "2027-09-17", name: "Vishwakarma Puja", kind: "public" },
+        { date: "2027-10-01", name: "Sharadiya Navratri (Kalash Sthapana)", kind: "public" },
+        { date: "2027-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
+        { date: "2027-10-06", name: "Dussehra (Maha Saptami)", kind: "public" },
+        { date: "2027-10-07", name: "Maha Ashtami", kind: "public" },
+        { date: "2027-10-08", name: "Maha Navami", kind: "public" },
+        { date: "2027-10-09", name: "Vijayadashami", kind: "public" },
+        { date: "2027-10-29", name: "Diwali", kind: "public" },
+        { date: "2027-10-30", name: "Govardhan Puja", kind: "public" },
+        { date: "2027-11-04", name: "Surya Shashthi Dala Chhath (evening arghya)", kind: "public" },
+        { date: "2027-11-05", name: "Surya Shashthi Dala Chhath (morning arghya)", kind: "public" },
+        { date: "2027-11-15", name: "Bhagwan Birsa Munda Jayanti / State Foundation Day", kind: "public" },
+        { date: "2027-12-25", name: "Christmas", kind: "public" },
+      ],
+      secondary: [
+        {
+          publisher: "factoHR",
+          url: "https://factohr.com/holiday-list-in-india/jharkhand",
+          date: "2026-12-14",
+          agrees: "all 23 Negotiable Instruments Act holidays, the 18 under executive orders and the 1 April bank closing, each in its schedule, and the four Sunday festivals",
+        },
+        {
+          publisher: "SarkariJobs",
+          url: "https://www.sarkarijobs.com/government-holidays/india-2027/jharkhand/",
+          date: "2026-12-13",
+          agrees: "all 23 Negotiable Instruments Act holidays and the 18 under executive orders (it leaves out the 1 April bank closing)",
+        },
+      ],
+    },
     2026: {
       sourceId: "jh-hol-2026",
       notified:
@@ -96,10 +177,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "10 December 2025",
-    note: "Jharkhand notified its 2026 list on 10 December 2025. Its 2027 list is reported as notified (No. 7024, about 25 November 2026), but no government copy was online on 14 December 2026.",
-  },
   factory: {
     act: "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976, as continued in Jharkhand",
     national: 4,
@@ -108,18 +185,18 @@ export const holidayState: HolidayStateDetail = {
     compulsory: ["26 January", "1 May", "15 August", "2 October"],
     workRule: "double-or-substitute",
   },
-  title: "Jharkhand Holidays 2027: Factory and Shop Rules",
+  title: "Jharkhand Holiday List 2027: 41 Holidays, Factories",
   description:
-    "Jharkhand factories give 8 paid holidays a year: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 festivals the workers pick. Shops give 3 national and 5 festival days.",
+    "Jharkhand's 2027 list: 23 holidays under the NI Act and 18 by executive order. Factories give 8 paid holidays: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 festivals.",
   heading: "Holidays in Jharkhand, 2027.",
-  lede: "Factories and plantations give eight paid holidays a year: 26 January, 1 May, 15 August, 2 October and four festivals each worker picks from the Act's list. Shops give three national holidays and five festival days. The state's 2027 list for its offices is reported as notified, but no government copy is online yet.",
+  lede: "The state's 2027 list closes its offices on 41 days: 23 holidays under the Negotiable Instruments Act and 18 by executive order, Sohrai, Sarhul and Karma Puja among them. Factories and plantations follow a different rule: eight paid holidays a year, 26 January, 1 May, 15 August, 2 October and four festivals each worker picks from the Act's list. Shops give three national holidays and five festival days.",
   glance: [
-    { label: "Factory holidays", note: "a year, with wages", value: "8", key: true },
+    { label: "Holidays in 2027", note: "state offices: 23 under the NI Act, 18 by executive order", value: "41", key: true },
+    { label: "Factory holidays", note: "a year, with wages", value: "8" },
     { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
-    { label: "Casual leave", note: "a year, besides other leave", value: "7 days" },
     { label: "Working one", note: "or wages and a day off within three days", value: "Twice the wages" },
   ],
-  updatedFrom: "Jharkhand's 2026 notification and its amendments, the 1976 Holidays Act and Rules, and the Shops Act",
+  updatedFrom: "Jharkhand's 2027 notification, the 2026 notification and its amendments, the 1976 Holidays Act and Rules, and the Shops Act",
   rules: [
     {
       heading: "Factories",
@@ -166,16 +243,25 @@ export const holidayState: HolidayStateDetail = {
       answer: "The worker chooses: twice the day's wages, or the day's wages and a paid holiday on another day within three days. The employer serves 48 hours' notice first and records it in Form 1.",
     },
     {
-      question: "Is Jharkhand's 2027 holiday list out?",
-      answer: "It is reported as notified, as No. 7024 of about 25 November 2026, but no government copy was online on 14 December 2026, so we do not list its dates yet. The 2026 list came on 10 December 2025, and three amendments followed for the polling day, Ram Navami and Bakrid. The factory and shop holidays do not wait for it.",
+      question: "How many government holidays are there in Jharkhand in 2027?",
+      answer: "41: 23 under the Negotiable Instruments Act and 18 under executive orders, which together close state government and revenue offices. Banks also close on 1 April. Four days fall on a Sunday and are not declared separately, Independence Day among them. The Personnel Department notified the list on 25 November 2026 (No. 7024), and the Jharkhand Gazette carried it on 2 December. Factories and shops follow the Acts above.",
     },
   ],
-  sourceIds: ["jh-hol-2026", "jh-hol-act-1976", "jh-hol-shops-act-1953", "osh-code-2020"],
+  sourceIds: ["jh-hol-2027", "jh-hol-2026", "jh-hol-act-1976", "jh-hol-shops-act-1953", "osh-code-2020"],
   sources: [
+    {
+      id: "jh-hol-2027",
+      title:
+        "Holidays for 2027 under the Negotiable Instruments Act (Schedule 1: 23), executive orders (Schedule 2: 18) and the bank closing (Schedule 3), in Hindi: Jharkhand Gazette Extraordinary No. 571 of 2 December 2026; on the e-Gazette's notification search, choose the Personnel, Administrative Reforms & Rajbhasha Department, enter notification number 7024 and open gazette 571",
+      number: "No. 10/सा०अव०-03-04/2026 का०-7024",
+      date: "2026-11-25",
+      authority: "Personnel, Administrative Reforms and Rajbhasha Department, Government of Jharkhand",
+      url: "https://egazette.jharkhand.gov.in/SearchNotification.aspx",
+    },
     {
       id: "jh-hol-2026",
       title:
-        "Holidays for 2026 under the Negotiable Instruments Act, executive orders and the bank closing (Schedules 1 to 3), with the amendments for the municipal polling day (886), Ram Navami (1857) and Bakrid (3453) and corrigendum 7254: Jharkhand Gazette Extraordinary 542 of 2025 and 64, 373 and 279 of 2026, found on the e-Gazette's notification search under the Personnel Department",
+        "Holidays for 2026 under the Negotiable Instruments Act, executive orders and the bank closing (Schedules 1 to 3), with the amendments for the municipal polling day (886), Ram Navami (1857) and Bakrid (3453) and corrigendum 7254: Jharkhand Gazette Extraordinary No. 542 (7244) and No. 572 (7254) of 2025 and Nos. 64 (886), 373 (1857) and 279 (3453) of 2026, in Hindi; on the e-Gazette's notification search, choose the Personnel, Administrative Reforms & Rajbhasha Department and enter the notification number",
       number: "No. 10/सा०अव०-03-03/2025 का०-7244",
       date: "2025-12-10",
       authority: "Personnel, Administrative Reforms and Rajbhasha Department, Government of Jharkhand",
@@ -200,6 +286,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/Jharkhand_ShopEstablishment_Act.pdf",
     },
   ],
-  hub: { list: "Reported, not online", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-14",
+  hub: { list: "41 holidays, notified 25 Nov 2026", factory: "8 a year: 4 fixed, 4 festival" },
+  checked: "2026-12-19",
 };

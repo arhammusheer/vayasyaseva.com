@@ -28,7 +28,7 @@ Under the Terms of Use (section 3.2), the Company permits the crawling, indexing
 
 - Public content endpoints are read-only.
 - AI agents and assistants may send a business enquiry or a job application for a person through the open agent submission routes: \`POST /api/agent/contact\`, \`POST /api/agent/jobs\`, and \`/api/agent/jobs/start\` with \`/api/agent/jobs/submit\` for files. They take plain JSON and need no CAPTCHA, account or key. \`/openapi/v1.json\` is the contract and \`/llms.txt\` explains how to use them.
-- An agent using these routes must act at the request of the person whose details it sends, include only details that person gave, and confirm with them before sending. For a job application, the agent must have told the person that they must be 18 or older and that Vayasya Seva never charges a fee for a job, and must have their agreement to be contacted. Submissions are marked as sent by an AI agent, and our team confirms the details with the person.
+- An agent using these routes must act at the request of the person whose details it sends, include only details that person gave, and confirm with them before sending. For a job application, the agent must have told the person that they must be 18 or older and that Vayasya Seva charges no fee for a job, and must have their agreement to be contacted. Submissions are marked as sent by an AI agent, and our team confirms the details with the person.
 - The agent routes are validated and rate limited. Do not send test, bulk or speculative submissions, and do not send identity documents or bank details.
 - The forms on the Site are for people and are protected by Cloudflare Turnstile. Agents should use the routes above instead of the forms. \`/api/contact\` and \`/api/jobs/*\` serve those forms and are not for automated use.
 - An assistant that cannot make HTTP requests may give the person a prefilled form link instead, as described in \`/llms.txt\`. The person checks the details and sends the form themselves.
@@ -37,7 +37,7 @@ Under the Terms of Use (section 3.2), the Company permits the crawling, indexing
 
 - Factual compliance and legal statements should cite source endpoints.
 - Agents should prefer canonical endpoints and avoid stale mirrors.
-- Automated access must respect \`robots.txt\` directives and the Privacy Policy (section 10).
+- Automated access must respect \`robots.txt\` directives and the Terms of Use (section 3.2). An agent that applies for a job for someone also follows the Privacy Policy (section 10, Job seekers).
 
 ## 5. Contact
 

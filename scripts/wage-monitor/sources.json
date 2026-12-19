@@ -1064,6 +1064,11 @@
         "topic": "codes"
       },
       {
+        "url": "https://egazette.gov.in/WriteReadData/2025/268694.pdf",
+        "name": "Corrigendum to the Social Security commencement order (sections 15, 16 and 164), S.O. 5936(E)",
+        "topic": "codes"
+      },
+      {
         "url": "https://egazette.gov.in/WriteReadData/2025/267884.pdf",
         "name": "Commencement of the OSH Code, S.O. 5321(E)",
         "topic": "codes"
@@ -1930,8 +1935,33 @@
         "topic": "holidays"
       },
       {
-        "url": "https://obps.jk.gov.in/BPAMSClient/HomePageHtml/HolidayOrder.pdf",
-        "name": "List of holidays for the calendar year 2026 (Annexure A: 28 holidays throughout the Union territory; Annexure B: provincial, local and restricted holidays), in the copy on the J&K building permission portal",
+        "url": "https://egazette.servantsofknowledge.in/details/in.gazette.punjabdsa.2026-10-30.92869/pdf/",
+        "name": "Public holidays in offices under the Punjab Government during 2027, with the restricted holidays, Punjab Government Gazette Part I, No. 44 of 30 October 2026 (the Indian Gazettes archive's mirror of the Department of Printing and Stationery's e-Gazette file)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://csharyana.gov.in/wp-content/uploads/2026/12/Declaration-of-Holidays.pdf",
+        "name": "Public holidays in Haryana Government offices during 2027 (Schedule I: gazetted; II: restricted; III: Negotiable Instruments Act; IV: special days)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://hrinformative.com/wp-content/uploads/2026/11/Keralam-State-Holidays-List-2027-Notification.pdf",
+        "name": "Public holidays for public offices in Keralam in 2027, and under the Negotiable Instruments Act (Kerala Gazette Extraordinary Nos. 2800 and 2801, 18 October 2026, as hrinformative published them; the e-Gazette's link opens only inside a session)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://egazettemanipur.mn.gov.in/OPENFILE1.aspx?ID=243%2FEG%2F2026-27%2F27-10-2026+%28E.G.%29+&etype=SPECIAL",
+        "name": "List of general, restricted and public holidays for 2027, Manipur Gazette Extraordinary No. 243 of 27 October 2026 (the state e-Gazette's copy)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://comply4hr.com/noti/2016/SIKSNE2026Oct13.pdf",
+        "name": "Sikkim: public holidays in government offices, public sector undertakings and educational institutions for 2027, and restricted holidays (the signed notification, as Comply4HR published it; no government host had it on 19 December 2026)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://meghalaya.gov.in/sites/default/files/circulars/GAA_33_98_Pt_100.pdf",
+        "name": "Meghalaya office order No. GAA.33/98/Pt/100, 4 December 2026: offices and courts closed on 28, 29 and 31 December 2026 as compensatory holidays, open on 27 February, 13 March and 27 March 2027 instead",
         "topic": "holidays"
       },
       {
@@ -2852,6 +2882,12 @@
         "topic": "holidays",
         "match": "holiday|अवकाश की सूची",
         "allowEmpty": true
+      },
+      {
+        "url": "https://jkgad.nic.in/En/SearchOrder.aspx",
+        "name": "General Administration Department, J&K: order search (cited for Government Order No. 1894-JK(GAD) of 2025, the 2026 holiday list, which opens from its results; watched for whether the search page still loads)",
+        "topic": "holidays",
+        "match": "search by order subject"
       }
     ],
     "listings": [

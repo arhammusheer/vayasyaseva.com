@@ -200,7 +200,7 @@ export function ProfessionalTaxHubPage() {
             </tbody>
           </table>
         </div>
-        <p className="wage-note">Where it is levied, the employer deducts it from salary and pays it to the state, or in Tamil Nadu, Kerala and Puducherry to the local body, twice a year. Open a state for its bands, due dates and a calculator.</p>
+        <p className="wage-note">Where it is levied, the employer deducts it from salary and pays it to the state; in Gujarat to the municipal corporation, municipality or district panchayat, and in Tamil Nadu, Kerala and Puducherry to the local body twice a year. Open a state for its bands, due dates and a calculator.</p>
       </Section>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
       <Doors doors={doors} />

@@ -4,7 +4,7 @@
 // tests run it against fixtures; fetchSource is the real one. No GitHub here.
 import https from "node:https";
 import { constants as cryptoConstants } from "node:crypto";
-import { clipText, describeDocument, diffLines, documentLinks, htmlText, linkKey, sha256, spaBundleLinks, spaLinkId, spaScript, withFigures, wpDocumentLinks } from "./extract.mjs";
+import { clipText, decodeEntities, describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, linkKey, sha256, spaBundleLinks, spaLinkId, spaScript, withFigures, wpDocumentLinks } from "./extract.mjs";
 
 export const STATE_VERSION = 1;
 /** A source that fails on this many consecutive days is an alert. */
@@ -59,8 +59,8 @@ export const targetKey = (t) => {
  * sorted (pages that reorder their text are stable). `ignore` drops lines that match but are not
  * news, such as a lead page's state menu and category tags.
  */
-export const pageLines = (html, match, ignore = null) =>
-  [...new Set(htmlText(html).split("\n").map((l) => l.trim()).filter((l) => l && match.test(l) && !ignore?.test(l)))].sort();
+export const pageLines = (html, match, ignore = null, { raw = false } = {}) =>
+  [...new Set((raw ? decodeEntities(html) : htmlText(html)).split("\n").map((l) => (raw ? l.replace(/\s+/g, " ") : l).trim()).filter((l) => l && match.test(l) && !ignore?.test(l)))].sort();
 
 /**
  * A Telangana High Court case, read from the cause list site's case lookup
@@ -101,6 +101,18 @@ export function tshcCaseLines(body) {
 }
 
 const USER_AGENT = "vayasyaseva.com wage source monitor (+https://vayasyaseva.com/minimum-wages)";
+/**
+ * The user agent for sources.json `plainUserAgentHosts`, whose firewalls refuse ours. A whole browser string:
+ * tggazette.cgg.gov.in's firewall rejects a bare "Mozilla/5.0" too, with a small "Request Rejected" page
+ * whose support ID changes on every request (read as a changed gazette every day, 13 to 19 Dec 2026).
+ */
+export const BROWSER_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+/**
+ * The user agent for sources.json `bareUserAgentHosts`: labour.rajasthan.gov.in's firewall answers both ours and
+ * the whole browser string with a 730-byte "This page can't be displayed" page, and the page itself to a bare
+ * "Mozilla/5.0" (Dec 2026).
+ */
+export const BARE_USER_AGENT = "Mozilla/5.0";
 /** Per request, body included. A host that hangs costs this once per run (see fetchAll). */
 export const TIMEOUT_MS = 45_000;
 
@@ -122,31 +134,35 @@ export async function fetchSource(url, { attempts = 2, retryDelayMs = 5_000, fet
 }
 
 /**
- * A fetch for hosts whose TLS needs legacy renegotiation (siidcul.com,
- * punjabassembly.gov.in): browsers and curl allow it, Node's fetch refuses
- * with ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED. Only the hosts listed in
- * sources.json `legacyTlsHosts` use it. Follows up to five redirects; the
- * response has the fields fetchSource reads.
+ * A fetch over node:https with extra request options, for hosts Node's fetch cannot read; the response has the
+ * fields fetchSource reads and up to five redirects are followed. legacyTlsFetch: hosts whose TLS needs legacy
+ * renegotiation (siidcul.com, punjabassembly.gov.in; sources.json `legacyTlsHosts`): browsers and curl allow it,
+ * fetch refuses with ERR_SSL_UNSAFE_LEGACY_RENEGOTIATION_DISABLED. lenientHttpFetch: hosts whose server breaks
+ * HTTP/1.1 framing (sources.json `lenientHttpHosts`): mptax.mp.gov.in's Oracle Application Server 10g writes each
+ * chunk size with a trailing space ("7b \r\n"), which fetch rejects as "Invalid character in chunk size" (Dec 2026).
  */
-export function legacyTlsFetch(url, { headers = {}, signal } = {}, redirects = 5) {
-  return new Promise((resolve, reject) => {
-    const req = https.get(url, { headers, signal, secureOptions: cryptoConstants.SSL_OP_LEGACY_SERVER_CONNECT }, (res) => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
-        res.resume();
-        resolve(legacyTlsFetch(new URL(res.headers.location, url).href, { headers, signal }, redirects - 1));
-        return;
-      }
-      const chunks = [];
-      res.on("data", (c) => chunks.push(c));
-      res.on("end", () => {
-        const body = Buffer.concat(chunks);
-        resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, headers: { get: (k) => res.headers[k.toLowerCase()] ?? null }, arrayBuffer: async () => body });
+const httpsGetFetch = (requestOptions) =>
+  function get(url, { headers = {}, signal } = {}, redirects = 5) {
+    return new Promise((resolve, reject) => {
+      const req = https.get(url, { headers, signal, ...requestOptions }, (res) => {
+        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+          res.resume();
+          resolve(get(new URL(res.headers.location, url).href, { headers, signal }, redirects - 1));
+          return;
+        }
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () => {
+          const body = Buffer.concat(chunks);
+          resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, headers: { get: (k) => res.headers[k.toLowerCase()] ?? null }, arrayBuffer: async () => body });
+        });
+        res.on("error", reject);
       });
-      res.on("error", reject);
+      req.on("error", (error) => reject(Object.assign(new Error(error.message), { cause: { code: error.code } })));
     });
-    req.on("error", (error) => reject(Object.assign(new Error(error.message), { cause: { code: error.code } })));
-  });
-}
+  };
+export const legacyTlsFetch = httpsGetFetch({ secureOptions: cryptoConstants.SSL_OP_LEGACY_SERVER_CONNECT });
+export const lenientHttpFetch = httpsGetFetch({ insecureHTTPParser: true });
 
 /**
  * A fetch through the monitor's relay (relay/worker.mjs, a Cloudflare
@@ -186,6 +202,22 @@ export function hostBreaker(fetcher) {
     if (!res.ok && !res.status) down.set(host, res.error || "no response");
     return res;
   };
+}
+
+/**
+ * A document served through a viewer page (sources.json `follow`: a pattern for the viewer's link to the
+ * file). Madhya Pradesh's labour site shows each Act at ImageShow.aspx, an HTML page whose ShowPDF.axd link
+ * carries a one-time recID, so the file has no address of its own: the viewer is fetched each time and the
+ * file through its current link. The viewer's own HTML changes on every request (form tokens), which the
+ * monitor read as a changed Act every day from 13 Dec 2026.
+ */
+export async function followViewer(url, pattern, fetcher) {
+  const page = await fetcher(url);
+  if (!page.ok || !page.body) return page;
+  const html = page.body.toString("utf8");
+  const href = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1].replace(/&amp;/g, "&")).find((h) => pattern.test(h));
+  if (!href) return { ok: false, status: 0, error: "the viewer page links no document" };
+  return fetcher(new URL(href, url).href);
 }
 
 /** Fetches each URL once: hosts in parallel, each host's URLs in order. */
@@ -249,7 +281,7 @@ export function migrateFirstSeen(firstSeen, target) {
 /** The extra sources of one registry entry (a state or "national"): documents, listings and pages, each with its topic. */
 function registryTargets(entry, scope) {
   const out = [];
-  for (const d of entry?.documents ?? []) out.push({ ...scope, kind: "document", url: d.url, name: d.name, topic: d.topic ?? "wages", sourceIds: d.sourceIds ?? [], listings: [] });
+  for (const d of entry?.documents ?? []) out.push({ ...scope, kind: "document", url: d.url, name: d.name, topic: d.topic ?? "wages", sourceIds: d.sourceIds ?? [], listings: [], ...(d.compare && { compare: d.compare }), ...(d.follow && { follow: d.follow }) });
   for (const l of entry?.listings ?? []) out.push({ ...scope, kind: "listing", url: l.url, name: l.name, match: l.match, topic: l.topic ?? "wages", ...(l.format && { format: l.format, publicBase: l.publicBase }) });
   for (const pg of entry?.pages ?? []) out.push({ ...scope, kind: "page", url: pg.url, name: pg.name, match: pg.match, topic: pg.topic ?? "wages", allowEmpty: Boolean(pg.allowEmpty), ...(pg.ignore && { ignore: pg.ignore }), ...(pg.format && { format: pg.format }) });
   return out;
@@ -324,7 +356,7 @@ export function coverageProblems(wageStates, registry, citedUrls = []) {
     if (!TOPICS[t.topic]) problems.push(`${t.url}: unknown topic "${t.topic}"`);
     // A tshc-case page is structured data, read whole into lines (tshcCaseLines); any other page needs a pattern.
     if (t.kind === "page" && !t.match && t.format !== "tshc-case") problems.push(`${t.url}: a page needs a match pattern (the lines to compare)`);
-    if (t.format && !["spa-bundle", "wp-documents", "tshc-case"].includes(t.format)) problems.push(`${t.url}: unknown format "${t.format}"`);
+    if (t.format && !["spa-bundle", "wp-documents", "tshc-case", "lb-content", "raw-lines"].includes(t.format)) problems.push(`${t.url}: unknown format "${t.format}"`);
   }
   return problems;
 }
@@ -375,7 +407,8 @@ export function registryProblems(wageStates, registry) {
     for (const l of [...entry.listings, ...(entry.pages ?? []), ...(entry.documents ?? [])]) {
       if (!/^https:\/\//.test(l.url)) problems.push(`${state.state}: ${l.url} is not https`);
       if (!l.name) problems.push(`${state.state}: ${l.url} has no name`);
-      for (const key of ["match", "ignore"]) {
+      if (l.compare && l.compare !== "text") problems.push(`${state.state}: ${l.url} has compare "${l.compare}" (only "text" is known)`);
+      for (const key of ["match", "ignore", "follow"]) {
         if (!l[key]) continue;
         try {
           new RegExp(l[key], "i");
@@ -390,7 +423,8 @@ export function registryProblems(wageStates, registry) {
       if (!/^https:\/\//.test(l.url)) problems.push(`${label}: ${l.url} is not https`);
       if (!l.name) problems.push(`${label}: ${l.url} has no name`);
       if (label === "reference" && !["pt", "holidays", "lwf", "shops"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt, holidays, lwf or shops`);
-      for (const key of ["match", "ignore"]) {
+      if (l.compare && l.compare !== "text") problems.push(`${label}: ${l.url} has compare "${l.compare}" (only "text" is known)`);
+      for (const key of ["match", "ignore", "follow"]) {
         if (!l[key]) continue;
         try {
           new RegExp(l[key], "i");
@@ -428,8 +462,9 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
   // and with ~500 PDFs that outgrew the pod's 768Mi (OOM-killed daily from 9 Dec 2026).
   const documentOnly = new Set(targets.filter((t) => t.kind === "document").map((t) => t.url));
   for (const t of targets) if (t.kind !== "document") documentOnly.delete(t.url);
+  const follows = new Map(targets.filter((t) => t.kind === "document" && t.follow).map((t) => [t.url, new RegExp(t.follow, "i")]));
   const fetched = await fetchAll([...new Set(targets.map((t) => t.url))], async (url) => {
-    const res = await guarded(url);
+    const res = follows.has(url) ? await followViewer(url, follows.get(url), guarded) : await guarded(url);
     return res.ok && res.body && documentOnly.has(url) ? reduceDocument(res) : res;
   });
 
@@ -448,7 +483,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
         lines =
           target.format === "tshc-case"
             ? tshcCaseLines(body).filter((l) => !target.match || new RegExp(target.match, "i").test(l))
-            : pageLines(body, new RegExp(target.match, "i"), target.ignore ? new RegExp(target.ignore, "i") : null);
+            : pageLines(body, new RegExp(target.match, "i"), target.ignore ? new RegExp(target.ignore, "i") : null, { raw: target.format === "raw-lines" });
         // A lead page (allowEmpty: a compliance firm's latest posts) may have nothing on a state this week,
         // but a page with no text at all is a refused request (AscentHR sends an empty 200), not a quiet week.
         if (!htmlText(body).trim()) bogus = "the page came back empty";
@@ -469,7 +504,9 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
             ? (m) => wpDocumentLinks(html, target.publicBase, m)
             : target.format === "spa-bundle"
               ? (m) => spaBundleLinks(html, target.publicBase, m)
-              : (m) => documentLinks(html, target.url, m);
+              : target.format === "lb-content"
+                ? (m) => lbContentLinks(html, target.publicBase, m)
+                : (m) => documentLinks(html, target.url, m);
         const all = parse();
         allCount = all.length;
         links = target.match ? parse(new RegExp(target.match, "i")) : all;
@@ -521,7 +558,11 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
       const baseline = prev?.sha256 ?? target.expectedSha256;
       const next = { ...base, sha256: doc.sha256, pdf: doc.isPdf, bytes: doc.bytes, pages: doc.pages, textSha256: doc.textSha256, text: clipText(doc.text) };
       sources[key] = next;
-      if (baseline && doc.sha256 !== baseline) {
+      // compare: "text" (sources.json) for a file the server builds afresh on every request: Himachal's Rajpatra
+      // re-generates each gazette PDF with the same text (a new hash every day, 14 to 19 Dec 2026), so only a
+      // changed text layer is a change. A file with no text layer is still compared by its hash.
+      const sameText = target.compare === "text" && prev?.textSha256 && doc.textSha256 === prev.textSha256;
+      if (baseline && doc.sha256 !== baseline && !sameText) {
         events.push({
           type: "document-changed",
           state: target.state,
@@ -536,7 +577,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
         });
       }
       const matchesDataset = !target.expectedSha256 || doc.sha256 === target.expectedSha256;
-      results.push({ target, outcome: !baseline ? "baseline" : doc.sha256 !== baseline ? "changed" : matchesDataset ? "unchanged" : "differs-from-dataset", detail: `${Math.round(doc.bytes / 1024)} KB${doc.pages ? `, ${doc.pages} pages` : ""}${doc.text ? "" : ", no text layer"}` });
+      results.push({ target, outcome: !baseline ? "baseline" : doc.sha256 !== baseline && !sameText ? "changed" : matchesDataset ? "unchanged" : "differs-from-dataset", detail: `${Math.round(doc.bytes / 1024)} KB${doc.pages ? `, ${doc.pages} pages` : ""}${doc.text ? "" : ", no text layer"}` });
       continue;
     }
 

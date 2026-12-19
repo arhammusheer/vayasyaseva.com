@@ -32,7 +32,7 @@ import { BUCKET, CDN, copyKey, originalKey, sourceExt } from "./archive.mjs";
 /** The first bytes of an OLE2 compound file (a legacy .xls). */
 const OLE2 = Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
 const SHEET_TYPES = { xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" };
-import { fetchSource } from "./monitor.mjs";
+import { BROWSER_USER_AGENT, fetchSource } from "./monitor.mjs";
 
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const kb = (bytes) => Math.round(bytes / 1024);
@@ -107,7 +107,7 @@ async function main() {
       let body = local.has(source.sha256) ? readFileSync(local.get(source.sha256)) : null;
       if (!body) {
         let res = await fetchSource(source.url);
-        if (!res.ok || sha(res.body) !== source.sha256) res = await fetchSource(source.url, { userAgent: "Mozilla/5.0" });
+        if (!res.ok || sha(res.body) !== source.sha256) res = await fetchSource(source.url, { userAgent: BROWSER_USER_AGENT });
         body = res.ok ? res.body : null;
         if (!body) {
           problems.push(`${data.state} ${source.id}: could not fetch (${res.status ? `HTTP ${res.status}` : res.error})`);

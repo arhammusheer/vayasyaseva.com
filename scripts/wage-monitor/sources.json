@@ -1,12 +1,16 @@
 {
-  "$comment": "Primary sources the daily compliance monitor watches (PLAN section 11; owner direction 16 Oct 2026). Per state: the wage pages' cited documents come from src/content/wages/<state>.json automatically; list here the department pages where a new wage notification would first appear (topic wages, the default) and the sources for that state's Professional Tax (pt), Labour Welfare Fund (lwf) and contract labour licence (licence). `national` holds EPF (epf), ESIC (esic) and the labour codes (codes). `reference` holds the documents cited by the Professional Tax pages of states without a wage page and by the holiday pages (topics pt and holidays; 1 Dec 2026). Listings are compared by the documents they link (`match`, a case-insensitive regex on the link text or path, keeps only relevant links); pages are compared by the lines of text that match `match`; documents by their SHA-256. Every document src/content/statutory.ts cites must be watched here (coverageProblems). See docs/wage-monitor.md. `plainUserAgentHosts` get a browser user agent (they refuse ours); `legacyTlsHosts` need legacy TLS renegotiation, which Node refuses by default. `relayHosts` drop the cluster's connections and are fetched through the relay Worker (relay/worker.mjs) when FETCH_RELAY_URL and FETCH_RELAY_SECRET are set. `notApplicable` on a state names a state topic that has no source of its own, with the reason (the central sphere levies no Professional Tax or Labour Welfare Fund: they follow the state where the work is done); the coverage check accepts it instead of a source. Location page sources (src/content/locations) are checked for loading only, on the first three days of each month (topic locations).",
+  "$comment": "Primary sources the daily compliance monitor watches (PLAN section 11; owner direction 16 Oct 2026). Per state: the wage pages' cited documents come from src/content/wages/<state>.json automatically; list here the department pages where a new wage notification would first appear (topic wages, the default) and the sources for that state's Professional Tax (pt), Labour Welfare Fund (lwf) and contract labour licence (licence). `national` holds EPF (epf), ESIC (esic) and the labour codes (codes). `reference` holds the documents cited by the Professional Tax pages of states without a wage page and by the holiday pages (topics pt and holidays; 1 Dec 2026). Listings are compared by the documents they link (`match`, a case-insensitive regex on the link text or path, keeps only relevant links); pages are compared by the lines of text that match `match`; documents by their SHA-256. Every document src/content/statutory.ts cites must be watched here (coverageProblems). See docs/wage-monitor.md. `plainUserAgentHosts` get a browser user agent (they refuse ours); `bareUserAgentHosts` get exactly \"Mozilla/5.0\" (their firewall refuses both ours and a whole browser string). `legacyTlsHosts` need legacy TLS renegotiation, which Node refuses by default. `lenientHttpHosts` break HTTP/1.1 framing and are read with Node's lenient parser. A document's `compare: \"text\"` compares its text layer, not its bytes (a file rebuilt on every request); its `follow` is a pattern for the link to the file on a viewer page. `relayHosts` drop the cluster's connections and are fetched through the relay Worker (relay/worker.mjs) when FETCH_RELAY_URL and FETCH_RELAY_SECRET are set. `notApplicable` on a state names a state topic that has no source of its own, with the reason (the central sphere levies no Professional Tax or Labour Welfare Fund: they follow the state where the work is done); the coverage check accepts it instead of a source. Location page sources (src/content/locations) are checked for loading only, on the first three days of each month (topic locations).",
   "plainUserAgentHosts": [
     "www.labour.gov.in",
     "ascent-hr.com",
     "www.pib.gov.in",
     "www.business-standard.com",
     "www.epfo.gov.in",
-    "tggazette.cgg.gov.in"
+    "tggazette.cgg.gov.in",
+    "gad.rajasthan.gov.in"
+  ],
+  "bareUserAgentHosts": [
+    "labour.rajasthan.gov.in"
   ],
   "legacyTlsHosts": [
     "siidcul.com",
@@ -14,7 +18,12 @@
     "comtax.wb.gov.in",
     "punjab.gov.in",
     "www.punjab.gov.in",
-    "finance.wb.gov.in"
+    "finance.wb.gov.in",
+    "labour.mp.gov.in",
+    "silpasathi.wb.gov.in"
+  ],
+  "lenientHttpHosts": [
+    "mptax.mp.gov.in"
   ],
   "relayHosts": [
     "pblabour.gov.in",
@@ -28,7 +37,42 @@
     "www.hrylabour.gov.in",
     "storage.hrylabour.gov.in",
     "api.apfd.apcfss.in",
-    "clc.gov.in"
+    "clc.gov.in",
+    "ceg.karnataka.gov.in",
+    "cms.tn.gov.in",
+    "commercialtax.gujarat.gov.in",
+    "comtax.wb.gov.in",
+    "ctax.jharkhand.gov.in",
+    "dpar.karnataka.gov.in",
+    "egazette.jharkhand.gov.in",
+    "ekarmika.karnataka.gov.in",
+    "ekumaon.com",
+    "finance.odisha.gov.in",
+    "finance.wb.gov.in",
+    "gad.rajasthan.gov.in",
+    "jkcomtax.gov.in",
+    "jkgad.nic.in",
+    "ksat.karnataka.gov.in",
+    "labdirodisha.gov.in",
+    "labour.odisha.gov.in",
+    "labour.rajasthan.gov.in",
+    "labour.tripura.gov.in",
+    "labour.wb.gov.in",
+    "labourdirectorate.odisha.gov.in",
+    "lwb.tn.gov.in",
+    "olwboard.labdirodisha.gov.in",
+    "ptax.tripura.gov.in",
+    "punjab.gov.in",
+    "revenue.odisha.gov.in",
+    "silpasathi.wb.gov.in",
+    "taxation.punjab.gov.in",
+    "taxes.tripura.gov.in",
+    "tgct.gov.in",
+    "tnrd.tn.gov.in",
+    "tnsfc.tn.gov.in",
+    "tripura.gov.in",
+    "www.mahagst.gov.in",
+    "www.tn.gov.in"
   ],
   "states": {
     "uttarakhand": {
@@ -694,14 +738,17 @@
       },
       "listings": [
         {
-          "url": "https://labourbureau.gov.in/",
-          "name": "Labour Bureau: home page notices. Since S.O. 2451(E) of 12 May 2026 its Director General issues the central sphere's VDA orders; the October 2026 file here was last modified on 30 September 2026, the Chief Labour Commissioner's copy on 8 October",
+          "url": "https://labourbureau.gov.in/lb-web-api/api/v1/public/content/document?lang=en&category=What%27s%20New&size=200",
+          "name": "Labour Bureau: what's new, the list behind the home page panel (since December 2026 the site is a single-page app that reads it from its content API). Since S.O. 2451(E) of 12 May 2026 its Director General issues the central sphere's VDA orders",
+          "format": "lb-content",
+          "publicBase": "https://labourbureau.gov.in/lb-web-api/api/v1/public/media/",
           "match": "\\bVDA\\b|variable dearness|dearness allowance|minimum wage"
         },
         {
-          "url": "https://labourbureau.gov.in/newscontent/ln",
-          "name": "Labour Bureau: what's new (the full list behind the home page panel)",
-          "match": "\\bVDA\\b|variable dearness|dearness allowance|minimum wage"
+          "url": "https://labourbureau.gov.in/lb-web-api/api/v1/public/content/document?lang=en&q=VDA&size=200",
+          "name": "Labour Bureau: every document with VDA in its title, whatever its section (the content API's search), so an order filed outside What's New is still seen",
+          "format": "lb-content",
+          "publicBase": "https://labourbureau.gov.in/lb-web-api/api/v1/public/media/"
         },
         {
           "url": "https://clc.gov.in/?page_id=144",
@@ -1356,8 +1403,14 @@
         "topic": "holidays"
       },
       {
-        "url": "https://www.indiacode.nic.in/bitstream/123456789/17127/3/english_18_of_1961.pdf",
-        "name": "U.P. Industrial Establishments (National Holidays) Act, 1961 (section 3: three national holidays with wages; twice the wages, or wages and a substitute holiday, for working one)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/7b9c12d9-4d59-4328-9b9d-b3efe824d333/content",
+        "name": "U.P. Industrial Establishments (National Holidays) Act, 1961 (section 3: three national holidays with wages; twice the wages, or wages and a substitute holiday, for working one); India Code stamps the PDF afresh on every download, so it is compared by its text",
+        "topic": "holidays",
+        "compare": "text"
+      },
+      {
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/ad9cfcf2-9a77-468c-a2e6-7d52ceb98ba9/content",
+        "name": "U.P. Industrial Establishments (National Holidays) Act, 1961: India Code's text of the same PDF (its extracted text holds only the watermark), which changes if the Act's file is replaced",
         "topic": "holidays"
       },
       {
@@ -1571,8 +1624,14 @@
         "topic": "lwf"
       },
       {
-        "url": "https://labdirodisha.gov.in/sites/default/files/labouract/actrule.pdf",
-        "name": "Odisha Labour Welfare Fund Act, 2005 (section 2: who it covers; section 10: contributions), with the 2015 Rules appended (Labour Directorate copy)",
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/8142bf61-0fe1-41ac-b790-0cb21b41e53b/content",
+        "name": "Odisha Labour Welfare Fund Act, 2005 (Orissa Act 14 of 2005; section 2: who it covers; section 10: contributions); India Code stamps the PDF afresh on every download, so it is compared by its text",
+        "topic": "lwf",
+        "compare": "text"
+      },
+      {
+        "url": "https://indiacode.gov.in/server/api/core/bitstreams/bfffc458-3518-4db7-8e89-840bbdf7521e/content",
+        "name": "Odisha Labour Welfare Fund Act, 2005: India Code's text of the same PDF, which changes if the Act's file is replaced",
         "topic": "lwf"
       },
       {
@@ -1768,12 +1827,14 @@
       {
         "url": "https://labour.mponline.gov.in/portal/services/ImageShow.aspx?src=L1FMX1NocmFtL0RNUy9OSUMvQWN0cyAmIFJ1bGVzMjAzLnBkZg==",
         "name": "M.P. Industrial Employment (Standing Orders) Amendment Act, 2014 (the Act for undertakings with more than 50 employees; micro industries excluded)",
-        "topic": "holidays"
+        "topic": "holidays",
+        "follow": "ShowPDF\\.axd"
       },
       {
         "url": "https://labour.mponline.gov.in/portal/services/ImageShow.aspx?src=L1FMX1NocmFtL0RNUy9OSUMvQWN0cyAmIFJ1bGVzMTE0LnBkZg==",
         "name": "M.P. Industrial Employment (Standing Orders) Rules, 1963 (standard standing order 8-A: three national and five festival holidays; 8-B: pay for working one)",
-        "topic": "holidays"
+        "topic": "holidays",
+        "follow": "ShowPDF\\.axd"
       },
       {
         "url": "https://code.mp.gov.in/WriteReadData/Pdf/Act_1958_0025_Pdf_F119_English.pdf",
@@ -1833,17 +1894,20 @@
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=185/GAZETTE/2026-03/12/2026%20&etype=SPECIAL",
         "name": "Himachal Pradesh holidays for 2027 (Annexures I to IV), Rajpatra of 3 December 2026, pp. 13251 to 13254",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=184/GAZETTE/2025-26/11/2025%20&etype=SPECIAL",
         "name": "Himachal Pradesh holidays for 2026 (Annexures I to IV), Rajpatra of 26 November 2025, pp. 8400 to 8402",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=41/GAZETTE/2026-25/05/2026%20&etype=SPECIAL",
         "name": "Amendment: Id-ul-Zuha 2026 a gazetted holiday on 28 May in place of 27 May, Rajpatra of 25 May 2026, p. 3366",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://prsindia.org/files/bills_acts/acts_states/goa/1974/1974GOA13.pdf",
@@ -2051,11 +2115,6 @@
         "topic": "shops"
       },
       {
-        "url": "https://labour.delhi.gov.in/labour/delhi-shops-establishments-rules-1954-0",
-        "name": "Delhi Shops and Establishments Rules, 1954 (rule 14: registers in Forms G, H and I, notice in Form K, records kept to the end of the following year; rule 15: appointment letters)",
-        "topic": "shops"
-      },
-      {
         "url": "https://egazette.gov.in/WriteReadData/2025/268431.pdf",
         "name": "Delhi Shops and Establishments (Amendment) Rules, 2025 (rule 5, renewal of the registration certificate, omitted)",
         "topic": "shops"
@@ -2068,11 +2127,6 @@
       {
         "url": "https://egazette.gov.in/WriteReadData/2026/271875.pdf",
         "name": "Delhi Jan Vishwas (Amendment of Provisions) Act, 2026 (Schedule entry 2: Delhi Shops and Establishments Act, sections 40, 41, 42 and 45, civil penalties and adjudication; section 3: penalties rise by 10% every three years)",
-        "topic": "shops"
-      },
-      {
-        "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
-        "name": "Delhi Shops and Establishments Act, 1954 (reused id dl-hol-shops-act-1954)",
         "topic": "shops"
       },
       {
@@ -2286,11 +2340,6 @@
         "topic": "shops"
       },
       {
-        "url": "https://uplabour.gov.in/Lc/Pages/UPDAct1962.aspx",
-        "name": "U.P. Labour Department: one-time fee for registration under the 1962 Act",
-        "topic": "shops"
-      },
-      {
         "url": "https://cdnbbsr.s3waas.gov.in/s3bc7f621451b4f5df308a8e098112185d/uploads/2025/03/202503251363384821.pdf",
         "name": "Uttarakhand Shops and Establishment (Regulation of Employment and Conditions of Service) Rules, 2022",
         "topic": "shops"
@@ -2473,13 +2522,15 @@
         "url": "https://labour.delhi.gov.in/labour/punjab-industrial-establishment-act-1965-0",
         "name": "The Punjab Industrial Establishments Act, 1965 in Delhi: in force with its Rules from 1 January 1974, for factories; three national and at least four festival holidays",
         "topic": "holidays",
-        "match": "[a-z]"
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
         "name": "Delhi Shops and Establishments Act, 1954 (section 16(2): closed on three national holidays a year)",
         "topic": "holidays",
-        "match": "[a-z]"
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://labourwelfarefund.in/fund_act",
@@ -2497,13 +2548,15 @@
         "url": "https://shramkalyanmandal.mponline.gov.in/Home/contribution",
         "name": "Contribution rates: ₹10 from the worker, ₹50 from the employer and an employer's minimum of ₹2,500 every six months (in Hindi)",
         "topic": "lwf",
-        "match": "[a-z]"
+        "match": "/-|धारा",
+        "ignore": "^[A-Z]{4,}$"
       },
       {
         "url": "https://shramkalyanmandal.mponline.gov.in/Home/GuidelinesForEmployers",
         "name": "Guidelines for employers: every factory, and establishments with more than nine workers (in Hindi; still lists the employer's ₹30 from before 2026)",
         "topic": "lwf",
-        "match": "[a-z]"
+        "match": "^\\(|^\\d+\\.",
+        "ignore": "^[A-Z]{4,}$"
       },
       {
         "url": "https://labour.goa.gov.in/labour-welfare-board/",
@@ -2591,7 +2644,8 @@
         "url": "https://gad.ap.gov.in/",
         "name": "General Administration Department, Andhra Pradesh: home page 'Official Holidays' calendar (dates inline as \"date\": \"YYYY-MM-DD\")",
         "topic": "holidays",
-        "match": "\"date\": *\"20\\d\\d-"
+        "match": "\"date\": *\"20\\d\\d-",
+        "format": "raw-lines"
       },
       {
         "url": "https://labour.rajasthan.gov.in/ActsAndRules.aspx",
@@ -2627,13 +2681,15 @@
         "url": "https://labour.delhi.gov.in/labour/inspectorate",
         "name": "Labour Department: Shops and Establishments inspectorate",
         "topic": "shops",
-        "match": "registration|abeyance|shops?"
+        "match": "registration|abeyance|shops?",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://labour.delhi.gov.in/labour/list-online-services",
         "name": "Labour Department: list of online services",
         "topic": "shops",
-        "match": "shops?.*establishment"
+        "match": "shops?.*establishment",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://col.gujarat.gov.in/e-citizen-act-and-rule.htm",
@@ -2690,12 +2746,6 @@
         "match": "worker|fee"
       },
       {
-        "url": "https://labour.maharashtra.gov.in/en/notifications",
-        "name": "Labour Department, Maharashtra: notifications",
-        "topic": "shops",
-        "match": "shops?.{0,40}establishment|दुकाने"
-      },
-      {
         "url": "https://pblabour.gov.in/Service/NightShift",
         "name": "Punjab Labour Department: night shift permission",
         "topic": "shops",
@@ -2738,12 +2788,6 @@
         "match": "shops?.*(establishment|24|notification)|दुकान"
       },
       {
-        "url": "https://labour.uk.gov.in/document-category/acts-rules/",
-        "name": "Uttarakhand Labour Department: Acts and Rules",
-        "topic": "shops",
-        "match": "shops?.*establishment|दुकान"
-      },
-      {
         "url": "https://silpasathi.wb.gov.in/service-delivery-timeline",
         "name": "Silpasathi service delivery timeline (Shops and Establishments)",
         "topic": "shops",
@@ -2754,6 +2798,60 @@
         "name": "WB Labour Department notice list (JSON API)",
         "topic": "shops",
         "match": "Shops ?(&|and) ?Establishment"
+      },
+      {
+        "url": "https://labour.delhi.gov.in/labour/delhi-shops-establishments-rules-1954-0",
+        "name": "Delhi Shops and Establishments Rules, 1954 (rule 14: registers in Forms G, H and I, notice in Form K, records kept to the end of the following year; rule 15: appointment letters)",
+        "topic": "shops",
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
+      },
+      {
+        "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
+        "name": "Delhi Shops and Establishments Act, 1954 (reused id dl-hol-shops-act-1954)",
+        "topic": "shops",
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
+      },
+      {
+        "url": "https://uplabour.gov.in/Lc/Pages/UPDAct1962.aspx",
+        "name": "U.P. Labour Department: one-time fee for registration under the 1962 Act",
+        "topic": "shops",
+        "match": "Employ|Fee|^[\\d,]+(/-)?$",
+        "ignore": "^\\d{6,}$"
+      },
+      {
+        "url": "https://www.edudel.nic.in/mis/misadmin/frmCircular.aspx",
+        "name": "Directorate of Education, Delhi: circulars list (the Co-ordination Branch forwards each GAD holiday notification, including the yearly 'Declaration of Holidays in the National Capital Territory of Delhi'); each file link carries a fresh encrypted id on every request, so the circular titles are watched as lines, new ones only",
+        "topic": "holidays",
+        "match": "declaration of holidays?|holiday",
+        "allowEmpty": true
+      },
+      {
+        "url": "https://gad.assam.gov.in/document-search?title=holiday",
+        "name": "General Administration Department, Assam: document search for 'holiday' (the yearly list, half holidays and added holidays appear here; each result links a document-details page, not the file, so the result titles are watched)",
+        "topic": "holidays",
+        "match": "holiday"
+      },
+      {
+        "url": "https://egazette.jharkhand.gov.in/Notification.aspx",
+        "name": "Jharkhand e-Gazette: list of published notifications, newest first (the 10 latest, every department; files open by postback, so the subjects are watched as lines, new ones only; the 2027 holiday notification will appear here with its subject)",
+        "topic": "holidays",
+        "match": "अवकाश घोषित|घोषित अवकाश|वर्ष 2027 के लिए|holiday",
+        "allowEmpty": true
+      },
+      {
+        "url": "https://labour.nagaland.gov.in/policy-guiding-act",
+        "name": "Labour Department, Nagaland: Policy & Guiding Acts (the Shops & Establishments Act entry; its text loads by form post, so the entry's title is watched)",
+        "topic": "holidays",
+        "match": "Shops ?& ?Establishments Act"
+      },
+      {
+        "url": "https://egazette.bihar.gov.in/GazettePrinting/Notification.aspx",
+        "name": "Bihar e-Gazette: latest published notifications (the 10 latest, every department; files open by postback, so the subjects are watched as lines, new ones only; GAD's list appeared as 'Holiday 2027')",
+        "topic": "holidays",
+        "match": "holiday|अवकाश की सूची",
+        "allowEmpty": true
       }
     ],
     "listings": [
@@ -2931,12 +3029,6 @@
         "match": "dopt"
       },
       {
-        "url": "https://www.edudel.nic.in/mis/misadmin/frmCircular.aspx",
-        "name": "Directorate of Education, Delhi: circulars list (the Co-ordination Branch forwards each GAD holiday notification, including the yearly 'Declaration of Holidays in the National Capital Territory of Delhi')",
-        "topic": "holidays",
-        "match": "declaration of holidays|holiday"
-      },
-      {
         "url": "https://dpar.karnataka.gov.in/",
         "name": "DPAR, Karnataka: home page footer link 'ಸಾರ್ವತ್ರಿಕ ರಜೆಗಳು' (General holidays), to CEG's yearly holiday PDF",
         "topic": "holidays",
@@ -2985,34 +3077,16 @@
         "match": "holidays for the (calendar )?year 20\\d\\d"
       },
       {
-        "url": "https://gad.assam.gov.in/document-search?title=holiday",
-        "name": "General Administration Department, Assam: document search for 'holiday' (the yearly list, half holidays and added holidays appear here)",
-        "topic": "holidays",
-        "match": "holiday"
-      },
-      {
         "url": "https://labour.assam.gov.in/document-details/assam-shops-and-establishment-amendment-act-2026",
         "name": "Labour Department, Assam: Shops and Establishments Act documents (further amendments or rules)",
         "topic": "holidays",
         "match": "shops and establishment"
       },
       {
-        "url": "https://egazette.jharkhand.gov.in/Notification.aspx",
-        "name": "Jharkhand e-Gazette: list of published notifications, newest first (the 10 latest, every department; the 2027 holiday notification will appear here with its subject)",
-        "topic": "holidays",
-        "match": "अवकाश घोषित|घोषित अवकाश|वर्ष 2027 के लिए"
-      },
-      {
         "url": "https://www.goa.gov.in/government/notifications-notices/",
         "name": "Government of Goa: notifications and notices (GAD posts the yearly holiday notification here, e.g. 'Notification Declaring Public, Special, Restricted, Commercial and Industrial, and Bank Holidays in the State of Goa for the Year 2027', 02/11/2026)",
         "topic": "holidays",
         "match": "holidays in the state of goa for the year 20\\d\\d|list-of-holidays"
-      },
-      {
-        "url": "https://himachal.gov.in/Content/HtmlPage?qs=LdEF%2BAuYkB4aag6pMJcXvw%3D%3D",
-        "name": "State Portal, Himachal Pradesh: Government Holidays page (a new year's tab and table appear here; 2027 was added by 25 Nov 2026)",
-        "topic": "holidays",
-        "match": "holiday's list of 20\\d\\d|holidays - 20\\d\\d"
       },
       {
         "url": "https://jkgad.nic.in/",
@@ -3081,22 +3155,16 @@
         "match": "wp-content/uploads/20[0-9]{2}/[0-9]{2}/[^\"]+\\.pdf"
       },
       {
-        "url": "https://labour.nagaland.gov.in/policy-guiding-act",
-        "name": "Labour Department, Nagaland: Policy & Guiding Acts (Shops & Establishments Act entry)",
-        "topic": "holidays",
-        "match": "Shops ?&amp; ?Establishments Act|Shops & Establishments Act"
+        "url": "https://labour.maharashtra.gov.in/en/notifications",
+        "name": "Labour Department, Maharashtra: notifications (current ones only; older ones move to Archived Notifications)",
+        "topic": "shops",
+        "match": "shops?.{0,40}establish|दुकान"
       },
       {
-        "url": "https://state.bihar.gov.in/gad/SectionInformation.html?editForm&rowId=2947",
-        "name": "General Administration Department, Bihar: circulars and notifications (each year's 'वर्ष 20xx में अवकाश की सूची' is posted here)",
-        "topic": "holidays",
-        "match": "अवकाश की सूची|holiday"
-      },
-      {
-        "url": "https://egazette.bihar.gov.in/GazettePrinting/Notification.aspx",
-        "name": "Bihar e-Gazette: latest published notifications (GAD's list appeared as 'Holiday 2027')",
-        "topic": "holidays",
-        "match": "holiday"
+        "url": "https://labour.uk.gov.in/?s=shop",
+        "name": "Labour Department, Uttarakhand: site search for 'shop' (the Shops and Establishments Act, 2017 has moved to page 2 of the paginated Acts and Rules list; the search finds it, the 24x7 order and the 2026 notification wherever they are filed)",
+        "topic": "shops",
+        "match": "shops?\\b.{0,40}establish|दुकान"
       }
     ]
   }

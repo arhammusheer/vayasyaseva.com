@@ -32,7 +32,7 @@ import { importTs, root } from "../lib/register-ts.mjs";
 import { archiveNote, archivingFetcher } from "./archive.mjs";
 import { CHECKS_KEY, checksDocument, checksNote, listingChecks } from "./checks.mjs";
 import { recheckEvent, referenceDue, referencePages } from "../lib/reference-freshness.mjs";
-import { LOCATION_CHECK_DAYS, buildTargets, fetchSource, istDate, legacyTlsFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
+import { BARE_USER_AGENT, BROWSER_USER_AGENT, LOCATION_CHECK_DAYS, buildTargets, fetchSource, istDate, legacyTlsFetch, lenientHttpFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
 import { r2FromEnv } from "./r2.mjs";
 import { githubClient, monitorFailedEvent, renderSummary, reportEvents, reportToHub } from "./report.mjs";
 import { hubFromEnv, parseNotify } from "../lib/notify-hub.mjs";
@@ -116,15 +116,19 @@ async function main() {
   }
   // Hosts whose firewall refuses a descriptive user agent get a plain one (sources.json plainUserAgentHosts).
   const plain = new Set(registry.plainUserAgentHosts ?? []);
+  const bare = new Set(registry.bareUserAgentHosts ?? []);
   const legacy = new Set(registry.legacyTlsHosts ?? []);
+  const lenient = new Set(registry.lenientHttpHosts ?? []);
   // Hosts that drop the cluster's connections go through the relay Worker when it is configured (sources.json relayHosts).
   const relayed = env.FETCH_RELAY_URL && env.FETCH_RELAY_SECRET ? new Set(registry.relayHosts ?? []) : new Set();
   const viaRelay = relayed.size ? relayFetch({ url: env.FETCH_RELAY_URL, secret: env.FETCH_RELAY_SECRET }) : null;
   const plainFetcher = (url) => {
     const host = new URL(url).host;
     return fetchSource(url, {
-      ...(plain.has(host) && { userAgent: "Mozilla/5.0" }),
+      ...(plain.has(host) && { userAgent: BROWSER_USER_AGENT }),
+      ...(bare.has(host) && { userAgent: BARE_USER_AGENT }),
       ...(legacy.has(host) && { fetchImpl: legacyTlsFetch }),
+      ...(lenient.has(host) && { fetchImpl: lenientHttpFetch }),
       ...(relayed.has(host) && { fetchImpl: viaRelay }),
     });
   };

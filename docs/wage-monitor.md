@@ -182,9 +182,51 @@ an unknown case number) is a failed load. Watched: W.P.(PIL) No. 14 of 2023
 2026 and C.C. No. 2624 of 2023, heard together.
 
 **Hosts that need help** (`sources.json`): `plainUserAgentHosts` refuse the
-monitor's user agent and get a browser's; `legacyTlsHosts` (SIIDCUL, the
-Punjab Assembly) need TLS legacy renegotiation, which Node refuses by default
-and browsers allow.
+monitor's user agent and get a browser's: a whole Chrome string
+(`BROWSER_USER_AGENT`), since tggazette.cgg.gov.in's firewall also rejects a
+bare "Mozilla/5.0" with a 269-byte "Request Rejected" page whose support ID
+changes on every request. Its cited gazettes had been stored as those pages,
+so they were reported as changed every day from 13 to 19 December 2026.
+`bareUserAgentHosts` get exactly "Mozilla/5.0": labour.rajasthan.gov.in's
+firewall refuses both ours and the whole browser string with a 730-byte
+"This page can't be displayed" page. `legacyTlsHosts` (SIIDCUL, the Punjab
+Assembly, labour.mp.gov.in, silpasathi.wb.gov.in) need TLS legacy
+renegotiation, which Node refuses by default and browsers allow.
+`lenientHttpHosts` are read with Node's lenient HTTP parser:
+mptax.mp.gov.in's Oracle Application Server 10g writes chunk sizes with a
+trailing space, which fetch rejects. Certificates are checked as usual for
+all of these.
+
+**Formats added in December 2026.** `lb-content` reads the Labour Bureau's
+content API (`lb-web-api/api/v1/public/content/document`, JSON): since
+December 2026 labourbureau.gov.in is a single-page app whose every address
+returns the same HTML shell, so the central sphere's VDA lists are watched
+there, one link per file at the site's own View address
+(`public/media/<uuid>?inline=1`). `raw-lines` compares a page's raw HTML
+lines instead of its visible text, for data inside a script
+(gad.ap.gov.in's holiday calendar). NIC's ASP.NET e-Gazettes (Jharkhand,
+Bihar) open every file by postback, so they have no links: they are
+watched as pages of notice subjects, new ones only (`allowEmpty`).
+India Code moved to indiacode.gov.in in December 2026 and dropped the old
+handles; Acts cited there point at the new bitstream addresses, compared
+by text, since India Code stamps every download afresh. Hosts
+that send their certificate without its intermediate get the intermediate in
+`certs/` (DigiCert Global G2 for gad.ap.gov.in, GlobalSign GCC R46 OV and R3
+DV for Karnataka's GST and DPAR sites and Jharkhand's e-Gazette and
+Shramadhan, December 2026).
+
+**Files that change on every request.** A document with `compare: "text"`
+counts as changed only when its text layer changes: Himachal's Rajpatra
+(`OPENFILE1.aspx`) builds each gazette PDF afresh, with the same text and a
+new hash every day. A scan with no text layer is still compared by hash. A
+document with `follow: "<pattern>"` sits behind a viewer page: the monitor
+fetches the viewer, then the first link matching the pattern, and compares
+that file. Madhya Pradesh's labour site shows each Act at `ImageShow.aspx`,
+whose `ShowPDF.axd` link carries a one-time `recID` (an old link returns an
+empty body), so the file has no lasting address. HTML pages are watched as
+pages, never as documents: their date stamps, visitor counters and form
+tokens change daily (Delhi's labour pages, the UP fee page), so `ignore`
+drops those lines.
 
 **The relay** (`relayHosts`): Punjab's state data centre (DGG&IT,
 pblabour.gov.in) drops every TCP connection from the cluster's hosting
@@ -206,6 +248,13 @@ sphere's wage listing and three cited files) timed out on connect from a
 connection; it was added to the relay that day, before any morning run had
 fetched it (the Worker deploy is needed before merge). A run of "failed" rows for one host while its listing
 reads clean is this pattern: check from home, then add the host here.
+On 19 December 2026 the pattern was wide: 35 more state hosts (West Bengal,
+Tamil Nadu, Odisha, Tripura, Jharkhand, Rajasthan, Maharashtra's GST site,
+Telangana's tax site, Gujarat and Punjab tax, Karnataka's KSAT, e-Karmika,
+CEG and DPAR, J&K and others) timed out from the cluster for 7 to 11 days,
+about 100 sources, while every one loaded from a home connection. Most were
+reference watchers added in December, so they had never loaded from the
+cluster. All went to the relay.
 EPFO through Cloudflare also refuses the monitor's user agent, so it is in
 `plainUserAgentHosts` too. The monitor fetches those hosts through `vayasya-fetch-relay`, a Cloudflare
 Worker in `scripts/wage-monitor/relay/`: `GET /?url=<source>` with the

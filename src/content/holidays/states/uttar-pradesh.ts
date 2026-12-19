@@ -275,7 +275,7 @@ export const holidayState: HolidayStateDetail = {
       number: "U.P. Act XVIII of 1961",
       date: "1961-08-11",
       authority: "Government of Uttar Pradesh (India Code)",
-      url: "https://www.indiacode.nic.in/bitstream/123456789/17127/3/english_18_of_1961.pdf",
+      url: "https://indiacode.gov.in/server/api/core/bitstreams/7b9c12d9-4d59-4328-9b9d-b3efe824d333/content",
     },
     {
       id: "up-hol-rules-1965",

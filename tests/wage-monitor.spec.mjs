@@ -7,7 +7,7 @@ import test from 'node:test';
 import { deflateSync } from 'node:zlib';
 import { importTs, root } from '../scripts/lib/register-ts.mjs';
 import { describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, sha256, spaBundleLinks, spaLinkId, spaScript, wpDocumentLinks } from '../scripts/wage-monitor/extract.mjs';
-import { ARCHIVED, buildTargets, coverageProblems, fetchSource, fingerprint, istDate, locationTargets, pageLines, registryProblems, relayFetch, runMonitor, targetKey, tshcCaseLines } from '../scripts/wage-monitor/monitor.mjs';
+import { ARCHIVED, RELAY_FETCH, buildTargets, coverageProblems, fetchSource, fingerprint, hostBreaker, istDate, locationTargets, pageLines, registryProblems, relayFetch, runMonitor, targetKey, tshcCaseLines } from '../scripts/wage-monitor/monitor.mjs';
 import { extractPdfText, parseCMap } from '../scripts/wage-monitor/pdf-text.mjs';
 import { recheckEvent, referenceDue } from '../scripts/lib/reference-freshness.mjs';
 import { CHECKS_KEY, checksDocument, checksNote, listingChecks } from '../scripts/wage-monitor/checks.mjs';
@@ -563,6 +563,24 @@ test('fetchSource retries a server error once, not a 404, and never throws', asy
   assert.deepEqual([missing.ok, missing.status, calls], [false, 404, 1]);
   const down = await fetchSource('https://x.example/', { fetchImpl: async () => { throw Object.assign(new Error('fetch failed'), { cause: { code: 'ENOTFOUND' } }); }, retryDelayMs: 0 });
   assert.deepEqual([down.ok, down.error], [false, 'ENOTFOUND']);
+});
+
+test('relayed fetches retry a Cloudflare 52x and a 403 up to three times; others keep one retry and no 403 retry', async () => {
+  const sequence = (...statuses) => { let i = 0; return async () => new Response('x', { status: statuses[Math.min(i++, statuses.length - 1)] }); };
+  const relay = { ...RELAY_FETCH, retryDelayMs: 0 };
+  assert.equal((await fetchSource('https://x.example/', { ...relay, fetchImpl: sequence(522, 403, 200) })).ok, true);
+  assert.equal((await fetchSource('https://x.example/', { ...relay, fetchImpl: sequence(522, 522, 522, 200) })).status, 522);
+  assert.equal((await fetchSource('https://x.example/', { retryDelayMs: 0, fetchImpl: sequence(403, 200) })).status, 403);
+  assert.equal((await fetchSource('https://x.example/', { ...relay, fetchImpl: sequence(404, 200) })).status, 404);
+});
+
+test('hostBreaker skips a host after no response or a Cloudflare 52x, not after a 404 or 403', async () => {
+  const statusFor = { 'a.example': 522, 'b.example': 404, 'c.example': 403 };
+  let calls = 0;
+  const fetcher = hostBreaker(async (url) => { calls++; const s = statusFor[new URL(url).host]; return { ok: false, status: s }; });
+  for (const h of ['a.example', 'b.example', 'c.example']) { await fetcher(`https://${h}/1`); await fetcher(`https://${h}/2`); }
+  assert.equal(calls, 5);
+  assert.match((await fetcher('https://a.example/3')).error, /skipped: a\.example .*HTTP 522/);
 });
 
 // ------------------------------------------------------------------ topics

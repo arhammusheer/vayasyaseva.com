@@ -116,16 +116,27 @@ export const BARE_USER_AGENT = "Mozilla/5.0";
 /** Per request, body included. A host that hangs costs this once per run (see fetchAll). */
 export const TIMEOUT_MS = 45_000;
 
-/** GET with one retry on a network error or 5xx/429; never throws. */
-export async function fetchSource(url, { attempts = 2, retryDelayMs = 5_000, fetchImpl = fetch, userAgent = USER_AGENT } = {}) {
+/**
+ * Through the relay (sources.json `relayHosts`), Cloudflare answers 520–526 when it could not reach the state's
+ * server or complete its TLS handshake, after holding the request up to about 40 seconds. Probes from the
+ * cluster on 19 Dec 2026 showed most of these clear within a minute (ESIC, Karnataka's labour and welfare-board
+ * sites, the Gujarat PT guide), and Andhra Pradesh's file server and EPFO answering 403 to a burst and 200 a
+ * little later: so relayed requests wait longer, are tried three times and retry a 403 too (RELAY_FETCH).
+ */
+export const RELAY_FETCH = { attempts: 3, retryDelayMs: 15_000, timeoutMs: 100_000, retryForbidden: true };
+const ORIGIN_UNREACHED = new Set([520, 521, 522, 523, 524, 525, 526]);
+
+/** GET with one retry on a network error or 5xx/429 (and 403 with retryForbidden); never throws. */
+export async function fetchSource(url, { attempts = 2, retryDelayMs = 5_000, timeoutMs = TIMEOUT_MS, retryForbidden = false, fetchImpl = fetch, userAgent = USER_AGENT } = {}) {
   let last = { ok: false, status: 0, error: "not tried" };
   for (let i = 0; i < attempts; i++) {
     if (i) await new Promise((r) => setTimeout(r, retryDelayMs));
     try {
-      const res = await fetchImpl(url, { redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { "user-agent": userAgent, accept: "*/*" } });
+      const res = await fetchImpl(url, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs), headers: { "user-agent": userAgent, accept: "*/*" } });
       const body = Buffer.from(await res.arrayBuffer());
       last = { ok: res.ok, status: res.status, contentType: res.headers?.get?.("content-type") ?? "", body };
-      if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 429)) return last;
+      const retryable = res.status >= 500 || res.status === 429 || (retryForbidden && res.status === 403);
+      if (res.ok || !retryable) return last;
     } catch (error) {
       last = { ok: false, status: 0, error: String(error?.cause?.code ?? error?.name ?? error?.message ?? error) };
     }
@@ -189,9 +200,10 @@ const hostOf = (url) => {
 
 /**
  * A per-host circuit breaker around the fetcher: once a host fails without
- * any HTTP response (timeout, refused, DNS), its remaining URLs in this run
- * fail at once instead of each waiting out the timeout. Different hosts are
- * fetched concurrently by fetchAll; one host's URLs go one after another.
+ * any HTTP response (timeout, refused, DNS), or the relay still could not
+ * reach it after every retry (Cloudflare 520–526), its remaining URLs in this
+ * run fail at once instead of each waiting out the timeout. Different hosts
+ * are fetched concurrently by fetchAll; one host's URLs go one after another.
  */
 export function hostBreaker(fetcher) {
   const down = new Map();
@@ -200,6 +212,7 @@ export function hostBreaker(fetcher) {
     if (down.has(host)) return { ok: false, status: 0, error: `skipped: ${host} did not respond earlier in this run (${down.get(host)})` };
     const res = await fetcher(url);
     if (!res.ok && !res.status) down.set(host, res.error || "no response");
+    else if (!res.ok && ORIGIN_UNREACHED.has(res.status)) down.set(host, `HTTP ${res.status}`);
     return res;
   };
 }

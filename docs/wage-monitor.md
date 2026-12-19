@@ -255,6 +255,17 @@ CEG and DPAR, J&K and others) timed out from the cluster for 7 to 11 days,
 about 100 sources, while every one loaded from a home connection. Most were
 reference watchers added in December, so they had never loaded from the
 cluster. All went to the relay.
+The first full run after that (19 December, 32 failed) showed the relay
+itself is intermittent: probes from a cluster pod the same hour loaded ESIC,
+Karnataka's rate sheets and welfare board and the Gujarat PT guide on one try
+and got 522 or 525 on the next, and Andhra Pradesh's file server and EPFO
+answered 403 to a burst and 200 shortly after. So relayed requests get their
+own policy (`RELAY_FETCH` in monitor.mjs): up to 100 seconds a request (a
+Cloudflare 522 arrives after 20 to 40), three tries 15 seconds apart, and a
+403 retried too. When a host still answers 520–526 after every try, the
+host breaker skips its other URLs for the run, as for a timeout, so a host
+that is really down (West Bengal's comtax.wb.gov.in answered 522 every time)
+costs one URL's retries, not all of them.
 EPFO through Cloudflare also refuses the monitor's user agent, so it is in
 `plainUserAgentHosts` too. The monitor fetches those hosts through `vayasya-fetch-relay`, a Cloudflare
 Worker in `scripts/wage-monitor/relay/`: `GET /?url=<source>` with the

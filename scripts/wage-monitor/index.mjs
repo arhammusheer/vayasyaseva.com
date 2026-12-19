@@ -32,7 +32,7 @@ import { importTs, root } from "../lib/register-ts.mjs";
 import { archiveNote, archivingFetcher } from "./archive.mjs";
 import { CHECKS_KEY, checksDocument, checksNote, listingChecks } from "./checks.mjs";
 import { recheckEvent, referenceDue, referencePages } from "../lib/reference-freshness.mjs";
-import { LOCATION_CHECK_DAYS, buildTargets, fetchSource, istDate, legacyTlsFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
+import { BROWSER_USER_AGENT, LOCATION_CHECK_DAYS, buildTargets, fetchSource, istDate, legacyTlsFetch, locationTargets, registryProblems, relayFetch, runMonitor } from "./monitor.mjs";
 import { r2FromEnv } from "./r2.mjs";
 import { githubClient, monitorFailedEvent, renderSummary, reportEvents, reportToHub } from "./report.mjs";
 import { hubFromEnv, parseNotify } from "../lib/notify-hub.mjs";
@@ -123,7 +123,7 @@ async function main() {
   const plainFetcher = (url) => {
     const host = new URL(url).host;
     return fetchSource(url, {
-      ...(plain.has(host) && { userAgent: "Mozilla/5.0" }),
+      ...(plain.has(host) && { userAgent: BROWSER_USER_AGENT }),
       ...(legacy.has(host) && { fetchImpl: legacyTlsFetch }),
       ...(relayed.has(host) && { fetchImpl: viaRelay }),
     });

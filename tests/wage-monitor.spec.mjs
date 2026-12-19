@@ -996,3 +996,55 @@ test('reference pages: stale after 180 days, a missing holiday list once the yea
   assert.deepEqual([e.type, e.severity, e.dedupeKey], ['compliance.recheck_due', 'info', 'compliance:recheck:2027-01-04']);
   assert.match(e.body, /https:\/\/www\.vayasyaseva\.com\/en-in\/holidays\/punjab/);
 });
+
+test('compare "text": a file rebuilt on every request with the same text is unchanged; new text, or a scan with a new hash, is a change', async () => {
+  const URL_ = 'https://rajpatra.example.gov.in/OPENFILE1.aspx?ID=185';
+  const reg = { reference: { documents: [{ url: URL_, name: 'Holidays 2027', topic: 'holidays', compare: 'text' }] } };
+  const t = buildTargets([], reg);
+  assert.equal(t[0].compare, 'text');
+  // The same text in a file whose bytes differ (a fresh /CreationDate, as Himachal's Rajpatra sends).
+  const rebuilt = Buffer.concat([docBytes, Buffer.from('\n% built 2026-12-19T07:00:00\n')]);
+  const day1 = await runMonitor({ targets: t, previous: null, fetcher: fakeFetcher({ [URL_]: docBytes }), now: at('2026-12-18') });
+  const day2 = await runMonitor({ targets: t, previous: day1.state, fetcher: fakeFetcher({ [URL_]: rebuilt }), now: at('2026-12-19') });
+  assert.deepEqual(day2.events, []);
+  assert.equal(day2.results[0].outcome, 'unchanged');
+  const revised = makePdf({ objects: [[1, '<< /Type /Catalog /Pages 2 0 R >>'], [2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>'], [3, '<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>'], [4, '', 'BT /F1 12 Tf 72 720 Td (Holi on 22 March 2027) Tj ET'], [5, '<< /Type /Font /Subtype /Type1 >>']] });
+  const day3 = await runMonitor({ targets: t, previous: day2.state, fetcher: fakeFetcher({ [URL_]: revised }), now: at('2026-12-20') });
+  assert.equal(day3.events.length, 1);
+  assert.deepEqual(day3.events[0].diff.added, ['Holi on 22 March 2027']);
+  // No text layer: only the hash can tell, so a new hash is still a change.
+  const scan = (n) => makePdf({ objects: [[1, '<< /Type /Catalog /Pages 2 0 R >>'], [2, `<< /Type /Pages /Kids [] /Count 0 /N ${n} >>`]] });
+  const s1 = await runMonitor({ targets: t, previous: null, fetcher: fakeFetcher({ [URL_]: scan(1) }), now: at('2026-12-18') });
+  const s2 = await runMonitor({ targets: t, previous: s1.state, fetcher: fakeFetcher({ [URL_]: scan(2) }), now: at('2026-12-19') });
+  assert.equal(s2.events.length, 1);
+});
+
+test('follow: a file behind a viewer page is fetched through the link the viewer gives today; a viewer without one is a failed load', async () => {
+  const VIEWER = 'https://labour.example.gov.in/portal/services/ImageShow.aspx?src=QWN0';
+  const reg = { reference: { documents: [{ url: VIEWER, name: 'Standing Orders Act', topic: 'holidays', follow: 'ShowPDF\\.axd' }] } };
+  const t = buildTargets([], reg);
+  // The viewer's form tokens and the link's recID change on every request; the file does not.
+  let n = 0;
+  const viewer = () => `<form><input type="hidden" name="__AntiXsrfToken" value="${++n}"><a href="ShowPDF.axd?Path=QWN0&amp;recID=${n}" id="PDF">View</a></form>`;
+  const fetcher = async (url) => {
+    if (url === VIEWER) return { ok: true, status: 200, contentType: 'text/html', body: Buffer.from(viewer()) };
+    if (url.startsWith('https://labour.example.gov.in/portal/services/ShowPDF.axd?Path=QWN0&recID=')) return { ok: true, status: 200, body: docBytes };
+    return { ok: false, status: 404 };
+  };
+  const day1 = await runMonitor({ targets: t, previous: null, fetcher, now: at('2026-12-18') });
+  assert.equal(day1.state.sources[targetKey(t[0])].sha256, sha256(docBytes), 'the PDF is what is hashed, not the viewer');
+  const day2 = await runMonitor({ targets: t, previous: day1.state, fetcher, now: at('2026-12-19') });
+  assert.deepEqual(day2.events, []);
+  assert.equal(day2.results[0].outcome, 'unchanged');
+  const bare = async () => ({ ok: true, status: 200, contentType: 'text/html', body: Buffer.from('<p>Session expired</p>') });
+  const day3 = await runMonitor({ targets: t, previous: day2.state, fetcher: bare, now: at('2026-12-20') });
+  assert.deepEqual(day3.events, []);
+  assert.match(day3.results[0].detail, /links no document/);
+});
+
+test('registryProblems checks follow patterns and knows only compare "text"', () => {
+  const bad = { reference: { documents: [{ url: 'https://x.gov.in/a', name: 'A', topic: 'pt', follow: '(' }, { url: 'https://x.gov.in/b', name: 'B', topic: 'pt', compare: 'bytes' }] } };
+  const problems = registryProblems([], bad);
+  assert.ok(problems.some((p) => /invalid follow pattern/.test(p)));
+  assert.ok(problems.some((p) => /compare "bytes"/.test(p)));
+});

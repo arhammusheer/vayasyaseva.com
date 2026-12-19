@@ -14,7 +14,8 @@
     "comtax.wb.gov.in",
     "punjab.gov.in",
     "www.punjab.gov.in",
-    "finance.wb.gov.in"
+    "finance.wb.gov.in",
+    "labour.mp.gov.in"
   ],
   "relayHosts": [
     "pblabour.gov.in",
@@ -28,7 +29,42 @@
     "www.hrylabour.gov.in",
     "storage.hrylabour.gov.in",
     "api.apfd.apcfss.in",
-    "clc.gov.in"
+    "clc.gov.in",
+    "ceg.karnataka.gov.in",
+    "cms.tn.gov.in",
+    "commercialtax.gujarat.gov.in",
+    "comtax.wb.gov.in",
+    "ctax.jharkhand.gov.in",
+    "dpar.karnataka.gov.in",
+    "egazette.jharkhand.gov.in",
+    "ekarmika.karnataka.gov.in",
+    "ekumaon.com",
+    "finance.odisha.gov.in",
+    "finance.wb.gov.in",
+    "gad.rajasthan.gov.in",
+    "jkcomtax.gov.in",
+    "jkgad.nic.in",
+    "ksat.karnataka.gov.in",
+    "labdirodisha.gov.in",
+    "labour.odisha.gov.in",
+    "labour.rajasthan.gov.in",
+    "labour.tripura.gov.in",
+    "labour.wb.gov.in",
+    "labourdirectorate.odisha.gov.in",
+    "lwb.tn.gov.in",
+    "olwboard.labdirodisha.gov.in",
+    "ptax.tripura.gov.in",
+    "punjab.gov.in",
+    "revenue.odisha.gov.in",
+    "silpasathi.wb.gov.in",
+    "taxation.punjab.gov.in",
+    "taxes.tripura.gov.in",
+    "tgct.gov.in",
+    "tnrd.tn.gov.in",
+    "tnsfc.tn.gov.in",
+    "tripura.gov.in",
+    "www.mahagst.gov.in",
+    "www.tn.gov.in"
   ],
   "states": {
     "uttarakhand": {
@@ -1768,12 +1804,14 @@
       {
         "url": "https://labour.mponline.gov.in/portal/services/ImageShow.aspx?src=L1FMX1NocmFtL0RNUy9OSUMvQWN0cyAmIFJ1bGVzMjAzLnBkZg==",
         "name": "M.P. Industrial Employment (Standing Orders) Amendment Act, 2014 (the Act for undertakings with more than 50 employees; micro industries excluded)",
-        "topic": "holidays"
+        "topic": "holidays",
+        "follow": "ShowPDF\\.axd"
       },
       {
         "url": "https://labour.mponline.gov.in/portal/services/ImageShow.aspx?src=L1FMX1NocmFtL0RNUy9OSUMvQWN0cyAmIFJ1bGVzMTE0LnBkZg==",
         "name": "M.P. Industrial Employment (Standing Orders) Rules, 1963 (standard standing order 8-A: three national and five festival holidays; 8-B: pay for working one)",
-        "topic": "holidays"
+        "topic": "holidays",
+        "follow": "ShowPDF\\.axd"
       },
       {
         "url": "https://code.mp.gov.in/WriteReadData/Pdf/Act_1958_0025_Pdf_F119_English.pdf",
@@ -1833,17 +1871,20 @@
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=185/GAZETTE/2026-03/12/2026%20&etype=SPECIAL",
         "name": "Himachal Pradesh holidays for 2027 (Annexures I to IV), Rajpatra of 3 December 2026, pp. 13251 to 13254",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=184/GAZETTE/2025-26/11/2025%20&etype=SPECIAL",
         "name": "Himachal Pradesh holidays for 2026 (Annexures I to IV), Rajpatra of 26 November 2025, pp. 8400 to 8402",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=41/GAZETTE/2026-25/05/2026%20&etype=SPECIAL",
         "name": "Amendment: Id-ul-Zuha 2026 a gazetted holiday on 28 May in place of 27 May, Rajpatra of 25 May 2026, p. 3366",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://prsindia.org/files/bills_acts/acts_states/goa/1974/1974GOA13.pdf",
@@ -2051,11 +2092,6 @@
         "topic": "shops"
       },
       {
-        "url": "https://labour.delhi.gov.in/labour/delhi-shops-establishments-rules-1954-0",
-        "name": "Delhi Shops and Establishments Rules, 1954 (rule 14: registers in Forms G, H and I, notice in Form K, records kept to the end of the following year; rule 15: appointment letters)",
-        "topic": "shops"
-      },
-      {
         "url": "https://egazette.gov.in/WriteReadData/2025/268431.pdf",
         "name": "Delhi Shops and Establishments (Amendment) Rules, 2025 (rule 5, renewal of the registration certificate, omitted)",
         "topic": "shops"
@@ -2068,11 +2104,6 @@
       {
         "url": "https://egazette.gov.in/WriteReadData/2026/271875.pdf",
         "name": "Delhi Jan Vishwas (Amendment of Provisions) Act, 2026 (Schedule entry 2: Delhi Shops and Establishments Act, sections 40, 41, 42 and 45, civil penalties and adjudication; section 3: penalties rise by 10% every three years)",
-        "topic": "shops"
-      },
-      {
-        "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
-        "name": "Delhi Shops and Establishments Act, 1954 (reused id dl-hol-shops-act-1954)",
         "topic": "shops"
       },
       {
@@ -2286,11 +2317,6 @@
         "topic": "shops"
       },
       {
-        "url": "https://uplabour.gov.in/Lc/Pages/UPDAct1962.aspx",
-        "name": "U.P. Labour Department: one-time fee for registration under the 1962 Act",
-        "topic": "shops"
-      },
-      {
         "url": "https://cdnbbsr.s3waas.gov.in/s3bc7f621451b4f5df308a8e098112185d/uploads/2025/03/202503251363384821.pdf",
         "name": "Uttarakhand Shops and Establishment (Regulation of Employment and Conditions of Service) Rules, 2022",
         "topic": "shops"
@@ -2473,13 +2499,15 @@
         "url": "https://labour.delhi.gov.in/labour/punjab-industrial-establishment-act-1965-0",
         "name": "The Punjab Industrial Establishments Act, 1965 in Delhi: in force with its Rules from 1 January 1974, for factories; three national and at least four festival holidays",
         "topic": "holidays",
-        "match": "[a-z]"
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
         "name": "Delhi Shops and Establishments Act, 1954 (section 16(2): closed on three national holidays a year)",
         "topic": "holidays",
-        "match": "[a-z]"
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://labourwelfarefund.in/fund_act",
@@ -2497,13 +2525,15 @@
         "url": "https://shramkalyanmandal.mponline.gov.in/Home/contribution",
         "name": "Contribution rates: ₹10 from the worker, ₹50 from the employer and an employer's minimum of ₹2,500 every six months (in Hindi)",
         "topic": "lwf",
-        "match": "[a-z]"
+        "match": "/-|धारा",
+        "ignore": "^[A-Z]{4,}$"
       },
       {
         "url": "https://shramkalyanmandal.mponline.gov.in/Home/GuidelinesForEmployers",
         "name": "Guidelines for employers: every factory, and establishments with more than nine workers (in Hindi; still lists the employer's ₹30 from before 2026)",
         "topic": "lwf",
-        "match": "[a-z]"
+        "match": "^\\(|^\\d+\\.",
+        "ignore": "^[A-Z]{4,}$"
       },
       {
         "url": "https://labour.goa.gov.in/labour-welfare-board/",
@@ -2627,13 +2657,15 @@
         "url": "https://labour.delhi.gov.in/labour/inspectorate",
         "name": "Labour Department: Shops and Establishments inspectorate",
         "topic": "shops",
-        "match": "registration|abeyance|shops?"
+        "match": "registration|abeyance|shops?",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://labour.delhi.gov.in/labour/list-online-services",
         "name": "Labour Department: list of online services",
         "topic": "shops",
-        "match": "shops?.*establishment"
+        "match": "shops?.*establishment",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
       },
       {
         "url": "https://col.gujarat.gov.in/e-citizen-act-and-rule.htm",
@@ -2754,6 +2786,27 @@
         "name": "WB Labour Department notice list (JSON API)",
         "topic": "shops",
         "match": "Shops ?(&|and) ?Establishment"
+      },
+      {
+        "url": "https://labour.delhi.gov.in/labour/delhi-shops-establishments-rules-1954-0",
+        "name": "Delhi Shops and Establishments Rules, 1954 (rule 14: registers in Forms G, H and I, notice in Form K, records kept to the end of the following year; rule 15: appointment letters)",
+        "topic": "shops",
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
+      },
+      {
+        "url": "https://labour.delhi.gov.in/labour/delhi-shops-act-1954",
+        "name": "Delhi Shops and Establishments Act, 1954 (reused id dl-hol-shops-act-1954)",
+        "topic": "shops",
+        "match": "[a-z]",
+        "ignore": "Last Updated|Total Visitors|Visitors?\\s*:"
+      },
+      {
+        "url": "https://uplabour.gov.in/Lc/Pages/UPDAct1962.aspx",
+        "name": "U.P. Labour Department: one-time fee for registration under the 1962 Act",
+        "topic": "shops",
+        "match": "Employ|Fee|^[\\d,]+(/-)?$",
+        "ignore": "^\\d{6,}$"
       }
     ],
     "listings": [

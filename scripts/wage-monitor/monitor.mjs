@@ -101,6 +101,12 @@ export function tshcCaseLines(body) {
 }
 
 const USER_AGENT = "vayasyaseva.com wage source monitor (+https://vayasyaseva.com/minimum-wages)";
+/**
+ * The user agent for sources.json `plainUserAgentHosts`, whose firewalls refuse ours. A whole browser string:
+ * tggazette.cgg.gov.in's firewall rejects a bare "Mozilla/5.0" too, with a small "Request Rejected" page
+ * whose support ID changes on every request (read as a changed gazette every day, 13 to 19 Dec 2026).
+ */
+export const BROWSER_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 /** Per request, body included. A host that hangs costs this once per run (see fetchAll). */
 export const TIMEOUT_MS = 45_000;
 
@@ -188,6 +194,22 @@ export function hostBreaker(fetcher) {
   };
 }
 
+/**
+ * A document served through a viewer page (sources.json `follow`: a pattern for the viewer's link to the
+ * file). Madhya Pradesh's labour site shows each Act at ImageShow.aspx, an HTML page whose ShowPDF.axd link
+ * carries a one-time recID, so the file has no address of its own: the viewer is fetched each time and the
+ * file through its current link. The viewer's own HTML changes on every request (form tokens), which the
+ * monitor read as a changed Act every day from 13 Dec 2026.
+ */
+export async function followViewer(url, pattern, fetcher) {
+  const page = await fetcher(url);
+  if (!page.ok || !page.body) return page;
+  const html = page.body.toString("utf8");
+  const href = [...html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1].replace(/&amp;/g, "&")).find((h) => pattern.test(h));
+  if (!href) return { ok: false, status: 0, error: "the viewer page links no document" };
+  return fetcher(new URL(href, url).href);
+}
+
 /** Fetches each URL once: hosts in parallel, each host's URLs in order. */
 export async function fetchAll(urls, fetcher) {
   const byHost = new Map();
@@ -249,7 +271,7 @@ export function migrateFirstSeen(firstSeen, target) {
 /** The extra sources of one registry entry (a state or "national"): documents, listings and pages, each with its topic. */
 function registryTargets(entry, scope) {
   const out = [];
-  for (const d of entry?.documents ?? []) out.push({ ...scope, kind: "document", url: d.url, name: d.name, topic: d.topic ?? "wages", sourceIds: d.sourceIds ?? [], listings: [] });
+  for (const d of entry?.documents ?? []) out.push({ ...scope, kind: "document", url: d.url, name: d.name, topic: d.topic ?? "wages", sourceIds: d.sourceIds ?? [], listings: [], ...(d.compare && { compare: d.compare }), ...(d.follow && { follow: d.follow }) });
   for (const l of entry?.listings ?? []) out.push({ ...scope, kind: "listing", url: l.url, name: l.name, match: l.match, topic: l.topic ?? "wages", ...(l.format && { format: l.format, publicBase: l.publicBase }) });
   for (const pg of entry?.pages ?? []) out.push({ ...scope, kind: "page", url: pg.url, name: pg.name, match: pg.match, topic: pg.topic ?? "wages", allowEmpty: Boolean(pg.allowEmpty), ...(pg.ignore && { ignore: pg.ignore }), ...(pg.format && { format: pg.format }) });
   return out;
@@ -375,7 +397,8 @@ export function registryProblems(wageStates, registry) {
     for (const l of [...entry.listings, ...(entry.pages ?? []), ...(entry.documents ?? [])]) {
       if (!/^https:\/\//.test(l.url)) problems.push(`${state.state}: ${l.url} is not https`);
       if (!l.name) problems.push(`${state.state}: ${l.url} has no name`);
-      for (const key of ["match", "ignore"]) {
+      if (l.compare && l.compare !== "text") problems.push(`${state.state}: ${l.url} has compare "${l.compare}" (only "text" is known)`);
+      for (const key of ["match", "ignore", "follow"]) {
         if (!l[key]) continue;
         try {
           new RegExp(l[key], "i");
@@ -390,7 +413,8 @@ export function registryProblems(wageStates, registry) {
       if (!/^https:\/\//.test(l.url)) problems.push(`${label}: ${l.url} is not https`);
       if (!l.name) problems.push(`${label}: ${l.url} has no name`);
       if (label === "reference" && !["pt", "holidays", "lwf", "shops"].includes(l.topic)) problems.push(`reference: ${l.url} needs topic pt, holidays, lwf or shops`);
-      for (const key of ["match", "ignore"]) {
+      if (l.compare && l.compare !== "text") problems.push(`${label}: ${l.url} has compare "${l.compare}" (only "text" is known)`);
+      for (const key of ["match", "ignore", "follow"]) {
         if (!l[key]) continue;
         try {
           new RegExp(l[key], "i");
@@ -428,8 +452,9 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
   // and with ~500 PDFs that outgrew the pod's 768Mi (OOM-killed daily from 9 Dec 2026).
   const documentOnly = new Set(targets.filter((t) => t.kind === "document").map((t) => t.url));
   for (const t of targets) if (t.kind !== "document") documentOnly.delete(t.url);
+  const follows = new Map(targets.filter((t) => t.kind === "document" && t.follow).map((t) => [t.url, new RegExp(t.follow, "i")]));
   const fetched = await fetchAll([...new Set(targets.map((t) => t.url))], async (url) => {
-    const res = await guarded(url);
+    const res = follows.has(url) ? await followViewer(url, follows.get(url), guarded) : await guarded(url);
     return res.ok && res.body && documentOnly.has(url) ? reduceDocument(res) : res;
   });
 
@@ -521,7 +546,11 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
       const baseline = prev?.sha256 ?? target.expectedSha256;
       const next = { ...base, sha256: doc.sha256, pdf: doc.isPdf, bytes: doc.bytes, pages: doc.pages, textSha256: doc.textSha256, text: clipText(doc.text) };
       sources[key] = next;
-      if (baseline && doc.sha256 !== baseline) {
+      // compare: "text" (sources.json) for a file the server builds afresh on every request: Himachal's Rajpatra
+      // re-generates each gazette PDF with the same text (a new hash every day, 14 to 19 Dec 2026), so only a
+      // changed text layer is a change. A file with no text layer is still compared by its hash.
+      const sameText = target.compare === "text" && prev?.textSha256 && doc.textSha256 === prev.textSha256;
+      if (baseline && doc.sha256 !== baseline && !sameText) {
         events.push({
           type: "document-changed",
           state: target.state,
@@ -536,7 +565,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
         });
       }
       const matchesDataset = !target.expectedSha256 || doc.sha256 === target.expectedSha256;
-      results.push({ target, outcome: !baseline ? "baseline" : doc.sha256 !== baseline ? "changed" : matchesDataset ? "unchanged" : "differs-from-dataset", detail: `${Math.round(doc.bytes / 1024)} KB${doc.pages ? `, ${doc.pages} pages` : ""}${doc.text ? "" : ", no text layer"}` });
+      results.push({ target, outcome: !baseline ? "baseline" : doc.sha256 !== baseline && !sameText ? "changed" : matchesDataset ? "unchanged" : "differs-from-dataset", detail: `${Math.round(doc.bytes / 1024)} KB${doc.pages ? `, ${doc.pages} pages` : ""}${doc.text ? "" : ", no text layer"}` });
       continue;
     }
 

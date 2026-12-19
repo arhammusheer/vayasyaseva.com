@@ -187,8 +187,29 @@ monitor's user agent and get a browser's: a whole Chrome string
 bare "Mozilla/5.0" with a 269-byte "Request Rejected" page whose support ID
 changes on every request. Its cited gazettes had been stored as those pages,
 so they were reported as changed every day from 13 to 19 December 2026.
-`legacyTlsHosts` (SIIDCUL, the Punjab Assembly, labour.mp.gov.in) need TLS
-legacy renegotiation, which Node refuses by default and browsers allow. Hosts
+`bareUserAgentHosts` get exactly "Mozilla/5.0": labour.rajasthan.gov.in's
+firewall refuses both ours and the whole browser string with a 730-byte
+"This page can't be displayed" page. `legacyTlsHosts` (SIIDCUL, the Punjab
+Assembly, labour.mp.gov.in, silpasathi.wb.gov.in) need TLS legacy
+renegotiation, which Node refuses by default and browsers allow.
+`lenientHttpHosts` are read with Node's lenient HTTP parser:
+mptax.mp.gov.in's Oracle Application Server 10g writes chunk sizes with a
+trailing space, which fetch rejects. Certificates are checked as usual for
+all of these.
+
+**Formats added in December 2026.** `lb-content` reads the Labour Bureau's
+content API (`lb-web-api/api/v1/public/content/document`, JSON): since
+December 2026 labourbureau.gov.in is a single-page app whose every address
+returns the same HTML shell, so the central sphere's VDA lists are watched
+there, one link per file at the site's own View address
+(`public/media/<uuid>?inline=1`). `raw-lines` compares a page's raw HTML
+lines instead of its visible text, for data inside a script
+(gad.ap.gov.in's holiday calendar). NIC's ASP.NET e-Gazettes (Jharkhand,
+Bihar) open every file by postback, so they have no links: they are
+watched as pages of notice subjects, new ones only (`allowEmpty`).
+India Code moved to indiacode.gov.in in December 2026 and dropped the old
+handles; Acts cited there point at the new bitstream addresses, compared
+by text, since India Code stamps every download afresh. Hosts
 that send their certificate without its intermediate get the intermediate in
 `certs/` (DigiCert Global G2 for gad.ap.gov.in, GlobalSign GCC R46 OV and R3
 DV for Karnataka's GST and DPAR sites and Jharkhand's e-Gazette and

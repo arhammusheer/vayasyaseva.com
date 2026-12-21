@@ -2980,6 +2980,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
     grid-column: 1 / -1;
     width: 100%;
   }
+  .footer-jobs-fold .phone-fold {
+    width: 100%;
+  }
   .site-footer .phone-fold-summary {
     min-height: 52px;
     color: var(--neutral-0);

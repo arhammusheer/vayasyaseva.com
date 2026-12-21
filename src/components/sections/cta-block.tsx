@@ -1,13 +1,16 @@
 import Link from "@/components/i18n/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
+import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 import type { Locale } from "@/lib/i18n";
 
 type BandCopy = { heading: [string, string]; aria: string; link: string };
 
 /**
- * The crew band: heading and button only. The ask (roles, headcount,
- * shifts) is in the home hero, and the reply time on /contact. Hindi and
- * Hinglish are drafts for native review.
+ * The closing band: one line of type across the page, with the button and
+ * the phone right under it (owner, 22 Dec 2026: a button alone at the far
+ * right looked lost). The ask (roles, headcount, shifts) is in the home
+ * hero, and the reply time on /contact. Hindi and Hinglish are drafts for
+ * native review.
  */
 const copy = {
   "en-IN": {
@@ -62,17 +65,21 @@ export function CtaBlock({
   return (
     <section className="contact-invitation">
       <div className="site-shell invitation-inner">
-        <div>
-          <h2>
-            {t.heading[0]}
-            <br />
-            {t.heading[1]}
-          </h2>
+        <h2>
+          {t.heading[0]} <br />
+          {t.heading[1]}
+        </h2>
+        <div className="invitation-actions">
+          <Link href={href} className="band-button" aria-label={t.aria}>
+            <span>{t.link}</span>
+            <ArrowUpRight aria-hidden="true" />
+          </Link>
+          {/* Buyers call before they fill a form; hidden from a visitor the
+              context reads as a job seeker (src/context/css.ts). */}
+          <a href={businessPhoneHref} className="band-phone ctx-aud-default">
+            <Phone aria-hidden="true" /> {businessPhone.display}
+          </a>
         </div>
-        <Link href={href} className="band-button" aria-label={t.aria}>
-          <ArrowUpRight aria-hidden="true" />
-          <span>{t.link}</span>
-        </Link>
       </div>
     </section>
   );

@@ -205,10 +205,6 @@ export default function HomePage() {
         <div className="site-shell home-faq-inner">
           <div>
             <h2>Questions.</h2>
-            <p className="faq-call ctx-aud-default">
-              Rather talk it through? Call{" "}
-              <a href={businessPhoneHref}>{businessPhone.display}</a>
-            </p>
           </div>
           <div className="faq-prose">
             {homeFaqs.map((f) => (

@@ -141,6 +141,7 @@ export const WAGE_STATE_UPDATED: Readonly<Partial<Record<WageStateSlug, string>>
   telangana: "2026-11-24",
   central: "2026-12-19",
   gujarat: "2026-11-29",
+  "west-bengal": "2026-12-22",
 };
 /**
  * The day each wage page was first published (its status first set to
@@ -233,6 +234,11 @@ const WAGE_STATE_STATUS: Partial<Record<WageStateSlug, PageStatus>> = {
   // Area B; the 2026 contract labour circulars cite the superseded 1972 rules,
   // stated as written (gujarat.json, verification).
   gujarat: "published",
+  // Built and in review (owner, 22 Dec 2026): every figure is from the Labour
+  // Commissionerate's own circulars for July to December 2026. The January 2027
+  // circulars are due within days, so publish with those rates (west-bengal.json,
+  // verification). Still open: a named checker.
+  "west-bengal": "review",
 };
 
 /**

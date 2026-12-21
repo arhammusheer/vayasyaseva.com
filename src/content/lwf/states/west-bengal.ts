@@ -80,24 +80,6 @@ export const lwfState: LwfStateDetail = {
     },
   ],
   sources: ["wb-lwf-act", "wb-lwf-2024"],
-  documents: [
-    {
-      id: "wb-lwf-act",
-      title: "West Bengal Labour Welfare Fund Act, 1974 (section 2: who it covers; section 9: contributions; section 10: interest), with the 2017 and 2023 amending Acts (PRS copy)",
-      number: "West Bengal Act XXXVIII of 1974",
-      date: "1974-01-01",
-      authority: "Government of West Bengal",
-      url: "https://prsindia.org/files/bills_acts/acts_states/west-bengal/1974/ActNo.38of1974WB.pdf",
-    },
-    {
-      id: "wb-lwf-2024",
-      title: "Labour Welfare Fund: ₹30 from the employer and ₹3 from the worker every six months, from 1 January 2024 (Kolkata Gazette Extraordinary, 2 December 2024)",
-      number: "Labr/576641/2024/(LC-LW/MW)",
-      date: "2024-11-19",
-      authority: "Labour Department, Government of West Bengal",
-      url: "https://labour.wb.gov.in/labour_main_api/storage/CMS/Notice/Labr-576641%20Dated-19-11-2024.pdf",
-    },
-  ],
   hub: { covers: "Factories, transport, shops with 10+ persons", worker: "₹3 a half-year", employer: "₹30 a half-year", due: "15 July and 15 January" },
   checked: "2026-12-01",
 };

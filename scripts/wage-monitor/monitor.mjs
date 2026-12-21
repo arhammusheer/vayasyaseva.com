@@ -4,7 +4,7 @@
 // tests run it against fixtures; fetchSource is the real one. No GitHub here.
 import https from "node:https";
 import { constants as cryptoConstants } from "node:crypto";
-import { clipText, decodeEntities, describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, linkKey, sha256, spaBundleLinks, spaLinkId, spaScript, withFigures, wpDocumentLinks } from "./extract.mjs";
+import { clipText, decodeEntities, describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, linkKey, sha256, spaBundleLinks, spaLinkId, spaScript, wbWageLinks, withFigures, wpDocumentLinks } from "./extract.mjs";
 
 export const STATE_VERSION = 1;
 /** A source that fails on this many consecutive days is an alert. */
@@ -295,10 +295,13 @@ export function migrateFirstSeen(firstSeen, target) {
 function registryTargets(entry, scope) {
   const out = [];
   for (const d of entry?.documents ?? []) out.push({ ...scope, kind: "document", url: d.url, name: d.name, topic: d.topic ?? "wages", sourceIds: d.sourceIds ?? [], listings: [], ...(d.compare && { compare: d.compare }), ...(d.follow && { follow: d.follow }) });
-  for (const l of entry?.listings ?? []) out.push({ ...scope, kind: "listing", url: l.url, name: l.name, match: l.match, topic: l.topic ?? "wages", ...(l.format && { format: l.format, publicBase: l.publicBase }) });
+  for (const l of entry?.listings ?? []) out.push({ ...scope, kind: "listing", url: l.url, name: l.name, match: l.match, topic: l.topic ?? "wages", ...(l.format && { format: l.format, publicBase: l.publicBase }), ...(l.api && { api: l.api }) });
   for (const pg of entry?.pages ?? []) out.push({ ...scope, kind: "page", url: pg.url, name: pg.name, match: pg.match, topic: pg.topic ?? "wages", allowEmpty: Boolean(pg.allowEmpty), ...(pg.ignore && { ignore: pg.ignore }), ...(pg.format && { format: pg.format }) });
   return out;
 }
+
+/** The address to fetch: a listing whose page is an empty app shell names the JSON behind it as `api`; `url` stays the page readers open. */
+const fetchUrl = (t) => t.api ?? t.url;
 
 /** A fixed Internet Archive capture of a file: `https://web.archive.org/web/<14-digit timestamp>id_/<original>`. */
 export const ARCHIVED = /^https:\/\/web\.archive\.org\/web\/\d{14}id_\//;
@@ -369,7 +372,7 @@ export function coverageProblems(wageStates, registry, citedUrls = []) {
     if (!TOPICS[t.topic]) problems.push(`${t.url}: unknown topic "${t.topic}"`);
     // A tshc-case page is structured data, read whole into lines (tshcCaseLines); any other page needs a pattern.
     if (t.kind === "page" && !t.match && t.format !== "tshc-case") problems.push(`${t.url}: a page needs a match pattern (the lines to compare)`);
-    if (t.format && !["spa-bundle", "wp-documents", "tshc-case", "lb-content", "raw-lines"].includes(t.format)) problems.push(`${t.url}: unknown format "${t.format}"`);
+    if (t.format && !["spa-bundle", "wp-documents", "tshc-case", "lb-content", "raw-lines", "wb-wages"].includes(t.format)) problems.push(`${t.url}: unknown format "${t.format}"`);
   }
   return problems;
 }
@@ -476,7 +479,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
   const documentOnly = new Set(targets.filter((t) => t.kind === "document").map((t) => t.url));
   for (const t of targets) if (t.kind !== "document") documentOnly.delete(t.url);
   const follows = new Map(targets.filter((t) => t.kind === "document" && t.follow).map((t) => [t.url, new RegExp(t.follow, "i")]));
-  const fetched = await fetchAll([...new Set(targets.map((t) => t.url))], async (url) => {
+  const fetched = await fetchAll([...new Set(targets.map(fetchUrl))], async (url) => {
     const res = follows.has(url) ? await followViewer(url, follows.get(url), guarded) : await guarded(url);
     return res.ok && res.body && documentOnly.has(url) ? reduceDocument(res) : res;
   });
@@ -484,7 +487,7 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
   for (const target of targets) {
     const key = targetKey(target);
     const prev = prevSources[key];
-    const res = fetched.get(target.url);
+    const res = fetched.get(fetchUrl(target));
     let html = null;
     let links = null;
     let allCount = null;
@@ -519,7 +522,9 @@ export async function runMonitor({ targets, previous, fetcher, now = new Date(),
               ? (m) => spaBundleLinks(html, target.publicBase, m)
               : target.format === "lb-content"
                 ? (m) => lbContentLinks(html, target.publicBase, m)
-                : (m) => documentLinks(html, target.url, m);
+                : target.format === "wb-wages"
+                  ? (m) => wbWageLinks(html, target.publicBase, m)
+                  : (m) => documentLinks(html, target.url, m);
         const all = parse();
         allCount = all.length;
         links = target.match ? parse(new RegExp(target.match, "i")) : all;

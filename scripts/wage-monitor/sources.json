@@ -896,6 +896,103 @@
           "topic": "licence"
         }
       ]
+    },
+    "west-bengal": {
+      "listings": [
+        {
+          "url": "https://labour.wb.gov.in/lc/min-wages-act",
+          "name": "Labour Commissionerate, West Bengal: minimum wages (each half-year's list, public motor transport and daily-rated workers; read from the JSON its page loads)",
+          "format": "wb-wages",
+          "api": "https://labour.wb.gov.in/lcp_api/minimum-wages/get-minimum-wages-list",
+          "publicBase": "https://labour.wb.gov.in/lcp_api/"
+        },
+        {
+          "url": "https://labour.wb.gov.in/lcp_api/minimum-wages/get-employment-wise-minimum-wages/July/2026",
+          "name": "Labour Commissionerate, West Bengal: the July 2026 circular for each employment (a changed file here is a correction, as cinchona's was)",
+          "format": "wb-wages",
+          "publicBase": "https://labour.wb.gov.in/lcp_api/"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/Circulars/t_circular.htm",
+          "name": "Directorate of Commercial Taxes, West Bengal: Trade circulars and orders (PT circulars on returns, late fees, enrolment)",
+          "topic": "pt",
+          "match": "profession|PT[ _/0-9]|_PT|P\\.? ?Tax"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/gst_acts_rules.html",
+          "name": "Directorate of Commercial Taxes, West Bengal: Acts and Rules page (where the Finance Act, 2026 and its commencement notification 1406-F.T. were posted; the PT Schedule notification may follow)",
+          "topic": "pt"
+        }
+      ],
+      "pages": [
+        {
+          "url": "https://labour.wb.gov.in/labour_main_api/api/notice-list",
+          "name": "Labour Department, West Bengal: notices on the rules under the labour codes (four drafts of 13 July 2026; final rules would appear here)",
+          "topic": "licence",
+          "match": "Code on Wages Rules|Working Conditions Rules|Social Security Rules|Industrial Relations Rules"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/vatnotifications.htm",
+          "name": "Directorate of Commercial Taxes, West Bengal: Notifications table (every Finance Department FT notification; link text is only the number, so the subject column is watched for profession tax lines)",
+          "topic": "pt",
+          "match": "Profession"
+        },
+        {
+          "url": "https://www.sgcms.com/regulatory-updates/category/minimum-wages/",
+          "name": "Lead: SGCMS (a compliance firm) minimum wage posts on West Bengal. Firms often post an order before the state does; confirm against the order itself.",
+          "match": "west bengal",
+          "allowEmpty": true
+        },
+        {
+          "url": "https://ascent-hr.com/notification/",
+          "name": "Lead: AscentHR (a compliance firm) notifications on West Bengal. Firms often post an order before the state does; confirm against the order itself.",
+          "match": "west bengal",
+          "ignore": "^(?:[^,]{1,40} , )*west bengal(?: , [^,]{1,40})*$",
+          "allowEmpty": true
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://comtax.wb.gov.in/Act_Rule_Schedule_Form/PT_Act.pdf",
+          "name": "West Bengal State Tax on Professions, Trades, Callings and Employments Act, 1979 (section 4: the employer deducts; section 5: registration within 90 days; section 9: interest; section 10: penalty; section 26: armed forces exempt)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/Act_Rule_Schedule_Form/PT_Rule.pdf",
+          "name": "West Bengal State Tax on Professions, Trades, Callings and Employments Rules, 1979, as amended up to 2007 (rule 3: Form I; rule 12: Form III returns, each month's tax within 21 days)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/756L_20260820.pdf",
+          "name": "West Bengal Finance Act, 2026 (section 2: employees of employers based outside the State covered; returns to show manpower hired or supplied; a new Schedule under section 3(2A))",
+          "topic": "pt"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/1406-FT_20260820.pdf",
+          "name": "Commencement of the West Bengal Finance Act, 2026: section 2(1), 2(2)(a) and 2(4) from 1 October 2026",
+          "topic": "pt"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/pdf/SAR-470_Finance%20Dept(Rev)_1407-FT.pdf",
+          "name": "New Schedule under section 3(2A): salary bands from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
+          "topic": "pt"
+        },
+        {
+          "url": "https://comtax.wb.gov.in/Ptax-Schedule-New_(w.e.f._1-4-2014).pdf",
+          "name": "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the bands before 1 October 2026)",
+          "topic": "pt"
+        },
+        {
+          "url": "https://prsindia.org/files/bills_acts/acts_states/west-bengal/1974/ActNo.38of1974WB.pdf",
+          "name": "West Bengal Labour Welfare Fund Act, 1974 (section 2: who it covers; section 9: contributions; section 10: interest), with the 2017 and 2023 amending Acts (PRS copy)",
+          "topic": "lwf"
+        },
+        {
+          "url": "https://labour.wb.gov.in/labour_main_api/storage/CMS/Notice/Labr-576641%20Dated-19-11-2024.pdf",
+          "name": "Labour Welfare Fund: ₹30 from the employer and ₹3 from the worker every six months, from 1 January 2024 (Kolkata Gazette Extraordinary, 2 December 2024)",
+          "topic": "lwf"
+        }
+      ]
     }
   },
   "national": {
@@ -1140,36 +1237,6 @@
       {
         "url": "https://www.mahagst.gov.in/public/uploads/mvatservices/1772710759_PT%20Notification%2028.2.2026.pdf",
         "name": "Maharashtra State Tax on Professions, Trades, Callings and Employments (Amendment) Rules, 2026: rule 11(3), annual return by 15 March, monthly return by the 15th",
-        "topic": "pt"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/Act_Rule_Schedule_Form/PT_Act.pdf",
-        "name": "West Bengal State Tax on Professions, Trades, Callings and Employments Act, 1979 (section 4: the employer deducts; section 5: registration within 90 days; section 9: interest; section 10: penalty; section 26: armed forces exempt)",
-        "topic": "pt"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/Act_Rule_Schedule_Form/PT_Rule.pdf",
-        "name": "West Bengal State Tax on Professions, Trades, Callings and Employments Rules, 1979, as amended up to 2007 (rule 3: Form I; rule 12: Form III returns, each month's tax within 21 days)",
-        "topic": "pt"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/756L_20260820.pdf",
-        "name": "West Bengal Finance Act, 2026 (section 2: employees of employers based outside the State covered; returns to show manpower hired or supplied; a new Schedule under section 3(2A))",
-        "topic": "pt"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/1406-FT_20260820.pdf",
-        "name": "Commencement of the West Bengal Finance Act, 2026: section 2(1), 2(2)(a) and 2(4) from 1 October 2026",
-        "topic": "pt"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/pdf/SAR-470_Finance%20Dept(Rev)_1407-FT.pdf",
-        "name": "New Schedule under section 3(2A): salary bands from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
-        "topic": "pt"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/Ptax-Schedule-New_(w.e.f._1-4-2014).pdf",
-        "name": "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the bands before 1 October 2026)",
         "topic": "pt"
       },
       {
@@ -1581,16 +1648,6 @@
       {
         "url": "https://lwb.tn.gov.in/uploads/labo_205/subpage_files/tnlwf_act-1972.pdf",
         "name": "Tamil Nadu Labour Welfare Fund Act, 1972 (section 2: who it covers; section 28: recovery) (Board copy; contribution limits before 2021)",
-        "topic": "lwf"
-      },
-      {
-        "url": "https://prsindia.org/files/bills_acts/acts_states/west-bengal/1974/ActNo.38of1974WB.pdf",
-        "name": "West Bengal Labour Welfare Fund Act, 1974 (section 2: who it covers; section 9: contributions; section 10: interest), with the 2017 and 2023 amending Acts (PRS copy)",
-        "topic": "lwf"
-      },
-      {
-        "url": "https://labour.wb.gov.in/labour_main_api/storage/CMS/Notice/Labr-576641%20Dated-19-11-2024.pdf",
-        "name": "Labour Welfare Fund: ₹30 from the employer and ₹3 from the worker every six months, from 1 January 2024 (Kolkata Gazette Extraordinary, 2 December 2024)",
         "topic": "lwf"
       },
       {
@@ -2621,12 +2678,6 @@
         "match": "[a-z]"
       },
       {
-        "url": "https://comtax.wb.gov.in/vatnotifications.htm",
-        "name": "Directorate of Commercial Taxes, West Bengal: Notifications table (every Finance Department FT notification; link text is only the number, so the subject column is watched for profession tax lines)",
-        "topic": "pt",
-        "match": "Profession"
-      },
-      {
         "url": "https://www.tn.gov.in/go.php?dep_id=MjE=",
         "name": "Government of Tamil Nadu: Municipal Administration and Water Supply Department G.O.s, all years (a statewide profession tax G.O. or rule change would be listed with its subject)",
         "topic": "pt",
@@ -2924,12 +2975,6 @@
         "match": "uploads/mvatservices"
       },
       {
-        "url": "https://comtax.wb.gov.in/Circulars/t_circular.htm",
-        "name": "Directorate of Commercial Taxes, West Bengal: Trade circulars and orders (PT circulars on returns, late fees, enrolment)",
-        "topic": "pt",
-        "match": "profession|PT[ _/0-9]|_PT|P\\.? ?Tax"
-      },
-      {
         "url": "https://chennaicorporation.gov.in/gcc/",
         "name": "Greater Chennai Corporation home page (profession tax press releases and notices appear here; the half-yearly rate is on the Revenue page already watched)",
         "topic": "pt",
@@ -3060,11 +3105,6 @@
         "name": "Revenue and Disaster Management Department, Odisha: Declaration of Holidays (yearly lists for State Government offices and for banks, plus single-day holidays)",
         "topic": "holidays",
         "match": "list of holidays|calendar year"
-      },
-      {
-        "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/gst_acts_rules.html",
-        "name": "Directorate of Commercial Taxes, West Bengal: Acts and Rules page (where the Finance Act, 2026 and its commencement notification 1406-F.T. were posted; the PT Schedule notification may follow)",
-        "topic": "pt"
       },
       {
         "url": "https://mptax.mp.gov.in/mpvatweb/",

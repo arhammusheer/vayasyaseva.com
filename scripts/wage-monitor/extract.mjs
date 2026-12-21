@@ -96,6 +96,38 @@ export function lbContentLinks(body, publicBase, match) {
   return [...found.values()].sort((a, b) => a.url.localeCompare(b.url));
 }
 
+/**
+ * West Bengal's Labour Commissionerate lists (labour.wb.gov.in/lc is a single-page app; its lists come from
+ * lcp_api/minimum-wages/ as JSON arrays, and its HTML has no links). Two kinds of entry: one with a file
+ * (`fileUrl`, labelled by its title or its employment), and a half-year's list of circulars (`synopsisUrl`,
+ * a path under `publicBase` that returns the second kind of array). An employment with no file has a null
+ * `fileUrl`, or in the older lists one ending in "/0": neither is a document.
+ */
+export function wbWageLinks(body, publicBase, match) {
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    return [];
+  }
+  const found = new Map();
+  for (const item of Array.isArray(data) ? data : []) {
+    const name = String(item?.title ?? item?.employment ?? "");
+    const at = item?.fileUrl ? String(item.fileUrl) : item?.synopsisUrl ? String(item.synopsisUrl).replace(/^\/+/, "") : null;
+    if (!name || !at || (item.fileUrl && !/\.[a-z]{3,4}$/i.test(at))) continue;
+    let url;
+    try {
+      url = new URL(at, publicBase).href;
+    } catch {
+      continue;
+    }
+    const label = decodeEntities(name).replace(/\s+/g, " ").trim().slice(0, 300);
+    if (match && !match.test(label) && !match.test(url)) continue;
+    found.set(url, { url, label });
+  }
+  return [...found.values()].sort((a, b) => a.url.localeCompare(b.url));
+}
+
 /** The single-page app's main script, from its HTML shell: `<script src="/static/js/main.<hash>.js">`. */
 export function spaScript(html, baseUrl) {
   const m = /<script\b[^>]*\bsrc\s*=\s*["']([^"']*\/static\/js\/main\.[0-9a-f]+\.js)["']/i.exec(html);

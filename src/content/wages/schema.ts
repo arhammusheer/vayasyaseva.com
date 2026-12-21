@@ -53,6 +53,7 @@ const tableSchema = z.strictObject({
   monthlyRule: z.string().min(1).optional(),
   basicLabel: z.string().min(1),
   vdaLabel: z.string().min(1),
+  vdaIncluded: z.literal(true).optional(),
   vdaNote: z.string().min(1).optional(),
   rates: z.array(rateSchema).min(1),
 });
@@ -172,6 +173,7 @@ export function wageIntegrityProblems(state: WageState): string[] {
     if (byDay && table.daily !== "stated") problems.push(`${where}: a table of day rates states its daily rates (daily: "stated")`);
     if (byDay && !table.monthlyRule) problems.push(`${where}: monthly figures derived from day rates need their rule (monthlyRule)`);
     if (!byDay && table.monthlyRule) problems.push(`${where}: monthlyRule is only for a table of day rates (basis: "day")`);
+    if (table.vdaIncluded && table.rates.some((r) => r.vda !== 0)) problems.push(`${where}: vdaIncluded is for one combined figure, so no rate may split out a VDA`);
     const zoneIds = new Set(table.zones.map((z) => z.id));
     const seen = new Set<string>();
     for (const rate of table.rates) {

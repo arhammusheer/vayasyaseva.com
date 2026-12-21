@@ -86,7 +86,7 @@ export const estatePath = (cluster: LocationCluster, estate: string) => `${LOCAT
 export const jobsHubPath = (cluster: Exclude<ClusterId, "other">) => `/jobs/${cluster}`;
 
 /** Wage pages use full state slugs; short codes 308 to them. */
-export const WAGE_STATE_SLUGS = ["uttarakhand", "uttar-pradesh", "delhi", "haryana", "punjab", "karnataka", "andhra-pradesh", "telangana", "central", "gujarat"] as const;
+export const WAGE_STATE_SLUGS = ["uttarakhand", "uttar-pradesh", "delhi", "haryana", "punjab", "karnataka", "andhra-pradesh", "telangana", "central", "gujarat", "west-bengal"] as const;
 export type WageStateSlug = (typeof WAGE_STATE_SLUGS)[number];
 /**
  * A wage state's region code (ISO 3166-2:IN without "IN-"), the code
@@ -106,6 +106,7 @@ export const WAGE_STATE_REGIONS = {
   telangana: "TS",
   central: "IN",
   gujarat: "GJ",
+  "west-bengal": "WB",
 } as const satisfies Record<WageStateSlug, string>;
 /**
  * Short codes (/minimum-wages/ka) that 308 to a state's page once it is
@@ -126,6 +127,8 @@ export const WAGE_STATE_CODES = {
   in: "central",
   // Gujarat (29 Nov 2026).
   gj: "gujarat",
+  // West Bengal (22 Dec 2026).
+  wb: "west-bengal",
 } as const satisfies Record<string, WageStateSlug>;
 export const WAGE_HUB_PATH = "/minimum-wages";
 export const wageStatePath = (state: WageStateSlug) => `${WAGE_HUB_PATH}/${state}`;

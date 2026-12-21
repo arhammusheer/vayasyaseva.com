@@ -24,6 +24,7 @@ export const VDA_CYCLE: Record<WageStateSlug, string> = {
   telangana: "1 April and 1 October",
   central: "1 April and 1 October",
   gujarat: "1 April and 1 October",
+  "west-bengal": "1 January and 1 July",
 };
 
 /** The start of the half-year we are in: 1 April or 1 October. */
@@ -46,6 +47,9 @@ export function allowanceNow(state: WageState) {
   const [low, high] = [vdas[0], vdas.at(-1)!];
   return { table, text: low === high ? formatRupees(low) : `${formatRupees(low)} to ${formatRupees(high)}`, isDa: !/VDA/.test(table.vdaLabel) };
 }
+
+/** The state prints basic and VDA as one figure (West Bengal): it has an allowance, but no separate amount to show. */
+export const allowanceIncluded = (state: WageState) => Boolean(headlineTable(state).vdaIncluded);
 
 export type VdaStatus =
   | { kind: "due"; dates: string[] }
@@ -82,6 +86,7 @@ export const wageVdaCopy = {
   description: (names: string[], stamp: string) => {
     const list = listNames(names.map((n) => ({ "Andhra Pradesh": "AP", "Uttar Pradesh": "UP", "Central sphere": "the central sphere" } as Record<string, string>)[n] ?? n));
     // With the central sphere the list runs long: a shorter frame keeps it within 160 characters (shorter still with Gujarat).
+    if (names.includes("Central sphere") && names.includes("Gujarat") && names.includes("West Bengal")) return `VDA and DA in ${list}: now and due. ${stamp}.`;
     if (names.includes("Central sphere") && names.includes("Gujarat")) return `VDA and DA in ${list}: current and due revisions. ${stamp}.`;
     return names.includes("Central sphere") ? `VDA and DA in ${list}: what is in force and what is due. ${stamp}.` : `VDA and DA revisions in ${list}: the allowance in force and what is due. ${stamp}.`;
   },
@@ -106,17 +111,21 @@ export const wageVdaCopy = {
     cycle: "Revised on",
     status: "Status",
     none: "None notified",
+    included: "Included in the rate",
     da: "DA",
   },
   explain: {
     heading: "What VDA is.",
-    paragraphs: (withAllowance: string[], withDa: string[], allInclusive: string[]) =>
+    paragraphs: (withAllowance: string[], withDa: string[], allInclusive: string[], included: string[] = []) =>
       [
         withAllowance.length
           ? `In ${listNames(withAllowance)}, the minimum wage is a basic rate plus a variable dearness allowance (VDA). The basic rate stays as the notification fixed it; the VDA moves with the consumer price index on the dates the notification sets.`
           : "",
         withDa.length
           ? `${listNames(withDa)} ${withDa.length > 1 ? "work" : "works"} the same way under another name: a dearness allowance (DA) added to the rate fixed in ${withDa.length > 1 ? "their" : "its"} base notification.`
+          : "",
+        included.length
+          ? `${listNames(included)} ${included.length > 1 ? "print" : "prints"} the basic rate and the VDA as one figure, so there is no separate allowance to show. The whole figure moves on each revision date.`
           : "",
         allInclusive.length
           ? `${listNames(allInclusive)} now ${allInclusive.length > 1 ? "fix" : "fixes"} one basic rate with no allowance. Rises in the price index are to be passed on at intervals the state's rules will set; none had been notified when we last checked.`

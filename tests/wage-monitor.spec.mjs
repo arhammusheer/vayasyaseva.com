@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { deflateSync } from 'node:zlib';
 import { importTs, root } from '../scripts/lib/register-ts.mjs';
-import { describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, sha256, spaBundleLinks, spaLinkId, spaScript, wpDocumentLinks } from '../scripts/wage-monitor/extract.mjs';
+import { describeDocument, diffLines, documentLinks, htmlText, lbContentLinks, sha256, spaBundleLinks, spaLinkId, spaScript, wbWageLinks, wpDocumentLinks } from '../scripts/wage-monitor/extract.mjs';
 import { ARCHIVED, RELAY_FETCH, buildTargets, coverageProblems, fetchSource, fingerprint, hostBreaker, istDate, locationTargets, pageLines, registryProblems, relayFetch, runMonitor, targetKey, tshcCaseLines } from '../scripts/wage-monitor/monitor.mjs';
 import { extractPdfText, parseCMap } from '../scripts/wage-monitor/pdf-text.mjs';
 import { recheckEvent, referenceDue } from '../scripts/lib/reference-freshness.mjs';
@@ -1080,6 +1080,41 @@ test("the Labour Bureau's content API is read as a listing: one link per file, i
   assert.ok(all.some((l) => l.label === '2026-11-28: CPI-IW for October 2026 & press release'));
   assert.deepEqual(lbContentLinks(json, BASE, /\bVDA\b/i).map((l) => l.label), ['2026-09-30: VDA orders October 2026']);
   assert.deepEqual(lbContentLinks('<html>shell</html>', BASE), [], 'the HTML shell is no listing');
+});
+
+test("West Bengal's wage lists are read from their JSON: files and half-year lists, and no link where there is no file", async () => {
+  const BASE = 'https://labour.wb.gov.in/lcp_api/';
+  const list = [
+    { type: 'static', id: 16, title: 'Public Motor Transport_Sep 26-Feb 27', fileUrl: `${BASE}uploads/min_wages/notices/1-PMT Sep 26.pdf` },
+    { type: 'dynamic', title: 'Minimum Rates of Wages as on July-2026', synopsisUrl: '/minimum-wages/get-employment-wise-minimum-wages/July/2026' },
+  ];
+  const july = [
+    { employmentId: 5, employment: 'BAKERY', fileUrl: `${BASE}uploads/min_wages/july-2026/1-Bakery & 29 others.pdf`, hasFile: true },
+    { employmentId: 60, employment: 'TEA PLANTATION', fileUrl: null, hasFile: false },
+    { employmentId: 61, employment: 'SHOP', fileUrl: `${BASE}uploads/min_wages/january-2025/0`, hasFile: true },
+  ];
+  assert.deepEqual(wbWageLinks(JSON.stringify(list), BASE), [
+    { url: `${BASE}minimum-wages/get-employment-wise-minimum-wages/July/2026`, label: 'Minimum Rates of Wages as on July-2026' },
+    { url: `${BASE}uploads/min_wages/notices/1-PMT%20Sep%2026.pdf`, label: 'Public Motor Transport_Sep 26-Feb 27' },
+  ]);
+  assert.deepEqual(wbWageLinks(JSON.stringify(july), BASE).map((l) => l.label), ['BAKERY']);
+  assert.deepEqual(wbWageLinks('<html>shell</html>', BASE), [], 'the HTML shell is no listing');
+
+  // The listing's address is the page readers open; the run fetches its `api` and never the shell.
+  const url = 'https://labour.wb.gov.in/lc/min-wages-act';
+  const api = `${BASE}minimum-wages/get-minimum-wages-list`;
+  const target = { kind: 'listing', url, api, name: 'WB', topic: 'wages', format: 'wb-wages', publicBase: BASE, state: 'west-bengal', stateName: 'West Bengal' };
+  const asked = [];
+  const run = (items, previous, iso) => runMonitor({ targets: [target], previous, now: new Date(iso), describeNew: false, fetcher: async (u) => {
+    asked.push(u);
+    return { ok: true, status: 200, contentType: 'application/json', body: Buffer.from(JSON.stringify(items)) };
+  } });
+  const day1 = await run(list, null, '2026-12-30T04:00:00Z');
+  const next = { type: 'dynamic', title: 'Minimum Rates of Wages as on January-2027', synopsisUrl: '/minimum-wages/get-employment-wise-minimum-wages/January/2027' };
+  const day2 = await run([...list, next], day1.state, '2026-12-31T04:00:00Z');
+  assert.deepEqual([...new Set(asked)], [api]);
+  assert.equal(day1.events.length, 0);
+  assert.deepEqual(day2.events.map((e) => [e.type, e.url]), [['listing-changed', url]], 'the next half-year\'s list is the alert');
 });
 
 test('a raw-lines page reads data inside scripts, which the visible text drops', () => {

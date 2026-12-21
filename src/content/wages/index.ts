@@ -19,6 +19,7 @@ import punjab from "./punjab.json" with { type: "json" };
 import telangana from "./telangana.json" with { type: "json" };
 import uttarPradesh from "./uttar-pradesh.json" with { type: "json" };
 import uttarakhand from "./uttarakhand.json" with { type: "json" };
+import westBengal from "./west-bengal.json" with { type: "json" };
 
 export const SKILLS = {
   unskilled: "Unskilled",
@@ -138,6 +139,8 @@ export type WageTable = {
   basicLabel: string;
   vdaLabel: string;
   vdaNote?: string;
+  /** The instrument prints basic and VDA as one figure (West Bengal): `basic` holds it, `vda` is 0, and the VDA tracker says it is included. */
+  vdaIncluded?: true;
   rates: WageRate[];
 };
 
@@ -292,7 +295,7 @@ export type ListingCheck = { on: string; datasetCheckedOn: string };
  * direction, 17 Oct 2026). The central sphere is not a state, so it follows
  * the states rather than sorting among them.
  */
-export const wageStates = [andhraPradesh, delhi, gujarat, haryana, karnataka, punjab, telangana, uttarPradesh, uttarakhand, central] as unknown as readonly WageState[];
+export const wageStates = [andhraPradesh, delhi, gujarat, haryana, karnataka, punjab, telangana, uttarPradesh, uttarakhand, westBengal, central] as unknown as readonly WageState[];
 
 /** The central sphere's dataset: the Centre's rates for its own establishments and their contractors, not a state's. */
 export const CENTRAL_SPHERE = "central" satisfies WageStateSlug;
@@ -303,9 +306,10 @@ export const inPhrase = (state: Pick<WageState, "name" | "phrase">) => state.phr
 /**
  * What a jurisdiction's zones are called in a sentence ("by zone"), where
  * "district category" would be wrong: the central sphere's areas A, B and C,
- * Gujarat's Zone I and Zone II (municipal limits, not districts).
+ * Gujarat's Zone I and Zone II and West Bengal's Zone A and Zone B (mostly
+ * municipal limits, not districts).
  */
-const ZONE_TERMS: Partial<Record<WageStateSlug, string>> = { central: "area", gujarat: "zone" };
+const ZONE_TERMS: Partial<Record<WageStateSlug, string>> = { central: "area", gujarat: "zone", "west-bengal": "zone" };
 export const zoneTerm = (state: Pick<WageState, "state">) => ZONE_TERMS[state.state] ?? "district category";
 
 /**

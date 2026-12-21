@@ -7,7 +7,7 @@ import { Doors, Faqs, HERO_TIGHT, hubYear, listedStates } from "@/components/pag
 import { EDITORIAL_HREF } from "@/content/editorial";
 import { WAGE_HUB_PATH, WAGE_VDA_PATH, wageStatePath } from "@/content/registry/identifiers";
 import { stamp, wageDoors } from "@/content/pages/minimum-wages";
-import { VDA_CYCLE, allowanceNow, cycleStart, statusText, vdaStatus, wageVdaCopy as v } from "@/content/pages/wage-vda";
+import { VDA_CYCLE, allowanceIncluded, allowanceNow, cycleStart, statusText, vdaStatus, wageVdaCopy as v } from "@/content/pages/wage-vda";
 import { formatRupees, formatShortDate, headlineTable, inPhrase, todayIso, type WageState } from "@/content/wages";
 import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { checkedWageStates } from "@/lib/wage-listing-checks";
@@ -86,7 +86,8 @@ export async function WageVdaPage() {
   const due = rows.filter((r) => r.status.kind === "due").map((r) => inPhrase(r.state));
   const withVda = rows.filter((r) => r.allowance && !r.allowance.isDa).map((r) => inPhrase(r.state));
   const withDa = rows.filter((r) => r.allowance?.isDa).map((r) => inPhrase(r.state));
-  const allInclusive = rows.filter((r) => !r.allowance).map((r) => inPhrase(r.state));
+  const included = rows.filter((r) => allowanceIncluded(r.state)).map((r) => inPhrase(r.state));
+  const allInclusive = rows.filter((r) => !r.allowance && !allowanceIncluded(r.state)).map((r) => inPhrase(r.state));
   const faqs = v.faqs(states, today);
   const title = v.title(hubYear(states, today));
   const citation = wageVdaCitation(states);
@@ -131,7 +132,7 @@ export async function WageVdaPage() {
                         {allowance.isDa && <span className="wage-row-note">{v.table.da}</span>}
                       </strong>
                     ) : (
-                      <span className="wage-none">{v.table.none}</span>
+                      <span className="wage-none">{allowanceIncluded(state) ? v.table.included : v.table.none}</span>
                     )}
                   </td>
                   <td>
@@ -157,7 +158,7 @@ export async function WageVdaPage() {
         <div className="wage-split">
           <h2 className="wage-h2">{v.explain.heading}</h2>
           <div className="wage-prose">
-            {v.explain.paragraphs(withVda, withDa, allInclusive).map((p) => (
+            {v.explain.paragraphs(withVda, withDa, allInclusive, included).map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>

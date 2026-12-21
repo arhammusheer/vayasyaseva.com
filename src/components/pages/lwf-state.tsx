@@ -79,7 +79,7 @@ export function LwfStatePage({ slug }: { slug: LwfStateSlug }) {
                           <>
                             {d.pay.text}{" "}
                             <a href={d.pay.link.href} className="wage-inline-link" rel="noopener">
-                              {d.pay.link.label} <ArrowUpRight size={16} aria-hidden="true" />
+                              {d.pay.link.label}<ArrowUpRight size={16} aria-hidden="true" />
                             </a>
                           </>
                         ),

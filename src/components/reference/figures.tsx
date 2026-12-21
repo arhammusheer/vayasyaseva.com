@@ -77,9 +77,9 @@ export function EsicPeriods() {
         </div>
       </div>
       <div className="ref-legend">
-        <span><i style={{ background: "var(--neutral-800)" }} />Within the limit, covered</span>
+        <span><i style={{ background: "var(--gold-200)" }} />Within the limit, covered</span>
         <span><i style={{ background: "var(--gold-500)" }} />Above it, still covered to the period&apos;s end</span>
-        <span><i style={{ background: "var(--neutral-300)" }} />Not covered</span>
+        <span><i style={{ background: "var(--neutral-200)" }} />Not covered</span>
       </div>
       <figcaption>One worker&apos;s year. Coverage is decided at the start of each contribution period, so an increment does not end it mid-period.</figcaption>
     </figure>
@@ -511,7 +511,7 @@ export function SeWorkingDayFigure({ name, day }: { name: string; day: SeWorking
         </div>
       </dl>
       <figcaption>
-        Gold is working time, dark the rest interval
+        Gold is working time, grey the rest interval
         {day.spreadOverHours ? `, and the pale end what is left of the ${hoursLabel(day.spreadOverHours)} the day may spread over from start to finish` : ""}. For adult workers.
       </figcaption>
     </figure>

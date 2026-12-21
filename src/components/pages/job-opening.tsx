@@ -122,7 +122,7 @@ export function JobOpeningPage({ opening: o, locale, feed }: { opening: Opening;
         </div>
       </section>
       <Section variant="subtle" className="jobs-fold-section">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium jobs-wide-only">{details ? t.detailsHeading : t.workHeading}</h2>
           <PhoneFold summary={t.detailsFold}>
             <div className="opening-body">

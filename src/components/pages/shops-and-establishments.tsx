@@ -53,7 +53,7 @@ export function SeHubPage() {
       <RefWide id="thresholds" heading="Where registration starts." intro="The smallest headcount at which each state's Act asks a business to register.">
         <SeThresholds rows={thresholds} />
       </RefWide>
-      <Section id="states" className="border-t border-border">
+      <Section id="states">
         <div className="wage-table-scroll">
           <table className="wage-table is-index se-index">
             <caption className="sr-only">Shops and Establishments registration by state</caption>

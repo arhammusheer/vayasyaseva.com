@@ -160,7 +160,7 @@ function CheckedLine({ state, today }: { state: WageState; today: string }) {
         due.length > 0 && <>{due.length > 1 ? x.notice.many(listDates(due)) : x.notice.one(formatDate(due[0]))} </>
       )}
       <Link href={EDITORIAL_HREF}>
-        {x.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
+        {x.howWeCheck}<ArrowRight size={16} aria-hidden="true" />
       </Link>
     </p>
   );
@@ -674,7 +674,7 @@ function JobsLine({ link }: { link: { href: string; label: string } }) {
     <p className="wage-checked">
       {x.lookingForWork}{" "}
       <Link href={link.href}>
-        {link.label} <ArrowRight size={16} aria-hidden="true" />
+        {link.label}<ArrowRight size={16} aria-hidden="true" />
       </Link>
     </p>
   );
@@ -739,7 +739,7 @@ function Standing({ state, standing }: { state: WageState; standing: NonNullable
   const table = state.tables.find((t) => t.headline) ?? state.tables[0];
   const earlier = state.history.filter((h) => h.table === table.id).sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
   return (
-    <Section id="court" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+    <Section id="court" className="pt-12 sm:pt-14 lg:pt-16">
       <div className="wage-split">
         <h2 className="wage-h2">{standing.heading}</h2>
         <div className="wage-prose">
@@ -810,7 +810,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
   const dues = employerDues[slug];
   if (!dues) return null;
   return (
-    <Section id="employer-dues" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+    <Section id="employer-dues" className="pt-12 sm:pt-14 lg:pt-16">
       <h2 className="wage-h2">{x.dues.heading(name)}</h2>
       <ol className="dues-strip">
         {dues.deadlines.map((d) => (
@@ -874,7 +874,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
       <p className="wage-note">
         {x.dues.help}{" "}
         <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
-          {COMPLIANCE_HELP.label} <ArrowRight size={16} aria-hidden="true" />
+          {COMPLIANCE_HELP.label}<ArrowRight size={16} aria-hidden="true" />
         </Link>
       </p>
     </Section>
@@ -915,7 +915,7 @@ function CopySections({ sections }: { sections: NonNullable<WageStateCopy["secti
       {sections.map((section) => {
         const links = (section.links ?? []).filter((l) => linkable(l.href, "en-IN"));
         return (
-          <Section key={section.id} id={section.id} className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+          <Section key={section.id} id={section.id} className="pt-12 sm:pt-14 lg:pt-16">
             <div className="wage-split">
               <h2 className="wage-h2">{section.heading}</h2>
               <div className="wage-prose">
@@ -928,7 +928,7 @@ function CopySections({ sections }: { sections: NonNullable<WageStateCopy["secti
                       <Fragment key={l.href}>
                         {i > 0 && " "}
                         <Link href={l.href} className="wage-inline-link">
-                          {l.label} <ArrowRight size={16} aria-hidden="true" />
+                          {l.label}<ArrowRight size={16} aria-hidden="true" />
                         </Link>
                       </Fragment>
                     ))}
@@ -985,7 +985,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           <p className="wage-note">
             {t.note.text}{" "}
             <Link href={t.note.link.href} className="wage-inline-link">
-              {t.note.link.label} <ArrowRight size={16} aria-hidden="true" />
+              {t.note.link.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         )}
@@ -993,7 +993,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           <p className="wage-note">
             {t.also.text}{" "}
             <Link href={t.also.link.href} className="wage-inline-link">
-              {t.also.link.label} <ArrowRight size={16} aria-hidden="true" />
+              {t.also.link.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         )}
@@ -1113,12 +1113,12 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           {linkable(WAGE_VDA_PATH, "en-IN") && (
             <>
               <Link href={WAGE_VDA_PATH} className="wage-inline-link">
-                {x.hub.vda} <ArrowRight size={16} aria-hidden="true" />
+                {x.hub.vda}<ArrowRight size={16} aria-hidden="true" />
               </Link>{" "}
             </>
           )}
           <Link href={EDITORIAL_HREF} className="wage-inline-link">
-            {x.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
+            {x.howWeCheck}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
         {/* The data behind the table, for software and assistants: one quiet line, no banner. */}
@@ -1163,7 +1163,7 @@ function WageHubPageHi({ all }: { all: readonly WageState[] }) {
           <p className="wage-checked">
             {h.jobsLine.before}{" "}
             <Link href={h.jobsLine.href}>
-              {h.jobsLine.label} <ArrowRight size={16} aria-hidden="true" />
+              {h.jobsLine.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         }
@@ -1270,7 +1270,7 @@ function WageHubPageHi({ all }: { all: readonly WageState[] }) {
         <p className="wage-note">
           {h.checked(formatDateHi(lastChecked))}{" "}
           <Link href={EDITORIAL_HREF} className="wage-inline-link">
-            {h.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
+            {h.howWeCheck}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
       </Section>

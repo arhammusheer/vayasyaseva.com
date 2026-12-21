@@ -1,5 +1,6 @@
 import { PhoneFold } from "@/components/jobs/phone-fold";
 import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "@/components/i18n/link";
 import { siteConfig } from "@/content/site";
 import { linkable } from "@/content/registry";
@@ -103,7 +104,7 @@ export function Footer({
                 <p className="footer-jobs-door" lang={workLocale}>
                   {work.lead}{" "}
                   <JobsLink path="/jobs" locale={workLocale}>
-                    {work.label} →
+                    {work.label}<ArrowRight size={15} aria-hidden="true" />
                   </JobsLink>
                 </p>
               </>
@@ -144,7 +145,11 @@ export function Footer({
             </span>
           </div>
           <div className="footer-utility">
-            {!isJobs && <a href={SETU_LOGIN}>Setu login ↗</a>}
+            {!isJobs && (
+              <a href={SETU_LOGIN}>
+                Setu login<ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
             {!isJobs && <Link href="/brand">Brand</Link>}
             {door === "business" && (
               // A file, not a page: a plain link so the locale prefix is not added.

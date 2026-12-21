@@ -51,7 +51,7 @@ export function PageHero({
       className={cn(
         "pb-14 pt-16 sm:pb-16 sm:pt-24 lg:pb-20 lg:pt-24",
         tone === "dark" && "bg-neutral-900 text-background",
-        tone === "light" && "border-b border-border",
+        tone === "light" && "hero-plain",
         className,
       )}
     >

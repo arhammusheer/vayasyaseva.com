@@ -201,7 +201,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
             {!jobsFirst && (
               <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 pt-2 ${jobsHub ? "ctx-aud-default" : ""}`}>
                 {crewButton(false)}
-                <a href={businessPhoneHref} className="text-link mt-0 font-data">
+                <a href={businessPhoneHref} className="text-link mt-0 tabular-nums">
                   <Phone size={18} aria-hidden="true" /> {businessPhone.display}
                 </a>
                 {jobsHub && (
@@ -217,14 +217,14 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
           </>
         }
       />
-      <ClientStrip label={ui.clients} afterRule />
+      <ClientStrip label={ui.clients} />
       {isPaused(path, locale) && (
         <div className="site-shell pb-10">
           <PausedNotice kind="business" locale={locale} />
         </div>
       )}
-      <Section className="border-t border-border">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+      <Section>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <div>
             <p className="eyebrow text-gold-700">{locale === "en-IN" ? page.name.toUpperCase() : page.name}</p>
             {facts.length > 0 && (
@@ -306,8 +306,8 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
       </Section>
       {locale === "en-IN" && source.trades && (
         <>
-          <Section className="border-t border-border">
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+          <Section>
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
               <div>
                 <h2 className="text-4xl font-medium">Manpower for {page.name}&rsquo;s trades.</h2>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
@@ -328,7 +328,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
               </ul>
             </div>
           </Section>
-          <Section className="border-t border-border">
+          <Section>
             <h2 className="text-4xl font-medium">Starting deployment in {page.name}.</h2>
             <ol className="ref-steps mt-10">
               {DEPLOYMENT_STEPS.map((s, i) => (
@@ -369,7 +369,7 @@ export function LocationsIndex() {
     <>
       <JsonLd data={webPageSchema({ name: "Locations", description: "Where Vayasya Seva supplies contract labour.", url: "/locations", type: "CollectionPage" })} />
       <PageHero title="Where we supply manpower." lede="Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand. Pick a region, or tell us where your site is." />
-      <Section className="border-t border-border">
+      <Section>
         <MarketList items={items} side="business" surface="locations-index" className="location-areas" />
       </Section>
       <CtaBlock />

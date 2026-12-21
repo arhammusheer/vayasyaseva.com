@@ -67,9 +67,9 @@ export default function AboutPage() {
             </Link>
           </div>
           <div>
-            <dl className="divide-y border-y">
+            <dl className="divide-y">
               {facts.map((d) => (
-                <div key={d.label} className="py-5">
+                <div key={d.label} className="py-5 first:pt-0">
                   <dt className="mb-2 text-xs text-muted-foreground">{d.label}</dt>
                   <dd className="font-data text-sm">{d.value}</dd>
                 </div>

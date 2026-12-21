@@ -109,7 +109,7 @@ export default function HomePage() {
                 from a visitor the context reads as a job seeker (src/context/css.ts). */}
             <p className="hero-seeker ctx-aud-default">
               Or call
-              <a href={businessPhoneHref} className="font-data">
+              <a href={businessPhoneHref} className="tabular-nums">
                 <Phone size={18} aria-hidden="true" /> {businessPhone.display}
               </a>
             </p>

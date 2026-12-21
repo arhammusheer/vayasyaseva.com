@@ -279,7 +279,7 @@ export function CtcPage() {
     <>
       <Schema topic={t} />
       <Hero topic={t} />
-      <Section id="calculator" className="border-t border-border pt-10 sm:pt-12 lg:pt-14">
+      <Section id="calculator" className="pt-10 sm:pt-12 lg:pt-14">
         <WorkerCostCalculator states={costStates()} />
       </Section>
       <RefSection id="rules" heading="How it is worked out.">

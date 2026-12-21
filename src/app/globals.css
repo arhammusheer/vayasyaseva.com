@@ -529,8 +529,8 @@ body {
   }
 }
 .eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.15em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
   font-weight: 600;
 }
 /* Hinglish eyebrows are written in sentence case: romanised Hindi in tracked
@@ -641,7 +641,7 @@ body {
 .light-link {
   display: inline-flex;
   align-items: center;
-  gap: 32px;
+  gap: 10px;
   font-size: 15px;
   border-bottom: 1px solid #ffffff70;
   padding: 12px 0;
@@ -696,24 +696,28 @@ a:hover > svg {
   font-size: 19px;
 }
 .text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
+  /* Text, not a flex row: when a label wraps, the arrow stays by its last word. */
+  display: inline-block;
   margin-top: 25px;
-  font-size: 15px;
-  padding-block: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
   /* A thumb target (48px), not just a line of text. */
-  min-height: 48px;
+  padding-block: 13px;
+}
+.text-link svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -0.2em;
+}
+.text-link svg.lucide-phone {
+  margin: 0 4px 0 0;
 }
 .client-section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid var(--border);
   padding-block: 35px 50px;
-}
-.client-section.is-after-rule {
-  border-top: 0;
 }
 .client-section > p {
   color: var(--muted-foreground);
@@ -749,17 +753,24 @@ a:hover > svg {
   color: var(--muted-foreground);
   line-height: 1.6;
 }
+.capability-list + .text-link {
+  margin-top: 44px;
+}
 .capability-row {
   display: grid;
   grid-template-columns: 1.1fr 1fr 28px;
-  align-items: center;
+  align-items: baseline;
   gap: 40px;
   padding: 32px 0;
   border-top: 1px solid var(--neutral-200);
   transition: color 180ms;
 }
+.capability-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
 .capability-row:last-child {
-  border-bottom: 1px solid var(--neutral-200);
+  padding-bottom: 0;
 }
 .capability-row:hover {
   color: var(--gold-700);
@@ -848,6 +859,15 @@ a:hover > svg {
 .band-button:hover {
   background: var(--neutral-800);
   transform: translateY(-1px);
+}
+/* Two sections of one colour: one section's space, not two, and no line across the page. */
+.section-plain + .section-plain,
+.section-subtle + .section-subtle {
+  padding-top: 0;
+}
+.hero-plain + .section-plain,
+.client-section + .section-plain {
+  padding-top: clamp(24px, 4vw, 48px);
 }
 .section-subtle {
   background: var(--subtle);
@@ -1164,7 +1184,8 @@ a:hover > svg {
   color: var(--gold-400);
 }
 .header-phone {
-  font-size: 12px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   margin-left: auto;
 }
@@ -1282,15 +1303,16 @@ a:hover > svg {
 .section-intro .eyebrow {
   color: var(--gold-700);
 }
+.capability-row > svg {
+  align-self: start;
+  margin-top: 0.4em;
+}
 .text-link svg,
 .capability-row > svg {
   color: var(--gold-700);
 }
 .capability-row {
   border-top-color: var(--gold-200);
-}
-.capability-row:last-child {
-  border-bottom-color: var(--gold-200);
 }
 .capability-row:hover,
 .text-link:hover {
@@ -1350,6 +1372,12 @@ a:hover > svg {
   font-size: 15px;
   line-height: 1.55;
   color: var(--neutral-300);
+}
+.footer-jobs-door svg,
+.footer-utility svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -0.15em;
 }
 .footer-jobs-door a {
   color: var(--neutral-0);
@@ -1668,11 +1696,9 @@ a:hover > svg {
 }
 .legal-table thead th {
   border-top: 0;
-  border-bottom: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
 .legal-table tbody th {
@@ -1797,6 +1823,7 @@ a:hover > svg {
 .jobs-work li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: baseline;
   gap: 8px 32px;
   padding-block: 22px;
 }
@@ -1970,6 +1997,7 @@ a:hover > svg {
 .jobs-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
   gap: 8px 32px;
   padding-block: 24px;
   scroll-margin-top: 96px;
@@ -1981,7 +2009,6 @@ a:hover > svg {
   border-top: 1px solid var(--border);
 }
 .jobs-group h2 {
-  padding-top: 12px;
   color: var(--muted-foreground);
   font-size: 15px;
   font-weight: 600;
@@ -1999,7 +2026,6 @@ a:hover > svg {
 }
 .jobs-lines {
   margin-top: 48px;
-  border-top: 2px solid var(--foreground);
 }
 .jobs-lines > div {
   display: grid;
@@ -2007,6 +2033,9 @@ a:hover > svg {
   gap: 4px 32px;
   align-items: baseline;
   padding-block: 18px;
+}
+.jobs-lines > div:first-child {
+  padding-top: 0;
 }
 .jobs-lines > div + div {
   border-top: 1px solid var(--border);
@@ -2028,10 +2057,6 @@ a:hover > svg {
    links sit flush, the arrow beside its label. */
 .text-link.mt-0 {
   margin-top: 0;
-}
-.jobs-lines .text-link,
-.jobs-related-row .text-link {
-  gap: 10px;
 }
 
 /* /jobs (1 Dec 2026): the quiet hero, then sections on the list-page
@@ -2116,6 +2141,8 @@ a:hover > svg {
   flex-direction: column;
   margin-top: 8px;
   margin-bottom: -1px;
+  /* The topmost row's line is clipped, whichever market comes first. */
+  clip-path: inset(0.5px -12px -12px);
 }
 .open-now-list,
 .open-now-list ul {
@@ -2222,6 +2249,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 @media (min-width: 900px) {
   .jobs-index-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
   }
   .jobs-state {
     grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
@@ -2352,15 +2380,13 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
     gap: 0;
   }
   .jobs-fold-section + .jobs-fold-section .phone-fold-summary {
-    border-top: 0;
+    border-top: 1px solid var(--border);
   }
   .phone-fold-summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     min-height: 60px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
     font-family: var(--stack-display);
     font-size: 20px;
     font-weight: 500;
@@ -2411,13 +2437,15 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .opening-facts {
   margin-top: 4px;
   max-width: 520px;
-  border-top: 2px solid var(--foreground);
 }
 .opening-facts > div {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 4px 20px;
   padding-block: 11px;
+}
+.opening-facts > div:first-child {
+  padding-top: 0;
 }
 .opening-facts > div + div {
   border-top: 1px solid var(--border);
@@ -2473,8 +2501,6 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   font-weight: 600;
 }
 .open-now ul {
-  margin-top: 12px;
-  border-top: 2px solid var(--foreground);
 }
 .open-now li + li {
   border-top: 1px solid var(--border);
@@ -2540,13 +2566,16 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .jobs-short {
   margin-top: 16px;
   max-width: 880px;
-  border-top: 2px solid var(--foreground);
 }
 .jobs-short > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
   gap: 4px 32px;
   padding-block: 20px;
+}
+.jobs-short > div:first-child {
+  padding-top: 0;
 }
 .jobs-short > div + div {
   border-top: 1px solid var(--border);
@@ -2942,11 +2971,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 @media (max-width: 640px) {
   .footer-jobs-fold {
+    grid-column: 1 / -1;
     width: 100%;
   }
   .site-footer .phone-fold-summary {
     min-height: 52px;
-    border-color: color-mix(in srgb, var(--neutral-0) 18%, transparent);
     color: var(--neutral-0);
     font-family: inherit;
     font-size: 16px;
@@ -3444,7 +3473,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .seeker-line .text-link {
   margin-top: 0;
-  gap: 8px;
   font-size: 17px;
   color: var(--foreground);
 }
@@ -3495,8 +3523,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   align-items: center;
   gap: 12px 20px;
   margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
 }
 .rate-alert-line {
   font-size: 16px;
@@ -3999,16 +4025,17 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  margin-top: 32px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  gap: 0 32px;
+  margin-top: 28px;
   color: var(--muted-foreground);
 }
 
+.compliance-line > span {
+  flex-basis: 100%;
+}
 .compliance-line .text-link {
   margin-top: 0;
+  color: var(--foreground);
 }
 /* A row of links on one rule (service links, resources): no stacked margins. */
 .link-row {
@@ -4022,7 +4049,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 /* A service landing's one "Next" link: the sibling, in display type. */
 .service-next {
   padding-block: 40px;
-  border-top: 1px solid var(--border);
 }
 .service-next a {
   display: inline-flex;
@@ -4032,9 +4058,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   min-height: 48px;
 }
 .service-next span {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   color: var(--gold-700);
 }
 .service-next strong {
@@ -4074,6 +4100,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .home-faq-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: baseline;
   gap: 70px;
 }
 .home-faq h2 {
@@ -4217,7 +4244,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   }
   .site-header[data-door="jobs"] .header-contact {
     padding-inline: 9px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
   .site-header[data-door="jobs"] .brand-lockup img {
     width: 34px;
@@ -4378,7 +4405,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .wage-table td {
   padding: 16px 16px 16px 0;
   text-align: left;
-  vertical-align: top;
+  vertical-align: baseline;
   border-top: 1px solid var(--border);
 }
 .wage-table th:last-child,
@@ -4388,7 +4415,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .wage-table thead th {
   border-top: 0;
   padding-top: 0;
-  border-bottom: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
   font-size: 14px;
   font-weight: 600;
   color: var(--muted-foreground);
@@ -4399,13 +4426,13 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .wage-table tbody th {
   font-weight: 500;
 }
-/* Figures in mono; cells wrap, so no sentence sets a table's width (audit,
+/* Figures in Anek, whose digits share one width (Hind's do not); cells wrap, so no sentence sets a table's width (audit,
    10 Dec 2026: nowrap cut the LWF, PT, VDA and holiday tables off at the
    wrapper's edge). Cells of words carry .is-text and set in Hind. */
 .wage-table td {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--stack-display);
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: 17px;
   overflow-wrap: break-word;
 }
 .wage-table .is-text {
@@ -4433,6 +4460,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .wage-phone-note {
     display: block;
   }
+  .vda-table .col-since {
+    display: none;
+  }
   .wage-table .is-text,
   .wage-table .is-text strong {
     font-size: 15px;
@@ -4440,7 +4470,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .wage-table td strong {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 18px;
   color: var(--foreground);
 }
 .wage-table .zone-row th {
@@ -4448,7 +4478,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-family: var(--stack-display);
   font-size: 22px;
   font-weight: 500;
-  border-top: 1px solid var(--foreground);
+  border-top: 0;
 }
 .wage-table .zone-row span {
   display: block;
@@ -4468,12 +4498,21 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 24px;
 }
 .wage-row-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
+  /* Inline, so the figures beside it sit on the name's first line. */
+  padding-block: 9px;
+}
+@media (min-width: 640px) {
+  .wage-row-link {
+    white-space: nowrap;
+  }
+}
+.wage-row-link + .wage-row-note {
+  margin-top: 4px;
 }
 .wage-row-link svg {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -0.1em;
   color: var(--gold-700);
 }
 .wage-row-link:hover {
@@ -4515,6 +4554,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .wage-inline-link {
   display: inline;
   padding-block: 11px;
+}
+/* With an arrow, the link moves to the next line whole; the margin keeps the tap area out of the line height. */
+.wage-inline-link:has(> svg) {
+  display: inline-block;
+  margin-block: -11px;
+  text-wrap: balance;
 }
 .wage-inline-link svg {
   display: inline;
@@ -4661,9 +4706,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-weight: 600;
 }
 .wage-checked a {
-  display: inline-flex;
-  align-items: center;
   white-space: nowrap;
+}
+.wage-checked svg {
+  display: inline;
+  margin-left: 6px;
+  vertical-align: -0.15em;
 }
 .wage-checked a,
 .wage-inline-link {
@@ -4685,10 +4733,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   max-width: 1040px;
 }
 .wage-more > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  display: inline-block;
+  padding-block: 10px;
+  line-height: 24px;
   cursor: pointer;
   list-style: none;
   font-size: 16px;
@@ -4702,6 +4749,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .wage-more > summary::after {
   content: "+";
+  display: inline-block;
+  margin-left: 8px;
   color: var(--gold-700);
   text-decoration: none;
 }
@@ -4713,14 +4762,13 @@ html:has(#apply) .ctx-apply .header-contact svg {
   max-width: 560px;
 }
 .wage-more.is-section {
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
+  margin-top: 40px;
 }
 .wage-more.is-section > summary {
   font-family: var(--stack-display);
   font-size: 24px;
   font-weight: 500;
+  line-height: 1.25;
   text-decoration: none;
 }
 .wage-documents .wage-more.is-section,
@@ -4796,8 +4844,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .method-foot {
   margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--foreground);
   font-size: 16px;
   color: var(--muted-foreground);
 }
@@ -4855,8 +4901,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 @media (min-width: 1024px) {
   .wage-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 64px;
+  }
+  .wage-split:has(> .faq-prose) {
+    align-items: baseline;
   }
   .wage-doors-inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -4953,7 +5002,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .guide-table thead th {
   border-top: 0;
   padding-top: 0;
-  border-bottom: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
   font-size: 13px;
   font-weight: 600;
   color: var(--muted-foreground);
@@ -5044,16 +5093,15 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 
 /* Home compliance band: what we run for the crew, one ruled line each. */
-.statutory-list {
-  border-bottom: 1px solid var(--neutral-600);
-}
 .statutory-list li {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 20px;
-  border-top: 1px solid var(--neutral-600);
   padding: 16px 0;
+}
+.statutory-list li + li {
+  border-top: 1px solid var(--neutral-700);
 }
 .statutory-list li span:first-child {
   font-size: 20px;
@@ -5088,7 +5136,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding-bottom: 40px;
+  padding-block: 32px 40px;
 }
 .faq-topics a {
   display: inline-flex;
@@ -5283,10 +5331,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .wage-emp-list {
   margin-top: 24px;
-  border-top: 1px solid var(--border);
 }
-.wage-emp-list > li {
-  border-bottom: 1px solid var(--border);
+.wage-emp-list > li + li {
+  border-top: 1px solid var(--border);
 }
 .wage-emp > summary {
   display: grid;
@@ -5308,11 +5355,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
   line-height: 1.45;
 }
 .wage-emp-name::after {
-  content: " +";
+  content: "\00a0+";
   color: var(--gold-700);
 }
 .wage-emp[open] .wage-emp-name::after {
-  content: " \2212";
+  content: "\00a0\2212";
 }
 .wage-emp-rate {
   font-weight: 600;
@@ -5434,17 +5481,15 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .dues-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px 32px;
   margin: 28px 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--foreground);
 }
 .dues-strip li {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 16px 20px 16px 0;
-  border-bottom: 1px solid var(--border);
 }
 .dues-strip strong {
   font-family: var(--font-display, inherit);
@@ -5538,9 +5583,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .dues-strip li {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto 1fr;
     column-gap: 16px;
-    padding: 12px 0;
+    padding: 0;
   }
   .dues-strip strong {
     font-size: 19px;
@@ -5562,6 +5607,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
     display: block;
     padding: 12px 0;
     border-top: 1px solid var(--border);
+  }
+  .dues-table tbody tr:first-child {
+    border-top: 0;
   }
   .dues-table th,
   .dues-table td {
@@ -5612,12 +5660,18 @@ html:has(#apply) .ctx-apply .header-contact svg {
   margin: 0;
   padding: 0;
   list-style: none;
+  /* The market order is set by CSS, so "first" is whichever row sits on
+     top: each row's line is pulled up 1px and the topmost is clipped. */
+  display: grid;
+  clip-path: inset(0.5px -12px -12px);
 }
 .location-areas li a {
   display: grid;
   gap: 4px;
+  height: 100%;
+  margin-top: -1px;
   padding: 18px 0;
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
 }
 .location-areas strong {
   display: inline-flex;
@@ -5728,6 +5782,13 @@ html:has(#apply) .ctx-apply .header-contact svg {
   color: var(--foreground);
   font-weight: 600;
 }
+.vda-moved .wage-more.is-section {
+  margin-top: 0;
+  padding-block: 8px;
+}
+.vda-moved .wage-more.is-section + .wage-more.is-section {
+  border-top: 1px solid var(--border);
+}
 .vda-moved {
   display: grid;
   gap: 4px;
@@ -5745,14 +5806,18 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .lwf-facts {
   display: grid;
   gap: 0;
-  border-top: 1px solid var(--border);
 }
 .lwf-facts > div {
   display: grid;
   grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
   gap: 16px;
   padding-block: 12px;
-  border-bottom: 1px solid var(--border);
+}
+.lwf-facts > div + div {
+  border-top: 1px solid var(--border);
+}
+.lwf-facts > div:first-child {
+  padding-top: 0;
 }
 .lwf-facts dt {
   font-weight: 600;
@@ -5806,7 +5871,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 /* At a glance: the four numbers, ruled, beside the answer. */
 .ref-glance {
   display: grid;
-  border-top: 1px solid var(--foreground);
 }
 .ref-glance > div {
   display: grid;
@@ -5814,7 +5878,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   align-items: baseline;
   gap: 16px;
   padding-block: 14px;
-  border-bottom: 1px solid var(--border);
+}
+.ref-glance > div + div {
+  border-top: 1px solid var(--border);
 }
 .ref-glance dt {
   font-size: 15px;
@@ -5842,11 +5908,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
 /* An estate at a glance (location pages): who runs it, the way in, the cost a day. Ruled rows under the place name. */
 .loc-facts {
   margin-top: 20px;
-  border-top: 1px solid var(--foreground);
 }
 .loc-facts > div {
   padding-block: 12px;
-  border-bottom: 1px solid var(--border);
+}
+.loc-facts > div + div {
+  border-top: 1px solid var(--border);
 }
 .loc-facts dt {
   font-size: 14px;
@@ -5892,10 +5959,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-top: 0;
 }
 .loc-trades .trade {
-  font-family: var(--font-data);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600;
   color: var(--gold-700);
 }
 .loc-trades h3 {
@@ -5923,7 +5988,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-top: 1px solid var(--border);
 }
 .ref-steps > li:first-child {
-  border-top-color: var(--foreground);
+  border-top: 0;
 }
 .ref-steps .n {
   position: absolute;
@@ -5933,10 +5998,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
   place-items: center;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--foreground);
+  border: 1px solid var(--neutral-300);
   border-radius: 999px;
-  font-family: var(--font-data);
-  font-size: 13px;
+  font-family: var(--stack-display);
+  font-size: 15px;
+  line-height: 1;
 }
 .ref-steps .when {
   font-family: var(--stack-display);
@@ -5967,11 +6033,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .ref-steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0 32px;
-    border-top: 1px solid var(--foreground);
   }
   .ref-steps > li,
   .ref-steps > li:first-child {
-    padding: 20px 0 0;
+    padding: 0;
     border-top: 0;
   }
   .ref-steps .n {
@@ -6025,8 +6090,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--foreground);
+  padding-bottom: 4px;
 }
 .ref-rows > div {
   display: grid;
@@ -6049,7 +6113,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 16px;
 }
 .ref-rows dd {
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--muted-foreground);
   max-width: 62ch;
@@ -6082,8 +6146,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   line-height: 1.4;
 }
 .hol-days caption {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--foreground);
+  padding-bottom: 4px;
   text-align: left;
   font-size: 15px;
   color: var(--muted-foreground);
@@ -6094,6 +6157,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: baseline;
+}
+.hol-days tbody tr:last-child > * {
+  border-bottom: 0;
 }
 .hol-days tbody th {
   width: 74px;
@@ -6148,7 +6214,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-top: 1px solid var(--border);
 }
 .hol-applies > div:first-child {
-  border-top-color: var(--foreground);
+  padding-top: 0;
+  border-top: 0;
 }
 .hol-applies dt {
   font-size: 16px;
@@ -6156,7 +6223,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .hol-applies dd {
   max-width: 62ch;
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--muted-foreground);
 }
@@ -6207,7 +6274,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 16px 0 8px;
+  padding: 0 16px;
   border: 0;
   outline: 0;
   background: transparent;
@@ -6215,6 +6282,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 24px;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
+}
+.ref-calc-field span + input {
+  padding-left: 8px;
 }
 .ref-presets {
   display: flex;
@@ -6251,7 +6321,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 16px;
   font-size: 15px;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -6259,10 +6329,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ref-calc-toggle input {
   width: 18px;
   height: 18px;
-  accent-color: var(--gold-600);
+  accent-color: var(--neutral-900);
 }
 .ref-result {
-  border-top: 1px solid var(--foreground);
+  align-self: center;
 }
 .ref-result > div {
   display: flex;
@@ -6270,7 +6340,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   align-items: baseline;
   gap: 16px;
   padding-block: 12px;
-  border-bottom: 1px solid var(--border);
   font-size: 16px;
 }
 .ref-result dt {
@@ -6281,8 +6350,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-weight: 500;
   white-space: nowrap;
 }
-.ref-result .is-total {
-  border-bottom: 0;
+.ref-result > div + div {
+  border-top: 1px solid var(--border);
 }
 .ref-result .is-total dt {
   color: var(--foreground);
@@ -6343,30 +6412,35 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
-.epf-split .is-worker { background: var(--neutral-800); color: var(--neutral-0); }
-.epf-split .is-epf { background: var(--neutral-600); color: var(--neutral-0); }
+.epf-split .is-worker { background: var(--neutral-200); }
+.epf-split .is-epf { background: var(--gold-300); }
 .epf-split .is-eps { background: var(--gold-500); color: var(--neutral-950); }
 .epf-split .is-edli { background: var(--gold-200); }
-.epf-split .is-admin { background: var(--neutral-200); }
+.epf-split .is-admin { background: var(--gold-100); }
+@media (max-width: 639px) {
+  .epf-split > span { font-size: 15px; }
+}
 .epf-legend {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
   margin-top: 20px;
-  border-top: 1px solid var(--border);
 }
 @media (min-width: 900px) {
-  .epf-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; border-top: 0; }
+  .epf-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
 }
 .epf-legend > div {
   display: grid;
   grid-template-columns: 14px minmax(0, 1fr);
   gap: 4px 12px;
+  align-content: start;
   padding-block: 12px;
-  border-bottom: 1px solid var(--border);
 }
 @media (min-width: 900px) {
-  .epf-legend > div { border-bottom: 0; border-top: 1px solid var(--border); }
+  .epf-legend > div { padding-block: 0; }
+}
+@media (max-width: 899px) {
+  .epf-legend > div + div { border-top: 1px solid var(--border); }
 }
 .epf-legend i {
   grid-row: span 2;
@@ -6382,15 +6456,15 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-variant-numeric: tabular-nums;
 }
 .epf-legend span {
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--muted-foreground);
 }
-.epf-legend .is-worker i { background: var(--neutral-800); }
-.epf-legend .is-epf i { background: var(--neutral-600); }
+.epf-legend .is-worker i { background: var(--neutral-200); }
+.epf-legend .is-epf i { background: var(--gold-300); }
 .epf-legend .is-eps i { background: var(--gold-500); }
 .epf-legend .is-edli i { background: var(--gold-200); }
-.epf-legend .is-admin i { background: var(--neutral-200); }
+.epf-legend .is-admin i { background: var(--gold-100); }
 .epf-brace {
   display: grid;
   margin-top: 10px;
@@ -6401,7 +6475,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: flex;
   justify-content: center;
   padding-top: 8px;
-  border-top: 2px solid var(--neutral-300);
+  border-top: 1px solid var(--neutral-300);
 }
 
 /* The ceiling change: before and after, then what to do. */
@@ -6446,24 +6520,22 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ref-months .bar {
   border-radius: 4px 4px 0 0;
-  background: var(--neutral-300);
+  background: var(--neutral-200);
 }
-.ref-months .bar.is-on { background: var(--neutral-800); }
+.ref-months .bar.is-on { background: var(--gold-200); }
 .ref-months .bar.is-gold { background: var(--gold-500); }
 .ref-months .bar.is-soft { background: var(--gold-200); }
 .ref-months .val {
-  font-size: 12.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
 }
 .ref-months .mon {
-  padding-top: 6px;
-  border-top: 1px solid var(--foreground);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 @media (max-width: 520px) {
-  .ref-months .val { font-size: 10.5px; }
+  .ref-months .val { font-size: 11px; }
   .ref-months .mon { font-size: 11px; }
 }
 .ref-periods {
@@ -6473,9 +6545,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   margin-top: 10px;
 }
 .ref-periods > div {
-  padding: 10px 0 0;
-  border-top: 2px solid var(--foreground);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
 }
 .ref-periods strong {
@@ -6516,8 +6586,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .ref-halves { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 }
 .ref-halves > div {
-  border-top: 2px solid var(--foreground);
-  padding-top: 16px;
+  min-width: 0;
 }
 .ref-halves h3 {
   font-family: var(--stack-display);
@@ -6533,8 +6602,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
   grid-template-columns: minmax(0, 120px) minmax(0, 1fr);
   gap: 16px;
   padding-block: 10px;
-  border-bottom: 1px solid var(--border);
-  font-size: 15.5px;
+  font-size: 16px;
+}
+.ref-halves li + li {
+  border-top: 1px solid var(--border);
 }
 .ref-halves li b {
   font-weight: 600;
@@ -6563,7 +6634,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   line-height: 1;
 }
 .ref-split-amount span {
-  font-size: 14.5px;
+  font-size: 15px;
   color: var(--muted-foreground);
 }
 .ref-split-amount .op {
@@ -6600,8 +6671,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   overflow: visible;
 }
 .ref-curve .grid line { stroke: var(--border); }
-.ref-curve .axis-line { stroke: var(--foreground); }
-.ref-curve .curve { fill: none; stroke: var(--neutral-800); stroke-width: 3; stroke-linejoin: round; }
+.ref-curve .axis-line { stroke: var(--neutral-300); }
+.ref-curve .curve { fill: none; stroke: var(--neutral-500); stroke-width: 3; stroke-linejoin: round; }
 .ref-curve .curve-employer { fill: none; stroke: var(--gold-500); stroke-width: 3; stroke-linejoin: round; }
 .ref-curve .area { fill: color-mix(in oklab, var(--gold-200) 45%, transparent); }
 .ref-curve text { fill: var(--muted-foreground); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -6635,8 +6706,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ref-split-amount.is-wide {
   margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border);
 }
 
 /* Bonus: the accounting year, then the eight months to pay it. */
@@ -6652,14 +6721,14 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-radius: 4px;
   min-width: 0;
 }
-.bonus-cal-row .is-earn { background: var(--neutral-800); }
+.bonus-cal-row .is-earn { background: var(--neutral-200); }
 .bonus-cal-row .is-pay { background: var(--gold-200); }
 .bonus-cal-row .is-due { background: var(--gold-500); }
 .bonus-cal-row .mon {
   padding: 6px 0;
   text-align: center;
   font-size: 12px;
-  color: var(--neutral-0);
+  color: var(--neutral-700);
 }
 .bonus-cal-row .is-pay .mon { color: var(--neutral-900); }
 .bonus-cal-spans {
@@ -6670,9 +6739,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .bonus-cal-spans > div {
   display: grid;
   gap: 2px;
-  padding-top: 10px;
-  border-top: 2px solid var(--foreground);
-  font-size: 14.5px;
+  align-content: start;
+  font-size: 15px;
   line-height: 1.4;
 }
 .bonus-cal-spans strong {
@@ -6691,10 +6759,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 48px;
   width: 100%;
   max-width: 320px;
-  padding: 0 12px;
+  padding: 0 40px 0 14px;
   border: 1px solid var(--neutral-300);
   border-radius: 8px;
-  background: var(--background);
+  appearance: none;
+  background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   font-size: 16px;
   color: var(--foreground);
 }
@@ -6761,7 +6830,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 10px;
   border-radius: 2px;
 }
-.wcost .is-pay { background: var(--neutral-700); }
+.wcost .is-pay { background: var(--neutral-300); }
 .wcost .is-epf { background: var(--gold-600); }
 .wcost .is-esic { background: var(--gold-500); }
 .wcost .is-bonus { background: var(--gold-400); }
@@ -6797,7 +6866,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 @media (min-width: 1024px) {
   .wcost {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 16px 64px;
   }
   .wcost-links {
@@ -6848,10 +6917,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ctc-pickers select {
   width: 100%;
   height: 48px;
-  padding: 0 12px;
+  padding: 0 40px 0 14px;
   border: 1px solid var(--neutral-300);
   border-radius: 8px;
-  background: var(--background);
+  appearance: none;
+  background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   font-size: 16px;
   color: var(--foreground);
 }
@@ -6884,10 +6954,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ctc-days select {
   height: 36px;
-  padding: 0 8px;
+  appearance: none;
+  padding: 0 28px 0 10px;
   border: 1px solid var(--neutral-300);
   border-radius: 8px;
-  background: var(--background);
+  background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center / 15px;
   font-size: 15px;
   color: var(--foreground);
   font-variant-numeric: tabular-nums;
@@ -6972,11 +7043,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   flex: 0 1 auto;
   min-width: 0;
   max-width: 156px;
-  padding: 0 8px 0 10px;
+  appearance: none;
+  padding: 0 26px 0 10px;
   border: 0;
   border-left: 1px solid var(--border);
   border-radius: 0 8px 8px 0;
-  background: var(--neutral-50);
+  background: var(--neutral-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center / 15px;
   font-size: 14px;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -6995,7 +7067,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ctc-ticks-label {
   margin-right: 4px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .ctc-tick {
@@ -7006,7 +7078,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   padding: 0 10px 0 8px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--neutral-500);
 }
 .ctc-tick::before {
@@ -7032,7 +7104,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ctc-counts-off {
   margin-top: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--warning);
 }
 .ctc .ctc-counts-off .ctc-link {
@@ -7041,7 +7113,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ctc-counts-all {
   margin-top: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 /* "+ Add …": a search box over the list, in the flow of the page. */
@@ -7086,7 +7158,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   background: var(--neutral-50);
 }
 .ctc-pick-option small {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted-foreground);
   white-space: nowrap;
 }
@@ -7107,7 +7179,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ctc-opt-label {
   display: block;
   margin-bottom: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .ctc-opts .ctc-choices {
@@ -7531,12 +7603,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   width: 100%;
   margin-top: 16px;
   border-collapse: collapse;
-  font-size: 14.5px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 .ctc-annexure thead th {
   padding: 0 0 8px 12px;
-  border-bottom: 1px solid var(--neutral-900);
+  border-bottom: 1px solid var(--border);
   font-size: 13px;
   font-weight: 400;
   text-align: right;
@@ -7554,7 +7626,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ctc-annexure .is-head th {
   padding-top: 16px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--neutral-900);
 }
@@ -7569,9 +7641,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ctc-annexure .is-grand > * {
   padding-top: 10px;
   padding-bottom: 10px;
-  border-top: 1px solid var(--neutral-900);
-  border-bottom: 1px solid var(--neutral-900);
-  font-size: 15.5px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
   font-weight: 600;
 }
 @media (max-width: 420px) {
@@ -7624,12 +7695,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .grat-stairs .is-fixed .bar { background: var(--neutral-300); }
 .grat-stairs .is-all .bar { background: var(--gold-500); }
 .grat-stairs .val {
-  font-size: 12.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 .grat-stairs .yr {
-  padding-top: 6px;
-  border-top: 1px solid var(--foreground);
   font-size: 13px;
   color: var(--muted-foreground);
 }
@@ -7641,9 +7710,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .grat-spans > div {
   display: grid;
   gap: 2px;
-  padding-top: 10px;
-  border-top: 2px solid var(--foreground);
-  font-size: 14.5px;
+  align-content: start;
+  font-size: 15px;
   line-height: 1.4;
 }
 .grat-spans strong {
@@ -7657,7 +7725,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   /* Ten values cannot sit upright in 350px: label year 5 (the threshold) and year 10. */
   .grat-stairs .val { font-size: 12px; white-space: nowrap; text-align: center; overflow: visible; }
   .grat-stairs > div:not(:nth-child(5)):not(:nth-child(10)) .val { visibility: hidden; }
-  .grat-stairs > div:nth-child(5) .val { align-self: center; }
+  .grat-stairs > div:nth-child(5) .val { align-self: flex-end; }
   .grat-stairs > div:nth-child(10) .val { align-self: flex-end; }
 }
 
@@ -7712,7 +7780,6 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   align-items: center;
   gap: 16px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border);
 }
 .pt-ladder .band {
   font-size: 15px;
@@ -7720,7 +7787,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 }
 .pt-ladder .band-month {
   display: block;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted-foreground);
 }
 .pt-ladder .track {
@@ -7731,7 +7798,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   display: block;
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: var(--neutral-800);
+  background: var(--neutral-300);
 }
 .pt-ladder .is-top .bar { background: var(--gold-500); }
 .pt-ladder .tax {
@@ -7783,7 +7850,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   white-space: nowrap;
 }
 .se-day .is-work { background: var(--gold-500); color: var(--neutral-950); box-shadow: inset -1px 0 0 var(--gold-600); }
-.se-day .is-rest { background: var(--neutral-700); color: var(--neutral-0); }
+.se-day .is-rest { background: var(--neutral-300); color: var(--neutral-900); }
 .se-day .is-rest b { font-size: 14px; }
 .se-day .is-spread { background: var(--gold-100); }
 .se-day-axis {
@@ -7801,13 +7868,12 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-top: 20px;
-  border-top: 1px solid var(--border);
 }
 .se-day-facts > div {
   display: grid;
   gap: 2px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  align-content: start;
 }
 .se-day-facts dt {
   font-size: 14px;
@@ -7823,8 +7889,8 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   color: var(--muted-foreground);
 }
 @media (min-width: 900px) {
-  .se-day-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 0; }
-  .se-day-facts > div { border-bottom: 0; border-top: 1px solid var(--border); }
+  .se-day-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .se-day-facts > div { padding: 0; }
 }
 @media (max-width: 640px) {
   .se-day { height: 52px; }
@@ -7915,10 +7981,11 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   height: 48px;
   width: 100%;
   max-width: 320px;
-  padding: 0 12px;
+  padding: 0 40px 0 14px;
   border: 1px solid var(--neutral-300);
   border-radius: 8px;
-  background: var(--background);
+  appearance: none;
+  background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   font-size: 16px;
   color: var(--foreground);
 }
@@ -8013,4 +8080,13 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .res-states a[aria-current] {
   color: var(--gold-700);
   font-weight: 600;
+}
+
+/* Phones: a calculator's fields take the full width, like its result. */
+@media (max-width: 639px) {
+  .ref-calc-field,
+  .ref-calc select,
+  .res-pick select {
+    max-width: none;
+  }
 }

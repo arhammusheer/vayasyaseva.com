@@ -41,7 +41,7 @@ export function UpdatedLine({ date, from }: { date: string; from: string }) {
     <p className="wage-checked">
       Updated {formatDate(date)} from {from}.{" "}
       <Link href={EDITORIAL_HREF}>
-        How we check <ArrowRight size={16} aria-hidden="true" />
+        How we check<ArrowRight size={16} aria-hidden="true" />
       </Link>
     </p>
   );
@@ -64,7 +64,7 @@ export function RefSection({
   first?: boolean;
 }) {
   return (
-    <Section id={id} variant={subtle ? "subtle" : undefined} className={first ? "pt-10 sm:pt-14 lg:pt-16" : "border-t border-border"}>
+    <Section id={id} variant={subtle ? "subtle" : undefined} className={first ? "pt-10 sm:pt-14 lg:pt-16" : undefined}>
       <div className="ref-split">
         <div>
           <h2 className="ref-h2">{heading}</h2>
@@ -128,7 +128,7 @@ export function Sources({ ids }: { ids: string[] }) {
               <a href={s.copy ?? s.url} className="wage-inline-link" rel="noopener">
                 {s.title}
               </a>
-              <span className="font-data">
+              <span>
                 {" "}
                 {s.number}, {formatDate(s.date)}. {s.authority}.
               </span>
@@ -148,7 +148,7 @@ export function Sources({ ids }: { ids: string[] }) {
       <p className="wage-note">
         Behind on any of this? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.{" "}
         <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
-          {COMPLIANCE_HELP.label} <ArrowRight size={16} aria-hidden="true" />
+          {COMPLIANCE_HELP.label}<ArrowRight size={16} aria-hidden="true" />
         </Link>
       </p>
     </>

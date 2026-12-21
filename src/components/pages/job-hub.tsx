@@ -61,7 +61,7 @@ export function JobHubPage({ slug, locale }: { slug: string; locale: Locale }) {
         </div>
       </section>
       <Section variant="subtle">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">{t.rolesHeading}</h2>
           <div>
             <ul className="jobs-work is-linked">

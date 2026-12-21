@@ -56,7 +56,7 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
         }
       />
       <Section>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">{page.rolesHeading}</h2>
           <div>
             <ul className="jobs-work">
@@ -67,7 +67,7 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-10 border-t pt-8 text-lg leading-relaxed text-muted-foreground">{page.planning}</p>
+            <p className="mt-10 text-lg leading-relaxed text-muted-foreground">{page.planning}</p>
             {page.slug === "housekeeping" && serviceMarketLinks("housekeeping").length > 0 && (
               <nav aria-label="By city" className="mt-8">
                 <p className="text-sm text-muted-foreground">By city</p>

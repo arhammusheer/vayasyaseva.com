@@ -5,10 +5,9 @@ import { trustClients } from "@/content/home";
  * Client logos, straight under the hero: proof within the first screen.
  * On the home page and every location page (the logos are SIDCUL Haridwar plants).
  */
-export function ClientStrip({ label = "Our experience includes work with", afterRule = false }: { label?: string; afterRule?: boolean }) {
+export function ClientStrip({ label = "Our experience includes work with" }: { label?: string }) {
   return (
-    // Under a hero that already ends in a rule, the strip drops its own (no double rule).
-    <section className={afterRule ? "client-section is-after-rule site-shell" : "client-section site-shell"} aria-label={label}>
+    <section className="client-section site-shell" aria-label={label}>
       <p>{label}</p>
       <div>
         {trustClients

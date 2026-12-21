@@ -37,7 +37,7 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
   const zone = state.zones.length > 1 ? state.zones.find((z) => z.id === rate.zone)?.name : undefined;
   const who = `An unskilled worker${zone ? ` in ${zone}` : ""}`;
   return (
-    <Section id="worker-cost" className="border-t border-border pt-12 pb-12 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
+    <Section id="worker-cost" className="pt-12 pb-12 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
       <div className="wcost">
         <div>
           <h2 className="wage-h2">What one worker costs you {place}.</h2>
@@ -69,12 +69,12 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
         </figure>
         <div className="wcost-links">
           <Link href={`/ctc-calculator?state=${slug}#calculator`} className="wage-inline-link">
-            CTC calculator with your own salary and skill <ArrowRight size={16} aria-hidden="true" />
+            CTC calculator with your own salary and skill<ArrowRight size={16} aria-hidden="true" />
           </Link>
           <p>
             Or let us supply the workers: we charge a rate per manday, with these dues paid by us.{" "}
             <Link href="/contact" className="wage-inline-link">
-              Request manpower <ArrowRight size={16} aria-hidden="true" />
+              Request manpower<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         </div>

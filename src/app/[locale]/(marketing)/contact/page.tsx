@@ -126,7 +126,7 @@ export default function ContactPage() {
               <div className="talk-row talk-call">
                 <Phone className="talk-row-icon" aria-hidden="true" />
                 <span className="talk-row-label">
-                  <a href={businessPhoneHref} className="font-data hover:text-gold-700">
+                  <a href={businessPhoneHref} className="tabular-nums hover:text-gold-700">
                     {businessPhone.display}
                   </a>
                 </span>

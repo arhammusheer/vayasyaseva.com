@@ -165,12 +165,12 @@ export function LabourWelfareFundPage() {
         <p className="wage-note">
           No Labour Welfare Fund contribution in {lwfNoFundList()}. {lwfStamp()} from each state&apos;s Act and its Labour Welfare Board&apos;s notices.{" "}
           <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
-            {l.links.compliance} <ArrowRight size={16} aria-hidden="true" />
+            {l.links.compliance}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
       </Section>
       {pageless.length > 0 && (
-        <Section id="by-state" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+        <Section id="by-state" className="pt-12 sm:pt-14 lg:pt-16">
           <div className="lwf-states">
             {pageless.map((f) => (
               <StateSection key={f.slug} fund={f} />

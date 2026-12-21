@@ -111,7 +111,7 @@ export async function WageVdaPage() {
                 <th scope="col">
                   {v.table.allowance} <span className="wage-th-unit">{v.table.perMonth}</span>
                 </th>
-                <th scope="col">{v.table.since}</th>
+                <th scope="col" className="col-since">{v.table.since}</th>
                 <th scope="col" className="col-split">{v.table.cycle}</th>
                 <th scope="col">{v.table.status}</th>
               </tr>
@@ -133,8 +133,9 @@ export async function WageVdaPage() {
                     ) : (
                       <span className="wage-none">{v.table.none}</span>
                     )}
+                    <span className="wage-phone-note">From {formatShortDate(headlineTable(state).effectiveFrom)}</span>
                   </td>
-                  <td>
+                  <td className="col-since">
                     <span className="whitespace-nowrap">{formatShortDate(headlineTable(state).effectiveFrom)}</span>
                   </td>
                   <td className="col-split is-text">{VDA_CYCLE[state.state]}</td>
@@ -149,11 +150,11 @@ export async function WageVdaPage() {
         <p className="wage-note">
           {stamp(states)}.{" "}
           <Link href={EDITORIAL_HREF} className="wage-inline-link">
-            {v.links.method} <ArrowRight size={16} aria-hidden="true" />
+            {v.links.method}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
       </Section>
-      <Section id="what-vda-is" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+      <Section id="what-vda-is" className="pt-12 sm:pt-14 lg:pt-16">
         <div className="wage-split">
           <h2 className="wage-h2">{v.explain.heading}</h2>
           <div className="wage-prose">
@@ -163,7 +164,7 @@ export async function WageVdaPage() {
           </div>
         </div>
       </Section>
-      <Section id="history" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+      <Section id="history" className="pt-12 sm:pt-14 lg:pt-16">
         <div className="wage-split">
           <h2 className="wage-h2">{v.moved.heading}</h2>
           <div className="vda-moved">

@@ -770,7 +770,7 @@ export const wageUi = {
     `${kind === "xls" ? "Excel sheet" : "PDF"}${language === "hi" ? ", Hindi" : language === "kn" ? ", Kannada" : language === "te" ? ", English and Telugu" : language === "gu" ? ", Gujarati" : ""}${size ? `, ${size}` : ""}`,
   sections: {
     rates: (name: string) => `Pay rates in ${name}`,
-    questions: "Questions",
+    questions: "Questions.",
     documents: "Sources",
     wageDocs: "Wage rates",
     duesDocs: "EPF, ESIC, welfare fund and licence",

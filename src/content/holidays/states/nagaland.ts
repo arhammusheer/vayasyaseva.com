@@ -23,10 +23,10 @@ import type { HolidayStateDetail } from "../types";
  * per day; Annexure II, 58 restricted holidays, one row per day; Annexure
  * III, 12 holidays under the Negotiable Instruments Act, all of them days
  * already in Annexure I, so only the 1 April closing of bank accounts is a
- * bank row. No other publisher carries Annexure II date for date:
- * qppstudio agrees on every general holiday to August and TeamLease
- * RegTech on the dates it names and the counts, so the restricted dates
- * rest on the gazette alone.
+ * bank row. Checked (22 Dec 2026) against SarkariJobs (every general,
+ * restricted and bank date) and factoHR (every general holiday day; of
+ * Annexure II only the count and two dates), so the restricted dates have
+ * one publisher beside the gazette. qppstudio and Hyring were dropped.
  *
  * Left out: the 2026 list (No. GAB/GEN/16/2010 (Pt), 29 Oct 2025; DIPR
  * noticed two corrections), in the Nagaland Gazette of 15 Dec 2025, Part
@@ -135,8 +135,8 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
       ],
       secondary: [
-        { publisher: "qppstudio", url: "https://www.qppstudio.net/public-holidays/india-nagaland.htm", agrees: "every general holiday from January to August 2027 and the 1 April bank closing" },
-        { publisher: "TeamLease RegTech", url: "https://teamleaseregtech.com/updates/article/61600/govt-of-nagaland-issued-a-notification-regarding-holidays-for-calendar/", agrees: "the seven general holidays it names, Christmas from 23 to 31 December, the 58 restricted holidays and the three an employee may take" },
+        { publisher: "SarkariJobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/nagaland/", date: "2026-12-13", agrees: "all 24 general holiday days, all 58 restricted holidays and the Negotiable Instruments Act days with 1 April, date for date" },
+        { publisher: "factoHR", url: "https://factohr.com/holiday-list-in-india/nagaland/", date: "2026-12-14", agrees: "all 15 general holidays over 24 days and the notification number; of the restricted holidays it gives the count and two dates" },
       ],
     },
   },
@@ -232,5 +232,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "15 holidays, notified 1 Oct 2026", factory: "None: weekly rest and religious leave only" },
-  checked: "2026-12-10",
+  checked: "2026-12-22",
 };

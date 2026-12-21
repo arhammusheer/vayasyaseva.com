@@ -46,6 +46,10 @@ import type { HolidayStateDetail } from "../types";
  * Sunday festivals included; SarkariJobs with all 23 and 18 (it leaves out
  * 1 April). DCPSOL and TeamLease RegTech give the number and counts only.
  *
+ * Our copies (22 Dec 2026) of Gazette Extraordinary 571 of 2026 and 542 of
+ * 2025 (dated 15 Dec 2025), as the e-Gazette's search serves them, are on
+ * cdn.vayasyaseva.com, since the search gives no link that lasts.
+ *
  * Left out: the 1976 Act's casual and sick leave beyond the seven days of
  * s.4, and any Jharkhand amendment to the Schedule or to s.12-A (none found
  * in the copies read).
@@ -257,6 +261,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-11-25",
       authority: "Personnel, Administrative Reforms and Rajbhasha Department, Government of Jharkhand",
       url: "https://egazette.jharkhand.gov.in/SearchNotification.aspx",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/jharkhand/jh-hol-2027-7a9fff80.pdf",
     },
     {
       id: "jh-hol-2026",
@@ -266,6 +271,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2025-12-10",
       authority: "Personnel, Administrative Reforms and Rajbhasha Department, Government of Jharkhand",
       url: "https://egazette.jharkhand.gov.in/SearchNotification.aspx",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/jharkhand/jh-hol-2026-754c0e5c.pdf",
     },
     {
       id: "jh-hol-act-1976",
@@ -287,5 +293,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "41 holidays, notified 25 Nov 2026", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-19",
+  checked: "2026-12-22",
 };

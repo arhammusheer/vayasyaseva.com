@@ -2500,8 +2500,20 @@
     "priority": 0.6
   },
   {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/jharkhand",
+    "lastModified": "2026-12-22T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
     "url": "https://www.vayasyaseva.com/en-in/holidays/goa",
     "lastModified": "2026-12-02T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/himachal-pradesh",
+    "lastModified": "2026-12-22T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },
@@ -2518,8 +2530,26 @@
     "priority": 0.6
   },
   {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/meghalaya",
+    "lastModified": "2026-12-22T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
     "url": "https://www.vayasyaseva.com/en-in/holidays/manipur",
     "lastModified": "2026-12-19T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/sikkim",
+    "lastModified": "2026-12-22T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/nagaland",
+    "lastModified": "2026-12-22T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6
   },

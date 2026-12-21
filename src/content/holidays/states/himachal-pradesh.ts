@@ -6,15 +6,16 @@ import type { HolidayStateDetail } from "../types";
  * Sick Leave) Act, 1969 (Act 7 of 1970; ss.2(d), 3, 4, 5, 13, 16 and the
  * Schedule), in PRS Legislative Research's copy of the H.P. Code. Section 3
  * as printed there gives three national and four festival holidays; the
- * page follows the substituted s.3(1)(b) of the Amendment Bill, 2010 (Bill
- * No. 10 of 2010, PRS copy): five festival holidays, Himachal Day and
- * Statehood Day among them, and a 40-festival Schedule. India Code lists
- * the substitution as H.P. Act No. 13 of 2010 (assent 25 May 2010), but
- * India Code did not load on 2 or 3 Dec 2026, so the enacted text was not read.
- * The State's own consolidated copy (himachal.nic.in, Internet Archive
- * capture of 15 Mar 2025) still prints the 1969 s.3(1)(b), four festival
- * holidays with Himachal Day among them, and lists no amendment after 1973:
- * the count stays in review until the 2010 Act's text is read.
+ * page follows s.3(1)(b) as substituted by the Amendment Act, 2010 (H.P.
+ * Act No. 13 of 2010, assent 25 May 2010; Law Department notification No.
+ * LLR-D(6)-13/2010-Leg of 26 May 2010, Rajpatra (Extraordinary) of 2 June
+ * 2010, pp. 1049 to 1056, read on 22 Dec 2026): five festival holidays, one
+ * of them Himachal Day and another Statehood Day, and a new Schedule of 40
+ * festivals, word for word as the Bill (No. 10 of 2010, PRS copy). India
+ * Code's 2019 consolidation (indiacode.gov.in) prints the same text and
+ * lists no later amendment. The State's consolidated copy on himachal.nic.in
+ * (Internet Archive capture of 15 Mar 2025), which still prints four
+ * festival holidays, is out of date.
  * The Act repealed the Punjab Act of 1965 in the areas added to Himachal in
  * 1966 (s.16). The 1970 Rules (manner of allowing holidays, the account of
  * holidays) were not read: the Labour Department's copy is no longer online.
@@ -254,11 +255,11 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       id: "hp-hol-amendment-2010",
-      title: "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Bill, 2010 (section 3(1)(b): five festival holidays, Himachal Day and Statehood Day among them; new Schedule of 40 festivals), enacted as H.P. Act No. 13 of 2010",
-      number: "Bill No. 10 of 2010",
+      title: "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Act, 2010 (section 2: section 3(1)(b) substituted, five festival holidays, one Himachal Day and another Statehood Day; section 8: new Schedule of 40 festivals), in the Rajpatra, Himachal Pradesh (Extraordinary), of 2 June 2010, pp. 1049 to 1056",
+      number: "H.P. Act No. 13 of 2010",
       date: "2010-05-25",
-      authority: "Himachal Pradesh Legislative Assembly (PRS Legislative Research's copy)",
-      url: "https://prsindia.org/files/bills_acts/bills_states/himachal-pradesh/2010/Bill10of2010HP.pdf",
+      authority: "Law Department, Government of Himachal Pradesh",
+      url: "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=42/GAZETTE/2010-02/06/2010%20&etype=SPECIAL",
     },
     {
       id: "hp-hol-shops-act-1969",
@@ -270,5 +271,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "24 holidays, notified 26 Nov 2026", factory: "8 a year: 5 fixed, 3 festival" },
-  checked: "2026-12-09",
+  checked: "2026-12-22",
 };

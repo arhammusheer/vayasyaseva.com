@@ -6,7 +6,8 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import type { VisitorContext } from "@/context/core";
 import { useVisitorContext } from "@/context/use-context";
-import { MARKETS, canonicalRegion } from "@/markets/index";
+import { REGION_STATE_SLUGS } from "@/content/registry/identifiers";
+import { canonicalRegion } from "@/markets/index";
 
 /**
  * /resources, state first (owner pick, 10 Dec 2026), in the reference
@@ -38,28 +39,16 @@ export type ResourcesData = { topics: ResourcesTopic[]; states: ResourcesState[]
 
 const STORE = "vs-resources-state";
 
-/** ISO 3166-2:IN codes (the vs_geo cookie's state) to the slugs used here; old codes included. */
-const REGION_SLUGS: Record<string, string> = {
-  AP: "andhra-pradesh", AS: "assam", CH: "chandigarh", DL: "delhi", GA: "goa", GJ: "gujarat", HR: "haryana",
-  JH: "jharkhand", KA: "karnataka", KL: "kerala", MP: "madhya-pradesh", MH: "maharashtra", MN: "manipur",
-  MZ: "mizoram", OD: "odisha", OR: "odisha", PB: "punjab", RJ: "rajasthan", TN: "tamil-nadu", TS: "telangana",
-  TG: "telangana", TR: "tripura", UP: "uttar-pradesh", UK: "uttarakhand", UT: "uttarakhand", WB: "west-bengal",
-};
-
 /** The state the visitor context points to, as a slug here. */
 function contextState(ctx: VisitorContext | null): string | undefined {
-  if (!ctx) return undefined;
-  const ip = canonicalRegion(ctx.region.state);
-  const market = ctx.region.band !== "unknown" ? ctx.region.markets[0] : undefined;
-  const states: readonly string[] | undefined = market && Object.hasOwn(MARKETS, market) ? MARKETS[market as keyof typeof MARKETS].states : undefined;
-  const code = states?.length ? (ip && states.includes(ip) ? ip : states[0]) : ip;
-  return code ? REGION_SLUGS[code] : undefined;
+  const code = canonicalRegion(ctx?.region.about);
+  return code ? REGION_STATE_SLUGS[code] : undefined;
 }
 
 function geoState(): string | undefined {
   const raw = document.cookie.split("; ").find((c) => c.startsWith("vs_geo="))?.slice(7);
   const [country, region] = decodeURIComponent(raw ?? "").split(".");
-  return country === "IN" && region ? REGION_SLUGS[region] : undefined;
+  return country === "IN" ? REGION_STATE_SLUGS[canonicalRegion(region) ?? ""] : undefined;
 }
 
 export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs: React.ReactNode }) {

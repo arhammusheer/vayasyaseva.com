@@ -1480,6 +1480,9 @@ a:hover > svg {
 .footer-doors svg {
   color: var(--gold-500);
 }
+.footer-doors a + a {
+  margin-left: 12px;
+}
 .site-footer a {
   transition: color var(--motion-fast) var(--motion-ease);
 }
@@ -1607,6 +1610,9 @@ a:hover > svg {
   .footer-doors {
     flex-direction: column;
     gap: 4px;
+  }
+  .footer-doors a + a {
+    margin-left: 0;
   }
   .header-inner {
     height: 58px;

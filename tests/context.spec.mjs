@@ -228,10 +228,22 @@ test("manday rate: the state chosen or last read, then the market, then the IP's
   const held = decide({ ...biz, holdout: true, geo: geo("KA", "bengaluru") });
   assert.deepEqual([held.region.rate, held.sides.business], ["KA", []]);
 
+  // The state for reference links (the footer): any state, with a published rate or not.
+  const about = (over) => decide({ ...biz, ...over }).region.about;
+  assert.equal(about({}), undefined);
+  assert.equal(about({ geo: geo("TN") }), "TN");
+  assert.equal(about({ arrival: { param: "hyderabad" }, geo: geo("KA", "bengaluru") }), "TS");
+  assert.equal(about({ place: { state: "MH" }, geo: geo("KA", "bengaluru") }), "MH");
+  // A state read about with no published rate leaves the rate to the rest.
+  assert.equal(rate({ place: { state: "MH" }, geo: geo("KA", "bengaluru") }), "KA");
+
   // Every page about a place names it, and it lasts to the next page.
   const view = (pathname, session = null) => collectSignals({ now: NOW, pathname, search: "", cookie: "", session, languages: [], random: 0.5 }, collectData());
   const after = (path) => view("/en-in/services", view(path).session).signals.place;
   assert.deepEqual(after("/en-in/holidays/karnataka"), { state: "KA" });
+  assert.deepEqual(after("/en-in/holidays/maharashtra"), { state: "MH" });
+  assert.deepEqual(after("/en-in/professional-tax/karnataka"), { state: "KA" });
+  assert.equal(after("/en-in/holidays/central"), undefined);
   assert.deepEqual(after("/en-in/minimum-wages/uttar-pradesh"), { state: "UP" });
   assert.deepEqual(after("/en-in/locations/delhi-ncr/noida-greater-noida"), { state: "UP" });
   assert.deepEqual(after("/en-in/locations/hyderabad"), { market: "hyderabad" });

@@ -108,6 +108,17 @@ export const WAGE_STATE_REGIONS = {
   gujarat: "GJ",
 } as const satisfies Record<WageStateSlug, string>;
 /**
+ * Every state's region code (canonicalRegion, src/markets) to the slug its
+ * reference pages use (wages, holidays, PT, LWF, Shops Act).
+ */
+export const REGION_STATE_SLUGS: Readonly<Record<string, string>> = {
+  AP: "andhra-pradesh", AS: "assam", BR: "bihar", CH: "chandigarh", DL: "delhi", GA: "goa", GJ: "gujarat",
+  HP: "himachal-pradesh", HR: "haryana", JH: "jharkhand", JK: "jammu-and-kashmir", KA: "karnataka", KL: "kerala",
+  MH: "maharashtra", ML: "meghalaya", MN: "manipur", MP: "madhya-pradesh", MZ: "mizoram", NL: "nagaland",
+  OD: "odisha", OR: "odisha", PB: "punjab", PY: "puducherry", RJ: "rajasthan", SK: "sikkim", TN: "tamil-nadu",
+  TR: "tripura", TS: "telangana", UK: "uttarakhand", UP: "uttar-pradesh", WB: "west-bengal",
+};
+/**
  * Short codes (/minimum-wages/ka) that 308 to a state's page once it is
  * published. Every state has one (tests/wages.spec.mjs); Telangana answers to
  * both its codes, TS and TG (WAGE_STATE_REGIONS).

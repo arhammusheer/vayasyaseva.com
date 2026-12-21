@@ -1,17 +1,17 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import Link from "@/components/i18n/link";
-import { JobsLink } from "@/components/i18n/jobs-link";
-import { PlacesColumn, StateColumn, type FooterPlace } from "@/components/layout/footer-place";
+import { BusinessDoor, JobPlaces, JobsColumn, JobsDoor, PlacesColumn, RateDoor, ResourcesDoor, StateColumn, type FooterPlace } from "@/components/layout/footer-place";
 import type { HeaderDoor } from "@/components/layout/header";
-import { JOBS_NAV, JOB_HUB_LINKS, SETU_LOGIN, WORK_DOOR, referenceMenuGroups, type NavLink } from "@/components/layout/nav-links";
+import { JOBS_NAV, JOB_HUB_LINKS, SETU_LOGIN, referenceMenuGroups, type NavLink } from "@/components/layout/nav-links";
 import { PhoneFold } from "@/components/jobs/phone-fold";
 import { locationPages } from "@/content/locations";
+import { jobsCopy } from "@/content/pages/jobs";
 import { linkable } from "@/content/registry";
 import { RESOURCES_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, estatePath, jobsHubPath, locationPath, type ClusterId } from "@/content/registry/identifiers";
 import { siteConfig } from "@/content/site";
-import { FALLBACK_LOCALE, localePath, nearestLocalePath, type Locale } from "@/lib/i18n";
+import { FALLBACK_LOCALE, jobsLocale, localePath, nearestLocalePath, type Locale } from "@/lib/i18n";
 import { jobMarkets } from "@/context/surfaces";
 import { MARKET_IDS } from "@/markets/index";
 import { marketName } from "@/markets/labels";
@@ -22,7 +22,8 @@ import { marketName } from "@/markets/labels";
  *
  *   brand    who we are, in one line for this reader, and how to reach us
  *   columns  what this reader looks for next; one column follows the page
- *   doors    the way to the other two sections, one line each
+ *   doors    the way to the other two sections, one line each, following the
+ *            visitor's place and state (footer-place.tsx, src/context)
  *   legal    the company's registered details, privacy and terms
  *
  * A link earns its place by a reader's need or a page that has few other
@@ -49,26 +50,6 @@ function Columns({ columns }: { columns: Column[] }) {
       )}
     </nav>
   ));
-}
-
-function Door({ lead, children, lang }: { lead?: string; children: ReactNode; lang?: string }) {
-  return (
-    <p lang={lang}>
-      {lead && <span>{lead} </span>}
-      {children}
-    </p>
-  );
-}
-
-/** "Looking for work? Jobs": /jobs, every market, in the reader's language. */
-function JobsDoor({ locale }: { locale: Locale }) {
-  return (
-    <Door lead={WORK_DOOR[locale].lead} lang={locale}>
-      <JobsLink path="/jobs" locale={locale}>
-        {WORK_DOOR[locale].label} <ArrowRight size={16} aria-hidden="true" />
-      </JobsLink>
-    </Door>
-  );
 }
 
 /** Every market's buyer page and its industrial areas, in MARKET_IDS order: none is singled out. */
@@ -117,11 +98,7 @@ function businessPlan(locale: Locale): Plan {
     ),
     doors: (
       <>
-        <Door lead="Minimum wages, holidays, PF and ESIC?">
-          <Link href={RESOURCES_PATH}>
-            Resources <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </Door>
+        <ResourcesDoor />
         <JobsDoor locale={locale} />
       </>
     ),
@@ -172,12 +149,7 @@ function referencePlan(): Plan {
     ),
     doors: (
       <>
-        <Door lead="Need workers on contract?">
-          {/* Opens at the state just read (src/context, ctx.region.rate). */}
-          <Link href="/services#manday-rate">
-            See the manday rate <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </Door>
+        <RateDoor />
         <JobsDoor locale={FALLBACK_LOCALE} />
       </>
     ),
@@ -195,42 +167,27 @@ function jobsPlan(locale: Locale): Plan {
   return {
     columns: (
       <>
-        <Columns
-          columns={[
-            {
-              label: t.menu,
-              links: [
-                { href: nearestLocalePath("/jobs", locale), label: t.openNow },
-                { href: nearestLocalePath("/jobs/apply", locale), label: t.apply },
-                ...(linkable("/jobs/privacy", locale) ? [{ href: localePath("/jobs/privacy", locale), label: t.details }] : []),
-              ],
-            },
-            { label: t.forWhom, links: JOB_HUB_LINKS[locale].map((h) => ({ href: nearestLocalePath(`/jobs/${h.slug}`, locale), label: h.label })) },
-          ]}
+        <JobsColumn
+          locale={locale}
+          roles={jobsCopy[jobsLocale(locale)].work.map((w) => ({ role: w.role, label: w.title }))}
+          details={linkable("/jobs/privacy", locale) ? { href: localePath("/jobs/privacy", locale), label: t.details } : undefined}
         />
+        <Columns columns={[{ label: t.forWhom, links: JOB_HUB_LINKS[locale].map((h) => ({ href: nearestLocalePath(`/jobs/${h.slug}`, locale), label: h.label })) }]} />
         <nav aria-label={t.places} className="footer-job-places">
           <p className="footer-label">{t.places}</p>
           <PhoneFold summary={t.places}>
-            <div className="ctx-j">
-              {jobMarkets().map((id) => (
-                <Link key={id} data-m={id} href={nearestLocalePath(jobsHubPath(id as Exclude<ClusterId, "other">), locale)}>
-                  {marketName(id, locale) ?? id}
-                </Link>
-              ))}
-            </div>
+            <JobPlaces
+              places={jobMarkets().map((id) => ({
+                id,
+                label: marketName(id, locale) ?? id,
+                href: nearestLocalePath(jobsHubPath(id as Exclude<ClusterId, "other">), locale),
+              }))}
+            />
           </PhoneFold>
         </nav>
       </>
     ),
-    doors: (
-      <Door>
-        {/* The business pages are English: flagged, as Privacy and Terms are. */}
-        <Link href="/">
-          {t.business}
-          {t.english} <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </Door>
-    ),
+    doors: <BusinessDoor locale={locale} />,
     legal: null,
   };
 }
@@ -274,7 +231,7 @@ export function Footer({
             </address>
           </div>
           <div className="footer-columns">{plan.columns}</div>
-          <div className="footer-doors">{plan.doors}</div>
+          <div className="footer-doors ctx-doors">{plan.doors}</div>
         </div>
         <div className="footer-bottom">
           <div lang="en-IN">

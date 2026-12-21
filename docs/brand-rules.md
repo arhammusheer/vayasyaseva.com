@@ -36,6 +36,26 @@ The site is read by Indians: HR, payroll and plant staff, and blue-collar worker
 | labor, federal | labour, central |
 | crew, Request a crew | workers, team or manpower; the button is "Request manpower" |
 
+**Sentences, not only words** (owner, 22 Dec 2026, after screenshots of new pages: "gone on the western slang path again"). Chatty Western lines are out even when each word is fine. Write as a tender, a vendor quotation or an HR circular does, in plain short sentences. `pnpm lint:slop` fails on the listed Western words.
+
+| Not | Write |
+|-----|-------|
+| Behind on PF? Missed months | PF pending? Pending dues |
+| put it right | regularise |
+| What the team covers; what gets done | Scope of work |
+| on a routine set to your premises | as per your site's cleaning schedule |
+| washrooms restocked | washroom cleaning and refilling |
+| Do you bring materials? | Do you provide cleaning materials and machines? |
+| puts a reliever in | arranges a reliever |
+| Want these workers supplied? Request a quote | Need contract labour in Karnataka? Get quotation |
+| Who pays; Left out; Paid late | Applicability; Exempted; Late payment |
+| within 30 days of your first hire | within 30 days from joining of the first employee |
+| ₹200 a month; 12% a year | ₹200 per month; 12% p.a. |
+| grounds staff | gardeners, gardening staff |
+| tell us and we'll tell you plainly | share the address and we will confirm |
+
+Good models: housekeeping tenders of ICMR and ISEC in Bengaluru (scope of work, personnel deployed, supervisor, reliever, consumables, as per attendance).
+
 "Crew" left the copy on 10 December 2026 (owner): Indian buyers say manpower, workers or labour. Ids, CSS classes and the form's `requestType: "crew"` keep the old word; they are never shown. "Dock" is a brand choice; ask the owner before changing it.
 
 ### Search vocabulary

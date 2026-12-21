@@ -54,7 +54,7 @@ const setuCopy: BandCopy = {
 
 /** The PF and ESI consultants page: its reader wants compliance help, not workers. */
 const complianceCopy: BandCopy = {
-  heading: ["Behind on", "PF or ESI?"],
+  heading: ["PF or ESI dues", "pending?"],
   aria: "Get compliance help from Vayasya Seva",
   link: "Get compliance help",
 };

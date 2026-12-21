@@ -149,7 +149,7 @@ export function Sources({ ids, state }: { ids: string[]; /** The page's state, f
         </ol>
       </details>
       <p className="wage-note">
-        Behind on any of this? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.{" "}
+        Any compliance pending? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.{" "}
         <Link href={help.href} className="wage-inline-link">
           {help.label}<ArrowRight size={16} aria-hidden="true" />
         </Link>

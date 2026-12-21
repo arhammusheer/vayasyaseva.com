@@ -102,7 +102,7 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
                 {hub && linkable(hubPath, "en-IN") && (
                   <li>
                     <Link href={hubPath} className="text-link">
-                      Everything we supply in {page.name} <ArrowRight size={18} aria-hidden="true" />
+                      All manpower services in {page.name} <ArrowRight size={18} aria-hidden="true" />
                     </Link>
                   </li>
                 )}
@@ -116,8 +116,8 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
               </ul>
             </nav>
             {others.length > 0 && (
-              <nav aria-label={`${service.name} in other cities`} className="mt-8">
-                <p className="text-sm text-muted-foreground">{service.name} in other cities</p>
+              <nav aria-label={`$Housekeeping services in other cities`} className="mt-8">
+                <p className="text-sm text-muted-foreground">Housekeeping services in other cities</p>
                 <ul className="link-row mt-2">
                   {others.map((m) => (
                     <li key={m.href}>
@@ -144,15 +144,15 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
               <table className="svc-table">
                 <thead>
                   <tr>
-                    <th scope="col">When</th>
-                    <th scope="col">What gets done</th>
+                    <th scope="col">Timing</th>
+                    <th scope="col">Scope of work</th>
                   </tr>
                 </thead>
                 <tbody>
                   {page.office.rows.map(([when, work]) => (
                     <tr key={when}>
                       <th scope="row">{when}</th>
-                      <td data-label="What gets done">{work}</td>
+                      <td data-label="Scope of work">{work}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -410,7 +410,7 @@ export const pageEntries: readonly PageEntry[] = [
   // Housekeeping by market (owner direction, 24 Nov 2026): the one service with city-level search demand (src/content/service-markets.ts).
   ...["delhi-ncr", "bengaluru", "hyderabad", "dehradun"].map(
     (market) =>
-      ({ path: `/services/housekeeping/${market}`, kind: "service", audience: "business", locales: EN, parent: "/services/housekeeping", updated: market === "bengaluru" ? BENGALURU_SEARCH : "2026-11-24", changeFrequency: "monthly", priority: 0.7 }) satisfies PageEntry,
+      ({ path: `/services/housekeeping/${market}`, kind: "service", audience: "business", locales: EN, parent: "/services/housekeeping", updated: BENGALURU_SEARCH, changeFrequency: "monthly", priority: 0.7 }) satisfies PageEntry,
   ),
   { ...jobsPage("/jobs", "jobs-index", 0.8), locales: WITH_REGIONAL, updated: JOBS_WORDING },
   // Focused guided application, also used by ads and direct application links.

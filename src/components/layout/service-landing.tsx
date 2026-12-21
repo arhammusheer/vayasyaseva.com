@@ -117,7 +117,7 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
             )}
             {page.slug === "facility-management" && (
               <Link href="/services/housekeeping#checklist" className="text-link">
-                A housekeeping checklist to start from <ArrowRight size={18} aria-hidden="true" />
+                Housekeeping checklist for factories and offices <ArrowRight size={18} aria-hidden="true" />
               </Link>
             )}
             {["housekeeping", "facility-management"].includes(page.slug) && serviceMarketLinks("housekeeping").length > 0 && (

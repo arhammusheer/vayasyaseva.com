@@ -97,18 +97,18 @@ export function PtSlabTable({ caption, rows }: { caption: string; rows: { band: 
         <thead>
           <tr>
             <th scope="col">Monthly salary</th>
-            <th scope="col">Per month</th>
-            <th scope="col">February</th>
-            <th scope="col">Per year</th>
+            <th scope="col">PT per month</th>
+            <th scope="col">PT in February</th>
+            <th scope="col">Total per year</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.band}>
               <th scope="row">{r.band}</th>
-              <td data-label="Per month">{r.month}</td>
-              <td data-label="February">{r.february}</td>
-              <td data-label="Per year">{r.year}</td>
+              <td data-label="PT per month">{r.month}</td>
+              <td data-label="PT in February">{r.february}</td>
+              <td data-label="Total per year">{r.year}</td>
             </tr>
           ))}
         </tbody>

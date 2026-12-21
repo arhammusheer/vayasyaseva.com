@@ -204,8 +204,8 @@ ${businessLines}
 ## Services
 - [Factory labour](${baseUrl}/en-in/services/factory-labour): Production helpers, packers, line feeders and material handlers
 - [Loading and unloading labour](${baseUrl}/en-in/services/loading-unloading-labour): Loading, unloading, container, picking, packing, racking and dispatch workers for warehouses and factory stores
-- [Housekeeping manpower](${baseUrl}/en-in/services/housekeeping): Housekeeping, pantry, washroom and grounds staff, and daily office cleaning, for plants, offices and campuses
-- [Facility management services](${baseUrl}/en-in/services/facility-management): The soft services (housekeeping, washrooms, pantry, grounds) for factories, offices and campuses; no technical maintenance or security
+- [Housekeeping manpower](${baseUrl}/en-in/services/housekeeping): Housekeeping, pantry, washroom and gardening staff, and daily office cleaning, for plants, offices and campuses
+- [Facility management services](${baseUrl}/en-in/services/facility-management): Soft services (housekeeping, washrooms, pantry, gardening) for factories, offices and campuses; no technical maintenance or security
 
 ${referenceSection}${citingSection}
 ## Jobs

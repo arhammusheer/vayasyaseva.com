@@ -25,8 +25,8 @@ export function ContactHeading() {
       <h1 className="crew-intro-title">{HEADINGS[mode]}</h1>
       {mode === "compliance" && (
         <p className="crew-reply max-w-sm">
-          Missed EPF or ESIC filings, no contract labour licence, registers not kept? We guide you through getting
-          compliant, and connect you with CAs, labour lawyers and compliance consultants in the Vayasya Network.
+          EPF or ESIC returns pending, no contract labour licence, registers not maintained? We guide you on
+          regularising it, and connect you with CAs, labour lawyers and compliance consultants in the Vayasya Network.
         </p>
       )}
     </>

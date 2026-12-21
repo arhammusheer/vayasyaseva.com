@@ -125,7 +125,7 @@ export function KarnatakaPtPage() {
     <>
       <Schema topic={t} />
       <Hero topic={t} />
-      <RefWide id="slab" heading="Professional tax slab in Karnataka, 2026-27." intro="On the salary or wage for the month. ₹200 for eleven months and ₹300 in February make ₹2,500 a year.">
+      <RefWide id="slab" heading="Professional tax slab in Karnataka, 2026-27." intro="As per salary or wages of the month. ₹200 for 11 months plus ₹300 in February, total ₹2,500 per year.">
         <PtSlabTable
           caption="Professional tax slab in Karnataka, 2026-27"
           rows={[
@@ -134,10 +134,10 @@ export function KarnatakaPtPage() {
           ]}
         />
       </RefWide>
-      <RefWide id="steps" heading="Registration, login and due dates." intro="Register once; then the same three dates every year, all on the Commercial Taxes Department's portal, ptax.karnataka.gov.in.">
+      <RefWide id="steps" heading="Professional tax payment, registration and due dates." intro="Registration is one time. The other three due dates come every year. Everything is filed on ptax.karnataka.gov.in, the Commercial Taxes Department portal.">
         <DatedSteps steps={karnatakaPtSteps} keyStep={1} label="Professional Tax in Karnataka, step by step" />
       </RefWide>
-      <RefSection id="calculator" heading="Professional tax calculator for Karnataka." intro="For one worker's salary in a month." subtle>
+      <RefSection id="calculator" heading="Professional tax calculator for Karnataka." intro="For one employee, on the salary of the month." subtle>
         <KarnatakaPtCalculator />
       </RefSection>
       <RefSection id="rules" heading="Professional tax rules in Karnataka.">

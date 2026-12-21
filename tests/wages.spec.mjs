@@ -334,6 +334,8 @@ test('state page doors come from the markets: a jobs hub where the state has one
     central: [dept.href, '/contact'],
     // No market in Gujarat yet: the Labour Commissioner's site and the neutral crew door.
     gujarat: [dept.href, '/contact'],
+    // No market in West Bengal: the Labour Commissionerate's site and the neutral crew door.
+    'west-bengal': [dept.href, '/contact'],
   });
   const [official] = stateDoors('central', 'Central sphere', { ...dept, heading: 'Chief Labour Commissioner (Central).' });
   assert.equal(official.heading, 'Chief Labour Commissioner (Central).');
@@ -556,4 +558,32 @@ test('Gujarat: basic day rates as the notifications print them, plus the special
   const r = wageDownload(gj).records.find((x) => x.link.endsWith('#scheduled-employments-unskilled') && x.zone === 'Zone I');
   assert.deepEqual([r.basic, r.vda, r.daily, r.monthly, r.ratesPer, r.monthlyBasis], [452, 72.5, 524.5, 13637, 'day', 'derived']);
   assert.match(wageDownload(gj).note, /Code on Wages \(Gujarat\) Rules, 2021, rule 3\(2\)/);
+});
+
+test("West Bengal: one figure with the VDA inside it, as printed, and the tracker says so", async () => {
+  const wb = wageStates.find((s) => s.state === 'west-bengal');
+  // Monthly rates as printed in circulars 25 to 31 of 22 June 2026, unskilled to highly skilled.
+  const printed = {
+    'shops-and-industries': { 'zone-a': [10558, 11615, 12777, 14054], 'zone-b': [9760, 10733, 11807, 12990] },
+    'mills-and-older-industries': { 'zone-a': [10558, 11615, 12777, 14054], 'zone-b': [9760, 10733, 11807, 12990] },
+    'security-and-engineering': { 'zone-a': [10556, 11611, 12773, 14050], 'zone-b': [9758, 10732, 11806, 12988] },
+    construction: { 'west-bengal': [10556, 11611, 12773, 14050] },
+    pharmaceuticals: { 'zone-a': [11555, 12710, 13981, 15380], 'zone-b': [11352, 12488, 13738, 15112] },
+    'agriculture-and-rice-mills': { 'west-bengal': [8588, 9448, 10396, 11436] },
+  };
+  assert.deepEqual(Object.fromEntries(wb.tables.map((t) => [t.id, Object.fromEntries(t.zones.map((z) => [z.id, t.rates.filter((r) => r.zone === z.id).map((r) => r.monthly)]))])), printed);
+  // Every scheduled employment on the Commissionerate's July 2026 list, plus motor transport; bricks are two rows (time and piece).
+  assert.equal(wb.employments.groups.flatMap((g) => g.employments).length, 90);
+  const { wageVdaCopy, allowanceNow, allowanceIncluded } = await importTs('src/content/pages/wage-vda.ts');
+  assert.equal(allowanceNow(wb), null);
+  assert.deepEqual(wageStates.filter(allowanceIncluded).map((s) => s.state), ['west-bengal']);
+  const split = { ...wb, tables: wb.tables.map((t, i) => (i ? t : { ...t, rates: t.rates.map((r) => ({ ...r, basic: r.basic - 100, vda: 100 })) })) };
+  assert.ok(wageIntegrityProblems(split).some((p) => p.includes('vdaIncluded')));
+  const { wageDownload } = await importTs('src/lib/wage-download.ts');
+  assert.match(wageDownload(wb).note, /vda 0 in West Bengal: the instrument prints basic and VDA as one figure/);
+  assert.doesNotMatch(wageDownload(wageStates.find((s) => s.state === 'telangana')).note, /vda 0/);
+  assert.ok(wageVdaCopy.description(wageStates.map((s) => s.name), 'Updated Nov 2026').length <= 160, 'the tracker description fits with every state in it');
+  const text = wageVdaCopy.explain.paragraphs([], [], [], ['West Bengal']);
+  assert.ok(text.some((p) => p.startsWith('West Bengal prints the basic rate and the VDA as one figure')));
+  assert.ok(!text.some((p) => /no allowance/.test(p)));
 });

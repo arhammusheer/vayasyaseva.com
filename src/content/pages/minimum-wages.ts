@@ -461,6 +461,66 @@ const copy: Record<WageStateSlug, ((s: WageState) => WageStateCopy) | undefined>
       labourDepartment: { href: "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm", label: "Labour Commissioner, Gujarat" },
     };
   },
+  "west-bengal": (s) => {
+    const t = "shops-and-industries";
+    const [a, b] = ["zone-a", "zone-b"].map((z) => rate(s, t, z, "unskilled"));
+    const day = (r: { daily: number | null }) => formatRupees(r.daily ?? 0);
+    const from = s.tables.find((x) => x.id === t)!.effectiveFrom;
+    const pharma = rate(s, "pharmaceuticals", "zone-a", "unskilled");
+    return {
+      title: (year, month) => `West Bengal Minimum Wages${dated(year, month)}: Rates by Zone`,
+      description: `West Bengal minimum wage from ${formatShortDate(from)}: ${formatRupees(a.monthly)} a month unskilled in Zone A, ${formatRupees(b.monthly)} in Zone B, VDA included, by employment. ${stamp([s])}.`,
+      answer: `From ${formatDate(from)}, unskilled work in most West Bengal shops, offices and industries pays at least ${formatRupees(a.monthly)} a month (${day(a)} a day) in Zone A, the municipal and development authority areas, and ${formatRupees(b.monthly)} (${day(b)} a day) in Zone B, the rest of the state. VDA is included, and contract workers get the same rates.`,
+      whichTable: {
+        legend: "Which work?",
+        rule: "Brick kilns, motor transport, cold storage and consultancy firms are under Every scheduled employment.",
+        labels: {
+          "shops-and-industries": "Shops, offices and most industries",
+          "mills-and-older-industries": "Bakeries, mills and godowns",
+          "security-and-engineering": "Security and small engineering units",
+          construction: "Construction",
+          pharmaceuticals: "Pharmaceuticals",
+          "agriculture-and-rice-mills": "Agriculture and rice mills",
+        },
+      },
+      note: {
+        text: "The rates change every 1 January and 1 July.",
+        link: { href: "/minimum-wages/vda", label: "VDA revisions by state" },
+      },
+      scheduleIntro: "Search for your kind of work. Most employments use one of the tables above; the rest show their own rates here. Where a circular fixes no rate for a skill level, the row says so.",
+      sections: [
+        {
+          id: "zones",
+          heading: "Zone A and Zone B",
+          paragraphs: [
+            "For shops, offices, security and most industries, Zone A is any area under a municipal corporation, municipality, notified area or development authority, and thermal power plant areas with their townships. Everywhere else is Zone B.",
+            "Bakeries, mills, godowns, plastic, printing, sweeping and cleaning and the others on the older notifications have a wider Zone A. It also takes in the Kolkata Metropolitan Development Authority areas, every sub-division of Howrah, Hooghly and Burdwan, North 24 Parganas except Barasat and Basirhat, and eight more sub-divisions. A village unit can be in Zone A for one kind of work and Zone B for another.",
+            "Construction, agriculture, rice mills, brick kilns and motor transport have one rate for the whole state.",
+          ],
+        },
+        {
+          id: "working-out-pay",
+          heading: "Working out the pay",
+          paragraphs: [
+            "The day rate is the month divided by 26, rounded to the nearest rupee, and the week is six day rates. The rates already include the weekly day of rest. A normal day is eight hours of work with half an hour's break.",
+            "Work on the rest day, and beyond normal hours, is paid at double the ordinary rate. Men and women get the same rate for the same work, and a worker already on a higher rate keeps it.",
+            "In construction, work on a building or structure over 30 feet high, and tunnel work, is paid 20% extra.",
+          ],
+        },
+      ],
+      faqs: [
+        {
+          question: "What is the minimum wage in Kolkata?",
+          answer: `Kolkata is a municipal corporation, so it is in Zone A. From ${formatDate(from)} most employments there pay at least ${formatRupees(a.monthly)} a month unskilled, ${rs(s, t, "zone-a", "semi-skilled")} semi-skilled, ${rs(s, t, "zone-a", "skilled")} skilled and ${rs(s, t, "zone-a", "highly-skilled")} highly skilled. Pharmaceutical units pay more, from ${formatRupees(pharma.monthly)}.`,
+        },
+        {
+          question: "When do West Bengal's minimum wages change next?",
+          answer: `The next revision is due from ${formatDate(s.nextRevision.expected)}. The Labour Commissionerate revises the rates every 1 January and 1 July from the consumer price index, and can publish them after the date: January 2026's circulars were dated 9 January. Public motor transport changes in March and September instead.`,
+        },
+      ],
+      labourDepartment: { href: "https://labour.wb.gov.in/lc/min-wages-act", label: "Labour Commissionerate, West Bengal" },
+    };
+  },
 };
 
 export function getWageStateCopy(slug: WageStateSlug): WageStateCopy | undefined {
@@ -488,9 +548,9 @@ export const wageHubCopy = {
    * stamp is true for every one.
    */
   description: (states: readonly WageState[]) =>
-    // With the central sphere and Gujarat the list runs long: "as notified" keeps it within 160 characters.
+    // With the central sphere and Gujarat the list runs long: "as notified" keeps it within 160 characters, and with West Bengal too even that goes.
     states.some(isCentralSphere)
-      ? `Minimum wages in ${andList(states.map(shortStateName))}, by skill, as notified. ${stamp(states)}.`
+      ? `Minimum wages in ${andList(states.map(shortStateName))}, by skill${states.length > 10 ? "" : ", as notified"}. ${stamp(states)}.`
       : `Minimum wages in ${andList(states.map(shortStateName))} by skill level, from each state's notification. ${stamp(states)}.`,
   heading: (year: string | null) => (year ? `Minimum wages in ${year}, by state.` : "Minimum wages by state."),
   /**

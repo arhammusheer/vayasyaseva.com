@@ -43,7 +43,7 @@ export function wageDownload(state: WageState) {
     publisher: siteConfig.companyName,
     updated: citation.updated,
     currency: "INR",
-    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. ${RECORD_NOTE}${dayNote([state])}`,
+    note: `Minimum wages in rupees a month and a day, entered by hand from ${isCentralSphere(state) ? "the Centre's notifications and VDA orders" : "the state's own notifications"}. ${RECORD_NOTE}${dayNote([state])}${includedNote([state])}`,
     csv: wageDownloads(state).csv,
     records,
   };
@@ -67,6 +67,12 @@ export function dayNote(states: readonly WageState[]) {
     return ` ratesPer day: the ${isCentralSphere(s) ? "orders" : "notifications"} fix day rates, so basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under ${MONTH_RULES[s.state]} (monthlyBasis derived).`;
   }
   return ` ratesPer day: where the instruments fix day rates (${andList(byDay.map(inPhrase))}), basic, vda and daily are per day as printed, and monthly is derived as daily × 26 under ${andList(byDay.map((s) => MONTH_RULES[s.state]!))} (monthlyBasis derived).`;
+}
+
+/** Added to the note where a state prints basic and VDA as one figure (West Bengal), so a vda of 0 is not read as "none". */
+export function includedNote(states: readonly WageState[]) {
+  const names = states.filter((s) => s.tables.some((t) => t.vdaIncluded)).map(inPhrase);
+  return names.length ? ` vda 0 in ${andList(names)}: the instrument prints basic and VDA as one figure, given here as basic.` : "";
 }
 
 const csvCell = (v: string | number | null | undefined) => {

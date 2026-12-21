@@ -159,6 +159,18 @@ export const WAGE_HUB_HI: Partial<Record<WageStateSlug, WageHubStateHi>> = {
       "46 कामों की दर: फ़ैक्टरी, इंजीनियरिंग, कंस्ट्रक्शन, दुकानें, होटल, अस्पताल, सिक्योरिटी और दूसरे। अधिसूचना में रोज़ की बेसिक दर है, उसमें ₹72.50 रोज़ का विशेष भत्ता जुड़ता है; महीने की दर रोज़ की दर का 26 गुना है। ज़ोन I: नगर निगम, नगरपालिका और शहरी विकास प्राधिकरण के इलाके, जैसे अहमदाबाद, सूरत, वडोदरा, राजकोट। ज़ोन II: बाकी इलाके। ईंट भट्टे, बीड़ी, ज़री, गारमेंट, नमक और खेती की दरें अलग हैं।",
     department: { href: "https://col.gujarat.gov.in/e-citizen-rates_of_mini_wage.htm", label: "श्रम आयुक्त, गुजरात" },
   },
+  "west-bengal": {
+    name: "पश्चिम बंगाल",
+    table: "shops-and-industries",
+    zones: [
+      { id: "zone-a", name: "ज़ोन A" },
+      { id: "zone-b", name: "ज़ोन B" },
+    ],
+    skills: ["unskilled", "semi-skilled", "skilled", "highly-skilled"],
+    key: () =>
+      "27 कामों की दर: फ़ैक्टरी, दुकानें, होटल, अस्पताल, गारमेंट, लोडिंग और दूसरे। महीने की दर, बेसिक और VDA मिलाकर। ज़ोन A: नगर निगम, नगरपालिका और विकास प्राधिकरण के इलाके, जैसे कोलकाता और हावड़ा। ज़ोन B: बाकी इलाके। सिक्योरिटी, कंस्ट्रक्शन, दवा कंपनियाँ, खेती, चावल मिल और ईंट भट्टे की अपनी अलग दरें हैं।",
+    department: { href: "https://labour.wb.gov.in/lc/min-wages-act", label: "श्रम आयुक्त कार्यालय, पश्चिम बंगाल" },
+  },
 };
 
 /**
@@ -177,6 +189,7 @@ export const HUB_HI_SOURCE_HASH: Partial<Record<WageStateSlug, string>> = {
   telangana: "a87140c72edd",
   central: "d14a0f7e766b",
   gujarat: "7f4e679e71c4",
+  "west-bengal": "6114e8ab860c",
 };
 
 /** "a, b और c". */

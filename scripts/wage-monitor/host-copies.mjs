@@ -12,7 +12,7 @@
 //   sources/original/<sha256>.pdf            the bytes as retrieved, for the record
 //   sources/<state>/<id>-<sha256:8>.pdf      the compressed copy the pages link
 //
-// Keys carry the hash, so a revised file never overwrites an earlier one.
+// Needs gs, qpdf and pdfinfo (poppler). Keys carry the hash, so a revised file never overwrites an earlier one.
 // Then it writes `copy` and `copyKb` into the dataset.
 //
 //   vayasya-infra/cloudflare/run env CLOUDFLARE_ACCOUNT_ID=<id> \
@@ -48,11 +48,25 @@ const GS_ARGS = [
   "-dColorImageFilter=/DCTEncode", "-dGrayImageFilter=/DCTEncode", "-dJPEGQ=60",
 ];
 
+const pageCount = (file) => Number(/^Pages:\s+(\d+)/m.exec(execFileSync("pdfinfo", [file], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))?.[1] ?? 0);
+
 function compress(original, dir) {
   const input = join(dir, "in.pdf");
   const output = join(dir, "out.pdf");
+  const repaired = join(dir, "repaired.pdf");
   writeFileSync(input, original);
-  execFileSync("gs", [...GS_ARGS, `-sOutputFile=${output}`, input], { stdio: ["ignore", "ignore", "pipe"] });
+  const pages = pageCount(input);
+  const run = (file) => {
+    execFileSync("gs", [...GS_ARGS, `-sOutputFile=${output}`, file], { stdio: ["ignore", "ignore", "pipe"] });
+    // Page count, and size: a one-page scan that came out blank keeps its count (real copies are 2% or more of the scan).
+    return pageCount(output) === pages && statSync(output).size > original.length * 0.01;
+  };
+  // Ghostscript cannot read the page tree of some scanners' PDFs (HP Scan: West Bengal's circulars) and writes one
+  // blank page with exit code 0. qpdf rewrites the file so that it can; if pages are still lost, host the original.
+  if (!run(input)) {
+    execFileSync("qpdf", ["--warning-exit-0", "--object-streams=disable", input, repaired], { stdio: ["ignore", "ignore", "pipe"] });
+    if (!run(repaired)) return original;
+  }
   const out = readFileSync(output);
   // Not worth it under 10%: a born-digital PDF is often smallest as it is.
   return out.length < original.length * 0.9 ? out : original;

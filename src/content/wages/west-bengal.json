@@ -1,0 +1,1616 @@
+{
+ "state": "west-bengal",
+ "name": "West Bengal",
+ "titleName": "West Bengal",
+ "nextRevision": {
+  "expected": "2027-01-01",
+  "basis": "The Labour Commissioner's order of 2 November 2026 states that minimum wages are adjusted every 1 January, on the average consumer price index for April to September, and every 1 July, on the average for October to March. The current circulars run to 31 December 2026. The January 2026 circulars were dated 9 January 2026, so new rates can be published after the date they take effect."
+ },
+ "checked": {
+  "on": "2026-12-22"
+ },
+ "sources": [
+  {
+   "id": "wb-c30-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: any manufacturing establishment, shops and establishments, security services and 28 other employments",
+   "number": "30/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; the notification named against each employment, read with Labour Department Notification I/723462/2025/LABR-25099/31/2025-LWMW of 15 December 2025.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796815254820-Any%20Establishments%20%26%2030%20others.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "08553b109444e4b63054370cd28c34e3fcffe7bd3ae3e7fc94b1d5fc76eee60b",
+   "sizeKb": 4302,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c30-2026-07-08553b10.pdf",
+   "copyKb": 1043
+  },
+  {
+   "id": "wb-c31-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: bakery and 29 other employments",
+   "number": "31/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; the notification named against each employment, read with Labour Department Notification I/723462/2025/LABR-25099/31/2025-LWMW of 15 December 2025.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796815342605-Bakery%20%26%2029%20other%20employments.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "260a44a4eec5396d1f3be5e0421eec07ba22ec35b0a8ae664bd147834e0e68ab",
+   "sizeKb": 3042,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c31-2026-07-260a44a4.pdf",
+   "copyKb": 796
+  },
+  {
+   "id": "wb-c29-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: agriculture and 15 other employments",
+   "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; the notification named against each employment, read with Labour Department Notification I/723462/2025/LABR-25099/31/2025-LWMW of 15 December 2025.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796815208677-Agriculture%20and%2015%20others.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "c37c6e77d311374a7e2206a121df1701f30d5776c31930641629e1463ca3e223",
+   "sizeKb": 2116,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c29-2026-07-c37c6e77.pdf",
+   "copyKb": 505
+  },
+  {
+   "id": "wb-c27-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: construction or maintenance of roads or building operations",
+   "number": "27/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; Labour Department Notification Labr/631/LC-MW of 20 December 2019.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796814937638-Construction.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "111efc2087f2f2397a41ddd40851792b9eaa7b0d652d0227f0d4740e954f9492",
+   "sizeKb": 2323,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c27-2026-07-111efc20.pdf",
+   "copyKb": 584
+  },
+  {
+   "id": "wb-c28-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: drugs and pharmaceuticals",
+   "number": "28/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; Labour Department Notification Labr-I/675474/2025(LC-LW/MW) of 6 August 2025.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796815110529-Drugs%20%26%20Pharmaceuticals.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "143bc7e8f487a9503141f6b03f1892a8be9ee53934229934caa8c774d4f7f8a7",
+   "sizeKb": 966,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c28-2026-07-143bc7e8.pdf",
+   "copyKb": 223
+  },
+  {
+   "id": "wb-c26-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: cinema",
+   "number": "26/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; Labour Department Notification 121-MW/2W-08/14 of 10 November 2015.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796814994162-Cinema.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "595776575f19c3e15004a0f76bf0460c01b589897b2cba20b9d48803812ce706",
+   "sizeKb": 1603,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c26-2026-07-59577657.pdf",
+   "copyKb": 393
+  },
+  {
+   "id": "wb-bricks-2026-07",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 July to 31 December 2026: brick manufactories, time and piece rates",
+   "number": "25/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-06-22",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; Labour Department Notification 120-MW/2W-08/14 of 19 November 2015.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1796815180113-Brick.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "b061cd7add40cfa7aa6159f3553b93765313bfd8d551537b475736bec366bbe4",
+   "sizeKb": 1042,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-bricks-2026-07-b061cd7a.pdf",
+   "copyKb": 233
+  },
+  {
+   "id": "wb-cinchona-2026-11",
+   "kind": "order",
+   "title": "Minimum wage for cinchona plantations modified to ₹406 a day and ₹10,558 a month, from 1 July 2026",
+   "number": "I/834672/2026",
+   "date": "2026-11-02",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948, section 4(1)(i). Modifies circular 29 of 22 June 2026 for this employment. It also states that minimum wages are adjusted every 1 January and 1 July on the average price index for April to September and October to March.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/july-2026/1797413044381-Cinchona%20Plantation_Modified_July%202026.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "0f473b8bebe4b629de6e8ce9d6678bb5babd3d16d7c4cbc7441e5c6529637597",
+   "sizeKb": 2743,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-cinchona-2026-11-0f473b8b.pdf",
+   "copyKb": 679
+  },
+  {
+   "id": "wb-pmt-2026-09",
+   "kind": "notification",
+   "title": "Minimum rates of wages for public motor transport, September 2026 to February 2027",
+   "number": "37/STAT/10/RW/21/2022/LCS/JLC",
+   "date": "2026-09-28",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "legalBasis": "Minimum Wages Act, 1948; Labour Department Notification 185-MW/MW/2W-28/84 of 16 November 1984.",
+   "url": "https://labour.wb.gov.in/lcp_api/uploads/min_wages/notices/1796816311437-Minimum%20rates%20of%20wages%20for%20the%20employees%20of%20Public%20Motor%20Transport_Sep%2026-Feb%2027.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "9f3ac3c079f012fdb6ca6c4fd8918d605bb0842f318ee46cbacc4173bd652a68",
+   "sizeKb": 481,
+   "retrievedOn": "2026-12-22",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-pmt-2026-09-9f3ac3c0.pdf",
+   "copyKb": 115
+  },
+  {
+   "id": "wb-c07-2026-01",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 January to 30 June 2026: any manufacturing establishment, shops and establishments, security services and 28 other employments",
+   "number": "07/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-01-09",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "url": "https://web.archive.org/web/20260216024101id_/https://lc.wb.gov.in/sites/default/files/upload/min_wages/january-2026/Any%20Establishment%20in%20which..%20and%2030%20other%20employments_1.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "7c73d55897d78bff133b82baf54480f28498d34aff7add312dafe5adc9e132ab",
+   "sizeKb": 4626,
+   "retrievedOn": "2026-12-22",
+   "via": "The Labour Commissionerate's own file, from the Internet Archive's copy of its former site (lc.wb.gov.in): the January 2026 links on the new site do not open.",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c07-2026-01-7c73d558.pdf",
+   "copyKb": 1162
+  },
+  {
+   "id": "wb-c06-2026-01",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 January to 30 June 2026: bakery and 29 other employments",
+   "number": "06/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-01-09",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "url": "https://web.archive.org/web/20260216024403id_/https://lc.wb.gov.in/sites/default/files/upload/min_wages/january-2026/Bakery%20and%2029%20other%20employments.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "b51ee8f9e32a025f4e4e2434992ef78b12e5d8f4435f9b50c9f45e3bdb2cb0fb",
+   "sizeKb": 3251,
+   "retrievedOn": "2026-12-22",
+   "via": "The Labour Commissionerate's own file, from the Internet Archive's copy of its former site (lc.wb.gov.in): the January 2026 links on the new site do not open.",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c06-2026-01-b51ee8f9.pdf",
+   "copyKb": 877
+  },
+  {
+   "id": "wb-c01-2026-01",
+   "kind": "notification",
+   "title": "Minimum rates of wages from 1 January to 30 June 2026: drugs and pharmaceuticals",
+   "number": "01/Stat/14/RW/24/2023/LCS/JLC",
+   "date": "2026-01-09",
+   "authority": "Labour Commissionerate, Government of West Bengal",
+   "url": "https://web.archive.org/web/20260216025136id_/https://lc.wb.gov.in/sites/default/files/upload/min_wages/january-2026/Drugs.pdf",
+   "listing": "https://labour.wb.gov.in/lc/min-wages-act",
+   "language": "en",
+   "sha256": "2860fbfbc5004cfa571867e2a95a9b82a49a5805a7dce1fc0e82696bb66a8cc0",
+   "sizeKb": 1124,
+   "retrievedOn": "2026-12-22",
+   "via": "The Labour Commissionerate's own file, from the Internet Archive's copy of its former site (lc.wb.gov.in): the January 2026 links on the new site do not open.",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c01-2026-01-2860fbfb.pdf",
+   "copyKb": 264
+  }
+ ],
+ "tables": [
+  {
+   "id": "shops-and-industries",
+   "headline": true,
+   "title": "Shops, offices and most industries",
+   "appliesTo": "27 employments: any manufacturing establishment not covered elsewhere, establishments under the Shops and Establishments Act, hospitals, hotels, courier and IT firms, garments, food, leather and wood products, loading and unloading, malls and cinema among them.",
+   "sources": [
+    "wb-c30-2026-07",
+    "wb-c26-2026-07"
+   ],
+   "effectiveFrom": "2026-07-01",
+   "zones": [
+    {
+     "id": "zone-a",
+     "name": "Zone A",
+     "areas": "Areas under municipal corporations, municipalities, notified areas and development authorities, and thermal power plant areas with their townships."
+    },
+    {
+     "id": "zone-b",
+     "name": "Zone B",
+     "areas": "The rest of West Bengal."
+    }
+   ],
+   "daily": "stated",
+   "basicLabel": "Minimum rate, VDA included",
+   "vdaLabel": "VDA",
+   "vdaIncluded": true,
+   "vdaNote": "The circulars print one figure for each category: the basic rate and the variable dearness allowance (VDA) together. They do not split it.",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "basic": 10558,
+     "vda": 0,
+     "monthly": 10558,
+     "daily": 406
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "basic": 11615,
+     "vda": 0,
+     "monthly": 11615,
+     "daily": 447
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "basic": 12777,
+     "vda": 0,
+     "monthly": 12777,
+     "daily": 491
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "basic": 14054,
+     "vda": 0,
+     "monthly": 14054,
+     "daily": 541
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "basic": 9760,
+     "vda": 0,
+     "monthly": 9760,
+     "daily": 375
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "basic": 10733,
+     "vda": 0,
+     "monthly": 10733,
+     "daily": 413
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "basic": 11807,
+     "vda": 0,
+     "monthly": 11807,
+     "daily": 454
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "basic": 12990,
+     "vda": 0,
+     "monthly": 12990,
+     "daily": 500
+    }
+   ]
+  },
+  {
+   "id": "mills-and-older-industries",
+   "title": "Bakeries, mills, godowns and other older industries",
+   "appliesTo": "30 employments whose notifications date from 2011 and 2012, from bakeries, flour, oil and saw mills to godowns, plastic, printing, tanneries, sweeping and cleaning. The rates match the table above; Zone A here covers more places.",
+   "sources": [
+    "wb-c31-2026-07"
+   ],
+   "effectiveFrom": "2026-07-01",
+   "zones": [
+    {
+     "id": "zone-a",
+     "name": "Zone A",
+     "areas": "Kolkata Metropolitan Development Authority (KMDA) areas; Asansol, Durgapur and Siliguri municipal corporations; the Digha-Shankarpur Development Authority; thermal power plant areas with their townships; every municipal area; every sub-division of Howrah, Hooghly and Burdwan, and of North 24 Parganas except Barasat and Basirhat; and the sub-divisions of Alipore, Baruipur, Midnapore Sadar, Kharagpur, Siliguri, Bankura, Bishnupur and Raghunathpur."
+    },
+    {
+     "id": "zone-b",
+     "name": "Zone B",
+     "areas": "The rest of West Bengal."
+    }
+   ],
+   "daily": "stated",
+   "basicLabel": "Minimum rate, VDA included",
+   "vdaLabel": "VDA",
+   "vdaIncluded": true,
+   "vdaNote": "The circulars print one figure for each category: the basic rate and the variable dearness allowance (VDA) together. They do not split it.",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "basic": 10558,
+     "vda": 0,
+     "monthly": 10558,
+     "daily": 406
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "basic": 11615,
+     "vda": 0,
+     "monthly": 11615,
+     "daily": 447
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "basic": 12777,
+     "vda": 0,
+     "monthly": 12777,
+     "daily": 491
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "basic": 14054,
+     "vda": 0,
+     "monthly": 14054,
+     "daily": 541
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "basic": 9760,
+     "vda": 0,
+     "monthly": 9760,
+     "daily": 375
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "basic": 10733,
+     "vda": 0,
+     "monthly": 10733,
+     "daily": 413
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "basic": 11807,
+     "vda": 0,
+     "monthly": 11807,
+     "daily": 454
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "basic": 12990,
+     "vda": 0,
+     "monthly": 12990,
+     "daily": 500
+    }
+   ]
+  },
+  {
+   "id": "security-and-engineering",
+   "title": "Security, small engineering units, glass, refractory and rubber",
+   "appliesTo": "Security services, engineering units employing under 50 persons, glass, refractory and rubber products, on notifications of 20 December 2019.",
+   "sources": [
+    "wb-c30-2026-07"
+   ],
+   "effectiveFrom": "2026-07-01",
+   "zones": [
+    {
+     "id": "zone-a",
+     "name": "Zone A",
+     "areas": "Areas under municipal corporations, municipalities, notified areas and development authorities, and thermal power plant areas with their townships."
+    },
+    {
+     "id": "zone-b",
+     "name": "Zone B",
+     "areas": "The rest of West Bengal."
+    }
+   ],
+   "daily": "stated",
+   "basicLabel": "Minimum rate, VDA included",
+   "vdaLabel": "VDA",
+   "vdaIncluded": true,
+   "vdaNote": "The circulars print one figure for each category: the basic rate and the variable dearness allowance (VDA) together. They do not split it.",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "basic": 10556,
+     "vda": 0,
+     "monthly": 10556,
+     "daily": 406
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "basic": 11611,
+     "vda": 0,
+     "monthly": 11611,
+     "daily": 447
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "basic": 12773,
+     "vda": 0,
+     "monthly": 12773,
+     "daily": 491
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "basic": 14050,
+     "vda": 0,
+     "monthly": 14050,
+     "daily": 540
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "basic": 9758,
+     "vda": 0,
+     "monthly": 9758,
+     "daily": 375
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "basic": 10732,
+     "vda": 0,
+     "monthly": 10732,
+     "daily": 413
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "basic": 11806,
+     "vda": 0,
+     "monthly": 11806,
+     "daily": 454
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "basic": 12988,
+     "vda": 0,
+     "monthly": 12988,
+     "daily": 500
+    }
+   ]
+  },
+  {
+   "id": "construction",
+   "title": "Construction and roads",
+   "appliesTo": "Construction or maintenance of roads, and building operations. Work on a building or structure over 30 feet high, and tunnel work, is paid 20% extra.",
+   "sources": [
+    "wb-c27-2026-07"
+   ],
+   "effectiveFrom": "2026-07-01",
+   "zones": [
+    {
+     "id": "west-bengal",
+     "name": "All of West Bengal",
+     "areas": "One rate for the whole state."
+    }
+   ],
+   "daily": "stated",
+   "basicLabel": "Minimum rate, VDA included",
+   "vdaLabel": "VDA",
+   "vdaIncluded": true,
+   "vdaNote": "The circulars print one figure for each category: the basic rate and the variable dearness allowance (VDA) together. They do not split it.",
+   "rates": [
+    {
+     "zone": "west-bengal",
+     "skill": "unskilled",
+     "basic": 10556,
+     "vda": 0,
+     "monthly": 10556,
+     "daily": 406
+    },
+    {
+     "zone": "west-bengal",
+     "skill": "semi-skilled",
+     "basic": 11611,
+     "vda": 0,
+     "monthly": 11611,
+     "daily": 447
+    },
+    {
+     "zone": "west-bengal",
+     "skill": "skilled",
+     "basic": 12773,
+     "vda": 0,
+     "monthly": 12773,
+     "daily": 491
+    },
+    {
+     "zone": "west-bengal",
+     "skill": "highly-skilled",
+     "basic": 14050,
+     "vda": 0,
+     "monthly": 14050,
+     "daily": 540
+    }
+   ]
+  },
+  {
+   "id": "pharmaceuticals",
+   "title": "Drugs and pharmaceuticals",
+   "appliesTo": "The drugs and pharmaceuticals industry, sales promotion employees and medical representatives included, on the notification of 6 August 2025.",
+   "sources": [
+    "wb-c28-2026-07"
+   ],
+   "effectiveFrom": "2026-07-01",
+   "zones": [
+    {
+     "id": "zone-a",
+     "name": "Zone A",
+     "areas": "Areas under the Kolkata Metropolitan Development Authority, municipal corporations, municipalities, notified areas and development authorities, and thermal power plant areas with their townships."
+    },
+    {
+     "id": "zone-b",
+     "name": "Zone B",
+     "areas": "The rest of West Bengal."
+    }
+   ],
+   "daily": "stated",
+   "basicLabel": "Minimum rate, VDA included",
+   "vdaLabel": "VDA",
+   "vdaIncluded": true,
+   "vdaNote": "The circulars print one figure for each category: the basic rate and the variable dearness allowance (VDA) together. They do not split it.",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "basic": 11555,
+     "vda": 0,
+     "monthly": 11555,
+     "daily": 444
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "basic": 12710,
+     "vda": 0,
+     "monthly": 12710,
+     "daily": 489
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "basic": 13981,
+     "vda": 0,
+     "monthly": 13981,
+     "daily": 538
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "basic": 15380,
+     "vda": 0,
+     "monthly": 15380,
+     "daily": 592
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "basic": 11352,
+     "vda": 0,
+     "monthly": 11352,
+     "daily": 437
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "basic": 12488,
+     "vda": 0,
+     "monthly": 12488,
+     "daily": 480
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "basic": 13738,
+     "vda": 0,
+     "monthly": 13738,
+     "daily": 528
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "basic": 15112,
+     "vda": 0,
+     "monthly": 15112,
+     "daily": 581
+    }
+   ]
+  },
+  {
+   "id": "agriculture-and-rice-mills",
+   "title": "Agriculture, rice mills and eight others",
+   "appliesTo": "Agriculture, fishery, forestry, handlooms, lac, medicinal plants, rice mills, salt, sericulture and tobacco godowns.",
+   "sources": [
+    "wb-c29-2026-07"
+   ],
+   "effectiveFrom": "2026-07-01",
+   "zones": [
+    {
+     "id": "west-bengal",
+     "name": "All of West Bengal",
+     "areas": "One rate for the whole state."
+    }
+   ],
+   "daily": "stated",
+   "basicLabel": "Minimum rate, VDA included",
+   "vdaLabel": "VDA",
+   "vdaIncluded": true,
+   "vdaNote": "The circulars print one figure for each category: the basic rate and the variable dearness allowance (VDA) together. They do not split it.",
+   "rates": [
+    {
+     "zone": "west-bengal",
+     "skill": "unskilled",
+     "basic": 8588,
+     "vda": 0,
+     "monthly": 8588,
+     "daily": 330
+    },
+    {
+     "zone": "west-bengal",
+     "skill": "semi-skilled",
+     "basic": 9448,
+     "vda": 0,
+     "monthly": 9448,
+     "daily": 363
+    },
+    {
+     "zone": "west-bengal",
+     "skill": "skilled",
+     "basic": 10396,
+     "vda": 0,
+     "monthly": 10396,
+     "daily": 400
+    },
+    {
+     "zone": "west-bengal",
+     "skill": "highly-skilled",
+     "basic": 11436,
+     "vda": 0,
+     "monthly": 11436,
+     "daily": 440
+    }
+   ]
+  }
+ ],
+ "employments": {
+  "groups": [
+   {
+    "id": "c30-all-levels",
+    "title": "Shops, hospitals, hotels, garments and 13 others",
+    "number": "30/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c30-2026-07",
+    "employments": [
+     "Establishments under the West Bengal Shops and Establishments Act, 1963",
+     "Automobile engineering repairing workshops and garages",
+     "Biscuit manufacturing",
+     "Bottling and packaging",
+     "Clinical establishments, including pathological laboratories and diagnostic centres",
+     "Confectionery and sweets manufacturing",
+     "Consumer co-operative societies, primary agricultural co-operative societies and marketing societies",
+     "Courier service",
+     "Floor and wall tiles manufacturing",
+     "Garments manufacturing",
+     "Hotels and restaurants, including boarding houses, eating houses, canteens, clubs and guest houses",
+     "Leather goods manufactory",
+     "Malls, multiplexes, departmental stores and mega stores",
+     "Non-banking private financial institutions",
+     "Private hospitals and research centres not run by the government or local authorities",
+     "Saloons and beauty parlours",
+     "Wood works and furniture"
+    ],
+    "table": "shops-and-industries",
+    "note": "Rates for all four skill levels. The circular lists the jobs at each level for each employment."
+   },
+   {
+    "id": "c30-unskilled",
+    "title": "Any manufacturing, IT, loading and unloading, and four others",
+    "number": "30/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c30-2026-07",
+    "employments": [
+     "Any establishment with a manufacturing process as defined in section 2(k) of the Factories Act, not covered by another scheduled employment",
+     "Ice cream and candy manufacturing",
+     "Information technology industry",
+     "Jewellery manufacturing",
+     "Laundries, laundry services, cleaning and dyeing plants",
+     "Loading and unloading operations",
+     "Rolling of iron rods, plates and angles, and rolling mills"
+    ],
+    "table": "shops-and-industries",
+    "note": "The circular fixes only the unskilled rate for these employments."
+   },
+   {
+    "id": "c30-three-levels",
+    "title": "Beverages and ice factories",
+    "number": "30/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c30-2026-07",
+    "employments": [
+     "Beverage manufacturing and vending",
+     "Ice factories"
+    ],
+    "table": "shops-and-industries",
+    "note": "The circular fixes unskilled, semi-skilled and skilled rates for these employments, and no highly skilled rate."
+   },
+   {
+    "id": "cinema",
+    "number": "26/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c26-2026-07",
+    "employments": [
+     "Cinema: exhibition, distribution, production, studios and laboratories"
+    ],
+    "table": "shops-and-industries"
+   },
+   {
+    "id": "c30-2019",
+    "title": "Security, small engineering units, glass, refractory and rubber",
+    "number": "30/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c30-2026-07",
+    "employments": [
+     "Security services",
+     "Engineering units employing under 50 persons",
+     "Glass industry",
+     "Refractory industry",
+     "Rubber and rubber products"
+    ],
+    "table": "security-and-engineering",
+    "note": "Security services: a guard, watchman or durwan is unskilled; an ex-serviceman guard or a supervisor of unskilled work is semi-skilled; a gunman, field supervisor, clerk, accountant or cashier is skilled. The circular fixes only the unskilled rate for engineering units, no highly skilled rate for security and rubber, and all four for glass and refractory."
+   },
+   {
+    "id": "c31-three-levels",
+    "title": "Mills, plastic, printing, sweeping and cleaning, and 16 others",
+    "number": "31/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c31-2026-07",
+    "employments": [
+     "Bell metal and brass",
+     "Bone meal",
+     "Ceramic",
+     "Chakki mills",
+     "Dal mills",
+     "Decoration",
+     "Fountain pen and ball-point pen manufacturing",
+     "Hosiery",
+     "Oil mills",
+     "Paper board and straw board manufacturing",
+     "Plastic industry",
+     "Plywood",
+     "Power looms employing fewer than ten persons",
+     "Power looms employing ten or more persons",
+     "Printing press",
+     "Rope",
+     "Shoe making",
+     "Saw mills",
+     "Silk printing",
+     "Stone breaking and stone crushing",
+     "Sweeping and cleaning, excluding work prohibited under the manual scavenging law",
+     "Tailoring",
+     "Tanneries and leather manufactories"
+    ],
+    "table": "mills-and-older-industries",
+    "note": "The circular fixes unskilled, semi-skilled and skilled rates for these employments, and no highly skilled rate."
+   },
+   {
+    "id": "c31-all-levels",
+    "title": "Nursing homes, flour mills, small hotels, paints and chemicals",
+    "number": "31/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c31-2026-07",
+    "employments": [
+     "Clinical nursing homes",
+     "Flour mills",
+     "Hotels and restaurants, including boarding and eating houses, employing not more than 20 persons",
+     "Paints and chemicals factories"
+    ],
+    "table": "mills-and-older-industries",
+    "note": "Rates for all four skill levels."
+   },
+   {
+    "id": "c31-unskilled",
+    "title": "Bakeries, godowns and silk mills",
+    "number": "31/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c31-2026-07",
+    "employments": [
+     "Bakery",
+     "Godowns",
+     "Silk mills"
+    ],
+    "table": "mills-and-older-industries",
+    "note": "The circular fixes only the unskilled rate for these employments."
+   },
+   {
+    "id": "construction",
+    "number": "27/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c27-2026-07",
+    "employments": [
+     "Construction or maintenance of roads, and building operations"
+    ],
+    "table": "construction",
+    "note": "Workers on a high-rise building or structure over 30 feet high, and in tunnel work, are paid 20% of their minimum wage as extra wages."
+   },
+   {
+    "id": "pharmaceuticals",
+    "number": "28/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c28-2026-07",
+    "employments": [
+     "Drugs and pharmaceuticals"
+    ],
+    "table": "pharmaceuticals",
+    "note": "Packers, helpers, cleaners and machine attendants are unskilled; filling, sealing, labelling and checking staff semi-skilled; machine operators and medical representatives skilled; pharmacists, chemists and supervisors highly skilled."
+   },
+   {
+    "id": "agriculture",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Agriculture"
+    ],
+    "table": "agriculture-and-rice-mills",
+    "note": "Unskilled, semi-skilled and skilled rates. These are the rates without food; with food the day rate is ₹307 unskilled, ₹340 semi-skilled and ₹377 skilled."
+   },
+   {
+    "id": "c29-levels",
+    "title": "Rice mills, salt and lac",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Rice mills",
+     "Salt manufacturing",
+     "Lac manufactories"
+    ],
+    "table": "agriculture-and-rice-mills",
+    "note": "All four skill levels for rice mills and salt; no highly skilled rate for lac."
+   },
+   {
+    "id": "c29-unskilled",
+    "title": "Fishery, forestry, handlooms and three others",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Fishery",
+     "Forestry or timbering operations",
+     "Handlooms",
+     "Medicinal plants plantation, other than cinchona",
+     "Sericulture nursery and cultivation, and silk spinning or weaving (handloom)",
+     "Tobacco godowns"
+    ],
+    "table": "agriculture-and-rice-mills",
+    "note": "One rate, the unskilled one in the table."
+   },
+   {
+    "id": "bidi-leaf",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Bidi leaf plucking"
+    ],
+    "unit": "A month",
+    "rows": [
+     {
+      "label": "Unskilled",
+      "group": "Full-time workers",
+      "values": [
+       8588
+      ]
+     },
+     {
+      "label": "Semi-skilled",
+      "group": "Full-time workers",
+      "values": [
+       9448
+      ]
+     },
+     {
+      "label": "Skilled",
+      "group": "Full-time workers",
+      "values": [
+       10396
+      ]
+     },
+     {
+      "label": "Munshi",
+      "group": "Part-time workers",
+      "values": [
+       4294
+      ]
+     },
+     {
+      "label": "Moto or paltai labour",
+      "group": "Part-time workers",
+      "values": [
+       2863
+      ]
+     },
+     {
+      "label": "Other part-time workers",
+      "group": "Part-time workers",
+      "values": [
+       4294
+      ]
+     },
+     {
+      "label": "Plucker",
+      "group": "Piece rates",
+      "values": [
+       39
+      ],
+      "unit": "Per 100 leaves"
+     },
+     {
+      "label": "Processor",
+      "group": "Piece rates",
+      "values": [
+       31
+      ],
+      "unit": "Per 3 kg bundle"
+     },
+     {
+      "label": "Packer and packing coolie",
+      "group": "Piece rates",
+      "values": [
+       16
+      ],
+      "unit": "Per 50 kg bag"
+     }
+    ],
+    "note": "A day: ₹330, ₹363 and ₹400 for full-time workers; ₹165 for a munshi and other part-time workers, ₹110 for moto or paltai labour."
+   },
+   {
+    "id": "consultancy",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Chartered and cost accountants, auditors, tax consultants and other consultancy or advisory firms"
+    ],
+    "unit": "A day",
+    "columns": [
+     {
+      "name": "A day"
+     },
+     {
+      "name": "A month"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Unskilled",
+      "values": [
+       406,
+       10558
+      ]
+     },
+     {
+      "label": "Semi-skilled",
+      "values": [
+       447,
+       11615
+      ]
+     },
+     {
+      "label": "Skilled",
+      "values": [
+       491,
+       12777
+      ]
+     },
+     {
+      "label": "Highly skilled",
+      "values": [
+       541,
+       14054
+      ]
+     }
+    ],
+    "note": "One rate for the whole state. Peons, durwans and sweepers are unskilled; clerks, typists and computer operators skilled; accountants and audit assistants highly skilled."
+   },
+   {
+    "id": "meat-and-feed",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Meat and meat products, and feed plants"
+    ],
+    "unit": "A day",
+    "columns": [
+     {
+      "name": "A day"
+     },
+     {
+      "name": "A month"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Unskilled",
+      "values": [
+       407,
+       10570
+      ]
+     },
+     {
+      "label": "Semi-skilled",
+      "values": [
+       447,
+       11626
+      ]
+     },
+     {
+      "label": "Skilled",
+      "values": [
+       492,
+       12789
+      ]
+     },
+     {
+      "label": "Highly skilled",
+      "values": [
+       541,
+       14067
+      ]
+     }
+    ],
+    "note": "One rate for the whole state."
+   },
+   {
+    "id": "cold-storage",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Cold storage"
+    ],
+    "unit": "A day",
+    "columns": [
+     {
+      "name": "A day"
+     },
+     {
+      "name": "A month"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Unskilled",
+      "values": [
+       375,
+       9758
+      ]
+     }
+    ],
+    "note": "One rate for the whole state."
+   },
+   {
+    "id": "fishing",
+    "number": "29/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-c29-2026-07",
+    "employments": [
+     "Fishing activities, including river and deep-sea fishing"
+    ],
+    "unit": "A day",
+    "columns": [
+     {
+      "name": "A day"
+     },
+     {
+      "name": "A month"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Unskilled",
+      "values": [
+       375,
+       9760
+      ]
+     }
+    ],
+    "note": "One rate for the whole state."
+   },
+   {
+    "id": "cinchona",
+    "number": "I/834672/2026",
+    "date": "2026-11-02",
+    "source": "wb-cinchona-2026-11",
+    "employments": [
+     "Cinchona plantation"
+    ],
+    "unit": "A day",
+    "columns": [
+     {
+      "name": "A day"
+     },
+     {
+      "name": "A month"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Adult worker",
+      "values": [
+       406,
+       10558
+      ]
+     }
+    ],
+    "note": "Raised from ₹330 a day by the Labour Commissioner's order of 2 November 2026, with effect from 1 July 2026."
+   },
+   {
+    "id": "motor-transport",
+    "number": "37/STAT/10/RW/21/2022/LCS/JLC",
+    "date": "2026-09-28",
+    "source": "wb-pmt-2026-09",
+    "employments": [
+     "Public motor transport"
+    ],
+    "unit": "A day",
+    "columns": [
+     {
+      "name": "A day"
+     },
+     {
+      "name": "A month"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Cleaners and lorry coolies",
+      "values": [
+       407,
+       10589
+      ]
+     },
+     {
+      "label": "Conductors",
+      "values": [
+       409,
+       10642
+      ]
+     },
+     {
+      "label": "Fitters and time keepers",
+      "values": [
+       410,
+       10650
+      ]
+     },
+     {
+      "label": "Drivers and mechanics",
+      "values": [
+       412,
+       10721
+      ]
+     }
+    ],
+    "note": "September 2026 to February 2027. These rates change every March and September, not with the others."
+   },
+   {
+    "id": "bricks-time",
+    "number": "25/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-bricks-2026-07",
+    "employments": [
+     "Brick manufactories: time rates"
+    ],
+    "unit": "A month",
+    "columns": [
+     {
+      "name": "Without accommodation"
+     },
+     {
+      "name": "With accommodation"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Unskilled",
+      "values": [
+       8588,
+       8161
+      ]
+     },
+     {
+      "label": "Semi-skilled",
+      "values": [
+       9448,
+       8978
+      ]
+     },
+     {
+      "label": "Skilled",
+      "values": [
+       10396,
+       9873
+      ]
+     }
+    ],
+    "note": "A day: ₹330, ₹363 and ₹400 without accommodation; ₹314, ₹345 and ₹380 with it. One rate for the whole state."
+   },
+   {
+    "id": "bricks-piece",
+    "number": "25/Stat/14/RW/24/2023/LCS/JLC",
+    "date": "2026-06-22",
+    "source": "wb-bricks-2026-07",
+    "employments": [
+     "Brick manufactories: piece rates"
+    ],
+    "unit": "Per 1,000 bricks",
+    "columns": [
+     {
+      "name": "Without accommodation"
+     },
+     {
+      "name": "With accommodation"
+     }
+    ],
+    "rows": [
+     {
+      "label": "Pathora",
+      "group": "Brick moulding, pugmill",
+      "values": [
+       695.18,
+       653.69
+      ]
+     },
+     {
+      "label": "Mutphulia",
+      "group": "Brick moulding, pugmill",
+      "values": [
+       176.41,
+       155.63
+      ]
+     },
+     {
+      "label": "Tubwaya",
+      "group": "Brick moulding, pugmill",
+      "values": [
+       88.2,
+       77.82
+      ]
+     },
+     {
+      "label": "Mukkata",
+      "group": "Brick moulding, pugmill",
+      "values": [
+       88.2,
+       77.82
+      ]
+     },
+     {
+      "label": "Boyel hakka",
+      "group": "Brick moulding, pugmill",
+      "values": [
+       28.52,
+       23.36
+      ]
+     },
+     {
+      "label": "Lathgunj",
+      "group": "Brick moulding, lathgunj",
+      "values": [
+       780.8,
+       739.31
+      ]
+     },
+     {
+      "label": "Loader of bricks in bhatta",
+      "group": "Loading and earth work",
+      "values": [
+       370.95,
+       311.26
+      ]
+     },
+     {
+      "label": "Unloader of bricks from bhatta",
+      "group": "Loading and earth work",
+      "values": [
+       350.17,
+       311.26
+      ]
+     },
+     {
+      "label": "Earth cutter",
+      "group": "Loading and earth work",
+      "values": [
+       293.13,
+       251.64
+      ],
+      "unit": "Per 100 cubic feet"
+     }
+    ],
+    "note": "A piece-rated worker's daily earnings may not be less than the day rate."
+   },
+   {
+    "id": "no-circular",
+    "title": "Tea plantations, beedi making and five others",
+    "number": "No circular",
+    "date": "2026-07-01",
+    "employments": [
+     "Tea plantation",
+     "Bought tea leaf factories",
+     "Tobacco (beedi making)",
+     "Cigarette manufacturing",
+     "Iron foundry",
+     "Sponge iron, ferro alloys and induction furnaces",
+     "Shop"
+    ],
+    "unpublished": true,
+    "note": "The Labour Commissionerate's July 2026 list names these employments with no circular, so there are no current rates to show. Shops and commercial establishments have their rate under the Shops and Establishments Act, in the first table."
+   }
+  ]
+ },
+ "history": [
+  {
+   "table": "shops-and-industries",
+   "effectiveFrom": "2026-01-01",
+   "effectiveTo": "2026-06-30",
+   "source": "wb-c07-2026-01",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "monthly": 10386,
+     "daily": 399
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "monthly": 11426,
+     "daily": 439
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "monthly": 12569,
+     "daily": 483
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "monthly": 13825,
+     "daily": 532
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "monthly": 9760,
+     "daily": 375
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "monthly": 10733,
+     "daily": 413
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "monthly": 11807,
+     "daily": 454
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "monthly": 12990,
+     "daily": 500
+    }
+   ]
+  },
+  {
+   "table": "mills-and-older-industries",
+   "effectiveFrom": "2026-01-01",
+   "effectiveTo": "2026-06-30",
+   "source": "wb-c06-2026-01",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "monthly": 10386,
+     "daily": 399
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "monthly": 11425,
+     "daily": 439
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "monthly": 12569,
+     "daily": 483
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "monthly": 13825,
+     "daily": 532
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "monthly": 9760,
+     "daily": 375
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "monthly": 10733,
+     "daily": 413
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "monthly": 11807,
+     "daily": 454
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "monthly": 12990,
+     "daily": 500
+    }
+   ]
+  },
+  {
+   "table": "security-and-engineering",
+   "effectiveFrom": "2026-01-01",
+   "effectiveTo": "2026-06-30",
+   "source": "wb-c07-2026-01",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "monthly": 10383,
+     "daily": 399
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "monthly": 11422,
+     "daily": 439
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "monthly": 12565,
+     "daily": 483
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "monthly": 13821,
+     "daily": 532
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "monthly": 9758,
+     "daily": 375
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "monthly": 10732,
+     "daily": 413
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "monthly": 11806,
+     "daily": 454
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "monthly": 12988,
+     "daily": 500
+    }
+   ]
+  },
+  {
+   "table": "pharmaceuticals",
+   "effectiveFrom": "2026-01-01",
+   "effectiveTo": "2026-06-30",
+   "source": "wb-c01-2026-01",
+   "rates": [
+    {
+     "zone": "zone-a",
+     "skill": "unskilled",
+     "monthly": 11366,
+     "daily": 437
+    },
+    {
+     "zone": "zone-a",
+     "skill": "semi-skilled",
+     "monthly": 12503,
+     "daily": 481
+    },
+    {
+     "zone": "zone-a",
+     "skill": "skilled",
+     "monthly": 13753,
+     "daily": 529
+    },
+    {
+     "zone": "zone-a",
+     "skill": "highly-skilled",
+     "monthly": 15129,
+     "daily": 582
+    },
+    {
+     "zone": "zone-b",
+     "skill": "unskilled",
+     "monthly": 11352,
+     "daily": 437
+    },
+    {
+     "zone": "zone-b",
+     "skill": "semi-skilled",
+     "monthly": 12488,
+     "daily": 480
+    },
+    {
+     "zone": "zone-b",
+     "skill": "skilled",
+     "monthly": 13738,
+     "daily": 528
+    },
+    {
+     "zone": "zone-b",
+     "skill": "highly-skilled",
+     "monthly": 15112,
+     "daily": 581
+    }
+   ]
+  }
+ ],
+ "verification": [
+  "2026-12-22: every figure read by eye from the page images of the Labour Commissionerate's own scans (circulars 25 to 31 of 22 June 2026, order I/834672/2026 of 2 November 2026 and motor transport circular 37 of 28 September 2026), downloaded from its new site, labour.wb.gov.in/lc. The site's public list for July 2026 has 89 entries: 81 employments with a file, seven without one, and one line for government daily-rated workers outside the Minimum Wages Act, left out here. Public motor transport is on the main list as a circular of its own.",
+  "2026-12-22: circular 30 is byte-identical (SHA-256 08553b10) to the copies published by Comply4HR and SGCMS. The main grid agrees with ComplianceBook, Labour Law Help, LabourCodes360, Praans, SGCMS, Sankhla, factoHR and HR Engage; the 2019 grid (security and others) with ComplianceBook. No second publisher was found for the single-industry circulars, so those rest on the official scans alone.",
+  "2026-12-22: daily figures are the circulars' own, monthly divided by 26 and rounded to the nearest rupee; all recomputed.",
+  "2026-12-22: Zone A is not one list. Circular 30 defines it by type of local body; circular 31 names KMDA areas and whole sub-divisions as well; circular 28 adds KMDA areas to circular 30's. Each table keeps its own. Circulars 25, 27 and 29 fix one rate for the whole state.",
+  "2026-12-22: January 2026's semi-skilled Zone A rate is ₹11,426 in circular 07 and ₹11,425 in circular 06; both read twice and entered as printed. Zone B rates are the same in January and July 2026.",
+  "2026-12-22: cinchona plantation is ₹330 a day in circular 29 and ₹406 a day by the order of 2 November 2026, which modifies the circular from 1 July 2026. The list now links the order.",
+  "2026-12-22: the seven employments with no July 2026 file have none in the January 2024, July 2024, January 2025, July 2025 or January 2026 lists either.",
+  "2026-12-22: the Labour Department's notice list, latest entry 17 December 2026, has the West Bengal Code on Wages Rules (Labr/103/Law) and OSH Rules (Labr/105/Law) of 13 July 2026 as drafts and no final rules. The circulars still cite the Minimum Wages Act, 1948.",
+  "Open: the January 2027 circulars, due from 1 January 2027 (January 2026's were dated 9 January 2026); a named checker."
+ ]
+}

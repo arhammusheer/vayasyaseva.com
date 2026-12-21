@@ -69,6 +69,7 @@ Sources by state today (`scripts/wage-monitor/sources.json`):
 | Telangana | Labour Department minimum wages page (wage sheets, price index notifications; its PDFs are linked through `forceDownload` scripts, which `documentLinks` reads); G.O.Ms. No. 6 of 2026 (copy matching the GOIR file); the state e-Gazette's list of every extraordinary gazette (wage and cost of living pattern); the three High Court cases on G.O. 6 (`tshc-case`, below) | Commercial Taxes Department: PT schedule, Act sections 5 and 7 (pages); its PT G.O.s list (a new date); e-Gazette (PT pattern) | Acts and rules listing (LWF pattern); the LWF Act, 1987 and LWF Rules, 1988 (LegitQuest copy) (pages); e-Gazette (LWF pattern) | Home page notices (draft and final labour code rules); procedures and fees page (Contract Labour Act licence); e-Gazette (codes and contract labour pattern) |
 | Central sphere | Labour Bureau home page and its what's new list (VDA pattern); the Chief Labour Commissioner's minimum wages page (every VDA order); the Ministry's gazette notifications API (minimum wage, floor wage and VDA pattern); SGCMS and AscentHR leads | Not applicable (`notApplicable`, below) | Not applicable | OSH (Central) Rules, 2026 |
 | Gujarat | Labour Commissioner's rates of minimum wages page (every notification); its News page (minimum wage and allowance pattern, in Gujarati: the special allowance circulars appear here first); SGCMS and AscentHR leads | Commercial Tax Department home page downloads (PT pattern); Surat Municipal Corporation's profession tax page (the Finance Department's notifications); the PT schedule, guideline and notifications cited | Gujarat Labour Welfare Board home page; the LWF Act, Form A-1 and the online resolution | Acts and rules page (shops and contract labour pattern); Gujarat OSH Rules, 2025 (LKS copy); Shops Act, 2019 and its 2026 amendment |
+| West Bengal | Labour Commissionerate's minimum wages page, read from the JSON behind it (`wb-wages`, below): the main list, and the July 2026 circular for each employment; SGCMS and AscentHR leads | Directorate of Commercial Taxes: trade circulars, the Acts and Rules page, the notifications table (page); the Act, Rules, Finance Act, 2026 and Schedule cited | The LWF Act (PRS copy); the 2024 rates notification | Labour Department notice list (JSON): rules under the labour codes, four drafts of 13 July 2026 so far |
 | National | | | | Labour codes handbook |
 
 National EPF, ESIC and codes: EPFO circulars; wage ceiling circular and FAQs;
@@ -141,6 +142,22 @@ it timed out from the cluster and needs legacy TLS renegotiation from a
 home connection. Gujarat's Code on Wages rules and its 20 May 2026
 notifications were found only as third-party copies (cited with `via`).
 
+**West Bengal** (`states.west-bengal`): the Labour Commissionerate moved from
+lc.wb.gov.in to labour.wb.gov.in/lc, a single-page app, in 2026. Its lists
+are public JSON under `lcp_api/minimum-wages/`: `get-minimum-wages-list`
+(each half-year's list, public motor transport, daily-rated workers) and
+`get-employment-wise-minimum-wages/<Month>/<Year>` (one entry per scheduled
+employment). `format: "wb-wages"` reads both (`wbWageLinks`), and a listing's
+`api` is the address fetched while `url` stays the page readers open. The
+next half-year shows as a new line on the main list; add its own list here
+then, in place of the last one. The site uploads one copy of a circular per
+employment (81 files for eight documents in July 2026), so a new link can be
+an old document. Circulars change every 1 January and 1 July and can be
+dated after that (9 January 2026 for January 2026); public motor transport
+changes in March and September. January 2026's files are listed on the new
+site but return 404, so the dataset cites the Internet Archive's copies of
+the old site. An employment with a null file has no published rate.
+
 **Leads** (`pages` with `allowEmpty`): SGCMS's minimum wage posts and
 AscentHR's notifications, one target per state with the state's name as the
 pattern. A lead alerts on a new line only: posts age off these feeds every
@@ -197,7 +214,7 @@ mptax.mp.gov.in's Oracle Application Server 10g writes chunk sizes with a
 trailing space, which fetch rejects. Certificates are checked as usual for
 all of these.
 
-**Formats added in December 2026.** `lb-content` reads the Labour Bureau's
+**Formats added in December 2026.** `wb-wages` is described under West Bengal above. `lb-content` reads the Labour Bureau's
 content API (`lb-web-api/api/v1/public/content/document`, JSON): since
 December 2026 labourbureau.gov.in is a single-page app whose every address
 returns the same HTML shell, so the central sphere's VDA lists are watched

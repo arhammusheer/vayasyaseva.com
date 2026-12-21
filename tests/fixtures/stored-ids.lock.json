@@ -45,7 +45,8 @@
     "andhra-pradesh",
     "telangana",
     "central",
-    "gujarat"
+    "gujarat",
+    "west-bengal"
   ],
   "identifiers.WAGE_STATE_CODES": [
     "up=uttar-pradesh",
@@ -58,7 +59,8 @@
     "ts=telangana",
     "tg=telangana",
     "in=central",
-    "gj=gujarat"
+    "gj=gujarat",
+    "wb=west-bengal"
   ],
   "identifiers.GUIDE_SLUGS": [
     "new-labour-codes",

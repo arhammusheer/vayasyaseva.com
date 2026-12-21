@@ -12,7 +12,7 @@
  * never implies we supply crews anywhere else.
  */
 import { jobMarkets, marketSurfaces } from "@/context/surfaces";
-import { WAGE_STATE_REGIONS, type WageStateSlug } from "@/content/registry/identifiers";
+import { WAGE_STATE_REGIONS, WAGE_STATE_SLUGS, type WageStateSlug } from "@/content/registry/identifiers";
 import { isStateWide, marketForRegion, marketsForState, standInFor } from "@/markets/index";
 import { businessLabel, jobsLinkLabel, marketName } from "@/markets/labels";
 import { employmentFigure, formatDate, formatMonth, formatRupees, formatShortDate, formatShortMonth, getWageState, isCentralSphere, type Skill, type WageState } from "@/content/wages";
@@ -608,15 +608,39 @@ export function stateDoors(slug: WageStateSlug, name: string, department: LinkIt
         )
       : wageDoors.officialSource(name, department);
 
+  return [jobs, stateBuyerDoor(slug, name) ?? wageDoors.neutral];
+}
+
+/**
+ * "Hiring in Karnataka? We supply manpower in Bengaluru": the employer door
+ * of a state that has a location page, to that page; null where none covers
+ * the state.
+ */
+function stateBuyerDoor(slug: WageStateSlug, name: string): Door | null {
+  const region = WAGE_STATE_REGIONS[slug];
+  const surfaces = marketSurfaces();
+  const inState = marketsForState(region);
+  const home = marketForRegion(region);
   const buyers = inState.filter((id) => surfaces[id]?.business);
   const buyer = [home, home && standInFor(home, "business"), ...buyers].find((id) => id && surfaces[id]?.business);
   const buyerHub = buyer && surfaces[buyer]?.business;
-  if (!buyer || !buyerHub) return [jobs, wageDoors.neutral];
+  if (!buyer || !buyerHub) return null;
   // The narrower markets by name, then the state-wide one as "the rest of" the state.
   const narrow = buyers.filter((id) => !isStateWide(id, region)).map(businessLabel);
   const wide = buyers.some((id) => isStateWide(id, region));
   const places = wide ? (narrow.length ? [...narrow, `the rest of ${name}`] : [name]) : narrow.length ? narrow : [businessLabel(buyer)];
-  return [jobs, wageDoors.crewIn(name, places, buyerHub)];
+  return wageDoors.crewIn(name, places, buyerHub);
+}
+
+/**
+ * The employer door of a state topic page (holidays, Professional Tax, LWF,
+ * Shops and Establishments): the state's location page where one covers it,
+ * as on its wage page, else the plain Request manpower door (owner, 21 Dec
+ * 2026: Karnataka's readers are employers' HR staff and reached no buyer page).
+ */
+export function stateBusinessDoor(slug: string, name: string): Door {
+  const wage = (WAGE_STATE_SLUGS as readonly string[]).includes(slug) && slug !== "central" ? (slug as WageStateSlug) : null;
+  return (wage && stateBuyerDoor(wage, name)) ?? wageDoors.business;
 }
 
 /** Labels the wage page components use. */

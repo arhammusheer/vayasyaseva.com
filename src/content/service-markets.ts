@@ -72,16 +72,19 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     service: "housekeeping",
     market: "bengaluru",
     name: "Bengaluru",
-    metaTitle: "Housekeeping Services in Bangalore: Plants and Offices",
-    description: "Housekeeping, pantry, washroom and grounds staff for plants, warehouses and tech campuses in Bangalore: Peenya, Bommasandra, Electronic City and Hoskote.",
-    heading: "Housekeeping services in Bengaluru.",
-    lede: "Housekeeping, pantry, washroom and grounds teams for plants, warehouses and campuses, on a routine set to your premises.",
+    // Facility management is Bengaluru's largest buyer search (~5,900 a month
+    // in the cluster, Keyword Planner 21 Dec 2026); we offer its soft
+    // services only, so the page says so and names what we don't do.
+    metaTitle: "Housekeeping and Facility Management in Bangalore",
+    description: "Soft-services facility management in Bangalore: supervised housekeeping, pantry, washroom and grounds staff for plants, warehouses and tech campuses.",
+    heading: "Housekeeping and facility management in Bengaluru.",
+    lede: "The soft services of facility management: housekeeping, pantry, washroom and grounds teams for plants, warehouses and campuses, on a routine set to your premises.",
     paragraph:
       "We supply housekeeping teams to industrial and commercial sites around Bengaluru: Peenya in the north-west, Bommasandra, Jigani and Attibele on Hosur Road, Electronic City and Whitefield, and Hoskote and Narasapura in the east. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
     faqs: [
       {
-        question: "Do you supply housekeeping staff in Bangalore?",
-        answer: "Yes. Plants, warehouses, offices and campuses in Peenya, Bommasandra and Jigani, Electronic City and Whitefield, and Hoskote and Narasapura.",
+        question: "Do you provide facility management in Bangalore?",
+        answer: "The soft services, yes: housekeeping, pantry, washroom and grounds teams for plants, warehouses, offices and campuses in Peenya, Bommasandra and Jigani, Electronic City and Whitefield, and Hoskote and Narasapura. Technical maintenance and security are not part of what we supply.",
         category: "operations",
       },
       wagesFaq("Bengaluru", "Karnataka"),

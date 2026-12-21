@@ -2,7 +2,7 @@ import { Doors } from "@/components/pages/minimum-wages";
 import { SeCalculator } from "@/components/reference/calculators";
 import { SeWorkingDayFigure } from "@/components/reference/figures";
 import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
-import { wageDoors } from "@/content/pages/minimum-wages";
+import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
 import { HOLIDAY_STATE_SLUGS, SE_PATH, WAGE_STATE_SLUGS, holidayStatePath, seStatePath, wageStatePath, type HolidayStateSlug, type SeStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
 import { SE_CODES_RULES, SE_CODES_SOURCE_IDS, seStates } from "@/content/se";
@@ -67,7 +67,7 @@ export function SeStatePage({ slug }: { slug: SeStateSlug }) {
         <RuleGroups groups={[...d.rules, SE_CODES_RULES]} />
       </RefSection>
       <TopicEnd faqs={d.faqs} self={path} links={links} sources={sourceIds} />
-      <Doors doors={[wageDoors.business, wageDoors.jobsAll]} />
+      <Doors doors={[stateBusinessDoor(slug, d.name), wageDoors.jobsAll]} />
     </>
   );
 }

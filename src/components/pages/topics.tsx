@@ -4,7 +4,7 @@ import { Doors } from "@/components/pages/minimum-wages";
 import { BonusCalculator, EpfCalculator, EsicCalculator, GratuityCalculator, KarnatakaPtCalculator, type BonusPlace } from "@/components/reference/calculators";
 import { BonusCalendar, EpfSplit, EsicPeriods, GratuityStairs, KarnatakaPtYear } from "@/components/reference/figures";
 import { Phrase, RefSection, RefWide, RuleGroups, TopicEnd, TopicHero, wordy } from "@/components/reference/primitives";
-import { wageDoors } from "@/content/pages/minimum-wages";
+import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
 import { epfCeilingChange, epfTopic } from "@/content/topics/epf";
 import { esicTopic } from "@/content/topics/esic";
@@ -135,7 +135,7 @@ export function KarnatakaPtPage() {
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
-      <Doors doors={doors} />
+      <Doors doors={[stateBusinessDoor("karnataka", "Karnataka"), wageDoors.jobsAll]} />
     </>
   );
 }

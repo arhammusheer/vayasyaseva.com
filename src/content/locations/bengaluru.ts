@@ -118,10 +118,11 @@ export const bengaluruPages: LocationCopy[] = [
     estate: "bommasandra-jigani-attibele",
     name: "Bommasandra, Jigani and Attibele",
     placeId: "bommasandra-jigani-attibele",
-    metaTitle: "Labour Contractor in Bommasandra and Jigani, Bangalore",
+    // "Bommasandra industrial area" alone is ~27,100 searches a month, Jigani's ~12,100 (21 Dec 2026).
+    metaTitle: "Labour Contractor: Bommasandra, Jigani Industrial Area",
     description:
       "Labour supplier for Bommasandra, Jigani and Attibele industrial areas on Hosur Road, Bangalore: supervised factory, loading and housekeeping workers.",
-    heading: "Labour contractor in Bommasandra, Jigani and Attibele.",
+    heading: "Labour contractor in Bommasandra, Jigani and Attibele industrial areas.",
     lede: "Supervised manpower for the KIADB parks on Hosur Road and in Anekal taluk, up to the Tamil Nadu border.",
     paragraph:
       "Bommasandra, Jigani and Attibele are KIADB industrial areas in Anekal taluk, along Hosur Road and the NICE Road, with KSSIDC estates among them. The belt leans to pharma, API and chemical units, with cold storage and a stone-cutting cluster in Jigani, and runs to the Tamil Nadu border at Attibele.",

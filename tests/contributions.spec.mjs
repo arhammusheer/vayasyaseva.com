@@ -63,7 +63,7 @@ test('Professional tax: monthly bands with Maharashtra\'s February, annual twelf
 
 test('Labour Welfare Fund, fixed amounts: shares per period by headcount, wage bands, the employer minimum, the year', () => {
   // Maharashtra from June 2024: ₹25 and ₹75 a half-year.
-  assert.deepEqual(c.lwfFixed({ period: 'half-year', bands: [{ worker: 25, employer: 75 }] }, 40), { band: { worker: 25, employer: 75 }, worker: 1000, employer: 3000, government: 0, deposit: 4000, periods: 2, year: 8000, yearEmployer: 6000 });
+  assert.deepEqual(c.lwfFixed({ period: 'half-year', bands: [{ worker: 25, employer: 75 }] }, 40), { band: { worker: 25, employer: 75 }, worker: 1000, employer: 3000, government: 0, deposit: 4000, periods: 2, year: 8000, yearEmployer: 6000, eachDeposit: 4000, deposits: 2 });
   // Madhya Pradesh from 30 Jan 2026: ₹10 and ₹50, the employer at least ₹2,500 a half-year.
   const mp = { period: 'half-year', bands: [{ worker: 10, employer: 50 }], employerMinimum: 2500 };
   assert.deepEqual([c.lwfFixed(mp, 10).employer, c.lwfFixed(mp, 60).employer, c.lwfFixed(mp, 0).employer], [2500, 3000, 0]);
@@ -104,3 +104,19 @@ test('Gratuity: 15/26 of monthly wages per year; 5 years (1 for fixed-term); a p
   assert.deepEqual([big.amount, big.capped], [2000000, true]);
 });
 
+
+test('Punjab LWF is worked out monthly and deposited twice a year; other funds deposit once a period', () => {
+  const pb = c.lwfFixed({ period: 'month', dueMonths: [10, 4], bands: [{ worker: 5, employer: 20 }] }, 10);
+  assert.deepEqual([pb.deposit, pb.eachDeposit, pb.deposits, pb.year], [250, 1500, 2, 3000]);
+  const mp = c.lwfFixed({ period: 'half-year', dueMonths: [7, 1], bands: [{ worker: 10, employer: 50 }], employerMinimum: 2500 }, 10);
+  assert.deepEqual([mp.deposit, mp.eachDeposit, mp.year], [2600, 2600, 5200]);
+});
+
+test('Tamil Nadu: Chennai charges its own rates on the same bands', async () => {
+  const { ptStates } = await importTs('src/content/pt/index.ts');
+  const tn = ptStates['tamil-nadu'];
+  const chennai = tn.places.own[0].slabs;
+  assert.deepEqual(chennai.map((s) => [s.from, s.to]), tn.slabs.map((s) => [s.from, s.to]));
+  assert.equal(c.ptTax({ frame: 'half-yearly', slabs: tn.slabs }, 9000).period, 690);
+  assert.equal(c.ptTax({ frame: 'half-yearly', slabs: chennai }, 9000).period, 930);
+});

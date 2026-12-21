@@ -65,7 +65,7 @@ export const seState: SeStateDetail = {
   title: "Gumasta Licence in Madhya Pradesh 2026: Fee, Validity",
   description:
     "Madhya Pradesh Gumasta: every shop and establishment registers on the portal within 30 days, fee ₹100 to ₹250 by headcount, no renewal since December 2025.",
-  heading: "Shops and Establishments in Madhya Pradesh.",
+  heading: "Gumasta licence in Madhya Pradesh.",
   lede: "Every shop and establishment in the areas where the 1958 Act applies registers on the Labour Department's portal within 30 days, whatever its size, for ₹100 to ₹250. Since 15 December 2025 the certificate is generated online and needs no renewal.",
   glance: [
     { label: "Register from", note: "no headcount limit", value: "0 employees" },

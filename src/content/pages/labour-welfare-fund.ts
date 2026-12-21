@@ -95,11 +95,11 @@ export const lwfCopy = {
   },
   breadcrumb: "Labour Welfare Fund",
   heading: "Labour Welfare Fund contributions by state.",
-  /** The answer first: each state runs its own fund, and two take no regular contribution. */
+  /** The answer first: how many take one, the two funds with no regular contribution, and the states with none (22 Dec 2026). */
   lede: (names: string[], noContribution: string[]) =>
-    `Each state runs its own fund, with its own rates, due dates and size threshold. ${
-      noContribution.length ? `${list(noContribution)} take no regular contribution; the others do.` : ""
-    }`.trim(),
+    `${names.length - noContribution.length} states and union territories collect LWF contribution, each with its own rate, due date and applicability.${
+      noContribution.length ? ` ${list(noContribution)} have a fund but no regular contribution. The states listed below the table have no fund.` : ""
+    }`,
   table: {
     caption: "Labour Welfare Fund by state: who it covers, the worker's and the employer's share, and when it is due",
     state: "State",

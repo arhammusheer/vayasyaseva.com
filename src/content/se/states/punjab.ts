@@ -66,7 +66,7 @@ export const seState: SeStateDetail = {
   title: "Shop Registration in Punjab 2026: 20 Workers, No Fee",
   description:
     "Punjab shop registration: 20 or more workers register free within six months; fewer than 20 file an intimation. 10 hours a day, 48 a week, 144 overtime hours.",
-  heading: "Shops and Establishments in Punjab.",
+  heading: "Shop and establishment registration in Punjab.",
   lede: "A shop or commercial establishment in Punjab with 20 or more workers registers within six months of starting, free of charge; one with fewer than 20 gives an intimation of business instead. The certificate is issued within 24 hours or is treated as granted.",
   glance: [
     { label: "Register from", note: "workers", value: "20", key: true },

@@ -28,9 +28,9 @@ export const ptState: PtStateDetail = {
   },
   title: "Professional Tax in Jharkhand 2026: Slabs, Due Dates",
   description:
-    "Jharkhand professional tax for employers: nil up to ₹3 lakh a year, then ₹1,200 to ₹2,500 a year by band, paid each quarter within 15 days on Form JPT-03.",
+    "Jharkhand professional tax for employers: nil up to ₹3 lakh a year, then ₹1,200 to ₹2,500 a year as per slab, paid each quarter within 15 days on Form JPT-03.",
   heading: "Professional Tax in Jharkhand.",
-  lede: "A worker earning more than ₹3 lakh a year pays ₹1,200 to ₹2,500 a year, by band. The employer deducts it from monthly salary and pays it each quarter, within 15 days of the quarter's end.",
+  lede: "A worker earning more than ₹3 lakh a year pays ₹1,200 to ₹2,500 a year, as per slab. The employer deducts it from monthly salary and pays it each quarter, within 15 days of the quarter's end.",
   glance: [
     { label: "Tax-free up to", note: "a year", value: "₹3,00,000" },
     { label: "₹3 lakh to ₹5 lakh", note: "a year", value: "₹1,200", key: true },
@@ -39,7 +39,7 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Jharkhand's Act and the Commercial Taxes Department",
   figure: {
-    heading: "Five bands on the year's salary.",
+    heading: "Professional tax slab in Jharkhand.",
     intro: "Entry 1 of the Schedule to the Act: nothing up to ₹3,00,000 a year, then ₹1,200, ₹1,800, ₹2,100 and ₹2,500.",
   },
   calculatorNote: "The employer deducts it from monthly salary and pays it on Form JPT-03 within 15 days of each quarter's end.",
@@ -82,7 +82,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Jharkhand?",
-      answer: "Five bands on the year's salary: nothing up to ₹3,00,000, ₹1,200 up to ₹5,00,000, ₹1,800 up to ₹8,00,000, ₹2,100 up to ₹10,00,000 and ₹2,500 above. The tax is charged by the month and paid by the quarter.",
+      answer: "Five slabs on the year's salary: nothing up to ₹3,00,000, ₹1,200 up to ₹5,00,000, ₹1,800 up to ₹8,00,000, ₹2,100 up to ₹10,00,000 and ₹2,500 above. The tax is charged by the month and paid by the quarter.",
     },
     {
       question: "When is professional tax paid in Jharkhand?",

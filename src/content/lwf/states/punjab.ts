@@ -20,14 +20,14 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Punjab.",
   lede: "₹5 a month from each worker and ₹20 a month from the employer. The employer deposits six months at a time: before 15 October for April to September, and before 15 April for October to March.",
   glance: [
-    { label: "Worker pays", note: "a month", value: "₹5" },
-    { label: "Employer pays", note: "a month", value: "₹20", key: true },
-    { label: "Covered from", note: "outside factories and bus services", value: "21 persons" },
-    { label: "Due", note: "six months at a time", value: "15 Oct, 15 Apr" },
+    { label: "Employee contribution", note: "per month", value: "₹5" },
+    { label: "Employer contribution", note: "per month", value: "₹20", key: true },
+    { label: "Applicable from", note: "outside factories and bus services", value: "21 persons" },
+    { label: "Due date", note: "six months at a time", value: "15 Oct, 15 Apr" },
   ],
   figure: {
-    heading: "₹150 every six months for each worker.",
-    intro: "₹25 a month, worked out for each worker on the register on the month's last working day, then deposited six months at a time.",
+    heading: "₹150 per employee every six months.",
+    intro: "₹25 per month for each employee on the register on the last working day of the month, deposited once in six months.",
   },
   calculator: { intro: "For one month, by the workers on the register on its last working day. The employer deposits six months together." },
   scheme: {

@@ -63,7 +63,7 @@ export function SeStatePage({ slug }: { slug: SeStateSlug }) {
       <RefWide id="day" heading={d.figure.heading} intro={d.figure.intro}>
         <SeWorkingDayFigure name={d.name} day={d.day} />
       </RefWide>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading={`Shops and Establishments Act rules in ${d.name}.`}>
         <RuleGroups groups={[...d.rules, SE_CODES_RULES]} />
       </RefSection>
       <TopicEnd faqs={d.faqs} self={path} links={links} sources={sourceIds} />

@@ -65,7 +65,7 @@ export const seState: SeStateDetail = {
   title: "Gumasta Licence in Gujarat 2026: Who Registers, Fee",
   description:
     "Gujarat shops and establishments: register within 60 days from 20 workers, intimation below 20, a one-time fee of ₹500 to ₹5,000, no renewal, 10-hour day.",
-  heading: "Shops and Establishments in Gujarat.",
+  heading: "Gumasta licence in Gujarat.",
   lede: "Since 16 December 2025 an establishment with 20 or more workers registers within 60 days of starting, and one with fewer files a free intimation. The fee of ₹500 to ₹5,000 is paid once, and the certificate lasts until the ownership or the business changes.",
   glance: [
     { label: "Register from", note: "intimation below 20", value: "20 workers", key: true },

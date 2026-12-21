@@ -6683,9 +6683,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .wcost-total strong {
   font-family: var(--stack-display);
-  font-size: 36px;
-  font-weight: 600;
-  color: var(--gold-700);
+  font-size: 22px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .wcost-total span {
@@ -7526,8 +7525,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .grat-stairs .bar {
   border-radius: 4px 4px 0 0;
 }
-.grat-stairs .is-fixed .bar { background: var(--gold-500); }
-.grat-stairs .is-all .bar { background: var(--neutral-800); }
+.grat-stairs .is-fixed .bar { background: var(--neutral-300); }
+.grat-stairs .is-all .bar { background: var(--gold-500); }
 .grat-stairs .val {
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
@@ -7622,6 +7621,11 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
 .pt-ladder .band {
   font-size: 15px;
   font-variant-numeric: tabular-nums;
+}
+.pt-ladder .band-month {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted-foreground);
 }
 .pt-ladder .track {
   display: block;

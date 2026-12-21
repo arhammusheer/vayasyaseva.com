@@ -19,10 +19,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Andhra Pradesh.",
   lede: "₹30 a year from each worker and ₹70 from the employer, paid online by 31 January for the year to 31 December.",
   glance: [
-    { label: "Worker pays", note: "a year", value: "₹30" },
-    { label: "Employer pays", note: "a year, for each worker", value: "₹70", key: true },
+    { label: "Employee contribution", note: "per year", value: "₹30" },
+    { label: "Employer contribution", note: "per year, per employee", value: "₹70", key: true },
     { label: "Shops covered from", value: "20 persons" },
-    { label: "Due", note: "with Form F", value: "31 Jan" },
+    { label: "Due date", note: "with Form F", value: "31 Jan" },
   ],
   figure: {
     heading: "₹100 a year for each worker.",

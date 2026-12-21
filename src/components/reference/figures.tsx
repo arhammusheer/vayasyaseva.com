@@ -317,6 +317,16 @@ export function ptBandLabel(slab: { from: number; to?: number }, isFirst: boolea
   return `${inr(slab.from)} to ${inr(slab.to)}`;
 }
 
+/** A half-year band as monthly pay, "₹3,500 to ₹5,000 a month": people know their month, not their half-year (22 Dec 2026). */
+const ptMonthLabel = (slab: { from: number; to?: number }, isFirst: boolean) =>
+  `${ptBandLabel({ from: Math.round(slab.from / 6), to: slab.to === undefined ? undefined : Math.round(slab.to / 6) }, isFirst)} a month`;
+
+const PT_CAPTION = {
+  monthly: "Monthly salary slab, and the PT deducted per month.",
+  annual: "Yearly salary slab, and the PT for the year.",
+  "half-yearly": "Half-yearly income slab, and the PT for the half-year.",
+} as const;
+
 const PT_UNIT = { monthly: "a month", annual: "a year", "half-yearly": "a half-year" } as const;
 
 /**
@@ -330,17 +340,22 @@ export function PtLadder({
   slabs,
   february,
   note,
+  places,
 }: {
   name: string;
   frame: "monthly" | "annual" | "half-yearly";
   slabs: { from: number; to?: number; tax: number; gender?: "men" | "women" }[];
   february?: { month: string; tax: number; whenTax: number };
   note?: string;
+  /** Local bodies with their own rates, drawn after the state's bands (Tamil Nadu: Chennai). */
+  places?: { rest: string; own: { name: string; slabs: { from: number; to?: number; tax: number }[] }[] };
 }) {
-  const groups = slabs.some((s) => s.gender)
+  const groups = places
+    ? [{ label: places.rest, rows: slabs }, ...places.own.map((p) => ({ label: p.name, rows: p.slabs }))]
+    : slabs.some((s) => s.gender)
     ? (["men", "women"] as const).map((g) => ({ label: g === "men" ? "Men" : "Women", rows: slabs.filter((s) => s.gender === g) }))
     : [{ label: "", rows: slabs }];
-  const max = Math.max(...slabs.map((s) => s.tax), 1);
+  const max = Math.max(...groups.flatMap((g) => g.rows).map((s) => s.tax), 1);
   const unit = PT_UNIT[frame];
   const summary = groups
     .map((g) => `${g.label ? `${g.label}: ` : ""}${g.rows.map((s, i) => `${ptBandLabel(s, i === 0)}, ${s.tax ? inr(s.tax) : "nothing"}`).join("; ")}`)
@@ -353,7 +368,10 @@ export function PtLadder({
           <div className="pt-ladder" role="img" aria-label={`Professional tax in ${name} by salary ${unit}: ${summary}.`}>
             {g.rows.map((s, i) => (
               <div key={`${s.from}-${s.to ?? "up"}`} className={s.tax === 0 ? "is-nil" : s.tax === max ? "is-top" : undefined}>
-                <span className="band">{ptBandLabel(s, i === 0)}</span>
+                <span className="band">
+                  {ptBandLabel(s, i === 0)}
+                  {frame === "half-yearly" && <span className="band-month">{ptMonthLabel(s, i === 0)}</span>}
+                </span>
                 <span className="track" aria-hidden="true">
                   <span className="bar" style={{ width: `${Math.max((s.tax / max) * 100, s.tax ? 4 : 0)}%` }} />
                 </span>
@@ -364,7 +382,7 @@ export function PtLadder({
         </div>
       ))}
       <figcaption>
-        Salary {unit}, and the tax on it {unit}.
+        {PT_CAPTION[frame]}
         {february ? ` On the ${inr(february.whenTax)} band, ${february.month} is ${inr(february.tax)}, which brings the year to ${inr(february.whenTax * 11 + february.tax)}.` : ""}
         {note ? ` ${note}` : ""}
       </figcaption>
@@ -438,17 +456,41 @@ export function HolidayMix({ national, festival, compulsory }: { national: numbe
  * (worker and employer together) in each month it falls due, January to
  * December.
  */
-const EACH_PERIOD = { month: "each month", "half-year": "each half-year", year: "each year" } as const;
+const EACH_PERIOD = { month: "per month", "half-year": "per half-year", year: "per year" } as const;
 
-export function LwfYear({ name, period, dueMonths, worker, employer }: { name: string; period: "month" | "half-year" | "year"; dueMonths: number[]; worker: number; employer: number }) {
-  const deposit = worker + employer;
-  const due = new Set(period === "month" ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : dueMonths);
-  const year = deposit * { month: 12, "half-year": 2, year: 1 }[period];
+export function LwfYear({
+  name,
+  period,
+  dueMonths,
+  worker,
+  employer,
+  aboveMinimum,
+}: {
+  name: string;
+  period: "month" | "half-year" | "year";
+  dueMonths: number[];
+  worker: number;
+  employer: number;
+  /** Where the employer's share has a floor (Madhya Pradesh): the headcount up to which the floor applies. */
+  aboveMinimum?: number;
+}) {
+  const share = worker + employer;
+  const due = new Set(dueMonths);
+  const year = share * { month: 12, "half-year": 2, year: 1 }[period];
+  // Punjab and Chandigarh work the shares out monthly but deposit twice a year: the bars are the deposits (22 Dec 2026).
+  const deposit = year / due.size;
   // A yearly amount with two due dates and no split in the rules (Odisha): mark the dates, name no amount on either.
-  const label = (m: number) => (due.has(m) && !(period === "year" && due.size > 1) ? inr(deposit) : "");
+  const unsplit = period === "year" && due.size > 1;
+  const label = (m: number) => (due.has(m) && !unsplit ? inr(deposit) : "");
+  const perWorker = aboveMinimum ? `per employee (units above ${aboveMinimum} employees)` : "per employee";
+  const caption = unsplit
+    ? `${inr(year)} per year ${perWorker}. The Rules give two due dates but not the amount for each.`
+    : due.size === 1
+      ? `${inr(year)} per year ${perWorker}.`
+      : `${inr(year)} per year ${perWorker}, in two deposits of ${inr(deposit)}.`;
   return (
     <figure className="ref-figure">
-      <div className="ref-months" style={{ alignItems: "end" }} role="img" aria-label={`Labour Welfare Fund in ${name} for one worker: ${inr(year)} in the year, due in ${MONTH_LONG.filter((_, i) => due.has(i + 1)).join(" and ")}.`}>
+      <div className="ref-months" style={{ alignItems: "end" }} role="img" aria-label={`Labour Welfare Fund in ${name}: ${inr(year)} in the year ${perWorker}, due in ${MONTH_LONG.filter((_, i) => due.has(i + 1)).join(" and ")}.`}>
         {MONTH_SHORT.map((m, i) => (
           <div key={m}>
             <span className="val">{label(i + 1)}</span>
@@ -460,20 +502,22 @@ export function LwfYear({ name, period, dueMonths, worker, employer }: { name: s
       <div className="ref-split-amount">
         <div>
           <strong>{inr(worker)}</strong>
-          <span>from the worker, {EACH_PERIOD[period]}</span>
+          <span>employee contribution</span>
         </div>
         <span className="op" aria-hidden="true">+</span>
         <div>
           <strong>{inr(employer)}</strong>
-          <span>from the employer</span>
+          <span>employer contribution</span>
         </div>
         <span className="op" aria-hidden="true">=</span>
         <div className="is-gold">
-          <strong>{inr(deposit)}</strong>
-          <span>{EACH_PERIOD[period]} for each worker</span>
+          <strong>{inr(share)}</strong>
+          <span>
+            {EACH_PERIOD[period]}, {perWorker}
+          </span>
         </div>
       </div>
-      <figcaption>{period === "year" ? `${inr(year)} a year for each worker.` : `${inr(year)} a year for each worker, in ${period === "month" ? "twelve monthly" : "two half-yearly"} amounts.`}</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

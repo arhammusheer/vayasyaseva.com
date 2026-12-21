@@ -69,7 +69,7 @@ export function EpfPage() {
       <RefWide id="split" heading="Where the 25% goes." intro="Two shares of 12% on the same wages, and two small charges the employer pays on top.">
         <EpfSplit />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro="For one worker, a full month. Above ₹25,000 the contributions stop at the ceiling." subtle>
+      <RefSection id="calculator" heading="EPF calculator." intro="For one worker, a full month. Above ₹25,000 the contributions stop at the ceiling." subtle>
         <EpfCalculator />
       </RefSection>
       <RefSection id="ceiling" heading="The ceiling rose on 17 September 2026." intro="What EPFO's FAQs ask employers to do now.">
@@ -87,7 +87,7 @@ export function EpfPage() {
           ))}
         </dl>
       </RefSection>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading="EPF rules.">
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
@@ -106,10 +106,10 @@ export function EsicPage() {
       <RefWide id="periods" heading="Coverage is decided twice a year." intro="ESIC runs in two contribution periods. A worker within ₹21,000 when one begins stays covered to its end, whatever happens to their wages.">
         <EsicPeriods />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro="For one worker, a full month." subtle>
+      <RefSection id="calculator" heading="ESIC calculator." intro="For one worker, a full month." subtle>
         <EsicCalculator />
       </RefSection>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading="ESIC rules.">
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
@@ -131,10 +131,10 @@ export function KarnatakaPtPage() {
       <RefWide id="steps" heading="Four dates in the employer's year." intro="Register once; then the same three dates every year, all on the Commercial Taxes Department's portal.">
         <DatedSteps steps={karnatakaPtSteps} keyStep={1} label="Professional Tax in Karnataka, step by step" />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro="For one worker's salary in a month." subtle>
+      <RefSection id="calculator" heading="Professional tax calculator for Karnataka." intro="For one worker's salary in a month." subtle>
         <KarnatakaPtCalculator />
       </RefSection>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading="Professional tax rules in Karnataka.">
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
@@ -236,10 +236,10 @@ export function BonusPage() {
       <RefWide id="calendar" heading="Earned over the year, paid by 30 November." intro="Bonus is worked out on the wages of the accounting year, and paid within the eight months that follow it.">
         <BonusCalendar />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro="On the state's unskilled minimum wage, for a full year. The ₹21,000 and ₹7,000 are the Central sphere's figures; Gujarat has notified the same ₹21,000 limit for its own establishments, and no other state we cover had notified its own when we checked." subtle>
+      <RefSection id="calculator" heading="Bonus calculator." intro="On the state's unskilled minimum wage, for a full year. The ₹21,000 and ₹7,000 are the Central sphere's figures; Gujarat has notified the same ₹21,000 limit for its own establishments, and no other state we cover had notified its own when we checked." subtle>
         <BonusCalculator places={bonusPlaces()} />
       </RefSection>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading="Bonus rules.">
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
@@ -260,10 +260,10 @@ export function GratuityPage() {
       <RefWide id="years" heading="Every year adds 15 days' wages." intro="The amount grows by the same step for each year of service. What changes at five years is who can receive it.">
         <GratuityStairs wage={shown.minimumWage} label={`${shown.label}'s unskilled minimum wage`} />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro="On the wages last drawn, basic and DA. Pick the state for its unskilled minimum wage, or type the worker's own." subtle>
+      <RefSection id="calculator" heading="Gratuity calculator." intro="On the wages last drawn, basic and DA. Pick the state for its unskilled minimum wage, or type the worker's own." subtle>
         <GratuityCalculator places={places} initial={Math.max(places.indexOf(shown), 0)} />
       </RefSection>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading="Gratuity rules.">
         <RuleGroups groups={t.rules} />
       </RefSection>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />

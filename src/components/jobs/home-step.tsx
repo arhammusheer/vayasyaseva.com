@@ -183,7 +183,7 @@ export function HomeStep({
               e.preventDefault();
               if (results[0]) pick(placeChoice(results[0]), "search", 0);
             }}
-            className="mt-2 h-12 max-w-sm rounded-lg border-neutral-300 bg-background px-4 text-base shadow-none placeholder:text-neutral-400 focus-visible:border-gold-500 focus-visible:ring-gold-500/25 md:text-base"
+            className="mt-2 h-12 max-w-sm rounded-(--corner-l) border-input bg-background px-4 text-base shadow-none placeholder:text-neutral-500 focus-visible:border-gold-600 focus-visible:ring-gold-500/25 md:text-base"
           />
           <button type="button" className="quick-locate" disabled={disabled || status === "locating"} onClick={locate}>
             <LocateFixed size={16} aria-hidden="true" />

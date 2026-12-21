@@ -57,7 +57,7 @@ export const seState: SeStateDetail = {
   title: "Shop Act Registration in Karnataka 2026: Fee, Validity",
   description:
     "Karnataka shops and commercial establishments: register on e-Karmika within 30 days, one fee of ₹405 to ₹1,01,250 by headcount, valid until the business closes.",
-  heading: "Shops and Establishments in Karnataka.",
+  heading: "Shop and establishment registration in Karnataka.",
   lede: "Every shop and commercial establishment in Karnataka registers on e-Karmika within 30 days of starting work, for a fee of ₹405 to ₹1,01,250 by headcount. Since 4 September 2026 the registration is valid until the business closes, with no renewal.",
   glance: [
     { label: "Register within", note: "of starting work", value: "30 days" },

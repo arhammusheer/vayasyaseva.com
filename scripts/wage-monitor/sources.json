@@ -922,15 +922,17 @@
           "url": "https://comtax.wb.gov.in/GST/GST_Acts_Rules/gst_acts_rules.html",
           "name": "Directorate of Commercial Taxes, West Bengal: Acts and Rules page (where the Finance Act, 2026 and its commencement notification 1406-F.T. were posted; the PT Schedule notification may follow)",
           "topic": "pt"
-        }
-      ],
-      "pages": [
+        },
         {
           "url": "https://labour.wb.gov.in/labour_main_api/api/notice-list",
           "name": "Labour Department, West Bengal: notices on the rules under the labour codes (four drafts of 13 July 2026; final rules would appear here)",
           "topic": "licence",
-          "match": "Code on Wages Rules|Working Conditions Rules|Social Security Rules|Industrial Relations Rules"
-        },
+          "match": "Code on Wages Rules|Working Conditions Rules|Social Security Rules|Industrial Relations Rules",
+          "format": "wb-wages",
+          "publicBase": "https://labour.wb.gov.in/labour_main_api/"
+        }
+      ],
+      "pages": [
         {
           "url": "https://comtax.wb.gov.in/vatnotifications.htm",
           "name": "Directorate of Commercial Taxes, West Bengal: Notifications table (every Finance Department FT notification; link text is only the number, so the subject column is watched for profession tax lines)",

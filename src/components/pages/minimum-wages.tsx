@@ -184,7 +184,7 @@ function sourceLine(state: WageState, table: WageTable) {
  * listed under it. A single-zone table shows the basic + VDA split as quiet
  * columns on a wide screen (behind "Show breakdown" on a phone).
  */
-function RateTable({ state, table }: { state: WageState; table: WageTable }) {
+function RateTable({ state, table, note }: { state: WageState; table: WageTable; note?: string }) {
   const split = table.rates.some((r) => r.vda > 0);
   const zoned = table.zones.length > 1;
   const skills = [...new Set(table.rates.map((r) => r.skill))];
@@ -200,6 +200,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
   return (
     <div className="wage-table-block" id={table.id}>
       <h3>{table.title}</h3>
+      {note && <p className="wage-note">{note}</p>}
       <div className="wage-table-scroll">
         {zoned ? (
           <table className="wage-table is-matrix">
@@ -404,6 +405,9 @@ function Documents({ state, slug, citation }: { state: WageState; slug: WageStat
   );
 }
 
+/** Lists that take in every shop, commercial establishment and factory: Delhi and Haryana by their catch-all entries, Punjab by "all employments". */
+const COVERS_EVERY_BUSINESS = new Set<WageStateSlug>(["delhi", "haryana", "punjab"]);
+
 /**
  * Every scheduled employment, one closed row per notification: the work it
  * covers and the lowest rate it sets, opening to its full table. The main
@@ -441,7 +445,7 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
         <h2 className="wage-h2">{s.heading}</h2>
         <div>
           <p className="wage-emp-intro">{intro}</p>
-          <EmploymentFinder label={s.find} hint={s.findHint} noMatch={s.noMatch}>
+          <EmploymentFinder label={s.find} hint={s.findHint(schedule.groups.flatMap((g) => g.employments))} noMatch={COVERS_EVERY_BUSINESS.has(state.state) ? s.noMatchAllCovered(state.name) : s.noMatch} found={s.found} jobsOnly={s.jobsOnly}>
             <ul className="wage-emp-list">
               {schedule.groups.map((g) => {
                 const table = g.table ? state.tables.find((t) => t.id === g.table) : undefined;
@@ -466,7 +470,7 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
                 const columns = g.columns ?? [{ name: g.unit ?? s.perMonth }];
                 const names = g.employments.join(", ");
                 return (
-                  <li key={g.id} data-search={`${g.employments.join(" ")} ${g.rows?.map((r) => r.label).join(" ") ?? ""} ${g.number}`.toLowerCase()}>
+                  <li key={g.id} data-names={g.employments.join("\n")} data-jobs={g.rows?.map((r) => r.label).join(" ")}>
                     <details className="wage-emp">
                       <summary>
                         <span className="wage-emp-name">{g.title ?? names}</span>
@@ -973,7 +977,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           {t.whichTable && <TableChooser state={state} which={t.whichTable} />}
           <div className="wage-tables">
             {state.tables.map((table) => (
-              <RateTable key={table.id} state={state} table={table} />
+              <RateTable key={table.id} state={state} table={table} note={t.tableNotes?.[table.id]} />
             ))}
           </div>
         </div>

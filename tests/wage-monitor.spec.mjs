@@ -1100,6 +1100,15 @@ test("West Bengal's wage lists are read from their JSON: files and half-year lis
   assert.deepEqual(wbWageLinks(JSON.stringify(july), BASE).map((l) => l.label), ['BAKERY']);
   assert.deepEqual(wbWageLinks('<html>shell</html>', BASE), [], 'the HTML shell is no listing');
 
+  // The Labour Department's notice list, where final rules under the labour codes would appear.
+  const notices = JSON.stringify({ status: true, data: [
+    { n_number: 'Labr/105/Law', n_description: 'These rules may be called the West Bengal Occupational Safety, Health and Working Conditions Rules, 2026.', uploaded_doc: 'storage/CMS/Notice/Draft Rule-OSH Code-WB.pdf' },
+    { n_number: 'Labr/941/ESI(Estt.)', n_description: 'Renewal of engagement of 109 nurses', uploaded_doc: 'storage/CMS/Notice/x.pdf' },
+  ] });
+  assert.deepEqual(wbWageLinks(notices, 'https://labour.wb.gov.in/labour_main_api/', /Working Conditions Rules/i), [
+    { url: 'https://labour.wb.gov.in/labour_main_api/storage/CMS/Notice/Draft%20Rule-OSH%20Code-WB.pdf', label: 'Labr/105/Law: These rules may be called the West Bengal Occupational Safety, Health and Working Conditions Rules, 2026.' },
+  ]);
+
   // The listing's address is the page readers open; the run fetches its `api` and never the shell.
   const url = 'https://labour.wb.gov.in/lc/min-wages-act';
   const api = `${BASE}minimum-wages/get-minimum-wages-list`;

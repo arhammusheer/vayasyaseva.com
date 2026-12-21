@@ -101,7 +101,8 @@ export function lbContentLinks(body, publicBase, match) {
  * lcp_api/minimum-wages/ as JSON arrays, and its HTML has no links). Two kinds of entry: one with a file
  * (`fileUrl`, labelled by its title or its employment), and a half-year's list of circulars (`synopsisUrl`,
  * a path under `publicBase` that returns the second kind of array). An employment with no file has a null
- * `fileUrl`, or in the older lists one ending in "/0": neither is a document.
+ * `fileUrl`, or in the older lists one ending in "/0": neither is a document. The Labour Department's notice
+ * list (labour_main_api/api/notice-list) is read too: `data`, each with a number, a subject and `uploaded_doc`.
  */
 export function wbWageLinks(body, publicBase, match) {
   let data;
@@ -111,9 +112,10 @@ export function wbWageLinks(body, publicBase, match) {
     return [];
   }
   const found = new Map();
-  for (const item of Array.isArray(data) ? data : []) {
-    const name = String(item?.title ?? item?.employment ?? "");
-    const at = item?.fileUrl ? String(item.fileUrl) : item?.synopsisUrl ? String(item.synopsisUrl).replace(/^\/+/, "") : null;
+  const items = Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : [];
+  for (const item of items) {
+    const name = String(item?.title ?? item?.employment ?? (item?.n_description ? `${item.n_number ?? ""}: ${item.n_description}` : ""));
+    const at = item?.uploaded_doc ? String(item.uploaded_doc) : item?.fileUrl ? String(item.fileUrl) : item?.synopsisUrl ? String(item.synopsisUrl).replace(/^\/+/, "") : null;
     if (!name || !at || (item.fileUrl && !/\.[a-z]{3,4}$/i.test(at))) continue;
     let url;
     try {

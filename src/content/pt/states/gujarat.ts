@@ -35,7 +35,7 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Gujarat's Act and the Commercial Tax Department",
   figure: {
-    heading: "One band above ₹12,000 a month.",
+    heading: "Professional tax slab in Gujarat.",
     intro: "Nil up to ₹12,000, ₹200 a month above it, from 1 April 2022.",
   },
   calculatorNote: "The employer deducts it from salary and pays it with the Form 5 return within 15 days of the month's end.",

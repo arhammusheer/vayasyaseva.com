@@ -306,10 +306,10 @@ export const inPhrase = (state: Pick<WageState, "name" | "phrase">) => state.phr
 /**
  * What a jurisdiction's zones are called in a sentence ("by zone"), where
  * "district category" would be wrong: the central sphere's areas A, B and C,
- * Gujarat's Zone I and Zone II and West Bengal's Zone A and Zone B (mostly
- * municipal limits, not districts).
+ * Gujarat's Zone I and Zone II (municipal limits, not districts), and the
+ * zones Karnataka, Telangana and West Bengal draw by type of local body.
  */
-const ZONE_TERMS: Partial<Record<WageStateSlug, string>> = { central: "area", gujarat: "zone", "west-bengal": "zone" };
+const ZONE_TERMS: Partial<Record<WageStateSlug, string>> = { central: "area", gujarat: "zone", karnataka: "zone", telangana: "zone", "west-bengal": "zone" };
 export const zoneTerm = (state: Pick<WageState, "state">) => ZONE_TERMS[state.state] ?? "district category";
 
 /**

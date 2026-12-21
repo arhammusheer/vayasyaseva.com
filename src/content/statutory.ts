@@ -582,7 +582,7 @@ const baseSources: StatutorySource[] = [
   },
   {
     id: "wb-pt-schedule-2026",
-    title: "New Schedule under section 3(2A): salary bands from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
+    title: "New Schedule under section 3(2A): salary slabs from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
     number: "1407-F.T.",
     date: "2026-08-18",
     authority: "Finance Department (Revenue), Government of West Bengal",
@@ -590,7 +590,7 @@ const baseSources: StatutorySource[] = [
   },
   {
     id: "wb-pt-schedule-2014",
-    title: "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the bands before 1 October 2026)",
+    title: "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the slabs before 1 October 2026)",
     number: "440-L read with 848-F.T.",
     date: "2014-05-28",
     authority: "Directorate of Commercial Taxes, West Bengal",
@@ -1094,10 +1094,10 @@ export const employerDues: Partial<Record<WageStateSlug, StateDues>> = {
         name: "Professional Tax",
         topic: "pt",
         applies: "Salaries above ₹20,000 a month, from 1 October 2026",
-        worker: "₹100 to ₹208 a month, by band",
+        worker: "₹100 to ₹208 a month, as per slab",
         employer: "Deducts and pays it",
         explain: [
-          ["Bands", "₹100 from ₹20,001 to ₹30,000; ₹140 to ₹50,000; ₹170 to ₹1,00,000; ₹208 above."],
+          ["Slabs", "₹100 from ₹20,001 to ₹30,000; ₹140 to ₹50,000; ₹170 to ₹1,00,000; ₹208 above."],
           ["Returns", "Form III, which from 1 October 2026 also gives the details of manpower hired or supplied."],
           ["Employers based elsewhere", "The Act covers anyone employed in the State from 1 October 2026, wherever the salary is paid from."],
         ],

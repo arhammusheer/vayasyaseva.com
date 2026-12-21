@@ -119,6 +119,8 @@ export type LwfFixed = {
   bands: { upTo?: number; worker: number; employer: number }[];
   government?: number;
   employerMinimum?: number;
+  /** The months a deposit is due in: fewer than the period has (Punjab: worked out monthly, deposited twice a year). */
+  dueMonths?: number[];
 };
 const LWF_PERIODS = { month: 12, "half-year": 2, year: 1 } as const;
 
@@ -135,7 +137,8 @@ export function lwfFixed(scheme: LwfFixed, workers: number, monthlyWage = 0) {
   const employer = n > 0 ? Math.max(band.employer * n, scheme.employerMinimum ?? 0) : 0;
   const government = (scheme.government ?? 0) * n;
   const deposit = worker + employer;
-  return { band, worker, employer, government, deposit, periods, year: deposit * periods, yearEmployer: employer * periods };
+  const deposits = scheme.period === "month" && scheme.dueMonths ? scheme.dueMonths.length : periods;
+  return { band, worker, employer, government, deposit, periods, year: deposit * periods, yearEmployer: employer * periods, eachDeposit: (deposit * periods) / deposits, deposits };
 }
 
 export const BONUS_ELIGIBLE_UP_TO = 21_000;

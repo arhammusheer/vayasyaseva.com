@@ -56,7 +56,7 @@ export const seState: SeStateDetail = {
   title: "Shop Registration in Delhi 2026: Fee, Hours, Leave",
   description:
     "Delhi shop registration: free online within 90 days, no renewal. 9 hours a day, 48 a week, 15 days' privilege leave, and women at night with consent.",
-  heading: "Shops and Establishments in Delhi.",
+  heading: "Shop and establishment registration in Delhi.",
   lede: "Every shop and commercial establishment in Delhi registers with the Labour Department within 90 days of starting work. Registration is online and free, and the certificate needs no renewal.",
   glance: [
     { label: "Register from", note: "employees", value: "Any size", key: true },

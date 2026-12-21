@@ -21,10 +21,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Gujarat.",
   lede: "₹6 from each worker and ₹12 from the employer every six months, deposited online before 15 July and 15 January. The State Government adds an amount equal to the employer's share.",
   glance: [
-    { label: "Worker pays", note: "each half-year", value: "₹6" },
-    { label: "Employer pays", note: "each half-year", value: "₹12", key: true },
-    { label: "Covered from", value: "10 persons" },
-    { label: "Due", value: "15 Jul, 15 Jan" },
+    { label: "Employee contribution", note: "per half-year", value: "₹6" },
+    { label: "Employer contribution", note: "per half-year", value: "₹12", key: true },
+    { label: "Applicable from", value: "10 persons" },
+    { label: "Due date", value: "15 Jul, 15 Jan" },
   ],
   figure: {
     heading: "₹36 a year for each worker.",

@@ -25,32 +25,49 @@ export const ptState: PtStateDetail = {
     { from: 75001, tax: 1250 },
   ],
   localBodyNote:
-    "Each council revises its rates once every five years, by 25% to 35%, and these apply until it does. Greater Chennai Corporation has charged ₹180, ₹425, ₹930, ₹1,025 and ₹1,250 a half-year since October 2024.",
+    "Each council revises its rates once every five years, by 25% to 35%, and the state's slabs apply until it does. Greater Chennai Corporation's rates are from October 2024.",
+  // Greater Chennai Corporation's Revenue page, "w.e.f. II/2024-2025": the same slabs, its own tax (read again on 22 Dec 2026).
+  places: {
+    rest: "Other cities and towns",
+    own: [
+      {
+        name: "Chennai",
+        slabs: [
+          { from: 0, to: 21000, tax: 0 },
+          { from: 21001, to: 30000, tax: 180 },
+          { from: 30001, to: 45000, tax: 425 },
+          { from: 45001, to: 60000, tax: 930 },
+          { from: 60001, to: 75000, tax: 1025 },
+          { from: 75001, tax: 1250 },
+        ],
+      },
+    ],
+  },
   title: "Professional Tax in Tamil Nadu 2026: Slabs, Due Dates",
   description:
     "Tamil Nadu professional tax for employers: ₹135 to ₹1,250 a half-year on income above ₹21,000, deducted from August and January pay, due 30 Sept and 31 March.",
   heading: "Professional Tax in Tamil Nadu.",
   lede: "Each city and town council levies it every half-year, from ₹135 up to ₹1,250, on half-yearly income above ₹21,000. The employer deducts it from the August and January pay and pays the council by 30 September and 31 March.",
   glance: [
-    { label: "From income above", note: "a half-year", value: "₹21,000" },
-    { label: "Top band", note: "above ₹75,000 a half-year", value: "₹1,250", key: true },
+    { label: "From income above", note: "a half-year, or ₹3,500 a month", value: "₹21,000" },
+    { label: "Top slab", note: "above ₹12,500 a month", value: "₹1,250", key: true },
     { label: "Deducted from", note: "the pay for", value: "Aug, Jan" },
     { label: "Paid by", value: "30 Sep, 31 Mar" },
   ],
   updatedFrom: "Tamil Nadu's Urban Local Bodies Act and Rules",
   figure: {
-    heading: "₹1,250 a half-year at the top band.",
-    intro: "The six bands the Urban Local Bodies Rules, 2023 set for city and town councils, on average half-yearly income.",
+    heading: "Professional tax slab in Tamil Nadu.",
+    intro: "The six slabs the Urban Local Bodies Rules, 2023 set for city and town councils, on average half-yearly income, then Chennai's own rates on the same slabs.",
   },
   calculatorNote: "The employer deducts it from the August and January pay and pays the council by 30 September and 31 March.",
   rules: [
     {
       heading: "Who pays",
       rows: [
-        { label: "Workers", text: "Anyone whose place of work is in the council's area, on the band for their average half-yearly income: the average of the two half-years of the previous financial year." },
+        { label: "Workers", text: "Anyone whose place of work is in the council's area, on the slab for their average half-yearly income: the average of the two half-years of the previous financial year." },
         { label: "What counts", text: "Pay, dearness allowance and other regular pay and perquisites. Bonus and gratuity are left out." },
         { label: "Left out", text: "People employed on a casual basis, members of the armed forces, CRPF and CISF serving in the State, and persons with a benchmark disability." },
-        { label: "Village panchayats", text: "Village panchayats levy their own tax under the Tamil Nadu Panchayats Act, 1994. The bands on this page are for urban local bodies." },
+        { label: "Village panchayats", text: "Village panchayats levy their own tax under the Tamil Nadu Panchayats Act, 1994. The slabs on this page are for urban local bodies." },
       ],
     },
     {
@@ -75,7 +92,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Tamil Nadu?",
-      answer: "Six bands on average half-yearly income under the 2023 Rules: nothing up to ₹21,000, then ₹135, ₹315, ₹690, ₹1,025, and ₹1,250 above ₹75,000. Councils revise these every five years; Greater Chennai Corporation now charges ₹180, ₹425 and ₹930 on the three lowest taxed bands.",
+      answer: "Six slabs on average half-yearly income under the 2023 Rules: nothing up to ₹21,000, then ₹135, ₹315, ₹690, ₹1,025, and ₹1,250 above ₹75,000. Councils revise these every five years; Greater Chennai Corporation now charges ₹180, ₹425 and ₹930 on the three lowest taxed slabs.",
     },
     {
       question: "When is professional tax paid in Tamil Nadu?",
@@ -114,7 +131,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "tn-pt-gcc",
-      title: "Greater Chennai Corporation, Revenue Department: profession tax bands, the half-yearly rates from the second half of 2024-25, and online payment",
+      title: "Greater Chennai Corporation, Revenue Department: profession tax slabs, the half-yearly rates from the second half of 2024-25, and online payment",
       number: "Revenue Department page",
       date: "2026-12-01",
       authority: "Greater Chennai Corporation",

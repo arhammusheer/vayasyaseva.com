@@ -113,7 +113,7 @@
    "copyKb": 393
   },
   {
-   "id": "wb-c25-2026-07",
+   "id": "wb-bricks-2026-07",
    "kind": "notification",
    "title": "Minimum rates of wages from 1 July to 31 December 2026: brick manufactories, time and piece rates",
    "number": "25/Stat/14/RW/24/2023/LCS/JLC",
@@ -126,7 +126,7 @@
    "sha256": "b061cd7add40cfa7aa6159f3553b93765313bfd8d551537b475736bec366bbe4",
    "sizeKb": 1042,
    "retrievedOn": "2026-12-22",
-   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-c25-2026-07-b061cd7a.pdf",
+   "copy": "https://cdn.vayasyaseva.com/sources/west-bengal/wb-bricks-2026-07-b061cd7a.pdf",
    "copyKb": 233
   },
   {
@@ -1225,7 +1225,7 @@
     "id": "bricks-time",
     "number": "25/Stat/14/RW/24/2023/LCS/JLC",
     "date": "2026-06-22",
-    "source": "wb-c25-2026-07",
+    "source": "wb-bricks-2026-07",
     "employments": [
      "Brick manufactories: time rates"
     ],
@@ -1267,7 +1267,7 @@
     "id": "bricks-piece",
     "number": "25/Stat/14/RW/24/2023/LCS/JLC",
     "date": "2026-06-22",
-    "source": "wb-c25-2026-07",
+    "source": "wb-bricks-2026-07",
     "employments": [
      "Brick manufactories: piece rates"
     ],

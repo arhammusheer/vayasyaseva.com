@@ -20,10 +20,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Tamil Nadu.",
   lede: "₹20 a year from each worker and ₹40 from the employer, paid by 31 January for the year before. The Government of Tamil Nadu adds ₹20 for each worker.",
   glance: [
-    { label: "Worker pays", note: "a year", value: "₹20" },
-    { label: "Employer pays", note: "a year, for each worker", value: "₹40", key: true },
-    { label: "Government adds", note: "a year, for each worker", value: "₹20" },
-    { label: "Due", note: "for the year before", value: "31 Jan" },
+    { label: "Employee contribution", note: "per year", value: "₹20" },
+    { label: "Employer contribution", note: "per year, per employee", value: "₹40", key: true },
+    { label: "Government adds", note: "per year, per employee", value: "₹20" },
+    { label: "Due date", note: "for the year before", value: "31 Jan" },
   ],
   figure: {
     heading: "₹60 a year for each worker.",

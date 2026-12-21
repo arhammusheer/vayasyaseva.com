@@ -19,10 +19,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Maharashtra.",
   lede: "₹25 from each worker and ₹75 from the employer every six months, deposited before 15 July and 15 January. The State Government adds ₹50 for each worker.",
   glance: [
-    { label: "Worker pays", note: "each half-year", value: "₹25" },
-    { label: "Employer pays", note: "each half-year, three times the worker's", value: "₹75", key: true },
-    { label: "Covered from", value: "5 persons" },
-    { label: "Due", value: "15 Jul, 15 Jan" },
+    { label: "Employee contribution", note: "per half-year", value: "₹25" },
+    { label: "Employer contribution", note: "each half-year, three times the worker's", value: "₹75", key: true },
+    { label: "Applicable from", value: "5 persons" },
+    { label: "Due date", value: "15 Jul, 15 Jan" },
   ],
   figure: {
     heading: "₹200 a year for each worker.",

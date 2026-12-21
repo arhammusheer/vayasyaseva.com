@@ -69,7 +69,7 @@ export const seState: SeStateDetail = {
   title: "Shop Act Licence in Maharashtra 2026: Fee, Validity",
   description:
     "Maharashtra Shop Act licence: register online within 60 days from 10 workers, intimation below 10, no fee under the Rules, valid up to 10 years, 9-hour day.",
-  heading: "Shops and Establishments in Maharashtra.",
+  heading: "Shop Act licence in Maharashtra.",
   lede: "An establishment with ten or more workers registers online within 60 days of starting, and one with fewer files a one-time intimation. The Rules set no fee, only an online service charge, and a certificate runs for up to ten years.",
   glance: [
     { label: "Register from", note: "intimation below 10", value: "10 workers", key: true },

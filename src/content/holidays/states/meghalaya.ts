@@ -33,10 +33,13 @@ import type { HolidayStateDetail } from "../types";
  * 22 June (Rev. Thomas Jones Day, seven districts only) and the up to three
  * local holidays each Deputy Commissioner may declare.
  *
- * In review (3 Dec 2026): only Keka matches either list date for date.
- * Hyring and publicholidays.in were compared and differ from the
- * notification (Holi on 22 March 2027 against its 23 March; old Dussehra
- * dates for 2026), so they are not listed as secondaries.
+ * Published 22 Dec 2026: the 2027 list matches Keka and SarkariJobs date
+ * for date (factoHR too, general holidays only). No publisher carries the
+ * 2026 list as amended in full: Keka has every date as first notified, the
+ * corrigendum's 20 and 21 October included, and the later changes are
+ * confirmed by TeamLease RegTech (October), DCPSOL (28 May) and The
+ * Sentinel (the December compensatory days). Hyring and publicholidays.in
+ * differ from the notifications and are not used.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "meghalaya",
@@ -84,7 +87,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/meghalaya", agrees: "all 23 general and 10 restricted dates and the notification number" },
-        { publisher: "TeamLease RegTech", url: "https://teamleaseregtech.com/updates/article/61454/govt-of-meghalaya-issued-a-notification-regarding-general-local-specia/", date: "2026-11-20", agrees: "the notification number and date, 23 general and 22 Negotiable Instruments Act holidays, 2 restricted and the 22 June special holiday" },
+        { publisher: "SarkariJobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/meghalaya/", date: "2026-12-13", agrees: "all 23 general and 10 restricted dates, the 22 June special holiday and the 22 Negotiable Instruments Act days" },
       ],
     },
     2026: {
@@ -250,5 +253,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { list: "23 holidays, notified 15 Oct 2026", factory: "4 a year for shops: national days only" },
-  checked: "2026-12-19",
+  checked: "2026-12-22",
 };

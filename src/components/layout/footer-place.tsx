@@ -156,20 +156,18 @@ export function RateDoor() {
   );
 }
 
-/** "Looking for work? Jobs in Haridwar": the visitor's place(s), else /jobs with every market. */
+/** "Looking for work? Jobs in Haridwar" once we are sure of the place (a location guess alone is often wrong), else /jobs with every market. */
 export function JobsDoor({ locale }: { locale: Locale }) {
-  const ids = useVisitorContext()?.sides.jobs ?? [];
+  const id = sureOf(useVisitorContext(), "jobs");
   const jobsLocale = useJobsLocale(locale);
   const arrow = <ArrowRight size={16} aria-hidden="true" />;
   return (
     <p lang={locale} data-aud="jobs">
       <span>{WORK_DOOR[locale].lead} </span>
-      {ids.length ? (
-        ids.map((id) => (
-          <NextLink key={id} href={jobsAreaHref(id, jobsLocale)} onClick={pick(id, "jobs", ids)}>
-            {JOBS_AREA_LABEL[locale][id] ?? WORK_DOOR[locale].label} {arrow}
-          </NextLink>
-        ))
+      {id ? (
+        <NextLink href={jobsAreaHref(id, jobsLocale)} onClick={pick(id, "jobs", [id])}>
+          {JOBS_AREA_LABEL[locale][id] ?? WORK_DOOR[locale].label} {arrow}
+        </NextLink>
       ) : (
         <JobsLink path="/jobs" locale={locale} onClick={() => noteAudience("jobs")}>
           {WORK_DOOR[locale].label} {arrow}
@@ -189,7 +187,7 @@ export function JobsColumn({ locale, roles, details }: { locale: Locale; roles: 
   const ctx = useVisitorContext();
   const t = JOBS_NAV[locale];
   const sure = sureOf(ctx, "jobs");
-  const theirs = ctx?.sides.jobs ?? [];
+  const theirs = sure ? [sure] : [];
   const places = theirs.map((id) => ({ id, href: jobsAreaHref(id, locale) })).filter((p) => p.href !== pathname);
   const work = (ctx?.work.roles ?? []).flatMap((r) => roles.filter((x) => x.role === r)).map((r) => ({ ...r, href: nearestLocalePath(`/jobs/${r.role}`, locale) })).filter((r) => r.href !== pathname);
   return (

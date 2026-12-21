@@ -203,8 +203,8 @@ roles inside by `.ctx-w`.
 | Footer, business: Locations | The region's own areas | Decided market(s) first | Alphabetical |
 | Footer, business: Resources | The wages (else holidays) of the visitor's state | Same | The IP's state, else the index |
 | Footer, resources: state column, on pages about no state | The state last read about, else the market's | Same | The IP's state, else none |
-| Footer: Jobs door | "Jobs in Haridwar"; first of the doors for a job seeker | The market(s), labelled | `/jobs` |
-| Footer, jobs: first column | The market's jobs, the visitor's work, Apply on that market's form | The market(s) and the work | Open jobs, `/jobs/apply` |
+| Footer: Jobs door | "Jobs in Haridwar"; first of the doors for a job seeker | `/jobs` | `/jobs` |
+| Footer, jobs: first column | The market's jobs, the visitor's work, Apply on that market's form | The work, open jobs, `/jobs/apply` | Same |
 
 **The footer** (22 Dec 2026, docs/footer.md) is below the fold, so its parts
 that change content read the context after hydration

@@ -25,8 +25,10 @@ This is an on-site SEO foundation. Search positions are not measured or guarante
 
 ## Photography
 
-`public/assets/images/warehouse.webp` is an optimized stock photograph from Pexels:
-https://www.pexels.com/photo/men-working-in-factory-warehouse-4483772/
+`public/assets/images/packing-line.webp` (home hero since 22 Dec 2026, owner's pick from the hero candidates board) is an optimized stock photograph from Unsplash, free licence, shot in an Indian garment plant:
+https://unsplash.com/photos/workers-are-busy-in-an-industrial-garment-factory-Mv4gduCPx5Q
+
+It replaced `warehouse.webp` (Pexels 4483772, a European cold store), which did not look like India.
 
 It is illustrative, not evidence of a Vayasya client site. No claim about company facilities or personnel is attached to it. Genuine company photography would make a stronger replacement when available.
 

@@ -35,8 +35,8 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Tripura's Act and the Commissionerate of Taxes and Excise",
   figure: {
-    heading: "Three bands on the month's gross income.",
-    intro: "In force since 25 July 2018, as corrected on 30 October 2018. A year comes to ₹1,800 in the middle band and ₹2,496 at the top.",
+    heading: "Professional tax slab in Tripura.",
+    intro: "In force since 25 July 2018, as corrected on 30 October 2018. A year comes to ₹1,800 in the middle slab and ₹2,496 at the top.",
   },
   calculatorNote: "The employer deducts it every month and pays the year's tax into the treasury before filing Form VII by 30 April.",
   rules: [
@@ -76,7 +76,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Tripura?",
-      answer: "Three bands on monthly gross income: nil up to ₹7,500, ₹150 a month from ₹7,501 to ₹15,000, and ₹208 a month above ₹15,000. A year at the top band comes to ₹2,496.",
+      answer: "Three slabs on monthly gross income: nil up to ₹7,500, ₹150 a month from ₹7,501 to ₹15,000, and ₹208 a month above ₹15,000. A year at the top slab comes to ₹2,496.",
     },
     {
       question: "When is professional tax due in Tripura?",
@@ -99,7 +99,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "tr-pt-2018-corrigendum",
-      title: "Corrigendum to the notification of 25 July 2018 (band (ii) to read ₹7,501 to ₹15,000), Tripura Gazette Extraordinary No. 1031",
+      title: "Corrigendum to the notification of 25 July 2018 (slab (ii) to read ₹7,501 to ₹15,000), Tripura Gazette Extraordinary No. 1031",
       number: "F.II-1(7)-TAX/99(P-I)",
       date: "2018-10-30",
       authority: "Finance Department (Taxes and Excise), Government of Tripura",
@@ -139,7 +139,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "tr-pt-portal",
-      title: "Profession Tax portal, Tax Details: the salary bands and the ₹2,500 a year for manpower and private security providers, as listed on 1 December 2026",
+      title: "Profession Tax portal, Tax Details: the salary slabs and the ₹2,500 a year for manpower and private security providers, as listed on 1 December 2026",
       number: "ptax.tripura.gov.in",
       date: "2026-12-01",
       authority: "Commissionerate of Taxes and Excise, Government of Tripura",

@@ -23,10 +23,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Karnataka.",
   lede: "₹50 a year from each worker and ₹100 from the employer, paid online by 15 January for the year before. The State Government adds ₹50 for each worker.",
   glance: [
-    { label: "Worker pays", note: "a year", value: "₹50" },
-    { label: "Employer pays", note: "a year, for each worker", value: "₹100", key: true },
-    { label: "Government adds", note: "a year, for each worker", value: "₹50" },
-    { label: "Due", note: "for the year before", value: "15 Jan" },
+    { label: "Employee contribution", note: "per year", value: "₹50" },
+    { label: "Employer contribution", note: "per year, per employee", value: "₹100", key: true },
+    { label: "Government adds", note: "per year, per employee", value: "₹50" },
+    { label: "Due date", note: "for the year before", value: "15 Jan" },
   ],
   figure: {
     heading: "₹150 a year for each worker.",

@@ -19,10 +19,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Telangana.",
   lede: "₹2 a year from each worker and ₹5 from the employer, paid by 31 January for the year to 31 December, with Form F.",
   glance: [
-    { label: "Worker pays", note: "a year", value: "₹2" },
-    { label: "Employer pays", note: "a year, for each worker", value: "₹5", key: true },
+    { label: "Employee contribution", note: "per year", value: "₹2" },
+    { label: "Employer contribution", note: "per year, per employee", value: "₹5", key: true },
     { label: "Shops covered from", value: "20 persons" },
-    { label: "Due", note: "with Form F", value: "31 Jan" },
+    { label: "Due date", note: "with Form F", value: "31 Jan" },
   ],
   figure: {
     heading: "₹7 a year for each worker.",

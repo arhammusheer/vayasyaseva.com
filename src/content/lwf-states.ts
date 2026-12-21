@@ -92,10 +92,10 @@ export const lwfBespoke: Record<"haryana" | "delhi", LwfStateDetail> = {
     heading: "Labour Welfare Fund in Haryana.",
     lede: "Each worker pays 0.2% of wages, up to ₹35 a month, and the employer pays twice that. The employer deposits both shares online once a year, before 31 December.",
     glance: [
-      { label: "Worker pays", note: "of wages, up to ₹35 a month", value: "0.2%" },
-      { label: "Employer pays", note: "up to ₹70 a month", value: "Twice", key: true },
+      { label: "Employee contribution", note: "of wages, up to ₹35 a month", value: "0.2%" },
+      { label: "Employer contribution", note: "up to ₹70 a month", value: "Twice", key: true },
       { label: "The cap starts at", note: "monthly wages", value: "₹17,500" },
-      { label: "Due", note: "once a year", value: "31 Dec" },
+      { label: "Due date", note: "once a year", value: "31 Dec" },
     ],
     figure: {
       heading: "Capped at ₹35 a month.",
@@ -156,10 +156,10 @@ export const lwfBespoke: Record<"haryana" | "delhi", LwfStateDetail> = {
     heading: "Labour Welfare Fund in Delhi.",
     lede: "A fixed amount for each worker, twice a year: ₹0.75 from the worker and ₹2.25 from the employer, deposited before 15 July and 15 January. The Government of Delhi adds ₹1.50.",
     glance: [
-      { label: "Worker pays", note: "each half-year", value: "₹0.75" },
-      { label: "Employer pays", note: "each half-year", value: "₹2.25", key: true },
-      { label: "Covered from", value: "5 persons" },
-      { label: "Due", value: "15 Jul, 15 Jan" },
+      { label: "Employee contribution", note: "per half-year", value: "₹0.75" },
+      { label: "Employer contribution", note: "per half-year", value: "₹2.25", key: true },
+      { label: "Applicable from", value: "5 persons" },
+      { label: "Due date", value: "15 Jul, 15 Jan" },
     ],
     figure: {
       heading: "Twice a year, by headcount.",

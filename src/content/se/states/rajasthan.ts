@@ -67,7 +67,7 @@ export const seState: SeStateDetail = {
   title: "Shop Act Licence in Rajasthan 2026: Fee, Validity",
   description:
     "Rajasthan shop registration: 11 or more employees register within 30 days for a one-time fee of ₹20,000 to ₹1,50,000. Up to 10 are exempt. 10 hours a day.",
-  heading: "Shops and Establishments in Rajasthan.",
+  heading: "Shop Act licence in Rajasthan.",
   lede: "A shop or commercial establishment in Rajasthan with 11 or more employees registers within 30 days of starting and pays a one-time fee by headcount. Up to 10 employees, registration is not needed, but the rest of the Act applies.",
   glance: [
     { label: "Register from", note: "employees", value: "11", key: true },

@@ -7,7 +7,7 @@ import type { PtStateDetail } from "../types";
  * proviso: armed forces and co-operative societies), the Second Amendment
  * Act, 2002 (s.4 proviso: Schedule changed by notification) and the
  * Taxation Department's notification of 11 Jul 2024, which re-issued the
- * salary bands of 24 May 2013 unchanged.
+ * salary slabs of 24 May 2013 unchanged.
  *
  * Left out, not confirmed: the start date the 2024 notification intends
  * ("assessment year 2023-2024 with reference to ... 2024-2025"; salary rates
@@ -31,9 +31,9 @@ export const ptState: PtStateDetail = {
   ],
   title: "Professional Tax in Mizoram 2026: Slabs, Due Date",
   description:
-    "Mizoram professional tax for employers: seven bands from nil up to ₹5,000 a month to ₹208 above ₹20,000. The employer pays it within 30 days of deducting it.",
+    "Mizoram professional tax for employers: seven slabs from nil up to ₹5,000 a month to ₹208 above ₹20,000. The employer pays it within 30 days of deducting it.",
   heading: "Professional Tax in Mizoram.",
-  lede: "A worker earning above ₹20,000 a month pays ₹208; below that, six bands step down to nil at ₹5,000 or less. The employer deducts it and pays it into the treasury within 30 days.",
+  lede: "A worker earning above ₹20,000 a month pays ₹208; below that, six slabs step down to nil at ₹5,000 or less. The employer deducts it and pays it into the treasury within 30 days.",
   glance: [
     { label: "From a salary of", note: "a month", value: "₹5,001" },
     { label: "₹15,001 to ₹20,000", note: "a month", value: "₹195" },
@@ -42,8 +42,8 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Mizoram's Act and the Taxation Department",
   figure: {
-    heading: "Seven bands on the month's gross income.",
-    intro: "As the Taxation Department notified them on 11 July 2024, unchanged for salaries since 2013. Each band also has a yearly lump sum, ₹2,500 at the top.",
+    heading: "Professional tax slab in Mizoram.",
+    intro: "As the Taxation Department notified them on 11 July 2024, unchanged for salaries since 2013. Each slab also has a yearly lump sum, ₹2,500 at the top.",
   },
   calculatorNote: "The employer deducts it from pay and pays it into a Government treasury within 30 days of the deduction.",
   rules: [
@@ -51,7 +51,7 @@ export const ptState: PtStateDetail = {
       heading: "Who pays",
       rows: [
         { label: "Workers", text: "Anyone whose total gross income for the month is above ₹5,000." },
-        { label: "Lump sum", text: "Instead of the monthly rate, the Schedule lets the worker pay a yearly lump sum: ₹900, ₹1,440, ₹1,800, ₹2,160, ₹2,340 or ₹2,500, by band." },
+        { label: "Lump sum", text: "Instead of the monthly rate, the Schedule lets the worker pay a yearly lump sum: ₹900, ₹1,440, ₹1,800, ₹2,160, ₹2,340 or ₹2,500, as per slab." },
         { label: "Left out", text: "Members of the armed forces, and registered co-operative societies." },
         { label: "Where", text: "The Act does not extend to the areas of the Lai, Mara and Chakma Autonomous District Councils." },
       ],
@@ -83,7 +83,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Mizoram?",
-      answer: "Seven bands on monthly gross income: nil up to ₹5,000, then ₹75, ₹120, ₹150, ₹180 and ₹195, and ₹208 a month above ₹20,000. Each band can instead be paid as a yearly lump sum, ₹2,500 at the top.",
+      answer: "Seven slabs on monthly gross income: nil up to ₹5,000, then ₹75, ₹120, ₹150, ₹180 and ₹195, and ₹208 a month above ₹20,000. Each slab can instead be paid as a yearly lump sum, ₹2,500 at the top.",
     },
     {
       question: "When is professional tax paid in Mizoram?",
@@ -91,14 +91,14 @@ export const ptState: PtStateDetail = {
     },
     {
       question: "Do contractors pay professional tax in Mizoram?",
-      answer: "Yes. A contractor or supplier pays 2% of its total contracted amount, up to ₹2,500 a year, for itself. Its workers pay by their own salary band.",
+      answer: "Yes. A contractor or supplier pays 2% of its total contracted amount, up to ₹2,500 a year, for itself. Its workers pay by their own salary slab.",
     },
   ],
   sourceIds: ["mz-pt-2024", "mz-pt-2013", "mz-pt-act", "mz-pt-1997", "mz-pt-2002", "constitution-276"],
   sources: [
     {
       id: "mz-pt-2024",
-      title: "Notification modifying the Schedule (entry 1: seven bands on total gross monthly income, nil up to ₹5,000 to ₹208 a month above ₹20,000, or a yearly lump sum; entry 5: contractors 2% up to ₹2,500)",
+      title: "Notification modifying the Schedule (entry 1: seven slabs on total gross monthly income, nil up to ₹5,000 to ₹208 a month above ₹20,000, or a yearly lump sum; entry 5: contractors 2% up to ₹2,500)",
       number: "J.17011/1/2017-TAX",
       date: "2024-07-11",
       authority: "Taxation Department, Government of Mizoram",
@@ -106,7 +106,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "mz-pt-2013",
-      title: "Notification revising the Schedule with effect from assessment year 2013-14 (the salary bands re-issued in 2024)",
+      title: "Notification revising the Schedule with effect from assessment year 2013-14 (the salary slabs re-issued in 2024)",
       number: "J.17011/1/96-TAX",
       date: "2013-05-24",
       authority: "Taxation Department, Government of Mizoram",

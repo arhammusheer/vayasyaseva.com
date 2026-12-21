@@ -64,18 +64,18 @@ export const seState: SeStateDetail = {
   title: "Shop Registration in West Bengal 2026: Fee, Renewal",
   description:
     "West Bengal shops and establishments register within 30 days whatever their size: ₹25 to ₹250 by headcount, deemed renewed with no renewal fee since 2018.",
-  heading: "Shops and Establishments in West Bengal.",
+  heading: "Shop and establishment registration in West Bengal.",
   lede: "Every shop and establishment in West Bengal registers within 30 days of starting business, whatever its headcount, for a fee of ₹25 to ₹250. The certificate runs in three-year terms and has been deemed renewed, with no renewal fee, since December 2018.",
   glance: [
     { label: "Register within", note: "of starting business", value: "30 days", key: true },
     { label: "Fee", note: "by headcount and type", value: "₹25 to ₹250" },
     { label: "Renewal fee", note: "deemed renewed since 2018", value: "Nil" },
-    { label: "Working day", note: "48 hours a week", value: "8½ hours" },
+    { label: "Working day", note: "up to 12 with overtime", value: "8½ hours" },
   ],
   updatedFrom: "West Bengal's Shops and Establishments Act, its Rules and the Labour Department's notifications",
   figure: {
     heading: "8½ hours a day, 48 a week.",
-    intro: "The Act's day for an adult: no more than 5½ hours before an hour's rest, and the whole day within 10½ hours.",
+    intro: "The Act's day for an adult: no more than 5½ hours before an hour's rest, and the whole day within 10½ hours. From 29 May 2026, registered shops and establishments can work up to 12 hours a day, including overtime.",
   },
   calculatorNote:
     "Apply on Silpasathi in Form B with the fee; the certificate is issued as soon as the application is complete and the fee paid. In municipal areas one application can cover the trade licence as well.",

@@ -69,7 +69,7 @@ export const seState: SeStateDetail = {
   title: "Shop Registration in Uttarakhand 2026: 20+, No Fee",
   description:
     "Uttarakhand shop registration: the Act applies from 20 employees, registration is free and needs no renewal. 10 hours a day, 48 a week, overtime at twice.",
-  heading: "Shops and Establishments in Uttarakhand.",
+  heading: "Shop and establishment registration in Uttarakhand.",
   lede: "A shop or establishment in Uttarakhand with 20 or more employees registers online and receives a labour identification number. There is no fee and no renewal.",
   glance: [
     { label: "Register from", note: "employees", value: "20", key: true },

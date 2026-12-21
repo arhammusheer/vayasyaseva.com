@@ -23,10 +23,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Odisha.",
   lede: "₹20 a year from each worker and ₹40 a year from the employer for each worker. The employer pays both shares before 15 January and 15 July, with a statement in Form F.",
   glance: [
-    { label: "Worker pays", note: "a year", value: "₹20" },
-    { label: "Employer pays", note: "a year", value: "₹40", key: true },
-    { label: "Covered from", note: "shops and other establishments", value: "20 persons" },
-    { label: "Due", value: "15 Jan, 15 Jul" },
+    { label: "Employee contribution", note: "per year", value: "₹20" },
+    { label: "Employer contribution", note: "per year", value: "₹40", key: true },
+    { label: "Applicable from", note: "shops and other establishments", value: "20 persons" },
+    { label: "Due date", value: "15 Jan, 15 Jul" },
   ],
   figure: {
     heading: "₹60 a year for each worker.",

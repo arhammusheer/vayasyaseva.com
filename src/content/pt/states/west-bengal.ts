@@ -9,10 +9,10 @@ import type { PtStateDetail } from "../types";
  * supplied; the Schedule notified under a new s.3(2A)), notification
  * 1406-F.T. (those provisions from 1 Oct 2026), and the substituted Schedule
  * as published in the Kolkata Gazette by 1407-F.T. on 18 Aug 2026 (salary
- * bands and Part B from 1 Oct 2026).
+ * slabs and Part B from 1 Oct 2026).
  *
  * The final notification (reported as 1607-F.T., 16 Sep 2026) was not found
- * on a government site; the bands come from the Gazette text of 1407-F.T.,
+ * on a government site; the slabs come from the Gazette text of 1407-F.T.,
  * and the page says "notified for 1 October 2026" without quoting the final
  * text. Left out, not confirmed: whether returns are now annual for every
  * employer or quarterly above ₹30,000 of tax a year, the late fee under
@@ -34,7 +34,7 @@ export const ptState: PtStateDetail = {
   description:
     "West Bengal professional tax from 1 October 2026: nil up to ₹20,000 a month, then ₹100 to ₹208. The employer deducts it and pays within 21 days of month-end.",
   heading: "Professional Tax in West Bengal.",
-  lede: "From 1 October 2026, salaries up to ₹20,000 a month pay nothing and those above pay ₹100 to ₹208 a month, by band, as notified for that date. The employer deducts it and pays it within 21 days of the month's end.",
+  lede: "From 1 October 2026, salaries up to ₹20,000 a month pay nothing and those above pay ₹100 to ₹208 a month, as per slab, as notified for that date. The employer deducts it and pays it within 21 days of the month's end.",
   glance: [
     { label: "No tax up to", note: "a month", value: "₹20,000" },
     { label: "₹20,001 to ₹30,000", note: "a month", value: "₹100", key: true },
@@ -43,15 +43,15 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "West Bengal's Act, the Finance Act, 2026 and the Directorate of Commercial Taxes",
   figure: {
-    heading: "Five bands on the month's salary.",
-    intro: "The bands notified for salaries from 1 October 2026.",
+    heading: "Professional tax slab in West Bengal.",
+    intro: "The slabs notified for salaries from 1 October 2026.",
   },
   calculatorNote: "The employer deducts it from salary and pays it within 21 days of the month's end; the last month of a return period is paid before filing the Form III return.",
   rules: [
     {
       heading: "Who pays",
       rows: [
-        { label: "Workers", text: "Anyone whose salary or wage for the month is more than ₹20,000, from 1 October 2026. Until then the threshold was ₹10,000 and the top band ₹200 a month, above ₹40,000." },
+        { label: "Workers", text: "Anyone whose salary or wage for the month is more than ₹20,000, from 1 October 2026. Until then the threshold was ₹10,000 and the top slab ₹200 a month, above ₹40,000." },
         { label: "Left out", text: "Members of the Army, Navy and Air Force serving in the State, and members of the Border Security Force on active duty." },
       ],
     },
@@ -85,7 +85,7 @@ export const ptState: PtStateDetail = {
     },
     {
       question: "When do the new professional tax rates in West Bengal apply?",
-      answer: "To salaries from 1 October 2026, under the Schedule notified for that date through the West Bengal Finance Act, 2026. The threshold rises from ₹10,000 to ₹20,000 a month and the top band from ₹200 to ₹208.",
+      answer: "To salaries from 1 October 2026, under the Schedule notified for that date through the West Bengal Finance Act, 2026. The threshold rises from ₹10,000 to ₹20,000 a month and the top slab from ₹200 to ₹208.",
     },
     {
       question: "Does a contractor from outside West Bengal deduct professional tax?",
@@ -128,7 +128,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "wb-pt-schedule-2026",
-      title: "New Schedule under section 3(2A): salary bands from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
+      title: "New Schedule under section 3(2A): salary slabs from ₹20,000 (nil) to above ₹1,00,000 (₹208 a month) from 1 October 2026, as published in the Kolkata Gazette for objections",
       number: "1407-F.T.",
       date: "2026-08-18",
       authority: "Finance Department (Revenue), Government of West Bengal",
@@ -136,7 +136,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "wb-pt-schedule-2014",
-      title: "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the bands before 1 October 2026)",
+      title: "Schedule from 1 April 2014: salaries up to ₹10,000 nil, ₹110 to ₹200 a month above (the slabs before 1 October 2026)",
       number: "440-L read with 848-F.T.",
       date: "2014-05-28",
       authority: "Directorate of Commercial Taxes, West Bengal",

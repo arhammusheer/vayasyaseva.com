@@ -23,15 +23,15 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Madhya Pradesh.",
   lede: "₹10 from each worker and ₹50 from the employer every six months, deposited before 15 July and 15 January. From 30 January 2026 the employer's share is at least ₹2,500 a half-year.",
   glance: [
-    { label: "Worker pays", note: "each half-year", value: "₹10" },
-    { label: "Employer pays", note: "a worker, each half-year", value: "₹50", key: true },
+    { label: "Employee contribution", note: "per half-year", value: "₹10" },
+    { label: "Employer contribution", note: "per employee, per half-year", value: "₹50", key: true },
     { label: "Employer's minimum", note: "each half-year", value: "₹2,500" },
-    { label: "Due", value: "15 Jul, 15 Jan" },
+    { label: "Due date", value: "15 Jul, 15 Jan" },
   ],
   figure: {
     // The bars show the per-worker shares; the floor is said here, not drawn (audit, 10 Dec 2026).
-    heading: "₹60 for each worker every half-year.",
-    intro: "₹10 from the worker and ₹50 from the employer. The employer pays at least ₹2,500 a half-year, so a unit with up to 50 workers pays the minimum.",
+    heading: "Employer contribution: minimum ₹2,500 per half-year.",
+    intro: "₹10 per employee, deducted from wages. The employer pays ₹50 per employee, subject to a minimum of ₹2,500, so a unit with up to 50 employees pays ₹2,500. The amounts below are for units with more than 50 employees.",
   },
   calculator: { intro: "For one half-year, by the workers on the register on 30 June or 31 December. The employer's share is at least ₹2,500." },
   scheme: {

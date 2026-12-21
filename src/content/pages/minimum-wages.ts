@@ -61,6 +61,8 @@ export type WageStateCopy = {
   answer: string;
   /** Uttarakhand: which of its two tables applies, as a switch above them. legend: the question, where "Where do you work?" does not fit (the central sphere's tables are by work). */
   whichTable?: { rule: string; labels: Record<string, string>; legend?: string };
+  /** A line under a table's heading, by table id: who it is for, where a reader could take the wrong one (22 Dec 2026). */
+  tableNotes?: Record<string, string>;
   /** One line under the tables. */
   note?: { text: string; link: LinkItem };
   /** A second line under the tables, pointing to another page (Delhi: the central sphere's rates). */
@@ -272,6 +274,9 @@ const copy: Record<WageStateSlug, ((s: WageState) => WageStateCopy) | undefined>
       title: (year) => `Andhra Pradesh Minimum Wages${year ? ` ${year}` : ""}: All Employments`,
       description: `AP minimum wage from ${formatShortDate(from)}: ${formatRupees(u.monthly)} a month unskilled in factories, basic plus VDA, and every scheduled employment. ${stamp([s])}.`,
       answer: `From ${formatDate(from)}, unskilled work in an Andhra Pradesh factory pays at least ${formatRupees(u.monthly)} a month, basic wage plus VDA. Shops, hotels, security, construction and the other scheduled employments each have their own rates, below.`,
+      tableNotes: {
+        "contract-labour": `A contract worker in a factory, shop or other scheduled employment is also entitled to the minimum wage of that employment. For unskilled factory work that is the higher rate, ${formatRupees(u.monthly)} per month.`,
+      },
       note: {
         text: `Each notification's VDA moves with the price index the Commissioner of Labour declares every April and October: ${cpi.industrial.toLocaleString("en-IN")} points for industrial workers from ${formatDate(cpi.effectiveFrom)}.`,
         link: { href: "/minimum-wages/vda", label: "VDA revisions by state" },
@@ -714,10 +719,20 @@ export const wageUi = {
     /** Andhra Pradesh: each notification links its basic wage to a price index, so each has its own VDA. */
     introIndex: (name: string, count: number, date: string) =>
       `${name} sets its minimum wages in ${count} notifications, each for its own kind of work. The figures below are the notification's basic wage plus the VDA in force from ${date}, a month unless a row says otherwise; piece rates, and the few notifications with no VDA, show the rate as fixed. The VDA differs by notification: the points the price index has risen above the notification's base, times its rate per point.`,
-    find: "Find your work",
+    find: "Search your industry or designation",
     introOneRate: (name: string) => `${name}'s rates above cover every kind of work in this list, except the rows that show their own rates or say why none are shown.`,
-    findHint: "For example hotel, bakery or school",
-    noMatch: "Nothing matches. Try another word, or clear the box to see the full list.",
+    /** Three kinds of work the list has: the central sphere has no hotels. */
+    findHint: (employments: string[]) => {
+      const text = employments.join(" ").toLowerCase();
+      const have = ["hotel", "bakery", "school", "hospital", "construction", "loading", "mines"].filter((w) => text.includes(w.slice(0, 5)));
+      return `For example ${have.slice(0, 2).join(", ")} or ${have[2]}`;
+    },
+    /** The list names businesses; people type jobs. */
+    noMatch: "No match. The list goes by industry, not designation: a security guard, driver or helper gets the rate of the establishment they work in, as per skill category. Search by industry instead.",
+    /** Where the list takes in every shop, office and factory (Delhi, Haryana, Punjab), a job not named in it is still covered. */
+    noMatchAllCovered: (name: string) => `The rates above apply. ${name}'s list covers all shops, offices and factories, so a security guard, driver or helper gets the rate as per skill category.`,
+    found: "Covered:",
+    jobsOnly: "No industry by that name. These industries have it as a designation, each with its own rate.",
     only: (amount: string, unit?: string) => `${amount}${unit ? ` ${unit.toLowerCase()}` : ""}`,
     work: "Work",
     from: (amount: string, unit?: string) => `From ${amount}${unit ? ` ${unit.toLowerCase()}` : ""}`,

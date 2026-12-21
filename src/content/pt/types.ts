@@ -49,6 +49,11 @@ export type PtStateDetail = {
   annualSplit?: PtAnnualSplit;
   /** Who sets the actual rate where it varies by place (local bodies), shown under the ladder. */
   localBodyNote?: string;
+  /**
+   * Local bodies that charge their own rates: `rest` names the places `slabs`
+   * applies to. Both the figure and the calculator offer the choice.
+   */
+  places?: { rest: string; own: { name: string; slabs: PtSlab[] }[] };
   /** Before " | Vayasya Seva": at most 55 characters. */
   title: string;
   /** 140 to 160 characters. */

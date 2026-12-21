@@ -126,7 +126,7 @@ export const professionalTaxTopic: TopicPage = {
   glance: [
     { label: "Most a person pays", note: "a year, Article 276(2)", value: "₹2,500", key: true },
     { label: "States that levy it", note: "with union territories", value: "20" },
-    { label: "Maharashtra, top band", note: "₹300 in February", value: "₹200" },
+    { label: "Maharashtra, top slab", note: "₹300 in February", value: "₹200" },
     { label: "Repealed", note: "from 1 April 2026", value: "Odisha" },
   ],
   updatedFrom: "the Constitution and each state's Acts and notifications",
@@ -142,7 +142,7 @@ export const professionalTaxTopic: TopicPage = {
     },
     {
       question: "Which state's tax applies to a worker?",
-      answer: "The state where the worker is employed. A contractor with workers in two states deducts each state's tax on its own bands, and registers as an employer in each state that levies one.",
+      answer: "The state where the worker is employed. A contractor with workers in two states deducts each state's tax on its own slabs, and registers as an employer in each state that levies one.",
     },
   ],
   sources: ["constitution-276", "ka-pt-act", "ka-pt-2025", "pb-psdt-act", "br-pt-act-2011", "py-pt-2017", "ml-pt-2022", "nl-pt-act", "sk-pt-act", "jk-pt-2021", "od-pt-repeal-2026", "cg-pt-2011"],

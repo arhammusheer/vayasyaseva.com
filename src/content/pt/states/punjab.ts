@@ -41,7 +41,7 @@ export const ptState: PtStateDetail = {
   updatedFrom: "Punjab's Act and the Department of Excise and Taxation",
   figure: {
     heading: "₹200 a month, for income-tax payers.",
-    intro: "No salary bands: one flat amount for anyone whose income is above the income-tax threshold.",
+    intro: "No salary slabs: one flat amount for anyone whose income is above the income-tax threshold.",
   },
   calculatorNote: "The employer deducts ₹200 a month from workers who pay income tax and deposits it by the last day of the next month.",
   rules: [

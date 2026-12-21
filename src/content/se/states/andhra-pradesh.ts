@@ -54,7 +54,7 @@ export const seState: SeStateDetail = {
   title: "Shop Act Registration in Andhra Pradesh 2026: Fee",
   description:
     "Andhra Pradesh shops and establishments: register within 30 days, any size, ₹30 to ₹2,500 a year by headcount, renewed online. 10-hour day since November 2025.",
-  heading: "Shops and Establishments in Andhra Pradesh.",
+  heading: "Shop and establishment registration in Andhra Pradesh.",
   lede: "Every shop and establishment in Andhra Pradesh registers within 30 days of starting work, even with no employees, for ₹30 to ₹2,500 a year by headcount, and renews online. Since 3 November 2025 the working day may be 10 hours, within 48 a week.",
   glance: [
     { label: "Register within", note: "of starting work", value: "30 days" },

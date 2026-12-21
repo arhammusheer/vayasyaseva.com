@@ -35,6 +35,8 @@ body:lang(te) {
 }
 
 @theme inline {
+  --default-transition-duration: var(--motion-fast);
+  --default-transition-timing-function: var(--motion-ease);
   /* Fonts — Anek display, Hind body, JetBrains Mono data, each script in its own cut
      (src/lib/fonts.ts). The stacks are runtime variables (body, above) so
      Punjabi pages can put Gurmukhi before Devanagari. */
@@ -176,13 +178,21 @@ body:lang(te) {
 }
 
 :root {
-  /* Motion tokens */
-  --motion-fast: 180ms;
-  --motion-base: 320ms;
-  --motion-slow: 450ms;
+  /* Motion, the product kit's three speeds: hover and press, a change in
+     place, something arriving. */
+  --motion-fast: 120ms;
+  --motion-base: 160ms;
+  --motion-slow: 220ms;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --radius: 0.5rem;
+
+  /* Control corners, a quarter of the height as in the product kit (8px on
+     its 32px button): up to 38px high, 40 to 46, 48 to 54, 56 and up. */
+  --corner-s: 8px;
+  --corner-m: 10px;
+  --corner-l: 12px;
+  --corner-xl: 14px;
 
   /* ── Core neutrals ── */
   --neutral-0: #ffffff;
@@ -278,10 +288,22 @@ body:lang(te) {
   --viz-7: #7d98d5;
   --viz-8: #b9e4d1;
 
+  /* ── Warm surfaces and lines (the product kit's, 22 Dec 2026) ──
+     Lines are ink at low strength, so they sit into white, canvas and cream
+     alike; the canvas is a warm off-white in place of a cool grey. */
+  --line-ink: color-mix(in oklab, var(--neutral-900) 72%, var(--gold-950));
+  /* The kit's canvas a touch warmer: across half a screen its mix of gold
+     and cool grey reads green. */
+  --canvas: #fbf8f1;
+  --line-strong: color-mix(in oklab, var(--line-ink) 24%, transparent);
+  /* Neutral parts of a drawn figure, light and mid. */
+  --fill-light: color-mix(in oklab, var(--line-ink) 12%, var(--neutral-0));
+  --fill-mid: color-mix(in oklab, var(--line-ink) 24%, var(--neutral-0));
+
   /* ── Role mappings ── */
   --background: var(--neutral-0);
   --foreground: var(--neutral-900);
-  --subtle: var(--neutral-50);
+  --subtle: var(--canvas);
   --brand-text: var(--gold-700);
 
   /* Card */
@@ -298,23 +320,23 @@ body:lang(te) {
   --primary-foreground: var(--neutral-900);
 
   /* Secondary */
-  --secondary: var(--neutral-50);
+  --secondary: var(--canvas);
   --secondary-foreground: var(--neutral-900);
 
   /* Muted */
-  --muted: var(--neutral-100);
+  --muted: color-mix(in oklab, var(--line-ink) 6%, var(--canvas));
   --muted-foreground: var(--neutral-600);
 
   /* Accent */
-  --accent: var(--neutral-100);
+  --accent: color-mix(in oklab, var(--line-ink) 6%, var(--canvas));
   --accent-foreground: var(--neutral-900);
 
   /* Destructive */
   --destructive: var(--danger);
 
   /* Border */
-  --border: var(--neutral-200);
-  --input: var(--neutral-200);
+  --border: color-mix(in oklab, var(--line-ink) 11%, transparent);
+  --input: var(--line-strong);
   --ring: var(--gold-500);
 
   /* ── Extended palette roles ── */
@@ -376,17 +398,17 @@ body:lang(te) {
     outline-offset: 2px;
   }
   html {
-    scrollbar-color: var(--neutral-400) var(--neutral-50);
+    scrollbar-color: var(--neutral-400) var(--canvas);
   }
   ::-webkit-scrollbar {
     width: 12px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--neutral-50);
+    background: var(--canvas);
   }
   ::-webkit-scrollbar-thumb {
     background: var(--neutral-300);
-    border: 3px solid var(--neutral-50);
+    border: 3px solid var(--canvas);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -647,7 +669,7 @@ body {
   padding: 12px 0;
 }
 a svg {
-  transition: transform 180ms ease;
+  transition: transform var(--motion-base) var(--motion-ease);
   flex-shrink: 0;
 }
 a:hover > svg {
@@ -736,7 +758,7 @@ a:hover > svg {
 }
 .capability-section {
   padding-block: 105px 85px;
-  background: var(--neutral-100);
+  background: var(--canvas);
 }
 .section-intro {
   display: grid;
@@ -762,8 +784,8 @@ a:hover > svg {
   align-items: baseline;
   gap: 40px;
   padding: 32px 0;
-  border-top: 1px solid var(--neutral-200);
-  transition: color 180ms;
+  border-top: 1px solid var(--border);
+  transition: color var(--motion-fast) var(--motion-ease);
 }
 .capability-row:first-child {
   padding-top: 0;
@@ -816,49 +838,80 @@ a:hover > svg {
   margin-bottom: 45px;
 }
 
+/* The closing band. The heading runs the full width on a laptop; the
+   actions sit under it as one block, so nothing floats at the far edge. */
 .contact-invitation {
-  background: var(--gold-50);
-  padding-block: 90px;
-}
-.invitation-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
+  background: var(--gold-500);
+  color: var(--neutral-900);
+  padding-block: clamp(64px, 8vw, 112px);
 }
 .invitation-inner h2 {
-  font-size: clamp(46px, 6vw, 82px);
+  font-size: clamp(48px, 7.2vw, 102px);
   line-height: 1.03;
   font-weight: 500;
-  margin: 30px 0 20px;
 }
-/* The band's one action: an 8px button, dark on the gold band. */
+.invitation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: clamp(32px, 3.6vw, 52px);
+}
+/* Drawn to the proportions of the Vayasya product kit: the corner is a
+   quarter of the height (8px on its 32px button, 14px here), medium weight, a
+   light top edge, no shadow or lift, and a small give under a press. */
 .band-button {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   height: 56px;
-  padding: 0 24px 0 28px;
-  border-radius: 8px;
+  padding: 0 22px 0 26px;
+  border-radius: var(--corner-xl);
   background: var(--neutral-900);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   color: var(--neutral-0);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
   white-space: nowrap;
-  flex-shrink: 0;
   transition:
-    background 160ms ease,
-    transform 160ms ease;
+    background-color var(--motion-fast) var(--motion-ease) cubic-bezier(0.22, 1, 0.36, 1),
+    scale var(--motion-fast) var(--motion-ease) cubic-bezier(0.22, 1, 0.36, 1);
 }
 .band-button svg {
-  order: 2;
   width: 20px;
   height: 20px;
   color: var(--gold-400);
 }
 .band-button:hover {
   background: var(--neutral-800);
-  transform: translateY(-1px);
+}
+.band-button:active {
+  scale: 0.985;
+}
+.band-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.band-phone svg {
+  width: 22px;
+  height: 22px;
+}
+.band-phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+@media (min-width: 768px) {
+  .invitation-inner h2 br {
+    display: none;
+  }
 }
 /* Two sections of one colour: one section's space, not two, and no line across the page. */
 .section-plain + .section-plain,
@@ -1091,21 +1144,6 @@ a:hover > svg {
   
   
   
-  .contact-invitation {
-    padding-block: 60px;
-  }
-  .invitation-inner {
-    align-items: start;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .invitation-inner h2 {
-    font-size: 52px;
-  }
-  .band-button {
-    height: 52px;
-    font-size: 16px;
-  }
   .detail-list summary {
     font-size: 24px;
   }
@@ -1124,7 +1162,7 @@ a:hover > svg {
   background: var(--header-surface);
   color: var(--neutral-900);
   border-bottom: 0;
-  transition: color 180ms ease;
+  transition: color var(--motion-fast) var(--motion-ease);
 }
 .site-header[data-theme="dark"] {
   --header-surface: rgb(15, 23, 42);
@@ -1135,8 +1173,8 @@ a:hover > svg {
 }
 .site-header {
   transition:
-    color 180ms ease,
-    transform 240ms ease;
+    color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-slow) var(--motion-ease);
 }
 .site-header[data-hidden="true"] {
   transform: translateY(-100%);
@@ -1152,7 +1190,7 @@ a:hover > svg {
   width: 43px;
   height: 43px;
   transform-origin: left top;
-  transition: transform 300ms ease-in-out;
+  transition: transform var(--motion-slow) var(--motion-ease);
 }
 /* At the top of the homepage the logo sits larger, then settles on scroll. */
 .site-header[data-home="true"][data-top="true"] .brand-lockup img {
@@ -1237,31 +1275,21 @@ a:hover > svg {
 .header-lang a:is(:lang(pa), :lang(kn), :lang(te)) {
   letter-spacing: 0;
 }
-/* Buttons: 8px radius, weight 600, hover darkens with a slight lift, press settles. */
+/* Buttons follow the product kit: see "Controls" at the end of this file. */
 .header-contact {
   background: var(--gold-500);
   color: var(--neutral-900);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   height: 40px;
   padding: 0 18px 0 20px;
   gap: 10px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
-  transition:
-    background 160ms ease,
-    transform 160ms ease,
-    box-shadow 160ms ease;
 }
 .header-contact:hover {
   background: var(--gold-400);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--gold-700) 60%, transparent);
-}
-.header-contact:active {
-  transform: translateY(0);
-  box-shadow: none;
 }
 .header-contact svg {
   width: 16px;
@@ -1279,25 +1307,15 @@ a:hover > svg {
   color: var(--neutral-900);
   background: var(--gold-500);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--corner-l);
   height: 52px;
   padding: 0 24px 0 28px;
   gap: 14px;
   font-size: 16px;
-  font-weight: 600;
-  transition:
-    background 160ms ease,
-    transform 160ms ease,
-    box-shadow 160ms ease;
+  font-weight: 500;
 }
 .home-hero .light-link:hover {
   background: var(--gold-400);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
-}
-.home-hero .light-link:active {
-  transform: translateY(0);
-  box-shadow: none;
 }
 .home-intro > .eyebrow,
 .section-intro .eyebrow {
@@ -1328,138 +1346,185 @@ a:hover > svg {
 .compliance-inner .light-link {
   border-color: var(--gold-500);
 }
-.contact-invitation {
-  background: var(--gold-500);
-  color: var(--neutral-900);
-}
-/* Footer: one dark surface, two rows, one rule. */
+/* Footer: one template for business, resources and jobs (docs/footer.md). */
 .site-footer {
   background: var(--neutral-950);
   color: var(--neutral-0);
-  padding-top: 64px;
+  padding-top: 72px;
 }
 .footer-main {
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
-  gap: 48px;
-  padding-bottom: 56px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 52px 56px;
+  padding-bottom: 60px;
+}
+.footer-about {
+  grid-row: span 2;
 }
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   font-family: var(--stack-display);
   font-weight: 500;
-  font-size: 26px;
+  font-size: 34px;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
 }
 .footer-brand img {
-  width: 44px;
-  height: 44px;
+  width: 64px;
+  height: 64px;
 }
 .footer-brand span {
   padding-top: 0.12em;
 }
-.footer-brand-script {
-  margin-top: 10px;
-  font-size: 17px;
+.footer-script {
+  margin-top: 14px;
+  font-family: var(--stack-display);
+  font-size: 24px;
   line-height: 1.4;
   color: var(--neutral-300);
 }
-.footer-jobs-door {
-  margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.55;
+.footer-line {
+  margin-top: 22px;
+  max-width: 34ch;
+  line-height: 1.6;
   color: var(--neutral-300);
 }
-.footer-jobs-door svg,
-.footer-utility svg {
-  display: inline-block;
-  margin-left: 4px;
-  vertical-align: -0.15em;
-}
-.footer-jobs-door a {
-  color: var(--neutral-0);
-  text-decoration: underline;
-  text-decoration-color: var(--gold-500);
-  text-underline-offset: 5px;
-}
 .footer-about address {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 12px;
-  margin-top: 24px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  margin-top: 22px;
   font-style: normal;
-  font-size: 15px;
-  color: var(--neutral-200);
 }
-.footer-main nav {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 12px;
-  font-size: 15px;
-}
-.footer-main nav a,
 .footer-about address a {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  color: var(--neutral-200);
-  white-space: nowrap;
+  gap: 10px;
+  min-height: 32px;
 }
-.footer-file > span {
-  margin-left: 8px;
-  font-size: 11px;
-  color: var(--neutral-400);
+.footer-about .footer-phone {
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.footer-phone svg {
+  color: var(--gold-500);
+}
+.footer-columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 40px 32px;
+}
+.footer-columns nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 6px;
 }
 .footer-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--gold-500);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-family: var(--stack-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
 }
-.footer-main a:hover,
-.footer-bottom a:hover {
+.footer-columns a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--neutral-300);
+}
+/* After the visitor's own markets, which .ctx-b moves up. */
+.footer-columns .footer-last {
+  order: 20;
+}
+/* The jobs places: twice as wide, in two columns. */
+.footer-columns .footer-job-places {
+  grid-column: span 2;
+  align-items: stretch;
+}
+.footer-job-places .ctx-j {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 32px;
+  align-items: start;
+}
+.footer-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  align-self: end;
+  color: var(--neutral-300);
+}
+.footer-doors a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-weight: 500;
+  color: var(--neutral-0);
+}
+.footer-doors p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+.footer-doors svg {
   color: var(--gold-500);
 }
-@media (max-width: 1000px) and (min-width: 701px) {
-  /* Tablets: the brand block on its own row, the three columns below. */
-  .footer-main {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .footer-about {
-    grid-column: 1 / -1;
-  }
+.footer-doors a + a {
+  margin-left: 12px;
+}
+.site-footer a {
+  transition: color var(--motion-fast) var(--motion-ease);
+}
+.site-footer a:hover {
+  color: var(--gold-400);
 }
 .footer-bottom {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 24px;
+  gap: 10px 32px;
   border-top: 1px solid var(--neutral-800);
-  padding-block: 22px;
-  font-size: 12px;
+  padding-block: 20px 24px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--neutral-400);
 }
-.footer-legal {
+.footer-bottom > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
-  line-height: 1.6;
+  gap: 2px 24px;
 }
-.footer-bottom > div:last-child a {
+.footer-bottom a {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
+  min-height: 28px;
 }
-.footer-bottom > div:last-child {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 20px;
+@media (max-width: 1100px) {
+  /* Narrow laptops and tablets: the brand on its own row, the columns under it. */
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-about {
+    grid-row: auto;
+  }
+  .footer-line {
+    max-width: 52ch;
+  }
+  .footer-bottom {
+    flex-direction: column;
+  }
 }
 @media (max-width: 1200px) {
   .header-phone {
@@ -1487,28 +1552,68 @@ a:hover > svg {
   }
 }
 @media (max-width: 700px) {
-  /* Phones: about on its own row, the two link columns below. Kept after
-     the base .footer-main rule, which would otherwise win. */
+  /* Phones: two columns, with the longer lists running the full width in
+     two columns of their own. After the base rules, which would otherwise win. */
   .footer-main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px 24px;
+    gap: 40px;
+    padding-bottom: 44px;
   }
-  .footer-about {
-    grid-column: 1 / -1;
+  .footer-brand {
+    font-size: 30px;
+    gap: 14px;
   }
-  .footer-main nav a {
-    white-space: normal;
+  .footer-brand img {
+    width: 56px;
+    height: 56px;
   }
-  /* A third column (Resources) runs full width in two columns of links,
-     so the footer is not one long list on a phone. */
-  .footer-main nav:nth-of-type(3) {
+  .footer-columns {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+  .footer-columns nav {
+    gap: 2px;
+  }
+  .footer-columns nav[data-wide] {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 12px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
   }
-  .footer-main nav:nth-of-type(3) .footer-label {
+  .footer-columns nav[data-wide] .footer-label {
     grid-column: 1 / -1;
+  }
+  /* The jobs places: one row that opens (owner, 1 Dec 2026). */
+  .footer-columns .footer-job-places {
+    grid-column: 1 / -1;
+    display: block;
+  }
+  .footer-job-places > .footer-label {
+    display: none;
+  }
+  .footer-job-places .ctx-j {
+    gap: 2px 24px;
+  }
+  .site-footer .phone-fold-summary {
+    min-height: 48px;
+    font-size: 18px;
+  }
+  .site-footer .phone-fold-summary svg {
+    color: var(--gold-500);
+  }
+  .site-footer .phone-fold[data-open] > .phone-fold-body {
+    padding-block: 4px 0;
+  }
+  .footer-columns a,
+  .footer-doors a {
+    min-height: 40px;
+  }
+  .footer-doors {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .footer-doors a + a {
+    margin-left: 0;
   }
   .header-inner {
     height: 58px;
@@ -1538,11 +1643,7 @@ a:hover > svg {
     min-height: 0;
   }
   .site-footer {
-    padding-top: 48px;
-  }
-  .footer-bottom {
-    flex-direction: column;
-    gap: 12px;
+    padding-top: 52px;
   }
 }
 @media (max-width: 370px) {
@@ -1773,18 +1874,14 @@ a:hover > svg {
   gap: 10px;
   height: 52px;
   padding: 0 28px;
-  border-radius: 8px;
+  border-radius: var(--corner-l);
   background: var(--gold-500);
   color: var(--neutral-900);
   font-size: 16px;
-  font-weight: 600;
-  transition:
-    background 160ms ease,
-    transform 160ms ease;
+  font-weight: 500;
 }
 .jobs-submit:hover:not(:disabled) {
   background: var(--gold-400);
-  transform: translateY(-1px);
 }
 .jobs-submit:disabled {
   opacity: 0.6;
@@ -1861,7 +1958,7 @@ a:hover > svg {
 }
 .jobs-work-link svg {
   color: var(--gold-700);
-  transition: transform 160ms ease;
+  transition: transform var(--motion-fast) var(--motion-ease);
 }
 .jobs-work-link:hover {
   text-decoration: underline;
@@ -1948,18 +2045,17 @@ a:hover > svg {
   gap: 10px;
   height: 44px;
   padding: 0 16px;
-  border-radius: 8px;
-  border: 1px solid var(--neutral-300);
+  border-radius: var(--corner-m);
+  border: 1px solid var(--line-strong);
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
   transition:
-    border-color 160ms ease,
-    transform 160ms ease;
+    border-color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
 }
 .jobs-file-button:hover {
   border-color: var(--gold-500);
-  transform: translateY(-1px);
 }
 .jobs-file-button:focus-within {
   outline: 3px solid color-mix(in srgb, var(--gold-500) 35%, transparent);
@@ -2119,7 +2215,7 @@ a:hover > svg {
   height: 36px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-s);
   background: var(--background);
   font-size: 15px;
   font-weight: 500;
@@ -2364,7 +2460,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
     padding: 10px 16px;
     line-height: 1.3;
     border: 1px solid var(--foreground);
-    border-radius: 8px;
+    border-radius: var(--corner-l);
     color: var(--foreground);
     font-weight: 600;
     text-decoration: none;
@@ -2399,7 +2495,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   }
   .phone-fold-summary svg {
     color: var(--gold-700);
-    transition: transform 0.15s ease;
+    transition: transform var(--motion-fast) var(--motion-ease);
   }
   /* Closed in the HTML itself, so a phone paints it closed: no shift on load. */
   .phone-fold:not([data-open]) > .phone-fold-body {
@@ -2611,7 +2707,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   align-items: center;
   justify-content: center;
   padding: 24px 16px 48px;
-  background: var(--neutral-50);
+  background: var(--canvas);
 }
 .language-picker-inner {
   width: min(100%, 480px);
@@ -2654,7 +2750,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   column-gap: 16px;
   min-height: 64px;
   padding: 18px 0;
-  transition: color 150ms, transform 150ms;
+  transition: color var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease);
 }
 .language-choices a:hover .language-choice-label,
 .language-choices a:focus-visible .language-choice-label {
@@ -2767,7 +2863,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   height: 4px;
   border-radius: 2px;
   background: var(--border);
-  transition: background 200ms ease;
+  transition: background var(--motion-slow) var(--motion-ease);
 }
 .quick-progress span.is-done {
   background: var(--gold-500);
@@ -2884,15 +2980,15 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   min-height: 52px;
   padding: 12px 18px;
   border: 1.5px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-l);
   background: var(--background);
   font-size: 17px;
   line-height: 1.25;
   text-align: left;
   transition:
-    border-color 140ms ease,
-    background 140ms ease,
-    transform 140ms ease;
+    border-color var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
 }
 .quick-pill:hover:not(:disabled) {
   border-color: var(--gold-500);
@@ -2981,32 +3077,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
   color: var(--muted-foreground);
   font-size: 14px;
   text-decoration-color: var(--border);
-}
-/* The jobs footer: its list of places folds into one row on a phone. */
-.footer-fold-links {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 12px;
-}
-@media (max-width: 640px) {
-  .footer-jobs-fold {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-  .footer-jobs-fold .phone-fold {
-    width: 100%;
-  }
-  .site-footer .phone-fold-summary {
-    min-height: 52px;
-    color: var(--neutral-0);
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .site-footer .phone-fold-summary svg {
-    color: var(--gold-400);
-  }
 }
 .quick-pills.is-small .quick-pill {
   min-height: 44px;
@@ -3147,23 +3217,19 @@ html:has(#apply) .ctx-apply .header-contact svg {
   min-height: 72px;
   padding: 8px 18px 8px 11px;
   border: 1px solid var(--gold-100);
-  border-radius: 8px;
+  border-radius: var(--corner-xl);
   background: var(--background);
   color: var(--foreground);
   text-decoration: none;
   box-shadow: 0 1px 2px rgb(72 51 11 / 0.06);
   transition:
-    transform 150ms ease,
-    background-color 150ms ease,
-    border-color 150ms ease;
+    transform var(--motion-fast) var(--motion-ease),
+    background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
   -webkit-tap-highlight-color: transparent;
 }
 .call-line:hover {
   border-color: var(--gold-500);
-  transform: translateY(-1px);
-}
-.call-line:active {
-  transform: scale(0.985);
 }
 .call-line:focus-visible,
 .call-desk-form:focus-visible {
@@ -3276,17 +3342,14 @@ html:has(#apply) .ctx-apply .header-contact svg {
   gap: 8px;
   min-height: 54px;
   margin-top: 28px;
-  border: 1px solid #111111;
-  border-radius: 8px;
+  border: 1px solid var(--neutral-900);
+  border-radius: var(--corner-l);
   background: var(--background);
-  color: #111111;
+  color: var(--neutral-900);
   font-size: 17px;
   font-weight: 600;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-}
-.call-desk-form:active {
-  transform: scale(0.985);
 }
 .call-desk-form svg {
   width: 18px;
@@ -3636,7 +3699,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   color: var(--muted-foreground);
 }
 .callback-close:hover {
@@ -3809,7 +3872,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   min-height: 48px;
   padding-inline: 10px;
   opacity: 0.62;
-  transition: opacity 160ms ease;
+  transition: opacity var(--motion-fast) var(--motion-ease);
 }
 .header-doors a:hover {
   opacity: 1;
@@ -3870,11 +3933,11 @@ html:has(#apply) .ctx-apply .header-contact svg {
   justify-content: center;
   min-height: 52px;
   margin-top: 20px;
-  border-radius: 8px;
+  border-radius: var(--corner-l);
   background: var(--gold-500);
-  color: #111111;
+  color: var(--neutral-900);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .sheet-cta:focus-visible {
   outline: 2px solid var(--gold-700);
@@ -4118,7 +4181,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 /* Home FAQ: questions read as open prose, not accordions. */
 .home-faq {
   padding-block: 110px;
-  background: var(--neutral-100);
+  background: var(--canvas);
 }
 .home-faq-inner {
   display: grid;
@@ -4884,6 +4947,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .method-back .text-link svg {
   color: var(--gold-700);
 }
+.ref-nearby {
+  margin-top: 8px;
+  line-height: 2;
+}
 @media (max-width: 639px) {
   .wage-table .col-split {
     display: none;
@@ -5167,9 +5234,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   font-size: 15px;
-  transition: border-color 180ms, color 180ms;
+  transition: border-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
 }
 .faq-topics a:hover {
   border-color: var(--gold-700);
@@ -5343,7 +5410,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   margin-top: 8px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   background: var(--background);
   color: var(--foreground);
   font-size: 16px;
@@ -5449,7 +5516,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   min-height: 44px;
   padding-inline: 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   cursor: pointer;
 }
 .wage-pick input {
@@ -6021,7 +6088,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   place-items: center;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--neutral-300);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
   font-family: var(--stack-display);
   font-size: 15px;
@@ -6278,10 +6345,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
   align-items: center;
   max-width: 320px;
   height: 56px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-xl);
   background: var(--background);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease);
 }
 .ref-calc-field:focus-within {
   border-color: var(--gold-600);
@@ -6319,13 +6386,13 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 40px;
   padding: 0 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
   color: var(--foreground);
   background: var(--background);
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: border-color var(--motion-fast) var(--motion-ease), background var(--motion-fast) var(--motion-ease);
 }
 .ref-presets button:hover {
   border-color: var(--gold-500);
@@ -6435,7 +6502,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-size: 20px;
   font-variant-numeric: tabular-nums;
 }
-.epf-split .is-worker { background: var(--neutral-200); }
+.epf-split .is-worker { background: var(--fill-light); }
 .epf-split .is-epf { background: var(--gold-300); }
 .epf-split .is-eps { background: var(--gold-500); color: var(--neutral-950); }
 .epf-split .is-edli { background: var(--gold-200); }
@@ -6483,7 +6550,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   line-height: 1.45;
   color: var(--muted-foreground);
 }
-.epf-legend .is-worker i { background: var(--neutral-200); }
+.epf-legend .is-worker i { background: var(--fill-light); }
 .epf-legend .is-epf i { background: var(--gold-300); }
 .epf-legend .is-eps i { background: var(--gold-500); }
 .epf-legend .is-edli i { background: var(--gold-200); }
@@ -6498,7 +6565,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: flex;
   justify-content: center;
   padding-top: 8px;
-  border-top: 1px solid var(--neutral-300);
+  border-top: 1px solid var(--line-strong);
 }
 
 /* The ceiling change: before and after, then what to do. */
@@ -6543,7 +6610,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .ref-months .bar {
   border-radius: 4px 4px 0 0;
-  background: var(--neutral-200);
+  background: var(--fill-light);
 }
 .ref-months .bar.is-on { background: var(--gold-200); }
 .ref-months .bar.is-gold { background: var(--gold-500); }
@@ -6744,7 +6811,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   border-radius: 4px;
   min-width: 0;
 }
-.bonus-cal-row .is-earn { background: var(--neutral-200); }
+.bonus-cal-row .is-earn { background: var(--fill-light); }
 .bonus-cal-row .is-pay { background: var(--gold-200); }
 .bonus-cal-row .is-due { background: var(--gold-500); }
 .bonus-cal-row .mon {
@@ -6783,8 +6850,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   width: 100%;
   max-width: 320px;
   padding: 0 40px 0 14px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-l);
   appearance: none;
   background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   font-size: 16px;
@@ -6853,7 +6920,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 10px;
   border-radius: 2px;
 }
-.wcost .is-pay { background: var(--neutral-300); }
+.wcost .is-pay { background: var(--fill-mid); }
 .wcost .is-epf { background: var(--gold-600); }
 .wcost .is-esic { background: var(--gold-500); }
 .wcost .is-bonus { background: var(--gold-400); }
@@ -6941,8 +7008,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   width: 100%;
   height: 48px;
   padding: 0 40px 0 14px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-l);
   appearance: none;
   background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   font-size: 16px;
@@ -6979,8 +7046,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 36px;
   appearance: none;
   padding: 0 28px 0 10px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-s);
   background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center / 15px;
   font-size: 15px;
   color: var(--foreground);
@@ -7040,8 +7107,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   display: flex;
   min-width: 0;
   height: 48px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-l);
   background: var(--background);
 }
 .ctc-qty:focus-within {
@@ -7060,7 +7127,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   min-width: 72px;
   height: 46px;
   border: 0;
-  border-radius: 8px 0 0 8px;
+  border-radius: var(--corner-l) 0 0 var(--corner-l);
 }
 .ctc-qty > select {
   flex: 0 1 auto;
@@ -7070,8 +7137,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   padding: 0 26px 0 10px;
   border: 0;
   border-left: 1px solid var(--border);
-  border-radius: 0 8px 8px 0;
-  background: var(--neutral-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center / 15px;
+  border-radius: 0 var(--corner-l) var(--corner-l) 0;
+  background: var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center / 15px;
   font-size: 14px;
   color: var(--muted-foreground);
   cursor: pointer;
@@ -7100,7 +7167,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 32px;
   padding: 0 10px 0 8px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--corner-s);
   font-size: 14px;
   color: var(--neutral-500);
 }
@@ -7109,7 +7176,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   flex: none;
   width: 14px;
   height: 14px;
-  border: 1.5px solid var(--neutral-300);
+  border: 1.5px solid var(--line-strong);
   border-radius: 3px;
   background: var(--background) center / 10px 10px no-repeat;
 }
@@ -7152,8 +7219,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   width: 100%;
   height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-m);
   font-size: 16px;
 }
 .ctc-pick-list {
@@ -7178,7 +7245,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   cursor: pointer;
 }
 .ctc-pick-option[aria-selected="true"] {
-  background: var(--neutral-50);
+  background: var(--canvas);
 }
 .ctc-pick-option small {
   font-size: 14px;
@@ -7241,8 +7308,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 48px;
   width: 100%;
   padding: 0 12px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-l);
   font-size: 16px;
   font-weight: 500;
 }
@@ -7252,8 +7319,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   gap: 4px;
   height: 48px;
   padding: 0 12px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-l);
   background: var(--background);
   cursor: text;
 }
@@ -7281,13 +7348,13 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ctc-remove {
   width: 36px;
   height: 36px;
-  border-radius: 8px;
+  border-radius: var(--corner-s);
   font-size: 22px;
   line-height: 1;
   color: var(--neutral-400);
 }
 .ctc-remove:hover {
-  background: var(--neutral-50);
+  background: var(--canvas);
   color: var(--foreground);
 }
 .ctc-choices {
@@ -7303,7 +7370,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 36px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--corner-s);
   font-size: 14px;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
@@ -7329,7 +7396,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   height: 44px;
   padding: 0 14px 0 10px;
   margin-left: -10px;
-  border-radius: 8px;
+  border-radius: var(--corner-m);
   font-weight: 500;
 }
 .ctc-add > span {
@@ -7337,15 +7404,15 @@ html:has(#apply) .ctx-apply .header-contact svg {
   place-items: center;
   width: 22px;
   height: 22px;
-  border: 1px solid var(--neutral-300);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
-  transition: transform 0.2s;
+  transition: transform var(--motion-slow) var(--motion-ease);
 }
 .ctc-add[aria-expanded="true"] > span {
   transform: rotate(45deg);
 }
 .ctc-add:hover {
-  background: var(--neutral-50);
+  background: var(--canvas);
 }
 .ctc-sums {
   margin-top: 12px;
@@ -7528,10 +7595,10 @@ html:has(#apply) .ctx-apply .header-contact svg {
   gap: 10px;
   height: 48px;
   padding: 0 20px;
-  border-radius: 8px;
+  border-radius: var(--corner-l);
   background: var(--gold-500);
   color: var(--neutral-950);
-  font-weight: 600;
+  font-weight: 500;
 }
 .ctc-crew-button:hover {
   background: var(--gold-400);
@@ -7565,7 +7632,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: var(--background);
-  transition: transform 0.25s ease;
+  transition: transform var(--motion-slow) var(--motion-ease);
 }
 .ctc-dock[data-hidden] {
   transform: translateY(110%);
@@ -7594,8 +7661,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ctc-dock button {
   height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-m);
   font-size: 15px;
 }
 /* The CTC annexure: the salary structure as HR sets it out (owner's pick over the receipt, 14 Dec 2026). */
@@ -7615,8 +7682,8 @@ html:has(#apply) .ctx-apply .header-contact svg {
   flex: none;
   height: 36px;
   padding: 0 12px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-s);
   font-size: 14px;
 }
 .ctc-copy:hover {
@@ -7715,7 +7782,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .grat-stairs .bar {
   border-radius: 4px 4px 0 0;
 }
-.grat-stairs .is-fixed .bar { background: var(--neutral-300); }
+.grat-stairs .is-fixed .bar { background: var(--fill-mid); }
 .grat-stairs .is-all .bar { background: var(--gold-500); }
 .grat-stairs .val {
   font-size: 13px;
@@ -7771,7 +7838,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color: var(--color-gold-700, #a87b16); }
 .talk-callback .talk-row { cursor: pointer; }
 .talk-doors { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.talk-door-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px; font-weight: 600; font-size: 15px; }
+.talk-door-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--corner-l); font-weight: 600; font-size: 15px; }
 .talk-door-btn svg { width: 18px; height: 18px; color: var(--color-gold-700, #a87b16); }
 .talk-door-btn-wa { background: var(--color-gold-50, #fbf6ea); border-color: var(--color-gold-200, #efd9a6); }
 @media (min-width: 1024px) { .talk-doors { display: none; } }
@@ -7821,7 +7888,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   display: block;
   height: 100%;
   border-radius: 0 4px 4px 0;
-  background: var(--neutral-300);
+  background: var(--fill-mid);
 }
 .pt-ladder .is-top .bar { background: var(--gold-500); }
 .pt-ladder .tax {
@@ -7852,7 +7919,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   position: relative;
   height: 64px;
   border-radius: 8px;
-  background: var(--neutral-100);
+  background: var(--canvas);
   overflow: hidden;
 }
 .se-day > span {
@@ -7873,7 +7940,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   white-space: nowrap;
 }
 .se-day .is-work { background: var(--gold-500); color: var(--neutral-950); box-shadow: inset -1px 0 0 var(--gold-600); }
-.se-day .is-rest { background: var(--neutral-300); color: var(--neutral-900); }
+.se-day .is-rest { background: var(--fill-mid); color: var(--neutral-900); }
 .se-day .is-rest b { font-size: 14px; }
 .se-day .is-spread { background: var(--gold-100); }
 .se-day-axis {
@@ -8005,8 +8072,8 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   width: 100%;
   max-width: 320px;
   padding: 0 40px 0 14px;
-  border: 1px solid var(--neutral-300);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--corner-l);
   appearance: none;
   background: var(--background) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23556073' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   font-size: 16px;
@@ -8038,7 +8105,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   letter-spacing: -0.01em;
 }
 .res-list a {
-  transition: color 150ms ease;
+  transition: color var(--motion-fast) var(--motion-ease);
 }
 .res-list a:hover {
   color: var(--gold-700);
@@ -8095,7 +8162,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   min-height: 40px;
   font-size: 16px;
   color: var(--muted-foreground);
-  transition: color 150ms ease;
+  transition: color var(--motion-fast) var(--motion-ease);
 }
 .res-states a:hover {
   color: var(--foreground);
@@ -8462,20 +8529,6 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.faq-call {
-  margin-top: 22px;
-  max-width: 30ch;
-  line-height: 1.6;
-  color: var(--muted-foreground);
-}
-.faq-call a {
-  color: var(--foreground);
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--gold-500);
-  text-underline-offset: 5px;
-}
 
 /* Services: a manday rate, line by line, on the dark band. */
 .rate-band {
@@ -8486,6 +8539,54 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.03em;
+}
+.rate-state {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  margin-top: 24px;
+  padding-inline: 16px 14px;
+  border: 1px solid var(--neutral-600);
+  border-radius: var(--corner-l);
+  font-family: var(--stack-display);
+  font-size: 20px;
+  font-weight: 500;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.rate-state:hover {
+  border-color: var(--neutral-400);
+}
+.rate-state svg {
+  color: var(--gold-400);
+}
+.rate-state select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--foreground);
+}
+.rate-state:has(select:focus-visible) {
+  border-color: var(--gold-400);
+  outline: 3px solid color-mix(in oklab, var(--gold-400) 35%, transparent);
+}
+.rate-zones {
+  margin-top: 28px;
+  display: grid;
+  gap: 8px;
+  max-width: 42ch;
+  line-height: 1.5;
+  color: var(--neutral-300);
+}
+.rate-zones strong {
+  font-family: var(--stack-display);
+  font-weight: 500;
+  color: var(--neutral-0);
+  font-variant-numeric: tabular-nums;
 }
 .rate-intro {
   margin-top: 22px;
@@ -8682,5 +8783,65 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
     position: sticky;
     top: 104px;
     align-self: start;
+  }
+}
+
+/* ── Controls (the product kit's dress, owner, 22 Dec 2026) ──
+   Gold buttons catch light on the top edge, sit flat, and give a little under
+   a press. Fields share one line and one focus: a gold edge with a soft halo. */
+.header-contact,
+.home-hero .light-link,
+.jobs-submit,
+.sheet-cta,
+.ctc-crew-button {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--gold-600) 45%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    scale var(--motion-fast) var(--motion-ease);
+}
+:is(.header-contact, .light-link, .jobs-submit, .sheet-cta, .ctc-crew-button, .jobs-file-button, .call-line, .call-desk-form):active {
+  scale: 0.985;
+}
+:is(.jobs-submit, .ctc-crew-button):is(:disabled, [aria-disabled="true"]) {
+  box-shadow: none;
+  scale: none;
+}
+.ref-calc-field,
+.ref-calc select,
+.res-pick select,
+.ctc-pickers select,
+.ctc-days select,
+.ctc-qty,
+.ctc-name,
+.ctc-money,
+.ctc-pick-field,
+.wage-emp-finder > input {
+  border-color: var(--line-strong);
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease);
+}
+.ref-calc-field:focus-within,
+.ref-calc select:focus-visible,
+.res-pick select:focus-visible,
+.ctc :is(.ctc-pickers, .ctc-days) select:focus-visible,
+.ctc .ctc-qty:has(:focus-visible),
+.ctc .ctc-name:focus-visible,
+.ctc .ctc-money:focus-within,
+.ctc .ctc-pick-field:focus-visible,
+.wage-emp-finder > input:focus-visible {
+  border-color: var(--gold-600);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold-500) 26%, transparent);
+}
+.ctc .ctc-qty > .ctc-money:focus-within {
+  box-shadow: none;
+}
+/* Windows high contrast drops shadows, so the outline comes back there. */
+@media (forced-colors: active) {
+  :is(input, select, textarea):focus-visible {
+    outline: 2px solid !important;
   }
 }

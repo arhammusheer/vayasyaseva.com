@@ -199,6 +199,36 @@ roles inside by `.ctx-w`.
 | Jobs form "Where do you live?" | The market's areas, then every other market | Same with one market; with two, which market, theirs first | Which market (nearby first) |
 | Crew form state list | The markets' states first | Same | Published states, alphabetical |
 | Location pages (not Hindi) | Jobs button first for a job seeker | Same | Request a crew first |
+| `/services`, the manday rate | The visitor's state (below) | Same | The IP's state, else the Haryana example |
+| Footer, business: Locations | The region's own areas | Decided market(s) first | Alphabetical |
+| Footer, business: Resources | The wages (else holidays) of the visitor's state | Same | The IP's state, else the index |
+| Footer, resources: state column, on pages about no state | The state last read about, else the market's | Same | The IP's state, else none |
+| Footer: Jobs door | "Jobs in Haridwar"; first of the doors for a job seeker | `/jobs` | `/jobs` |
+| Footer, jobs: first column | The market's jobs, the visitor's work, Apply on that market's form | The work, open jobs, `/jobs/apply` | Same |
+
+**The footer** (22 Dec 2026, docs/footer.md) is below the fold, so its parts
+that change content read the context after hydration
+(`src/components/layout/footer-place.tsx`) instead of carrying every
+candidate; the server HTML is the neutral footer. The page's own place
+always comes first. A tapped place is a pick (`market_pick`, surface
+`footer`). `ctx.region.about` is the state for reference links: like the
+rate below, but any state, with a published minimum wage or not.
+
+**The manday rate on /services** (22 Dec 2026, `ctx.region.rate`,
+`<html data-ctx-rate>`) is worked out for one state. In order:
+1. The state chosen on the rate itself, or the last page read this visit
+   that is about a state or a market (wages, holidays, PT, LWF, Shops Act,
+   location and jobs pages).
+2. The lead market's state (ad, picks, crew form).
+3. The IP's state, when we publish its minimum wage.
+4. Nothing known: the fixed example (Haryana, one statewide rate).
+
+Delhi NCR is three states: the visitor's own when it is one of them, else
+the estate page's, else Haryana. The rate is an example, not a market put
+first, so the holdout gets it too; the model version is unchanged. Every
+state's rate is in the HTML (`src/content/manday-cost.ts` `rateStates`), and
+`.ctx-rate` shows one before paint. A newly published wage state joins by
+itself; one that pays by zone needs its zones described there.
 
 **The "Jobs in" row** sits on the 10th pass, 12th pass and fresher hubs,
 the role pages and `/jobs/apply` (not with `?cluster=`):

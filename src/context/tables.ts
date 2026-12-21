@@ -4,8 +4,8 @@
  * them as JSON (boot.ts), with collectData for reading a page view.
  */
 import { builtPages, clusters, linkable, pageEntry } from "@/content/registry";
-import { WAGE_STATE_REGIONS, jobsHubPath, type ClusterId, type WageStateSlug } from "@/content/registry/identifiers";
-import { MARKETS, MARKET_IDS, NEARBY, PLACE_GROUPS, isMarketId, marketForRegion } from "@/markets/index";
+import { REGION_STATE_SLUGS, WAGE_STATE_REGIONS, jobsHubPath, wageStatePath, type ClusterId, type WageStateSlug } from "@/content/registry/identifiers";
+import { MARKETS, MARKET_IDS, MARKET_STATES, NEARBY, PLACE_GROUPS, isMarketId, marketForRegion } from "@/markets/index";
 import { LANGUAGE_MARKET_HINTS, LANGUAGE_SETS, STATE_LANGUAGE_SETS } from "@/markets/languages";
 import { FALLBACK_LOCALE, allLocales, locales, localesOf, type Locale } from "@/lib/i18n";
 import { LANGUAGE_COOKIE } from "@/lib/language-cookie";
@@ -30,6 +30,24 @@ export function marketSurfaces(): Record<string, { business?: string; jobs?: str
   return out;
 }
 
+/** The states with a published minimum wage, so a manday rate to show (src/content/manday-cost.ts rateStates). */
+const RATE_STATES: string[] = (Object.keys(WAGE_STATE_REGIONS) as WageStateSlug[])
+  .filter((s) => s !== "central" && linkable(wageStatePath(s), "en-IN"))
+  .map((s) => WAGE_STATE_REGIONS[s]);
+
+/** Delhi NCR's states in the order tried when the visitor's own state is none of them; its estate pages name their own. */
+const NCR_STATES = ["HR", "UP", "DL"];
+const PAGE_STATES: Record<string, string> = {
+  "/locations/delhi-ncr/gurugram-manesar": "HR",
+  "/locations/delhi-ncr/noida-greater-noida": "UP",
+  "/locations/delhi-ncr/delhi-industrial-areas": "DL",
+  "/professional-tax/karnataka": "KA",
+};
+const SLUG_REGIONS: Record<string, string> = Object.fromEntries(Object.entries(REGION_STATE_SLUGS).filter(([code]) => code !== "OR").map(([code, slug]) => [slug, code]));
+
+/** The state a page is about: a state's reference page, or an estate in a market of several states. */
+const pageState = (path: string, kind: string): string | undefined => PAGE_STATES[path] ?? (kind.endsWith("-state") ? SLUG_REGIONS[path.split("/").pop()!] : undefined);
+
 let cached: ContextTables | undefined;
 
 export function contextTables(): ContextTables {
@@ -42,6 +60,10 @@ export function contextTables(): ContextTables {
     standIn: Object.fromEntries(
       MARKET_IDS.map((id) => [id, ("standIn" in MARKETS[id] ? MARKETS[id].standIn : {}) as Partial<Record<Side, string>>]),
     ),
+    rates: {
+      states: RATE_STATES,
+      market: Object.fromEntries(MARKET_IDS.map((id) => [id, (id === "delhi-ncr" ? NCR_STATES : MARKET_STATES[id]).filter((r) => RATE_STATES.includes(r))])),
+    },
     nearby: NEARBY,
     weights: { jobs: WEIGHTS.jobs, business: WEIGHTS.business },
     audience: WEIGHTS.audience,
@@ -87,7 +109,7 @@ let cachedData: CollectData | undefined;
 /** What collectSignals needs to read a page view (src/context/collect.ts). */
 export function collectData(): CollectData {
   if (cachedData) return cachedData;
-  const pages: Record<string, [string, string, string, string]> = {};
+  const pages: Record<string, [string, string, string, string, string?]> = {};
   for (const p of builtPages()) {
     const wage = p.kind === "wage-state" ? marketForRegion(WAGE_STATE_REGIONS[p.path.split("/").pop() as WageStateSlug]) : undefined;
     pages[p.path] = [
@@ -96,6 +118,8 @@ export function collectData(): CollectData {
       localesOf(p.path).map((l) => LOCALE_CODES[l]).join(""),
       wage ?? "",
     ];
+    const state = pageState(p.path, p.kind);
+    if (state) pages[p.path].push(state);
   }
   cachedData = {
     pages,

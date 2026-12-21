@@ -8,7 +8,9 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { JsonLd, faqSchema, wageHubSchema, wageStateSchema, webPageSchema } from "@/lib/structured-data";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { NearbyStates } from "@/components/reference/nearby-states";
 import { linkable } from "@/content/registry";
+import { stateName, stateTopicLinks } from "@/content/registry/state-topics";
 import { WAGE_HUB_PATH, WAGE_VDA_PATH, wageStatePath, type WageStateSlug } from "@/content/registry/identifiers";
 import {
   SKILLS,
@@ -645,6 +647,26 @@ function OrderNumber({ value }: { value: string }) {
 }
 
 /** The dark band with two doors: the one ending of every wage page. */
+/** The state's other topics, then the wages of nearby states. */
+function StateLinks({ slug }: { slug: WageStateSlug }) {
+  const path = wageStatePath(slug);
+  const links = stateTopicLinks(slug, path);
+  return (
+    <>
+      {links.length > 0 && (
+        <p className="method-back">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="text-link">
+              {slug === "central" ? "Central government holidays" : `${l.label} in ${stateName(slug)}`} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          ))}
+        </p>
+      )}
+      <NearbyStates path={path} />
+    </>
+  );
+}
+
 export function Doors({ doors }: { doors: WageDoor[] }) {
   return (
     <section className="wage-doors" data-header-theme="dark">
@@ -1058,6 +1080,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
       {t.sections && <CopySections sections={t.sections} />}
       <Dues slug={slug} name={inPhrase(state)} fold={lean} />
       <Faqs faqs={t.faqs}>
+        <StateLinks slug={slug} />
         <Documents state={state} slug={slug} citation={citation} />
       </Faqs>
       <Doors doors={doors} />

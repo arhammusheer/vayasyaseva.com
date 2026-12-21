@@ -528,7 +528,7 @@ export function QuickApply({
   const sending = phase.name === "sending";
   const locked = sending || Boolean(submission.attempt);
   const fieldClass =
-    "h-12 rounded-lg border-neutral-300 bg-background px-4 text-base shadow-none placeholder:text-neutral-400 focus-visible:border-gold-500 focus-visible:ring-gold-500/25 md:text-base";
+    "h-12 rounded-(--corner-l) border-input bg-background px-4 text-base shadow-none placeholder:text-neutral-500 focus-visible:border-gold-600 focus-visible:ring-gold-500/25 md:text-base";
   const total = active.length + 1;
   const doneCount = active.filter(isDone).length + (detailsUnlocked && name && phone ? 1 : 0);
 

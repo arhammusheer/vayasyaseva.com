@@ -1,7 +1,6 @@
 import { linkable } from "@/content/registry";
-import { WAGE_HUB_PATH, WAGE_METHOD_PATH, LWF_PATH, HOLIDAYS_PATH, SE_PATH, RESOURCES_PATH, guidePath, jobsHubPath, type ClusterId } from "@/content/registry/identifiers";
-import { JOBS_AREA_LABEL, orderedJobMarkets } from "@/context/surfaces";
-import { localePath, nearestLocalePath, type Locale } from "@/lib/i18n";
+import { WAGE_HUB_PATH, WAGE_METHOD_PATH, LWF_PATH, HOLIDAYS_PATH, SE_PATH, RESOURCES_PATH, guidePath } from "@/content/registry/identifiers";
+import { nearestLocalePath, type Locale } from "@/lib/i18n";
 import type { JobGroupId } from "@/content/pages/jobs";
 
 /**
@@ -53,35 +52,31 @@ export const WORK_DOOR: Record<Locale, { lead: string; label: string }> = {
 
 /**
  * Reference pages, listed once published, in one order for the bar, the
- * menu and the footer (owner, 10 Dec 2026). `long` is the footer's label
- * where the menu's would be unclear out of context. `group`: the menu's and
+ * menu and the footer (owner, 10 Dec 2026).  `group`: the menu's and
  * the bar's "More" groups, the same as the Resources page's (a topic with a
  * page per state, one law for every state, a tool).
  */
 type ReferenceGroup = "state" | "same" | "tool";
-const REFERENCE: (NavLink & { long?: string; short?: string; bar?: "main" | "more"; group?: ReferenceGroup })[] = [
+const REFERENCE: (NavLink & { short?: string; bar?: "main" | "more"; group?: ReferenceGroup })[] = [
   // One link per topic (owner, 18 Oct 2026: the footer had grown to 13).
   // State pages and the VDA tracker are one click away on their hub, their one home.
-  // The index first: the bar's Resources, the footer column's "All resources".
-  { href: RESOURCES_PATH, label: "Resources", long: "All resources", bar: "main" },
+  // The index first: the bar's Resources, the footer's "All resources".
+  { href: RESOURCES_PATH, label: "Resources", bar: "main" },
   // By state, most read and searched first (Umami and Keyword Planner, 10 Dec 2026):
   // the four with the most demand in the bar, the rest under "More".
   { href: WAGE_HUB_PATH, label: "Minimum wages", bar: "main", group: "state" },
-  { href: HOLIDAYS_PATH, label: "Holidays", long: "Holiday lists and factory holidays", bar: "main", group: "state" },
+  { href: HOLIDAYS_PATH, label: "Holidays", bar: "main", group: "state" },
   { href: "/professional-tax", label: "Professional Tax", bar: "main", group: "state" },
-  { href: SE_PATH, label: "Shops and Establishments", short: "Shop Act", long: "Shops and Establishments by state", bar: "main", group: "state" },
+  { href: SE_PATH, label: "Shops and Establishments", short: "Shop Act", bar: "main", group: "state" },
   { href: LWF_PATH, label: "Labour Welfare Fund", bar: "more", group: "state" },
-  { href: "/epf", label: "EPF", long: "EPF for employers", bar: "more", group: "same" },
-  { href: "/esic", label: "ESIC", long: "ESIC for employers", bar: "more", group: "same" },
-  { href: "/bonus", label: "Bonus", long: "Statutory bonus", bar: "more", group: "same" },
-  { href: "/gratuity", label: "Gratuity", long: "Gratuity", bar: "more", group: "same" },
+  { href: "/epf", label: "EPF", bar: "more", group: "same" },
+  { href: "/esic", label: "ESIC", bar: "more", group: "same" },
+  { href: "/bonus", label: "Bonus", bar: "more", group: "same" },
+  { href: "/gratuity", label: "Gratuity", bar: "more", group: "same" },
   { href: "/ctc-calculator", label: "CTC calculator", bar: "more", group: "tool" },
   { href: guidePath("new-labour-codes"), label: "Labour codes guide" },
-  { href: WAGE_METHOD_PATH, label: "How we check", long: "How we check minimum wages" },
+  { href: WAGE_METHOD_PATH, label: "How we check" },
 ];
-export const referenceLinks = (long = false): NavLink[] =>
-  REFERENCE.filter((l) => linkable(l.href, "en-IN")).map((l) => ({ href: l.href, label: long ? (l.long ?? l.label) : l.label }));
-
 const GROUP_LABELS: Record<ReferenceGroup, string> = { state: "By state", same: "Same in every state", tool: "Tools" };
 export type NavGroup = { label: string; links: NavLink[] };
 const grouped = (rows: typeof REFERENCE): NavGroup[] =>
@@ -110,44 +105,44 @@ export const referenceMenuGroups = (): NavGroup[] => grouped(REFERENCE.filter((l
 export const JOBS_NAV: Record<
   Locale,
   {
-    business: string; enquiries: string; apply: string; menu: string; sections: string; more: string; openMenu: string; language: string;
+    business: string; apply: string; menu: string; sections: string; more: string; openMenu: string; language: string;
     logo: string; haridwar: string; details: string; privacy: string; terms: string; english: string;
     /** The jobs menu: the open jobs on /jobs, the places list and the qualification hubs. */
     openNow: string; places: string; forWhom: string;
   }
 > = {
   "en-IN": {
-    business: "For businesses", enquiries: "Business enquiries", apply: "Apply", menu: "Jobs", sections: "Site sections", more: "More",
+    business: "For businesses", apply: "Apply", menu: "Jobs", sections: "Site sections", more: "More",
     openMenu: "Open navigation", language: "Language", logo: "Vayasya Seva jobs",
     haridwar: "Jobs in Haridwar", details: "Your details", privacy: "Privacy", terms: "Terms", english: "",
     openNow: "Open jobs now", places: "Places", forWhom: "Jobs for",
   },
   "hi-IN": {
-    business: "कंपनियों के लिए", enquiries: "पूछताछ", apply: "अप्लाई करें", menu: "नौकरी", sections: "साइट के हिस्से", more: "और",
+    business: "कंपनियों के लिए", apply: "अप्लाई करें", menu: "नौकरी", sections: "साइट के हिस्से", more: "और",
     openMenu: "मेन्यू खोलें", language: "भाषा", logo: "Vayasya Seva नौकरी",
     haridwar: "हरिद्वार में नौकरी", details: "आपकी जानकारी", privacy: "गोपनीयता", terms: "नियम", english: " (अंग्रेज़ी में)",
     openNow: "अभी की नौकरियाँ", places: "जगह", forWhom: "किसके लिए",
   },
   "hi-Latn-IN": {
-    business: "Companies ke liye", enquiries: "Enquiry", apply: "Apply karein", menu: "Jobs", sections: "Site ke hisse", more: "Aur",
+    business: "Companies ke liye", apply: "Apply karein", menu: "Jobs", sections: "Site ke hisse", more: "Aur",
     openMenu: "Menu kholein", language: "Bhasha", logo: "Vayasya Seva jobs",
     haridwar: "Haridwar mein job", details: "Aapki jaankari", privacy: "Privacy", terms: "Terms", english: " (English)",
     openNow: "Abhi ki naukriyan", places: "Jagah", forWhom: "Kiske liye",
   },
   "pa-IN": {
-    business: "ਕੰਪਨੀਆਂ ਲਈ", enquiries: "ਪੁੱਛਗਿੱਛ", apply: "ਅਪਲਾਈ ਕਰੋ", menu: "ਨੌਕਰੀਆਂ", sections: "ਸਾਈਟ ਦੇ ਹਿੱਸੇ", more: "ਹੋਰ",
+    business: "ਕੰਪਨੀਆਂ ਲਈ", apply: "ਅਪਲਾਈ ਕਰੋ", menu: "ਨੌਕਰੀਆਂ", sections: "ਸਾਈਟ ਦੇ ਹਿੱਸੇ", more: "ਹੋਰ",
     openMenu: "ਮੀਨੂ ਖੋਲ੍ਹੋ", language: "ਭਾਸ਼ਾ", logo: "Vayasya Seva ਨੌਕਰੀਆਂ",
     haridwar: "ਹਰਿਦੁਆਰ ਵਿੱਚ ਨੌਕਰੀ", details: "ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ", privacy: "ਪ੍ਰਾਈਵੇਸੀ", terms: "ਨਿਯਮ", english: " (English)",
     openNow: "ਹੁਣ ਦੀਆਂ ਨੌਕਰੀਆਂ", places: "ਥਾਂ", forWhom: "ਕਿਸ ਲਈ",
   },
   "kn-IN": {
-    business: "ಕಂಪನಿಗಳಿಗೆ", enquiries: "ಬಿಸಿನೆಸ್ ಎನ್‌ಕ್ವೈರಿ", apply: "ಅರ್ಜಿ ಹಾಕಿ", menu: "ಉದ್ಯೋಗಗಳು", sections: "ಸೈಟ್‌ನ ವಿಭಾಗಗಳು", more: "ಇನ್ನಷ್ಟು",
+    business: "ಕಂಪನಿಗಳಿಗೆ", apply: "ಅರ್ಜಿ ಹಾಕಿ", menu: "ಉದ್ಯೋಗಗಳು", sections: "ಸೈಟ್‌ನ ವಿಭಾಗಗಳು", more: "ಇನ್ನಷ್ಟು",
     openMenu: "ಮೆನು ತೆರೆಯಿರಿ", language: "ಭಾಷೆ", logo: "Vayasya Seva ಉದ್ಯೋಗಗಳು",
     haridwar: "ಹರಿದ್ವಾರದಲ್ಲಿ ಉದ್ಯೋಗ", details: "ನಿಮ್ಮ ಮಾಹಿತಿ", privacy: "ಗೌಪ್ಯತೆ", terms: "ನಿಯಮಗಳು", english: " (English)",
     openNow: "ಈಗ ಖಾಲಿ ಇರುವ ಹುದ್ದೆಗಳು", places: "ಸ್ಥಳಗಳು", forWhom: "ಯಾರಿಗೆ",
   },
   "te-IN": {
-    business: "కంపెనీల కోసం", enquiries: "ఎంక్వైరీలు", apply: "దరఖాస్తు చేయండి", menu: "ఉద్యోగాలు", sections: "సైట్ విభాగాలు", more: "మరిన్ని",
+    business: "కంపెనీల కోసం", apply: "దరఖాస్తు చేయండి", menu: "ఉద్యోగాలు", sections: "సైట్ విభాగాలు", more: "మరిన్ని",
     openMenu: "మెనూ తెరవండి", language: "భాష", logo: "Vayasya Seva ఉద్యోగాలు",
     haridwar: "హరిద్వార్‌లో ఉద్యోగాలు", details: "మీ వివరాలు", privacy: "గోప్యత", terms: "నిబంధనలు", english: " (English)",
     openNow: "ఇప్పుడు ఉన్న ఉద్యోగాలు", places: "ప్రాంతాలు", forWhom: "ఎవరికి",
@@ -234,13 +229,3 @@ export const JOB_HUB_LINKS: Record<Locale, { slug: string; label: string }[]> = 
     { slug: "12th-pass", label: "ఇంటర్ / 12వ తరగతి పాస్" },
   ],
 };
-
-/** The jobs footer's links: every market's hub (MARKET_ORDER), the qualification hubs and the applicant notice once published. */
-export function jobsFooterLinks(locale: Locale): NavLink[] {
-  const t = JOBS_NAV[locale];
-  return [
-    ...orderedJobMarkets().map((id) => ({ href: nearestLocalePath(jobsHubPath(id as Exclude<ClusterId, "other">), locale), label: JOBS_AREA_LABEL[locale][id] ?? id })),
-    ...JOB_HUB_LINKS[locale].map((h) => ({ href: nearestLocalePath(`/jobs/${h.slug}`, locale), label: h.label })),
-    ...(linkable("/jobs/privacy", locale) ? [{ href: localePath("/jobs/privacy", locale), label: t.details }] : []),
-  ];
-}

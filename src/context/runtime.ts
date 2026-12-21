@@ -32,7 +32,7 @@ let geoAsked = false;
 // What the visitor picked since this page loaded, kept here first: the
 // vs_ctx cookie only carries it to later loads, and a blocked cookie
 // (written without error, read back empty) must not undo the pick.
-const made: { picks: Pick[]; audience?: ContextSignals["audiencePick"]; work?: ContextSignals["workPick"] } = { picks: [] };
+const made: { picks: Pick[]; audience?: ContextSignals["audiencePick"]; work?: ContextSignals["workPick"]; place?: ContextSignals["place"] } = { picks: [] };
 
 /** The signals with this page's picks over the cookie's (the newer of each kind). */
 function withMade(s: ContextSignals): ContextSignals {
@@ -44,7 +44,7 @@ function withMade(s: ContextSignals): ContextSignals {
   }
   const audiencePick = made.audience && !(s.audiencePick && s.audiencePick.at >= made.audience.at) ? made.audience : s.audiencePick;
   const workPick = made.work && !(s.workPick && s.workPick.at >= made.work.at) ? made.work : s.workPick;
-  return { ...s, picks, audiencePick, workPick };
+  return { ...s, picks, audiencePick, workPick, place: made.place ?? s.place };
 }
 
 const read = <T,>(storage: () => Storage, key: string): T | null => {
@@ -149,6 +149,8 @@ export function pageView(pathname: string, search: string) {
   const boot = window.__vsctx;
   const adopted = !state && boot && boot.pathname === pathname && boot.search === search;
   window.__vsctx = undefined;
+  // The session carries a chosen state on; the next page's own place may replace it.
+  made.place = undefined;
   try {
     state = adopted ? { ...boot, frozen: false } : compute(pathname, search);
   } catch {
@@ -184,6 +186,16 @@ export function noteWork(role: string) {
   made.work = { role, at: Date.now() };
   writePicks(signals?.picks ?? [], made.audience ?? signals?.audiencePick);
   refresh();
+}
+
+/** The state chosen on the manday rate (/services): kept for the visit, until a page about another place. */
+export function noteRateState(region: string) {
+  made.place = { state: region };
+  const s = read<Session>(session, SESSION_KEY);
+  if (s) write(session, SESSION_KEY, { ...s, place: made.place });
+  refresh();
+  // No context on this page (a blocked boot): the choice still shows.
+  if (!state) document.documentElement.setAttribute("data-ctx-rate", region);
 }
 
 /** A door or form said who the visitor is ("Jobs", "For businesses", a form started). */

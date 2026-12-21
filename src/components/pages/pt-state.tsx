@@ -4,8 +4,7 @@ import { PtLadder } from "@/components/reference/figures";
 import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { ptStates } from "@/content/pt";
-import { linkable } from "@/content/registry";
-import { PT_PATH, WAGE_STATE_SLUGS, ptStatePath, wageStatePath, type PtStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
+import { PT_PATH, ptStatePath, type PtStateSlug } from "@/content/registry/identifiers";
 import { statutorySources } from "@/content/statutory";
 import { JsonLd, faqSchema, topicSchema } from "@/lib/structured-data";
 import { localePath } from "@/lib/i18n";
@@ -42,8 +41,7 @@ function presets(slug: PtStateSlug): number[] {
 export function PtStatePage({ slug }: { slug: PtStateSlug }) {
   const d = ptStates[slug];
   const path = ptStatePath(slug);
-  const wageState = (WAGE_STATE_SLUGS as readonly string[]).includes(slug) ? wageStatePath(slug as WageStateSlug) : undefined;
-  const links = [{ href: PT_PATH, label: "Professional Tax in other states" }, ...(wageState && linkable(wageState, "en-IN") ? [{ href: wageState, label: `Minimum wages in ${d.name}` }] : [])];
+  const links = [{ href: PT_PATH, label: "Professional Tax in other states" }];
   return (
     <>
       <JsonLd

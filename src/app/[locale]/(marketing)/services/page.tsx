@@ -8,7 +8,8 @@ import { CtaBlock } from "@/components/sections/cta-block";
 import { JsonLd, webPageSchema, breadcrumbSchema, servicePageSchema } from "@/lib/structured-data";
 import { servicePages } from "@/content/service-pages";
 import { DEPLOYMENT_STEPS, QUOTATION_ITEMS, SITES } from "@/content/services";
-import { rateBreakup } from "@/content/manday-cost";
+import { rateStates } from "@/content/manday-cost";
+import { RateState } from "@/components/sections/rate-state";
 import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 import { Button } from "@/components/ui/button";
 import { localeParams } from "@/lib/i18n";
@@ -27,15 +28,17 @@ export const metadata = pageMetadata({
 });
 
 /**
- * The worked example under "How a manday rate is built": one statewide rate
- * and every due in play, so the reader sees each line. Not a priority
- * market; the other places' day costs are on the home page.
+ * Whose rate shows under "How a manday rate is built" when nothing says
+ * where the visitor's site is: one statewide rate and every due in play,
+ * so the reader sees each line. Everyone else gets their own state (the
+ * visitor context, .ctx-rate in src/context/css.ts), and can change it.
  */
-const EXAMPLE_STATE = "haryana";
+const FIXED_RATE = "HR";
 
 /** The services hub: what we supply, the sites, how the rate is built, what to send for a quotation, and how deployment starts. */
 export default function ServicesPage() {
-  const rate = rateBreakup(EXAMPLE_STATE);
+  const rates = rateStates();
+  const mark = (region: string) => ({ "data-r": region, "data-fixed": region === FIXED_RATE ? "" : undefined });
   return (
     <>
       <JsonLd data={webPageSchema({ type: "CollectionPage", name: TITLE, description: DESCRIPTION, url: "/services" })} />
@@ -81,58 +84,76 @@ export default function ServicesPage() {
           <RuledRows items={SITES} />
         </div>
       </Section>
-      {rate && (
-        <section id="manday-rate" className="compliance-feature rate-band">
-          <div className="site-shell biz-split">
-            <div>
-              <h2>How a manday rate is built.</h2>
-              <p className="rate-intro">
-                One unskilled worker in {rate.place}, on the minimum wage from {rate.from}. The month’s cost is divided by{" "}
-                {rate.days} working days.
-              </p>
-              <p className="rate-figure">
-                {rate.day} <span>a manday, before our service charge</span>
-              </p>
-            </div>
-            <div>
-              <table className="rate-lines">
-                <caption className="sr-only">Manday rate for one unskilled worker in {rate.place}, a month</caption>
-                <thead className="sr-only">
-                  <tr>
-                    <th scope="col">Line</th>
-                    <th scope="col">Amount a month</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rate.lines.map((l) => (
-                    <tr key={l.name}>
-                      <th scope="row">
-                        {l.name} <span>{l.how}</span>
-                      </th>
-                      <td>{l.amount}</td>
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <th scope="row">Cost a month</th>
-                    <td>{rate.month}</td>
-                  </tr>
-                </tfoot>
-              </table>
-              <p className="rate-note">
-                Our service charge is agreed with you before anyone starts, and GST is charged on the bill. Skilled and
-                semi-skilled grades start from their own minimum wage.
-              </p>
-              <p className="link-row">
-                <Link href={rate.calculator} className="light-link">
-                  Work it out for your state <ArrowRight size={19} aria-hidden="true" />
-                </Link>
-              </p>
+      <section id="manday-rate" className="compliance-feature rate-band">
+        <div className="site-shell biz-split">
+          <div>
+            <h2>How a manday rate is built.</h2>
+            <RateState states={rates.map((r) => ({ region: r.region, name: r.place }))} fixed={FIXED_RATE} />
+            <div className="ctx-rate">
+              {rates.map((r) => (
+                <div key={r.region} {...mark(r.region)}>
+                  <p className="rate-intro">
+                    One unskilled worker {r.where}, on the minimum wage from {r.from}. The month’s cost is divided by {r.days}{" "}
+                    working days.
+                  </p>
+                  <p className="rate-figure">
+                    {r.day} <span>a manday, before our service charge</span>
+                  </p>
+                  {r.otherZones.length > 0 && (
+                    <ul className="rate-zones">
+                      {r.otherZones.map((z) => (
+                        <li key={z.where}>
+                          <strong>{z.day}</strong> {z.where}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
-        </section>
-      )}
+          <div className="ctx-rate">
+            {rates.map((r) => (
+              <div key={r.region} {...mark(r.region)}>
+                <table className="rate-lines">
+                  <caption className="sr-only">Manday rate for one unskilled worker {r.where}, a month</caption>
+                  <thead className="sr-only">
+                    <tr>
+                      <th scope="col">Line</th>
+                      <th scope="col">Amount a month</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {r.lines.map((l) => (
+                      <tr key={l.name}>
+                        <th scope="row">
+                          {l.name} <span>{l.how}</span>
+                        </th>
+                        <td>{l.amount}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">Cost a month</th>
+                      <td>{r.month}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+                <p className="link-row">
+                  <Link href={r.calculator} className="light-link">
+                    CTC for other grades in {r.place} <ArrowRight size={19} aria-hidden="true" />
+                  </Link>
+                </p>
+              </div>
+            ))}
+            <p className="rate-note">
+              Our service charge is agreed with you before anyone starts, and GST is charged on the bill. Skilled and
+              semi-skilled grades start from their own minimum wage.
+            </p>
+          </div>
+        </div>
+      </section>
       <Section id="quotation" className="scroll-mt-20">
         <div className="biz-split">
           <div>

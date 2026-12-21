@@ -67,8 +67,8 @@ export const jobRoleLabels: CopyIn<JobRoleLabels> = {
 export const RELATED_ROLES: Record<JobRole, [JobRole, JobRole, JobRole]> = {
   "factory-helper": ["packing", "warehouse", "machine-operator"],
   packing: ["factory-helper", "warehouse", "machine-operator"],
-  "machine-operator": ["factory-helper", "packing", "iti-trades"],
-  warehouse: ["forklift-operator", "packing", "factory-helper"],
+  "machine-operator": ["factory-helper", "forklift-operator", "iti-trades"],
+  warehouse: ["forklift-operator", "packing", "data-entry-operator"],
   "forklift-operator": ["warehouse", "machine-operator", "factory-helper"],
   "data-entry-operator": ["warehouse", "packing", "factory-helper"],
   housekeeping: ["factory-helper", "packing", "warehouse"],

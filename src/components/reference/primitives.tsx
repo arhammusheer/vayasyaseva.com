@@ -4,7 +4,9 @@ import { Section } from "@/components/layout/section";
 import { PageHero } from "@/components/layout/page-hero";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Faqs } from "@/components/pages/minimum-wages";
+import { NearbyStates } from "@/components/reference/nearby-states";
 import { linkable } from "@/content/registry";
+import { stateName, stateOfPath, stateTopicLinks } from "@/content/registry/state-topics";
 import { statutorySources } from "@/content/statutory";
 import { formatDate } from "@/content/wages";
 import { EDITORIAL_HREF } from "@/content/editorial";
@@ -196,7 +198,10 @@ export function TopicHero({
 
 /** Questions and the links to the other reference pages, then the documents. */
 export function TopicEnd({ faqs, self, links, sources }: { faqs: { question: string; answer: string }[]; self: string; links: { href: string; label: string }[]; sources: string[] }) {
-  const shown = links.filter((l) => linkable(l.href, "en-IN"));
+  const at = stateOfPath(self);
+  // A state's page adds the state's other topics; a hand-written link to one of them wins.
+  const own = at && at.slug !== "central" ? stateTopicLinks(at.slug, self).map((l) => ({ href: l.href, label: `${l.label} in ${stateName(at.slug)}` })) : [];
+  const shown = [...links.filter((l) => linkable(l.href, "en-IN")), ...own.filter((o) => !links.some((l) => l.href === o.href))];
   return (
     <>
       <Faqs faqs={faqs} self={self}>
@@ -209,6 +214,7 @@ export function TopicEnd({ faqs, self, links, sources }: { faqs: { question: str
             ))}
           </p>
         )}
+        <NearbyStates path={self} />
       </Faqs>
       <Section id="documents" className="pt-10 sm:pt-12 lg:pt-14">
         <Sources ids={sources} />

@@ -216,7 +216,7 @@ export function referringPath() {
 }
 
 export const field =
-  "form-scroll-target mt-2 h-12 rounded-lg border-neutral-300 bg-background px-4 text-base text-foreground shadow-none placeholder:text-neutral-400 focus-visible:border-gold-500 focus-visible:ring-gold-500/25 md:text-base";
+  "form-scroll-target mt-2 h-12 rounded-(--corner-l) border-input bg-background px-4 text-base text-foreground shadow-none placeholder:text-neutral-500 focus-visible:border-gold-600 focus-visible:ring-gold-500/25 md:text-base";
 
 function Optional() {
   return <span className="quick-optional"> Optional</span>;

@@ -11,11 +11,16 @@ import type { HolidayStateDetail } from "../types";
  * Extraordinary No. 359) from ss.15 and 16 for all shops and establishments
  * except liquor shops.
  *
- * The 2027 list was notified on 11 Dec 2026, as TeamLease RegTech reported it
- * (two notifications: the offices list, File No. 53/866/GAD/CN/2026/7021-7064,
- * and the Negotiable Instruments Act list, No. 53/866/GAD/CN/2026/7065-7108);
- * no government copy was online on 19 Dec 2026 (delhi.gov.in's circulars,
- * the Directorate of Education's circular list), so no 2027 rows are shown.
+ * The 2027 list (22 Dec 2026) is the offices notification of 11 Dec 2026,
+ * File No. 53/866/GAD/CN/2026/7021-7064 (to be published in Delhi Gazette
+ * Part IV), in the General Administration Department's own copy on
+ * gad.delhi.gov.in: a scan with no text layer, read by OCR and every date
+ * checked against its printed weekday (18 holidays, 31 restricted). The
+ * separate Negotiable Instruments Act list (No. 53/866/GAD/CN/2026/
+ * 7065-7108, 15 days and 1 April for banks) is not shown. ETV Bharat and
+ * upuklive print that 15-day list, which matches the offices list date for
+ * date less Ram Navami, Janmashtami and Maharishi Valmiki's Birthday; no
+ * publisher found prints all 18 as text.
  * The 2026 list, read on 2 Dec 2026, is the GAD notification of 4 Dec 2025 in
  * the Directorate of Education's copy (18 holidays, 33 restricted; read
  * from the scan's text layer). Later GAD notifications, named
@@ -35,6 +40,66 @@ export const holidayState: HolidayStateDetail = {
   slug: "delhi",
   name: "Delhi",
   lists: {
+    2027: {
+      sourceId: "dl-hol-2027",
+      notified: "General Administration Department notification No. F.53/866/GAD/CN/2026/7021-7064, 11 December 2026",
+      holidays: [
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-23", name: "Holi", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
+        { date: "2027-05-17", name: "Id-ul-Zuha (Bakrid)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "public" },
+        { date: "2027-06-16", name: "Muharram", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Milad-un-Nabi or Id-e-Milad (Birthday of Prophet Mohammad)", kind: "public" },
+        { date: "2027-08-25", name: "Janmashtami (Vaishnav)", kind: "public" },
+        { date: "2027-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
+        { date: "2027-10-09", name: "Dussehra (Vijaya Dashmi)", kind: "public" },
+        { date: "2027-10-15", name: "Maharishi Valmiki's Birthday", kind: "public" },
+        { date: "2027-10-29", name: "Diwali (Deepavali)", kind: "public" },
+        { date: "2027-11-14", name: "Guru Nanak's Birthday", kind: "public" },
+        { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+        { date: "2027-01-01", name: "New Year's Day", kind: "restricted" },
+        { date: "2027-01-14", name: "Makar Sankranti / Magha Bihu", kind: "restricted" },
+        { date: "2027-01-15", name: "Pongal, Guru Gobind Singh's Birthday", kind: "restricted" },
+        { date: "2027-02-11", name: "Sri Panchami, Basant Panchami", kind: "restricted" },
+        { date: "2027-02-19", name: "Shivaji Jayanti", kind: "restricted" },
+        { date: "2027-02-20", name: "Guru Ravi Das's Birthday", kind: "restricted" },
+        { date: "2027-03-02", name: "Birthday of Swami Dayananda Saraswati", kind: "restricted" },
+        { date: "2027-03-05", name: "Jamat-ul-Vida", kind: "restricted" },
+        { date: "2027-03-06", name: "Maha Shivratri", kind: "restricted" },
+        { date: "2027-03-22", name: "Holika Dahan, Dolyatra", kind: "restricted" },
+        { date: "2027-03-28", name: "Easter Sunday", kind: "restricted" },
+        { date: "2027-04-07", name: "Chaitra Sukladi / Gudi Padava / Ugadi / Cheti Chand / 1st Navratra", kind: "restricted" },
+        { date: "2027-04-14", name: "Vaisakhi / Vishu / Meshadi (Tamil New Year's Day)", kind: "restricted" },
+        { date: "2027-04-15", name: "Vaisakhadi (Bengal) / Bahag Bihu (Assam)", kind: "restricted" },
+        { date: "2027-05-09", name: "Birthday of Guru Rabindranath Tagore", kind: "restricted" },
+        { date: "2027-07-05", name: "Rath Yatra", kind: "restricted" },
+        { date: "2027-08-15", name: "Parsi New Year's Day / Navroz", kind: "restricted" },
+        { date: "2027-08-17", name: "Raksha Bandhan", kind: "restricted" },
+        { date: "2027-09-04", name: "Ganesh Chaturthi / Vinayaka Chaturthi", kind: "restricted" },
+        { date: "2027-09-12", name: "Onam or Thiru Onam Day", kind: "restricted" },
+        { date: "2027-10-06", name: "Dussehra (Saptami)", kind: "restricted" },
+        { date: "2027-10-07", name: "Dussehra (Mahashtami)", kind: "restricted" },
+        { date: "2027-10-08", name: "Dussehra (Mahanavmi)", kind: "restricted" },
+        { date: "2027-10-18", name: "Karaka Chaturthi (Karva Chauth)", kind: "restricted" },
+        { date: "2027-10-28", name: "Naraka Chaturdasi", kind: "restricted" },
+        { date: "2027-10-30", name: "Govardhan Puja", kind: "restricted" },
+        { date: "2027-10-31", name: "Bhai Duj", kind: "restricted" },
+        { date: "2027-11-04", name: "Pratihar Shashthi or Surya Shashthi (Chhath Puja)", kind: "restricted" },
+        { date: "2027-11-24", name: "Guru Teg Bahadur's Martyrdom Day", kind: "restricted" },
+        { date: "2027-12-12", name: "Hazarat Ali's Birthday", kind: "restricted" },
+        { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
+      ],
+      restrictedNote: "Each employee can take any two of the 31 restricted holidays.",
+      secondary: [
+        { publisher: "ETV Bharat", url: "https://www.etvbharat.com/hi/state/delhi-holiday-list-2027-government-releases-notification-diwali-on-friday-many-holidays-coinciding-with-weekend-dls26121104798", date: "2026-12-11", agrees: "15 of the 18 holidays, date for date (it leaves out Ram Navami, Janmashtami and Maharishi Valmiki's Birthday)" },
+        { publisher: "upuklive", url: "https://upuklive.com/national/delhi-holidays-list-2027-15-chhuttiyan-diwali-long-weekend-191747.html", date: "2026-12-12", agrees: "the same 15 holidays, date for date, as the Negotiable Instruments Act list" },
+      ],
+    },
     2026: {
       sourceId: "dl-hol-2026",
       notified: "General Administration Department notification No. F.53/812/GAD/CN/2025/4540-4576, 4 December 2025",
@@ -99,10 +164,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "4 December 2025",
-    note: "Delhi notified its 2026 list on 4 December 2025. The 2027 list was notified on 11 December 2026, as TeamLease RegTech reported it, but the government's copy was not online on 19 December 2026, so it is not shown yet.",
-  },
   factory: {
     act: "Punjab Industrial Establishments Act, 1965, as in force in Delhi",
     national: 3,
@@ -115,14 +176,14 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Delhi factories give 7 paid holidays a year: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers by 30 November, and twice the wages for working one.",
   heading: "Holidays in Delhi, 2027.",
-  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers. Delhi's 2027 list for its offices was notified on 11 December 2026 and goes up here when the government's copy is online.",
+  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers. Delhi's 2027 list for its offices has 18 holidays and 31 restricted ones, notified on 11 December 2026.",
   glance: [
     { label: "Factory holidays", note: "a year, with wages", value: "7", key: true },
     { label: "Fixed days", note: "and at least 4 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
     { label: "Festivals fixed by", note: "with the workers' representatives", value: "30 Nov" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "Delhi's 2026 holiday notification, the Punjab Holidays Act as in force in Delhi, and Delhi's Shops Act",
+  updatedFrom: "Delhi's 2027 and 2026 holiday notifications, the Punjab Holidays Act as in force in Delhi, and Delhi's Shops Act",
   rules: [
     {
       heading: "Factories",
@@ -167,10 +228,10 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Delhi's 2027 holiday list out?",
-      answer: "It was notified on 11 December 2026, as TeamLease RegTech reported it, but the government's copy was not online on 19 December 2026; the list goes up here once it is. The 2026 list came on 4 December 2025, with 18 holidays and 33 restricted holidays. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
+      answer: "Yes. The General Administration Department notified it on 11 December 2026: 18 holidays and 31 restricted holidays, two of which each employee can take. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
     },
   ],
-  sourceIds: ["dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
+  sourceIds: ["dl-hol-2027", "dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
   sources: [
     {
       id: "dl-hol-act-1965",
@@ -197,6 +258,14 @@ export const holidayState: HolidayStateDetail = {
       url: "https://egazette.gov.in/WriteReadData/2025/268064.pdf",
     },
     {
+      id: "dl-hol-2027",
+      title: "Declaration of holidays in the National Capital Territory of Delhi during 2027 (18 holidays and 31 restricted holidays; the General Administration Department's scanned copy)",
+      number: "F. No. 53/866/GAD/CN/2026/7021-7064",
+      date: "2026-12-11",
+      authority: "General Administration Department, Government of NCT of Delhi",
+      url: "https://gad.delhi.gov.in/sites/default/files/gad/circulars-orders/holidays_2027_gnctd_1.pdf",
+    },
+    {
       id: "dl-hol-2026",
       title: "Declaration of holidays in the National Capital Territory of Delhi during 2026 (the General Administration Department's notification, forwarded by the Directorate of Education)",
       number: "F.53/812/GAD/CN/2025/4540-4576",
@@ -221,6 +290,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://www.edudel.nic.in/upload/upload_2025_26/CoOrdinationBranch_ChangeintheDateofHoliday_dt_26052026_109_13.pdf",
     },
   ],
-  hub: { list: "Notified 11 Dec 2026, not online", factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-19",
+  hub: { list: "18 holidays, notified 11 Dec 2026", factory: "7 a year: 3 national, 4 festival" },
+  checked: "2026-12-22",
 };

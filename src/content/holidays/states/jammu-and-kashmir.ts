@@ -24,15 +24,88 @@ import type { HolidayStateDetail } from "../types";
  * 1528-JK(GAD) of 2026 (16 Sep 2026: Mela Pat to 17 and 18 September) and
  * 1614-JK(GAD) of 2026 (7 Oct 2026: Urs Sheikh Noor-ud-Din Sahib to
  * 9 October), read in GAD's order search (jkgad.nic.in), whose results
- * open each file. No 2027 list had been issued on 9 Dec 2026 (GAD's order
- * search). Left out:
+ * open each file. Left out:
  * Order No. 1895-JK(GAD) of 2025 (holidays under the Negotiable Instruments
  * Act), not read.
+ *
+ * 2027 (22 Dec 2026): Government Order No. 2215-JK(GAD) of 2026, 21 Dec 2026
+ * (No. GAD-ADMOIII/134/2026-09-GAD; Annexure A: 28 holidays throughout the
+ * Union territory, Eid-ul-Azha on two days; Annexure B: 4 Kashmir and 3
+ * Jammu provincial, 8 local and 4 restricted holidays), opened from GAD's
+ * home page ("What's New"), whose link is a session postback, so our copy
+ * is hosted on the CDN. Read from its OCR text layer, Annexure B against
+ * the page image; every date checked against its printed weekday. Matches
+ * Greater Kashmir (every row) and Kashmir Life (Annexure A, the provincial
+ * and the restricted holidays) date for date. Left out: Order No.
+ * 2216-JK(GAD) of 2026 (Negotiable Instruments Act, 25 days).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "jammu-and-kashmir",
   name: "Jammu and Kashmir",
   lists: {
+    2027: {
+      sourceId: "jk-hol-2027",
+      notified: "General Administration Department Government Order No. 2215-JK(GAD) of 2026, 21 December 2026",
+      restrictedNote:
+        "Holidays marked with a province, district or tehsil apply there only, and Annexure B adds four restricted holidays. Dates of Islamic holidays depend on the moon. 13 July and 5 December are again not on the list.",
+      holidays: [
+        { date: "2027-01-06", name: "Shab-i-Miraj", kind: "public" },
+        { date: "2027-01-08", name: "Friday following Shab-i-Miraj (Kashmir Province)", kind: "public" },
+        { date: "2027-01-13", name: "Lohri (Jammu Province)", kind: "public" },
+        { date: "2027-01-15", name: "Guru Gobind Singh Ji's Birthday", kind: "public" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-20", name: "Shri Guru Ravi Das Ji's Birthday (Jammu Province)", kind: "public" },
+        { date: "2027-03-05", name: "Jumat-ul-Vida", kind: "public" },
+        { date: "2027-03-06", name: "Mahashivratri", kind: "public" },
+        { date: "2027-03-06", name: "Shab-i-Qadr", kind: "public" },
+        { date: "2027-03-10", name: "Eid-ul-Fitr", kind: "public" },
+        { date: "2027-03-21", name: "Nauroz", kind: "public" },
+        { date: "2027-03-23", name: "Holi (Jammu Province)", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday (Jammu District only)", kind: "public" },
+        { date: "2027-04-07", name: "1st Navratra", kind: "public" },
+        { date: "2027-04-14", name: "Baisakhi", kind: "public" },
+        { date: "2027-04-14", name: "Dr B.R. Ambedkar's Birthday", kind: "public" },
+        { date: "2027-04-15", name: "Ramnavami", kind: "public" },
+        { date: "2027-04-15", name: "Mela Bahu Fort (Jammu District only)", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Jayanti (Jammu District only)", kind: "public" },
+        { date: "2027-05-08", name: "Parshuram Jayanti (Jammu Province only)", kind: "restricted" },
+        { date: "2027-05-13", name: "Urs Shah-i-Hamdan Sahib (Kashmir Province)", kind: "public" },
+        { date: "2027-05-17", name: "Eid-ul-Azha", kind: "public" },
+        { date: "2027-05-18", name: "Eid-ul-Azha (second day)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "public" },
+        { date: "2027-06-11", name: "Mela Khir Bhawani (Kashmir Province)", kind: "public" },
+        { date: "2027-06-16", name: "Ashoora", kind: "public" },
+        { date: "2027-06-16", name: "Martyrdom Day of Guru Arjun Dev Ji", kind: "restricted" },
+        { date: "2027-06-18", name: "Kabir Jayanti (Jammu Province only)", kind: "restricted" },
+        { date: "2027-06-21", name: "Urs Shah Farid-ud-Din Sahib (Kishtwar District only)", kind: "public" },
+        { date: "2027-07-05", name: "Guru Hargobind Ji's Birthday", kind: "public" },
+        { date: "2027-07-11", name: "Sarthal Devi Ji Yatra (Kishtwar District only)", kind: "public" },
+        { date: "2027-07-12", name: "Sarthal Devi Ji Yatra (Kishtwar District only)", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Eid-i-Milad-ul-Nabi", kind: "public" },
+        { date: "2027-08-17", name: "Raksha Bandhan", kind: "restricted" },
+        { date: "2027-08-20", name: "Friday following Eid-i-Milad-ul-Nabi", kind: "public" },
+        { date: "2027-08-25", name: "Janamashtami", kind: "public" },
+        { date: "2027-08-30", name: "Kailash Yatra (Bhaderwah and Bhalla tehsils only)", kind: "public" },
+        { date: "2027-08-31", name: "Kailash Yatra (Bhaderwah and Bhalla tehsils only)", kind: "public" },
+        { date: "2027-09-05", name: "Mela Pat (Bhaderwah and Bhalla tehsils only)", kind: "public" },
+        { date: "2027-09-06", name: "Mela Pat (Bhaderwah and Bhalla tehsils only)", kind: "public" },
+        { date: "2027-09-23", name: "Birthday of Maharaja Hari Singh Ji", kind: "public" },
+        { date: "2027-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
+        { date: "2027-10-08", name: "Mahanavami", kind: "public" },
+        { date: "2027-10-09", name: "Dussehra", kind: "public" },
+        { date: "2027-10-26", name: "Accession Day", kind: "public" },
+        { date: "2027-10-26", name: "Urs Sheikh Noor-ud-Din Sahib (Kashmir Province)", kind: "public" },
+        { date: "2027-10-29", name: "Diwali", kind: "public" },
+        { date: "2027-11-10", name: "Urs Shah Asrar-ud-Din Sahib (Kishtwar, Doda and Ramban districts only)", kind: "public" },
+        { date: "2027-11-14", name: "Guru Nanak Dev Ji's Birthday", kind: "public" },
+        { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "Greater Kashmir", url: "https://www.greaterkashmir.com/governance/lg-sinha-approves-2027-holiday-calendar-for-jk-12934507", date: "2026-12-21", agrees: "all 28 Union territory holidays and every provincial, local and restricted holiday, date for date" },
+        { publisher: "Kashmir Life", url: "https://kashmirlife.net/jammu-kashmir-govt-notifies-2027-holiday-calendar-466350/", date: "2026-12-21", agrees: "all 28 Union territory holidays, the seven provincial holidays and the four restricted holidays" },
+      ],
+    },
     2026: {
       sourceId: "jk-hol-2026",
       notified: "General Administration Department Government Order No. 1894-JK(GAD) of 2025, 12 December 2025, as modified by Orders No. 323-JK(GAD) (12 March 2026), 1528-JK(GAD) (16 September 2026) and 1614-JK(GAD) of 2026 (7 October 2026)",
@@ -97,10 +170,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "12 December 2025",
-    note: "Jammu and Kashmir notified its 2026 list on 12 December 2025. The 2027 list had not been notified on 2 December 2026.",
-  },
   factory: {
     act: "Jammu and Kashmir Industrial Establishments (National and Festival) Holidays Act, 1974",
     national: 4,
@@ -113,19 +182,19 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Jammu and Kashmir factories give 8 paid holidays a year: 26 Jan, 13 Jul, 15 Aug, 2 Oct and 4 festivals the Inspector fixes. Shops give 8. The 2026 list in full.",
   heading: "Holidays in Jammu and Kashmir, 2027.",
-  lede: "Factories give eight paid holidays a year: 26 January, 13 July, 15 August, 2 October and four festivals the Inspector fixes with the employer and the workers. Shops give eight. The Union territory's 2027 list for its offices is not out yet.",
+  lede: "Factories give eight paid holidays a year: 26 January, 13 July, 15 August, 2 October and four festivals the Inspector fixes with the employer and the workers. Shops give eight. The Union territory's 2027 list for its offices, notified on 21 December 2026, has 28 holidays, with more in each province and district.",
   glance: [
     { label: "Factory holidays", note: "a year, with wages", value: "8", key: true },
     { label: "Fixed days", note: "and 4 festivals", value: "26 Jan, 13 Jul, 15 Aug, 2 Oct" },
     { label: "Shop holidays", note: "3 national, 5 agreed", value: "8" },
     { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
   ],
-  updatedFrom: "the 2026 holiday orders, Jammu and Kashmir's Holidays Act of 1974 and its Shops Act of 2025",
+  updatedFrom: "the 2027 and 2026 holiday orders, Jammu and Kashmir's Holidays Act of 1974 and its Shops Act of 2025",
   rules: [
     {
       heading: "Factories",
       rows: [
-        { label: "How many", text: "Eight paid holidays a calendar year: 26 January, 15 August and 2 October, four festival holidays, and 13 July, which section 3(2) of the 1974 Act adds to the others. 13 July is not on the government's 2026 list for its offices." },
+        { label: "How many", text: "Eight paid holidays a calendar year: 26 January, 15 August and 2 October, four festival holidays, and 13 July, which section 3(2) of the 1974 Act adds to the others. 13 July is not on the government's 2026 or 2027 list for its offices." },
         { label: "Who picks the festivals", text: "The Inspector, in consultation with the employer and the employees, specifies the four festivals for each establishment." },
         { label: "Display", text: "Display a statement of the year's holidays at a conspicuous place in the establishment." },
         { label: "Who it covers", text: "Every employee of a factory, and of any other establishment the government declares, apprentices included. It leaves out employees in management, employees whose work involves travelling, establishments of the Central Government, the Reserve Bank, railways and cantonments, and mines and oil fields." },
@@ -166,10 +235,11 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Jammu and Kashmir's 2027 holiday list out?",
-      answer: "Not on 2 December 2026. The 2026 list came on 12 December 2025. Factory holidays do not wait for it: they are fixed by the 1974 Act and the Inspector.",
+      answer: "Yes. The General Administration Department issued it on 21 December 2026 (Government Order No. 2215-JK(GAD)): 28 holidays across the Union territory, provincial and local holidays, and four restricted holidays. Factory holidays do not wait for it: they are fixed by the 1974 Act and the Inspector.",
     },
   ],
   sourceIds: [
+    "jk-hol-2027",
     "jk-hol-2026",
     "jk-hol-act-1974",
     "jk-hol-adaptation-2020",
@@ -179,6 +249,15 @@ export const holidayState: HolidayStateDetail = {
     "osh-code-2020",
   ],
   sources: [
+    {
+      id: "jk-hol-2027",
+      title: "List of holidays for the calendar year 2027 (Annexure A: 28 holidays throughout the Union territory; Annexure B: provincial, local and restricted holidays), linked from the General Administration Department's home page under What's New",
+      number: "Government Order No. 2215-JK(GAD) of 2026",
+      date: "2026-12-21",
+      authority: "General Administration Department, Government of Jammu and Kashmir",
+      url: "https://jkgad.nic.in/",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/jammu-and-kashmir/jk-hol-2027-d575a2a9.pdf",
+    },
     {
       id: "jk-hol-2026",
       title: "List of holidays for the calendar year 2026 (Annexure A: 28 holidays throughout the Union territory; Annexure B: provincial, local and restricted holidays), on the General Administration Department's order search (search by order subject 'List of holidays for the calendar year-2026', order date 12/12/2025, then open the order)",
@@ -228,6 +307,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://law.jk.gov.in/download.php?id=6468",
     },
   ],
-  hub: { list: "Expected December", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-19",
+  hub: { list: "28 holidays, notified 21 Dec 2026", factory: "8 a year: 4 fixed, 4 festival" },
+  checked: "2026-12-22",
 };

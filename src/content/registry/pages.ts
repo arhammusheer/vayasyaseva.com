@@ -292,7 +292,7 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
   "nagaland",
 ]);
 /** Holiday pages changed after 2 Dec 2026 (every page was re-read then), by the date of the change. */
-const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: "2026-12-19", telangana: "2026-12-19", uttarakhand: "2026-12-08", "west-bengal": "2026-12-10", rajasthan: "2026-12-10", puducherry: "2026-12-10", nagaland: "2026-12-10", gujarat: "2026-12-19", jharkhand: "2026-12-19", central: "2026-12-19", "andhra-pradesh": "2026-12-19", assam: "2026-12-19", bihar: "2026-12-19", delhi: "2026-12-19", haryana: "2026-12-19", "jammu-and-kashmir": "2026-12-19", kerala: "2026-12-19", maharashtra: "2026-12-19", manipur: "2026-12-19", meghalaya: "2026-12-19", odisha: "2026-12-19", punjab: "2026-12-19", sikkim: "2026-12-19", "tamil-nadu": "2026-12-19", tripura: "2026-12-19" };
+const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: "2026-12-19", telangana: "2026-12-19", uttarakhand: "2026-12-08", "west-bengal": "2026-12-10", rajasthan: "2026-12-10", puducherry: "2026-12-10", nagaland: "2026-12-10", gujarat: "2026-12-19", jharkhand: "2026-12-19", central: "2026-12-19", "andhra-pradesh": "2026-12-19", assam: "2026-12-22", bihar: "2026-12-19", delhi: "2026-12-22", haryana: "2026-12-19", "jammu-and-kashmir": "2026-12-22", kerala: "2026-12-19", maharashtra: "2026-12-22", manipur: "2026-12-19", meghalaya: "2026-12-19", odisha: "2026-12-19", punjab: "2026-12-19", sikkim: "2026-12-19", "tamil-nadu": "2026-12-19", tripura: "2026-12-19" };
 
 /**
  * Location pages (owner direction, 16 Oct 2026, publish as normal): drafts

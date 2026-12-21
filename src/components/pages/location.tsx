@@ -138,7 +138,14 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
     locale === "en-IN" && source.facts
       ? [...source.facts, ...(days ? [{ label: days.length > 1 ? "An unskilled worker costs, by zone" : "An unskilled worker costs", value: `${days.map((d) => d.day).join(" to ")} a day`, key: true }] : [])]
       : [];
-  const official = locale === "en-IN" && source.checked ? source.sources.filter((s) => s.official) : [];
+  // Official sources, one mention per publisher ("Invest Karnataka (Kolar district; …)").
+  const official = (locale === "en-IN" && source.checked ? source.sources.filter((s) => s.official) : []).reduce<{ publisher: string; items: LocationCopy["sources"] }[]>((groups, o) => {
+    const publisher = o.label.split(": ")[0];
+    const g = groups.find((x) => x.publisher === publisher);
+    if (g) g.items.push(o);
+    else groups.push({ publisher, items: [o] });
+    return groups;
+  }, []);
   const faqs = cost ? page.faqs.map((f) => (f.link?.href === wageStatePath(source.wageZones!.state) ? { ...f, answer: `${f.answer} ${cost}` } : f)) : page.faqs;
   // The jobs market for this page's job seekers: the region's, unless the
   // estate lies in a jobs market of its own (Kapurthala in the Jalandhar region).
@@ -233,10 +240,23 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
             {official.length > 0 && (
               <p className="loc-checked">
                 Facts checked {formatDate(source.checked!)} against{" "}
-                {official.map((o, i) => (
-                  <span key={o.url}>
+                {official.map((g, i) => (
+                  <span key={g.publisher}>
                     {i > 0 && (i === official.length - 1 ? " and " : ", ")}
-                    <a href={o.url} rel="noopener" target="_blank">{o.label.split(":")[0]}</a>
+                    {g.items.length === 1 ? (
+                      <a href={g.items[0].url} rel="noopener" target="_blank">{g.publisher}</a>
+                    ) : (
+                      <>
+                        {g.publisher} (
+                        {g.items.map((o, j) => (
+                          <span key={o.url}>
+                            {j > 0 && "; "}
+                            <a href={o.url} rel="noopener" target="_blank">{o.label.split(": ").slice(1).join(": ")}</a>
+                          </span>
+                        ))}
+                        )
+                      </>
+                    )}
                   </span>
                 ))}
                 .

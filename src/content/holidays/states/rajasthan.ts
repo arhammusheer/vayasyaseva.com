@@ -155,25 +155,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Rajasthan Shops and Commercial Establishments Act, 1958",
-    national: 0,
-    festival: 0,
-    total: 0,
-    compulsory: [],
-    workRule: "none",
-  },
-  title: "Rajasthan Holiday List 2027: Factory and Shop Rules",
-  description:
-    "Rajasthan's 2027 list: 33 public and 20 optional holidays. No state law sets festival holidays for factories or shops; the Shops Act gives a weekly day off.",
-  heading: "Holidays in Rajasthan, 2027.",
-  lede: "Rajasthan has no law that gives factory or shop workers national and festival holidays; its Shops Act gives one paid weekly holiday. The state's 2027 list closes its offices on 33 holidays, 13 of them on a Saturday or Sunday, and has 20 optional holidays.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "33", key: true },
-    { label: "Optional holidays", note: "any two per employee", value: "20" },
-    { label: "Factory and shop holidays by law", note: "national and festival", value: "None" },
-    { label: "Weekly holiday", note: "for shop employees, with wages", value: "1 day" },
+  terms: { main: "public", extra: "optional" },
+  applies: [
+    { who: "Shops and offices", days: "Weekly off only", text: "The Shops Act gives one paid weekly off. It has no national or festival holidays." },
+    { who: "Factories", days: "No holidays Act", text: "We found no Rajasthan law on national and festival holidays for factory workers. Holidays are as per standing orders, settlement or contract." },
   ],
+  factory: { act: "Rajasthan Shops and Commercial Establishments Act, 1958", total: 0 },
+  title: "Rajasthan Holiday List 2027: 33 Public Holidays, PDF",
+  description: "Rajasthan holiday list 2027: 33 public holidays and 20 optional holidays with date and day, gazette notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Rajasthan's 2027 notification and its Shops and Commercial Establishments Act",
   rules: [
     {
@@ -205,16 +194,8 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory or shop give in Rajasthan?",
+      question: "How many paid holidays are compulsory for factories and shops in Rajasthan?",
       answer: "No Rajasthan law sets national or festival holidays for factories or shops. The Shops Act gives one paid weekly holiday; other holidays come from the employer's terms, standing orders or a settlement.",
-    },
-    {
-      question: "Do private employers have to follow the state's holiday list?",
-      answer: "No. The notification says it applies to state government offices only. Many employers adopt some of its days, such as Republic Day, Independence Day and Gandhi Jayanti, by their own terms.",
-    },
-    {
-      question: "Is Rajasthan's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 4 December 2026: 33 public holidays, from Guru Gobind Singh Jayanti on 15 January to Christmas, and 20 optional holidays, of which each employee may take two. The 2026 list came on 16 October 2025.",
     },
   ],
   sourceIds: ["rj-hol-2027", "rj-hol-2026", "rj-hol-shops-act-1958", "osh-code-2020"],
@@ -244,6 +225,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.rajasthan.gov.in/ActsAndRules.aspx",
     },
   ],
-  hub: { list: "33 holidays, notified 4 Dec 2026", factory: "None set by law; weekly day off" },
+  hub: { factory: "None set by law; weekly day off" },
   checked: "2026-12-10",
 };

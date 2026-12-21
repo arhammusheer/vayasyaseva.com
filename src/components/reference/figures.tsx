@@ -394,64 +394,6 @@ const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Se
 const MONTH_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /**
- * The year's public holidays by month, drawn to scale: one column a month,
- * its height the number of public holidays in it. Restricted and bank-only
- * days are left out of the count.
- */
-export function HolidayYear({ name, year, dates }: { name: string; year: number; dates: string[] }) {
-  const counts = MONTH_SHORT.map((_, m) => dates.filter((d) => Number(d.slice(5, 7)) === m + 1).length);
-  const max = Math.max(...counts, 1);
-  const busiest = counts.indexOf(max);
-  return (
-    <figure className="ref-figure">
-      <div className="ref-months" style={{ alignItems: "end" }} role="img" aria-label={`Public holidays in ${name} in ${year} by month: ${MONTH_SHORT.map((m, i) => `${m} ${counts[i]}`).join(", ")}; ${dates.length} in all.`}>
-        {MONTH_SHORT.map((m, i) => (
-          <div key={m}>
-            <span className="val">{counts[i] || ""}</span>
-            <div className={`bar ${i === busiest ? "is-gold" : counts[i] ? "is-on" : ""}`} style={{ height: counts[i] ? (counts[i] / max) * 96 : 2 }} />
-            <span className="mon">{m}</span>
-          </div>
-        ))}
-      </div>
-      <figcaption>
-        {dates.length} public holidays in {year}. {MONTH_LONG[busiest]} has the most, {max}.
-      </figcaption>
-    </figure>
-  );
-}
-
-/**
- * The factory year's holidays as the Act builds them: the fixed national
- * days, then the festival days the employer or the Inspector chooses.
- */
-export function HolidayMix({ national, festival, compulsory }: { national: number; festival: number; compulsory: string[] }) {
-  return (
-    <figure className="ref-figure">
-      <div className="ref-split-amount">
-        <div>
-          <strong>{national}</strong>
-          <span>{compulsory.length ? compulsory.join(", ") : "national holidays"}</span>
-        </div>
-        {festival > 0 && (
-          <>
-            <span className="op" aria-hidden="true">+</span>
-            <div>
-              <strong>{festival}</strong>
-              <span>festival holidays, chosen each year</span>
-            </div>
-          </>
-        )}
-        <span className="op" aria-hidden="true">=</span>
-        <div className="is-gold">
-          <strong>{national + festival}</strong>
-          <span>paid holidays a year</span>
-        </div>
-      </div>
-    </figure>
-  );
-}
-
-/**
  * A fixed-amount Labour Welfare Fund's year: the deposit for one worker
  * (worker and employer together) in each month it falls due, January to
  * December.

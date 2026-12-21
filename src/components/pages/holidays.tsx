@@ -1,12 +1,13 @@
 import Link from "@/components/i18n/link";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Section } from "@/components/layout/section";
 import { Doors } from "@/components/pages/minimum-wages";
-import { HolidayPayCalculator } from "@/components/reference/calculators";
-import { HolidayMix, HolidayYear } from "@/components/reference/figures";
-import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
+import { Phrase, RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
 import { holidayHubTopic } from "@/content/holidays/hub";
 import { HOLIDAY_PREVIOUS_YEAR, HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
-import type { HolidayEntry, HolidayList, HolidaySecondary } from "@/content/holidays/types";
+import { holidayCount, holidayFaqs, holidayLede, holidayNotes, holidayNotification, holidayRows, holidayStatus, restrictedCount, restrictedHolidays } from "@/content/holidays/list";
+import type { HolidayEntry, HolidayList, HolidayStateDetail } from "@/content/holidays/types";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { ptStates } from "@/content/pt";
 import { linkable } from "@/content/registry";
@@ -15,22 +16,16 @@ import { statutorySources } from "@/content/statutory";
 import { JsonLd, faqSchema, topicSchema } from "@/lib/structured-data";
 import { localePath } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
-import { formatDate } from "@/content/wages";
 
 /**
- * /holidays and /holidays/<state> (1 Dec 2026): the government's list for
- * the year where it is out, drawn by month and listed in full; the factory
- * year as the state's Holidays Act builds it; what a worker gets for
- * working a holiday; then the rules, questions and the documents.
- *
- * Two years (2 Dec 2026): the page leads with HOLIDAY_YEAR's list and keeps
- * the year before's in full under it, folded when the new one is out. Each
- * list names the publishers it was checked against, date for date.
+ * /holidays and /holidays/<state> (1 Dec 2026; rebuilt 22 Dec 2026, owner):
+ * the list is what people come for, so it comes first, with the government's
+ * notification one tap away. Then the restricted days and last year's list,
+ * folded; what private factories and shops give, in two rows; questions; the
+ * documents. Every count is worked out from the list (list.ts).
  */
 
-const KIND = { public: "Public holiday", restricted: "Restricted", bank: "Banks only" } as const;
-
-/** "Tue, 26 Jan", read in UTC so the server's zone cannot shift a date. */
+/** "26 Jan" and "Tue", read in UTC so the server's zone cannot shift a date. */
 function dayDate(iso: string) {
   const d = new Date(`${iso}T00:00:00Z`);
   const weekday = d.toLocaleDateString("en-IN", { weekday: "short", timeZone: "UTC" });
@@ -38,85 +33,91 @@ function dayDate(iso: string) {
   return { weekday, date };
 }
 
-function HolidayTable({ name, year, holidays }: { name: string; year: number; holidays: HolidayEntry[] }) {
-  const sorted = [...holidays].sort((a, b) => a.date.localeCompare(b.date) || a.kind.localeCompare(b.kind));
-  const kinds = new Set(sorted.map((h) => h.kind));
+const HALVES = [
+  { label: "January to June", in: (h: HolidayEntry) => h.date.slice(5, 7) <= "06" },
+  { label: "July to December", in: (h: HolidayEntry) => h.date.slice(5, 7) > "06" },
+];
+
+/** The days as two short tables, side by side on a laptop and one after the other on a phone. */
+function HolidayDays({ what, year, entries }: { what: string; year: number; entries: HolidayEntry[] }) {
   return (
-    <div className="wage-table-scroll mt-8">
-      <table className="wage-table is-index holiday-table">
-        <caption className="sr-only">
-          Holidays in {name} in {year}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Day</th>
-            <th scope="col">Holiday</th>
-            {kinds.size > 1 && (
-              <th scope="col" className="col-split">
-                Kind
-              </th>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {sorted.map((h) => {
-            const { weekday, date } = dayDate(h.date);
-            return (
-              <tr key={`${h.date}-${h.name}`} className="wage-row">
-                <th scope="row" className="font-data">
-                  <time dateTime={h.date}>{date}</time>
-                </th>
-                <td>{weekday}</td>
-                <td className="is-text">
-                  {h.kind === "public" ? <strong>{h.name}</strong> : h.name}
-                  {/* Phones drop the Kind column: say it under the name instead. */}
-                  {kinds.size > 1 && h.kind !== "public" && <span className="wage-phone-note">{KIND[h.kind]}</span>}
-                </td>
-                {kinds.size > 1 && <td className="col-split is-text">{KIND[h.kind]}</td>}
+    <div className="hol-halves">
+      {HALVES.map((half) => {
+        const rows = holidayRows(entries.filter(half.in));
+        if (!rows.length) return null;
+        return (
+          <table key={half.label} className="hol-days">
+            <caption>
+              {half.label} {year}
+              <span className="sr-only">: {what}</span>
+            </caption>
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Day</th>
+                <th scope="col">Holiday</th>
               </tr>
-            );
-          })}
-        </tbody>
-      </table>
+            </thead>
+            <tbody>
+              {rows.map((r) => {
+                const from = dayDate(r.from);
+                const to = dayDate(r.to);
+                const range = r.from !== r.to;
+                return (
+                  <tr key={`${r.from}-${r.names[0]}-${r.note ?? ""}`} className={r.sunday ? "is-sunday" : r.minor ? "is-minor" : undefined}>
+                    <th scope="row" colSpan={range ? 2 : undefined}>
+                      <time dateTime={r.from}>{range && from.date.slice(-3) === to.date.slice(-3) ? parseInt(from.date, 10) : from.date}</time>
+                      {range && (
+                        <>
+                          {" to "}
+                          <time dateTime={r.to}>{to.date}</time>
+                        </>
+                      )}
+                    </th>
+                    {!range && <td className="day">{from.weekday}</td>}
+                    <td>
+                      <Phrase text={r.names.join(", ")} />
+                      {r.note && <small>{r.note}</small>}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        );
+      })}
     </div>
   );
 }
 
-/** "Checked against StaffNews (18 Jul 2026) and People Matters (26 Oct 2026)": the secondary copies compared date for date. */
-function CheckedAgainst({ secondary: all }: { secondary: HolidaySecondary[] }) {
-  // One mention per publisher (StaffNews posts the holidays and the restricted holidays separately).
-  const secondary = all.filter((s, i) => all.findIndex((x) => x.publisher === s.publisher) === i);
-  return (
-    <p className="wage-note">
-      Checked date for date against{" "}
-      {secondary.map((s, i) => (
-        <span key={s.url}>
-          {i > 0 && (i === secondary.length - 1 ? " and " : ", ")}
-          <a href={s.url} className="wage-inline-link" rel="nofollow noopener">
-            {s.publisher}
-          </a>
-          {s.date && ` (${formatDate(s.date)})`}
-        </span>
-      ))}
-      . The dates above are the notification&apos;s.
-    </p>
-  );
-}
-
-/** One year's list: the months drawn to scale, the table, and the copies it was checked against. */
-function ListBody({ name, year, list }: { name: string; year: number; list: HolidayList }) {
-  const publicDates = list.holidays.filter((h) => h.kind === "public").map((h) => h.date);
+/** One year's list: the holidays, the restricted ones folded, and the notification's remarks. */
+function ListBody({ d, year, list }: { d: HolidayStateDetail; year: number; list: HolidayList }) {
+  const restricted = restrictedHolidays(list);
+  const extra = `${d.terms.extra === "optional" ? "Optional" : "Restricted"} holidays`;
+  const notes = holidayNotes(list);
   return (
     <>
-      <HolidayYear name={name} year={year} dates={publicDates} />
-      <HolidayTable name={name} year={year} holidays={list.holidays} />
-      <CheckedAgainst secondary={list.secondary} />
+      <HolidayDays what={`holidays in ${d.name}`} year={year} entries={list.holidays.filter((h) => h.kind !== "restricted")} />
+      {restricted.length > 0 && (
+        <details className="wage-more">
+          <summary>
+            {extra} {year} ({restrictedCount(list)})
+          </summary>
+          <HolidayDays what={`${d.terms.extra} holidays in ${d.name}`} year={year} entries={restricted} />
+        </details>
+      )}
+      {notes.length > 0 && (
+        <ul className="hol-notes">
+          {notes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }
 
-const listIntro = (list: HolidayList) => `${list.notified}.${list.restrictedNote ? ` ${list.restrictedNote}` : ""}`;
+const listName = (d: HolidayStateDetail, year: number) => (d.slug === "central" ? `Central government holidays, ${year}` : `List of holidays in ${d.name}, ${year}`);
 
 export function holidayStateMetadata(slug: HolidayStateSlug) {
   const d = holidayStates[slug];
@@ -130,21 +131,20 @@ export function holidayHubMetadata() {
 
 /** The other reference pages for the same state, where they are published. */
 function stateLinks(slug: HolidayStateSlug, name: string) {
-  const links = [{ href: HOLIDAYS_PATH, label: "Holidays in other states" }];
+  const links = [{ href: HOLIDAYS_PATH, label: "Holiday list of other states" }];
   if ((WAGE_STATE_SLUGS as readonly string[]).includes(slug)) links.push({ href: wageStatePath(slug as WageStateSlug), label: `Minimum wages in ${name}` });
   if ((PT_STATE_SLUGS as readonly string[]).includes(slug)) links.push({ href: ptStatePath(slug as PtStateSlug), label: `Professional Tax in ${ptStates[slug as PtStateSlug].name}` });
   if (slug === "karnataka") links.push({ href: "/professional-tax/karnataka", label: "Professional Tax in Karnataka" });
   return links.filter((l) => linkable(l.href, "en-IN"));
 }
 
-const dayWagePresets = [500, 650, 900];
-
 export function HolidayStatePage({ slug }: { slug: HolidayStateSlug }) {
   const d = holidayStates[slug];
   const path = holidayStatePath(slug);
   const lead = d.lists[HOLIDAY_YEAR];
   const previous = d.lists[HOLIDAY_PREVIOUS_YEAR];
-  const f = d.factory;
+  const faqs = holidayFaqs(d, HOLIDAY_YEAR);
+  const heading = `${slug === "central" ? "Central government" : d.name} holiday list ${HOLIDAY_YEAR}.`;
   return (
     <>
       <JsonLd
@@ -156,76 +156,68 @@ export function HolidayStatePage({ slug }: { slug: HolidayStateSlug }) {
           sources: d.sourceIds.flatMap((id) => statutorySources.filter((s) => s.id === id)),
         })}
       />
-      <JsonLd data={faqSchema(d.faqs)} />
-      <TopicHero path={path} breadcrumb={d.name} heading={d.heading} lede={d.lede} glance={d.glance} checked={d.checked} updatedFrom={d.updatedFrom} />
-      {lead ? (
-        <RefWide id="list" heading={`The ${HOLIDAY_YEAR} list.`} intro={listIntro(lead)}>
-          <ListBody name={d.name} year={HOLIDAY_YEAR} list={lead} />
-        </RefWide>
-      ) : (
-        d.expected && (
-          <RefSection id="list" heading={`No ${HOLIDAY_YEAR} list here yet.`} intro={d.expected.note}>
-            <dl className="ref-rows">
-              <div>
-                <dt>The {HOLIDAY_PREVIOUS_YEAR} list</dt>
-                <dd>
-                  Notified {d.expected.lastNotified}
-                  {previous && (
-                    <>
-                      {": "}
-                      <a href={`#list-${HOLIDAY_PREVIOUS_YEAR}`} className="wage-inline-link">
-                        in full below
-                      </a>
-                    </>
-                  )}
-                </dd>
-              </div>
-              {slug !== "central" && linkable(holidayStatePath("central"), "en-IN") && (
-                <div>
-                  <dt>Central government</dt>
-                  <dd>
-                    <Link href={holidayStatePath("central")} className="wage-inline-link">
-                      The {HOLIDAY_YEAR} list for central government offices is out
-                    </Link>
-                  </dd>
-                </div>
-              )}
-            </dl>
-          </RefSection>
-        )
-      )}
-      {previous &&
-        (lead ? (
-          <Section id={`list-${HOLIDAY_PREVIOUS_YEAR}`} className="pt-6 sm:pt-8">
-            <details className="wage-more is-section">
+      <JsonLd data={faqSchema(faqs)} />
+      <TopicHero
+        path={path}
+        breadcrumb={d.name}
+        heading={heading}
+        lede={lead ? holidayLede(d, lead, HOLIDAY_YEAR) : (d.expected?.note ?? "")}
+        glance={[]}
+        checked={d.checked}
+        updatedFrom={d.updatedFrom}
+        action={
+          lead && (
+            <p className="hol-get">
+              <Button asChild size="lg">
+                <a href={holidayNotification(d, lead).href} rel="noopener">
+                  Open notification (PDF) <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+            </p>
+          )
+        }
+      />
+      {/* The lead year's list, with the year before folded under it; that one alone where the new list is not out. */}
+      {(lead || previous) && (
+        <RefWide id="list" heading={`${listName(d, lead ? HOLIDAY_YEAR : HOLIDAY_PREVIOUS_YEAR)}.`}>
+          <ListBody d={d} year={lead ? HOLIDAY_YEAR : HOLIDAY_PREVIOUS_YEAR} list={(lead ?? previous)!} />
+          {lead && previous && (
+            <details id={`list-${HOLIDAY_PREVIOUS_YEAR}`} className="wage-more is-section">
               <summary>
-                The {HOLIDAY_PREVIOUS_YEAR} list ({previous.holidays.filter((h) => h.kind === "public").length} public holidays)
+                {listName(d, HOLIDAY_PREVIOUS_YEAR)} ({holidayCount(previous)})
               </summary>
-              <p className="ref-intro mt-4 max-w-[62ch]!">{listIntro(previous)}</p>
-              <div className="ref-wide mt-6">
-                <ListBody name={d.name} year={HOLIDAY_PREVIOUS_YEAR} list={previous} />
+              <div className="mt-6">
+                <ListBody d={d} year={HOLIDAY_PREVIOUS_YEAR} list={previous} />
               </div>
             </details>
-          </Section>
-        ) : (
-          <RefWide id={`list-${HOLIDAY_PREVIOUS_YEAR}`} heading={`The ${HOLIDAY_PREVIOUS_YEAR} list.`} intro={listIntro(previous)}>
-            <ListBody name={d.name} year={HOLIDAY_PREVIOUS_YEAR} list={previous} />
-          </RefWide>
-        ))}
-      {f.total > 0 && (
-        <RefWide id="factories" heading={`${f.total} paid holidays a year.`} intro={`What ${f.act} gives every worker it covers, every year, whatever the government's own list says.`}>
-          <HolidayMix national={f.national} festival={f.festival} compulsory={f.compulsory} />
+          )}
         </RefWide>
       )}
-      {f.workRule !== "none" && (
-        <RefSection id="calculator" heading="Work it out." intro="For a worker who works on one of these holidays." subtle>
-          <HolidayPayCalculator rule={f.workRule} presets={dayWagePresets} />
-        </RefSection>
-      )}
-      <RefSection id="rules" heading="The rules.">
-        <RuleGroups groups={d.rules} />
+      <RefSection
+        id="factories"
+        heading={slug === "central" ? "Other offices and private companies." : `Paid holidays for factories, shops and private companies in ${d.name}.`}
+        intro={slug === "central" ? undefined : "The government list is for government offices. Private employers follow the state's law."}
+        subtle
+      >
+        <dl className="hol-applies">
+          {d.applies.map((a) => (
+            <div key={a.who}>
+              <dt>{a.who}</dt>
+              <dd>
+                <strong>{a.days}</strong>
+                {a.text}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <details className="wage-more">
+          <summary>Rules in detail</summary>
+          <div className="mt-4">
+            <RuleGroups groups={d.rules} />
+          </div>
+        </details>
       </RefSection>
-      <TopicEnd faqs={d.faqs} self={path} links={stateLinks(slug, d.name)} sources={d.sourceIds} />
+      <TopicEnd faqs={faqs} self={path} links={stateLinks(slug, d.name)} sources={d.sourceIds} />
       <Doors doors={[stateBusinessDoor(slug, d.name), wageDoors.jobsAll]} />
     </>
   );
@@ -238,10 +230,6 @@ export function HolidayHubPage() {
   const rows = HOLIDAY_STATE_SLUGS.filter((key) => linkable(holidayStatePath(key), "en-IN"))
     .map((key) => ({ key, ...holidayStates[key] }))
     .sort((a, b) => (a.key === "central" ? -1 : b.key === "central" ? 1 : a.name.localeCompare(b.name)));
-  // The lead year's lists shown, recounted from the state files (19 Dec 2026).
-  const glance = t.glance.map((g) =>
-    g.label === `${HOLIDAY_YEAR} lists here` ? { ...g, value: String(rows.filter((r) => r.lists[HOLIDAY_YEAR]).length), note: `of the ${rows.length} governments here` } : g,
-  );
   return (
     <>
       <JsonLd
@@ -254,7 +242,7 @@ export function HolidayHubPage() {
         })}
       />
       <JsonLd data={faqSchema(t.faqs)} />
-      <TopicHero path={t.path} breadcrumb={t.breadcrumb} heading={t.heading} lede={t.lede} glance={glance} checked={t.checked} updatedFrom={t.updatedFrom} />
+      <TopicHero path={t.path} breadcrumb={t.breadcrumb} heading={t.heading} lede={t.lede} glance={t.glance} checked={t.checked} updatedFrom={t.updatedFrom} />
       <Section id="states" className="pt-10 sm:pt-14 lg:pt-16">
         <div className="wage-table-scroll">
           <table className="wage-table is-index">
@@ -263,13 +251,13 @@ export function HolidayHubPage() {
             </caption>
             <thead>
               <tr>
-                <th scope="col">Government</th>
+                <th scope="col">State</th>
                 <th scope="col">{HOLIDAY_YEAR} list</th>
                 <th scope="col" className="col-split">
                   {HOLIDAY_PREVIOUS_YEAR} list
                 </th>
                 <th scope="col" className="col-split">
-                  Factories
+                  Factories and shops
                 </th>
               </tr>
             </thead>
@@ -285,10 +273,10 @@ export function HolidayHubPage() {
                       </Link>
                     </th>
                     <td className="is-text">
-                      {r.lists[HOLIDAY_YEAR] ? <strong>{r.hub.list}</strong> : r.hub.list}
-                      <span className="wage-phone-note">Factories: {r.hub.factory}</span>
+                      {r.lists[HOLIDAY_YEAR] ? <strong>{holidayStatus(r, HOLIDAY_YEAR)}</strong> : holidayStatus(r, HOLIDAY_YEAR)}
+                      <span className="wage-phone-note">Factories and shops: {r.hub.factory}</span>
                     </td>
-                    <td className="col-split is-text">{previous ? `${previous.holidays.filter((h) => h.kind === "public").length} holidays` : "Not online"}</td>
+                    <td className="col-split is-text">{previous ? `${holidayCount(previous)} holidays` : "Not available"}</td>
                     <td className="col-split is-text">{r.hub.factory}</td>
                   </tr>
                 );
@@ -296,7 +284,7 @@ export function HolidayHubPage() {
             </tbody>
           </table>
         </div>
-        <p className="wage-note">The government&apos;s list closes its own offices. Factories and shops follow the state&apos;s Holidays Act and Shops Act, which fix how many paid holidays a worker gets and who picks the festival days.</p>
+        <p className="wage-note">These lists are for government offices. Private factories, shops and offices follow the state&apos;s Holidays Act or Shops Act: the last column gives the paid holidays per year.</p>
       </Section>
       <TopicEnd faqs={t.faqs} self={t.path} links={t.links} sources={t.sources} />
       <Doors doors={[wageDoors.business, wageDoors.jobsAll]} />

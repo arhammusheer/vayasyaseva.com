@@ -138,25 +138,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Punjab Industrial Establishments Act, 1965, as in Haryana",
-    national: 3,
-    festival: 5,
-    total: 8,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Haryana Holiday List 2027: 18 Holidays, Factories",
-  description:
-    "Haryana's 2027 list: 18 gazetted holidays on working days and 14 restricted. Factories and shops give 8 paid holidays: 26 Jan, 15 Aug, 2 Oct and 5 festivals.",
-  heading: "Holidays in Haryana, 2027.",
-  lede: "The state's 2027 list closes its offices on 18 gazetted holidays that fall on working days, with 14 restricted ones. Factories follow a different rule: eight paid holidays a year, 26 January, 15 August, 2 October and five festivals the employer settles with the workers before 30 November. Shops give eight as well.",
-  glance: [
-    { label: "Gazetted holidays in 2027", note: "state offices, on working days", value: "18", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Fixed days", note: "and 5 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
+  terms: { main: "gazetted", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays settled with the workers before 30 November. Work on a holiday: double wages, or normal wages and a compensatory off within 90 days." },
+    { who: "Shops and offices", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays declared by the state. Work on a holiday: double wages." },
   ],
+  factory: { act: "Punjab Industrial Establishments Act, 1965, as in Haryana", total: 8 },
+  title: "Haryana Holiday List 2027: 18 Public Holidays, PDF",
+  description: "Haryana government holiday list 2027: 18 gazetted holidays and 14 restricted holidays with dates, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "Haryana's 2027 and 2026 notifications and the Punjab Holidays Act and Shops Act as they apply in Haryana",
   rules: [
     {
@@ -193,16 +182,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Haryana?",
+      question: "How many paid holidays are compulsory for factories in Haryana?",
       answer: "Eight paid holidays a year: 26 January, 15 August, 2 October and five festival holidays the employer settles with the workers' representatives before 30 November. Shops give eight too.",
     },
     {
-      question: "What if a worker works on a national or festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Haryana?",
       answer: "In a factory the worker chooses twice the average daily wage, or that wage and a paid substitute holiday within 90 days. In a shop the employee is paid double the normal hourly rate.",
-    },
-    {
-      question: "How many government holidays are there in Haryana in 2027?",
-      answer: "18 gazetted holidays on working days, and 14 restricted holidays, of which an employee may take three. Ten more festivals fall on a Saturday or Sunday and are not counted. The Human Resources Department notified them by No. 28/67/2008-1HR-I of 16 December 2026. The list closes state government offices; factories follow the eight holidays above.",
     },
   ],
   sourceIds: ["hr-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "hr-hol-shops-act", "hr-hol-2027", "hr-hol-2026", "hr-hol-2026-bakrid", "osh-code-2020"],
@@ -248,6 +233,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://csharyana.gov.in/WriteReadData/Notifications-%26-Orders/Human-Resources-I/15990.pdf",
     },
   ],
-  hub: { list: "18 holidays, notified 16 Dec 2026", factory: "8 a year: 3 national, 5 festival" },
+  hub: { factory: "8 a year: 3 national, 5 festival" },
   checked: "2026-12-19",
 };

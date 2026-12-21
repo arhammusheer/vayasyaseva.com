@@ -123,25 +123,13 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Orissa Industrial Establishments (National and Festival) Holidays Act, 1969",
-    national: 4,
-    festival: 4,
-    total: 8,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Odisha Holiday List 2027: Holidays, Factory Rules",
-  description:
-    "Odisha's 2027 holiday list: 29 public holidays and 4 optional ones. Factories and shops give 8 paid holidays a year, with festivals approved by the Inspector.",
-  heading: "Holidays in Odisha, 2027.",
-  lede: "The state's 2027 list has 29 public holidays and 4 optional ones. Factories and shops give 8 paid holidays a year: the 4 national days and 4 festivals the Inspector approves.",
-  glance: [
-    { label: "Public holidays in 2027", note: "and 4 optional", value: "29" },
-    { label: "Factory and shop holidays", note: "a year, with wages", value: "8", key: true },
-    { label: "Festival list to the Inspector", note: "Form I", value: "By 30 Nov" },
-    { label: "Working one", note: "or wages and a day off within 6 months", value: "Twice the wages" },
+  terms: { main: "public", extra: "optional" },
+  applies: [
+    { who: "Factories, shops and offices", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays approved by the Inspector. Send the list in Form I before the end of November. Work on a holiday: double wages, or normal wages and a compensatory off within 6 months." },
   ],
+  factory: { act: "Orissa Industrial Establishments (National and Festival) Holidays Act, 1969", total: 8 },
+  title: "Odisha Holiday List 2027: 29 Public Holidays, PDF",
+  description: "Odisha holiday list 2027: 29 public holidays and 4 optional holidays with dates, gazette notification PDF and paid holidays for factories and private companies.",
   updatedFrom: "Odisha's notifications for 2026 and 2027 and its Holidays Act",
   rules: [
     {
@@ -176,15 +164,11 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many public holidays are there in Odisha in 2027?",
-      answer: "29, with 4 optional holidays of which an employee may take one. Six more days, Independence Day among them, fall on a Sunday or a second or fourth Saturday and are not declared separately. Banks follow their own list under the Negotiable Instruments Act, notified the same day.",
-    },
-    {
-      question: "How many holidays must a factory give in Odisha?",
+      question: "How many paid holidays are compulsory for factories in Odisha?",
       answer: "Eight a year, all paid: 26 January, 1 May, 15 August, 2 October and four festivals the Inspector approves. The employer sends the festival list before the end of November.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Odisha?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a substitute paid holiday within six months.",
     },
   ],
@@ -239,6 +223,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labourdirectorate.odisha.gov.in/sites/default/files/2022-03/The%20OIE%20%28N%26F%29%20Holidays%20Rules%2C%201972.pdf",
     },
   ],
-  hub: { list: "29 holidays, notified 30 Oct 2026", factory: "8 a year: 4 national, 4 festival" },
+  hub: { factory: "8 a year: 4 national, 4 festival" },
   checked: "2026-12-19",
 };

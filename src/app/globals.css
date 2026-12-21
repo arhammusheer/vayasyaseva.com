@@ -4438,21 +4438,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
     font-size: 15px;
   }
 }
-.holiday-table tbody th time {
-  white-space: nowrap;
-}
-/* Desktop: the columns hug their text, so "Kind" sits by the name instead
-   of 400px to its right. */
-@media (min-width: 640px) {
-  .wage-table.holiday-table {
-    width: auto;
-    min-width: 560px;
-  }
-  .wage-table.holiday-table th,
-  .wage-table.holiday-table td {
-    padding-right: 40px;
-  }
-}
 .wage-table td strong {
   font-weight: 600;
   font-size: 17px;
@@ -6072,6 +6057,117 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .ref-rows dd strong {
   color: var(--foreground);
   font-weight: 600;
+}
+
+/* A holiday list (/holidays/<state>): two short tables, the half-years side
+   by side on a laptop. Sundays, bank days and one district's days are quiet. */
+.hol-get {
+  margin: 4px 0 20px;
+}
+.hol-halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 72px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .hol-halves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hol-days {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.hol-days caption {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--foreground);
+  text-align: left;
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.hol-days th,
+.hol-days td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: baseline;
+}
+.hol-days tbody th {
+  width: 74px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hol-days .day {
+  width: 58px;
+  font-size: 15px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.hol-days td:last-child {
+  padding-right: 0;
+  font-weight: 600;
+}
+.hol-days small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.hol-days .is-sunday > *,
+.hol-days .is-sunday td:last-child {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.hol-days .is-minor td:last-child {
+  font-weight: 400;
+}
+.wage-more > .hol-halves {
+  margin-top: 16px;
+}
+.wage-more:not(.is-section) .hol-days td:last-child {
+  font-weight: 400;
+}
+.hol-notes {
+  margin-top: 28px;
+  max-width: 76ch;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.hol-notes li + li {
+  margin-top: 6px;
+}
+/* What private employers give: who, how many, which days. */
+.hol-applies > div {
+  padding-block: 18px;
+  border-top: 1px solid var(--border);
+}
+.hol-applies > div:first-child {
+  border-top-color: var(--foreground);
+}
+.hol-applies dt {
+  font-size: 16px;
+  color: var(--muted-foreground);
+}
+.hol-applies dd {
+  max-width: 62ch;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.hol-applies dd strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--stack-display);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--foreground);
 }
 
 /* Calculator: one input, preset amounts, a ruled result. */

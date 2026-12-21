@@ -43,6 +43,7 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "hp-hol-2027",
+      restrictedCount: 12,
       notified: "General Administration Department notification No. GAD-A(F)10-8/2025, 26 November 2026 (Rajpatra, 3 December 2026)",
       restrictedNote:
         "Each employee may take 2 of the 12 restricted holidays. Karva Chauth and Bhai Duj are gazetted holidays for women employees only, shown here as restricted, and each Deputy Commissioner may declare two local holidays. Dates of Islamic festivals depend on the moon.",
@@ -77,10 +78,10 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-10-07", name: "Maha Ashtami", kind: "restricted" },
         { date: "2027-10-09", name: "Dussehra", kind: "public" },
         { date: "2027-10-15", name: "Maharishi Valmiki's Birthday", kind: "public" },
-        { date: "2027-10-18", name: "Karva Chauth (women employees only)", kind: "restricted" },
+        { date: "2027-10-18", name: "Karva Chauth", only: "Women employees", kind: "restricted" },
         { date: "2027-10-29", name: "Diwali", kind: "public" },
         { date: "2027-10-30", name: "Govardhan Puja", kind: "restricted" },
-        { date: "2027-10-31", name: "Bhai Duj (women employees only)", kind: "restricted" },
+        { date: "2027-10-31", name: "Bhai Duj", only: "Women employees", kind: "restricted" },
         { date: "2027-11-14", name: "Guru Nanak's Birthday", kind: "public" },
         { date: "2027-11-24", name: "Guru Teg Bahadur Martyrdom Day", kind: "restricted" },
         { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
@@ -93,6 +94,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "hp-hol-2026",
+      restrictedCount: 12,
       notified: "General Administration Department notification No. GAD-A(F)10-8/2025, 23 October 2025 (Rajpatra, 26 November 2025), with Id-ul-Zuha moved to 28 May on 25 May 2026",
       restrictedNote:
         "Each employee may take 2 of the 12 restricted holidays. Raksha Bandhan, Karva Chauth and Bhai Duj are gazetted holidays for women employees only. The State also declared Maha Ashtami and Govardhan Puja local holidays for offices within Shimla's municipal limits. Each Deputy Commissioner may declare two local holidays.",
@@ -121,17 +123,17 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-06-26", name: "Muharram", kind: "public" },
         { date: "2026-06-29", name: "Sant Guru Kabir Jayanti (Prakat Diwas)", kind: "public" },
         { date: "2026-08-15", name: "Independence Day", kind: "public" },
-        { date: "2026-08-28", name: "Raksha Bandhan (women employees only)", kind: "restricted" },
+        { date: "2026-08-28", name: "Raksha Bandhan", only: "Women employees", kind: "restricted" },
         { date: "2026-09-04", name: "Janmashtami", kind: "public" },
         { date: "2026-09-14", name: "Ganesh Chaturthi", kind: "restricted" },
         { date: "2026-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
         { date: "2026-10-19", name: "Maha Ashtami (local holiday within Shimla municipal limits)", kind: "restricted" },
         { date: "2026-10-20", name: "Dussehra", kind: "public" },
         { date: "2026-10-26", name: "Maharishi Valmiki's Birthday", kind: "public" },
-        { date: "2026-10-29", name: "Karva Chauth (women employees only)", kind: "restricted" },
+        { date: "2026-10-29", name: "Karva Chauth", only: "Women employees", kind: "restricted" },
         { date: "2026-11-08", name: "Diwali", kind: "public" },
         { date: "2026-11-09", name: "Govardhan Puja (local holiday within Shimla municipal limits)", kind: "restricted" },
-        { date: "2026-11-11", name: "Bhai Duj (women employees only)", kind: "restricted" },
+        { date: "2026-11-11", name: "Bhai Duj", only: "Women employees", kind: "restricted" },
         { date: "2026-11-24", name: "Guru Nanak's Birthday", kind: "public" },
         { date: "2026-11-24", name: "Guru Teg Bahadur Martyrdom Day", kind: "restricted" },
         { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
@@ -143,25 +145,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Himachal Pradesh Industrial Establishments Act, 1969",
-    national: 5,
-    festival: 3,
-    total: 8,
-    compulsory: ["25 January", "26 January", "15 April", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Himachal Holiday List 2027: 24 Holidays, Factory Rules",
-  description:
-    "Himachal Pradesh's 2027 list: 24 gazetted and 12 restricted holidays. Factories give 8 paid holidays, Statehood Day and Himachal Day among them; shops give 6.",
-  heading: "Holidays in Himachal Pradesh, 2027.",
-  lede: "The state's 2027 list closes its offices on 24 days and has 12 restricted holidays. Factories give eight paid holidays a year: 26 January, 15 August, 2 October, Statehood Day, Himachal Day and three festivals; shops give six.",
-  glance: [
-    { label: "Gazetted holidays in 2027", note: "state offices", value: "24", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Fixed days", note: "and 3 festivals", value: "25 Jan, 26 Jan, 15 Apr, 15 Aug, 2 Oct" },
-    { label: "Shop holidays", note: "3 national, 3 festival", value: "6" },
+  terms: { main: "gazetted", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "8 paid holidays per year", text: "25 January, 26 January, 15 April, 15 August, 2 October and 3 festival holidays from the Act's Schedule. Work on a holiday: double wages, or normal wages and a compensatory off within 90 days." },
+    { who: "Shops and offices", days: "6 paid holidays per year", text: "26 January, 15 August, 2 October and 3 festival holidays notified by the state. Work on a holiday: double wages." },
   ],
+  factory: { act: "Himachal Pradesh Industrial Establishments Act, 1969", total: 8 },
+  title: "Himachal Pradesh Holiday List 2027: 24 Public Holidays",
+  description: "Himachal Pradesh holiday list 2027: 24 gazetted holidays and 12 restricted holidays with dates, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "the State Portal's 2027 and 2026 holiday lists, Himachal Pradesh's Holidays Act and its Shops Act",
   rules: [
     {
@@ -199,16 +190,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Himachal Pradesh?",
+      question: "How many paid holidays are compulsory for factories in Himachal Pradesh?",
       answer: "Eight paid holidays a year: 26 January, 15 August and 2 October, and five festival holidays, two of which are Statehood Day (25 January) and Himachal Day (15 April). Shops give six.",
     },
     {
-      question: "What if a worker works on a national or festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Himachal Pradesh?",
       answer: "In a factory the worker chooses twice the average daily wage, or that wage and a paid substitute holiday within 90 days. In a shop the employee is paid twice the normal hourly rate.",
-    },
-    {
-      question: "How many public holidays are there in Himachal Pradesh in 2027?",
-      answer: "24 gazetted holidays, with 12 restricted holidays of which each employee may take two, and Karva Chauth and Bhai Duj for women employees. The list closes state government offices; factories and shops follow the holidays above.",
     },
   ],
   sourceIds: ["hp-hol-2027", "hp-hol-2026", "hp-hol-2026-bakrid", "hp-hol-portal", "hp-hol-act-1969", "hp-hol-amendment-2010", "hp-hol-shops-act-1969", "osh-code-2020"],
@@ -270,6 +257,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://himachal.nic.in/law/ControlsAsync/ViewFTPFile?qs=KI3gZ53zz1xcHARKd%2FYiMZcuH4f4%2Fj6vN0mnDImosqHRH6iml7oZt2PKZg77UXXRuP94ZmS6I44rzmZhrCtjzDrawDa8QUjh",
     },
   ],
-  hub: { list: "24 holidays, notified 26 Nov 2026", factory: "8 a year: 5 fixed, 3 festival" },
+  hub: { factory: "8 a year: 5 fixed, 3 festival" },
   checked: "2026-12-22",
 };

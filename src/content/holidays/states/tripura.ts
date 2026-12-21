@@ -45,25 +45,15 @@ export const holidayState: HolidayStateDetail = {
     lastNotified: "January 2026",
     note: "Tripura notified its 2027 list on 1 December 2026 (No. F.17(1)-GA(SA)/2026/1039), but only the first of its two pages is online, on a payroll publisher's site (SGC Services), and no government copy was online on 19 December 2026. The 2026 list was on the State Portal by 2 January 2026.",
   },
-  factory: {
-    act: "Tripura Shops and Establishments Act, 1970",
-    national: 0,
-    festival: 0,
-    total: 0,
-    compulsory: [],
-    workRule: "none",
-  },
-  title: "Tripura Holidays 2027: Factory and Shop Rules",
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices", days: "1½ days weekly off", text: "The Shops Act has no paid national or festival holidays. Work on a day the state notifies as a national holiday: double wages." },
+    { who: "Factories", days: "No holidays Act", text: "Tripura has no national and festival holidays Act for factory workers." },
+  ],
+  factory: { act: "Tripura Shops and Establishments Act, 1970", total: 0 },
+  title: "Tripura Holiday List 2027: Notification Status",
   description:
     "Tripura's Shops Act sets no paid festival holidays: shops give a day and a half off each week, 12 days' casual leave, and twice the wages for overtime work.",
-  heading: "Holidays in Tripura, 2027.",
-  lede: "Tripura's Shops and Establishments Act sets no paid national or festival holidays. It gives a weekly day and a half of rest and twelve days' casual leave, and pays work on a notified national holiday as overtime, at twice the wages. The state's 2027 list for its offices was notified on 1 December 2026, but the full order is not online yet.",
-  glance: [
-    { label: "Weekly rest", note: "one full day and a half day", value: "1½ days", key: true },
-    { label: "Paid festival holidays", note: "under the Shops Act", value: "None set" },
-    { label: "Casual leave", note: "a year, on full pay", value: "12 days" },
-    { label: "Working a national holiday", note: "one the State notifies, paid as overtime", value: "Twice the wages" },
-  ],
   updatedFrom: "Tripura's Shops and Establishments Act, 1970, as amended up to 2025",
   rules: [
     {
@@ -97,7 +87,7 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many paid festival holidays must a shop give in Tripura?",
+      question: "How many paid holidays are compulsory for shops and offices in Tripura?",
       answer: "The Tripura Shops and Establishments Act sets none. It requires a weekly day and a half of rest and 12 days' casual leave a year, and pays work on a day the State notifies as a national holiday at twice the wages.",
     },
     {

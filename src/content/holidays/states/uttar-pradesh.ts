@@ -65,7 +65,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
         { date: "2027-03-27", name: "Easter Saturday", kind: "restricted" },
         { date: "2027-03-29", name: "Easter Monday", kind: "restricted" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (banks and treasuries only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", note: "Banks and treasuries only", kind: "bank" },
         { date: "2027-04-05", name: "Maharshi Kashyap & Maharaja Nishadraj Guhya Jayanti", kind: "restricted" },
         { date: "2027-04-07", name: "Cheti Chand", kind: "restricted" },
         { date: "2027-04-14", name: "Dr Bhimrao Ambedkar Jayanti", kind: "public" },
@@ -134,7 +134,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-22", name: "Id-ul-Fitr (second day)", kind: "restricted" },
         { date: "2026-03-26", name: "Ram Navami", kind: "public" },
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
-        { date: "2026-04-01", name: "Annual closing of commercial bank accounts (banks and treasuries only)", kind: "bank" },
+        { date: "2026-04-01", name: "Annual closing of commercial bank accounts", note: "Banks and treasuries only", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-04", name: "Easter Saturday", kind: "restricted" },
         { date: "2026-04-05", name: "Maharshi Kashyap & Maharaja Nishadraj Guhya Jayanti", kind: "restricted" },
@@ -180,25 +180,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "UP Industrial Establishments (National Holidays) Act, 1961",
-    national: 3,
-    festival: 0,
-    total: 3,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "UP Holiday List 2027: 29 Holidays, Factory Rules",
-  description:
-    "Uttar Pradesh's 2027 holiday list: 29 public and 27 restricted holidays. Factories give 3 paid national holidays and double pay for working one; shops give 8.",
-  heading: "Holidays in Uttar Pradesh, 2027.",
-  lede: "The state's 2027 list closes its offices on 29 days and has 27 restricted holidays. Factories give three paid national holidays a year, 26 January, 15 August and 2 October, and shops observe eight public holidays.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "29", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "3" },
-    { label: "Fixed days", note: "Republic Day, Independence Day, Gandhi Jayanti", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Shop public holidays", note: "under the Shops Rules", value: "8" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "3 paid holidays per year", text: "26 January, 15 August, 2 October. No festival holidays under the Act. Work on a holiday: double wages, or normal wages and a compensatory off." },
+    { who: "Shops and offices", days: "8 paid holidays per year", text: "Republic Day, Holi Parewa, Dr Ambedkar Jayanti, Independence Day, Gandhi Jayanti, Diwali Parewa, Kartik Purnima and Id-ul-Fitr, as per the Shops Rules." },
   ],
+  factory: { act: "UP Industrial Establishments (National Holidays) Act, 1961", total: 3 },
+  title: "UP Holiday List 2027: 29 Public Holidays, PDF",
+  description: "UP (Uttar Pradesh) holiday list 2027: 29 public holidays and 27 restricted holidays with dates, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "Uttar Pradesh's 2026 and 2027 holiday lists, its National Holidays Act and Rules and its Shops Rules",
   rules: [
     {
@@ -231,16 +220,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Uttar Pradesh?",
+      question: "How many paid holidays are compulsory for factories in Uttar Pradesh?",
       answer: "Three paid national holidays a year: Republic Day (26 January), Independence Day (15 August) and Gandhi Jayanti (2 October). The 1961 Act sets no festival holidays.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Uttar Pradesh?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a paid substitute holiday. The employer gives three days' notice and tells the Inspector in Form I.",
-    },
-    {
-      question: "How many public holidays are there in Uttar Pradesh in 2027?",
-      answer: "29: 26 under the Negotiable Instruments Act, Maharshi Valmiki Jayanti, and two under executive orders, with 27 restricted holidays besides. The General Administration Department notified the list on 17 November 2026. It closes state government offices; factories and shops follow the holidays above.",
     },
   ],
   sourceIds: ["up-hol-2027", "up-hol-2026", "up-hol-2026-ramnavami", "up-hol-act-1961", "up-hol-rules-1965", "up-hol-shops-rules-1963", "osh-code-2020"],
@@ -252,6 +237,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-11-17",
       authority: "General Administration Department, Government of Uttar Pradesh",
       url: "https://staticimg.amarujala.com/assets/applications/2026/11/17/list-of-holidays-in-year-2027_6afc500c823fe.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/uttar-pradesh/up-hol-2027-711e6b69.pdf",
     },
     {
       id: "up-hol-2026",
@@ -294,6 +280,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://cdnbbsr.s3waas.gov.in/s36547884cea64550284728eb26b0947ef/uploads/2025/04/202504141511261401.pdf",
     },
   ],
-  hub: { list: "29 holidays, notified 17 Nov 2026", factory: "3 a year: national days only" },
+  hub: { factory: "3 a year: national days only" },
   checked: "2026-12-09",
 };

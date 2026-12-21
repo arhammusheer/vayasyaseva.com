@@ -164,25 +164,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Punjab Industrial Establishments Act, 1965, as in force in Delhi",
-    national: 3,
-    festival: 4,
-    total: 7,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Delhi Holidays 2027: Factory and Shop Rules",
-  description:
-    "Delhi factories give 7 paid holidays a year: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers by 30 November, and twice the wages for working one.",
-  heading: "Holidays in Delhi, 2027.",
-  lede: "Factories give seven paid holidays a year: 26 January, 15 August, 2 October and four festivals the employer settles with the workers. Delhi's 2027 list for its offices has 18 holidays and 31 restricted ones, notified on 11 December 2026.",
-  glance: [
-    { label: "Factory holidays", note: "a year, with wages", value: "7", key: true },
-    { label: "Fixed days", note: "and at least 4 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Festivals fixed by", note: "with the workers' representatives", value: "30 Nov" },
-    { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "7 paid holidays per year", text: "26 January, 15 August, 2 October and 4 festival holidays settled with the workers before 30 November. Work on a holiday: double wages, or normal wages and a compensatory off within 90 days." },
+    { who: "Shops and offices", days: "No fixed holidays now", text: "Since 24 November 2025 shops and commercial establishments, except liquor shops, are exempt from closing on the 3 national holidays." },
   ],
+  factory: { act: "Punjab Industrial Establishments Act, 1965, as in force in Delhi", total: 7 },
+  title: "Delhi Holiday List 2027: 18 Public Holidays, PDF",
+  description: "Delhi government holiday list 2027: 18 public holidays and 31 restricted holidays with date and day, notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Delhi's 2027 and 2026 holiday notifications, the Punjab Holidays Act as in force in Delhi, and Delhi's Shops Act",
   rules: [
     {
@@ -219,16 +208,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Delhi?",
+      question: "How many paid holidays are compulsory for factories in Delhi?",
       answer: "Seven paid holidays a year: 26 January, 15 August, 2 October and at least four festival holidays the employer settles with the workers' representatives before 30 November.",
     },
     {
-      question: "What if a worker works on a national or festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Delhi?",
       answer: "The worker chooses: twice the average daily wage, or that wage and a paid substitute holiday within 90 days.",
-    },
-    {
-      question: "Is Delhi's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 11 December 2026: 18 holidays and 31 restricted holidays, two of which each employee can take. Factory holidays do not wait for it: the employer fixes the festivals with the workers by 30 November.",
     },
   ],
   sourceIds: ["dl-hol-2027", "dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
@@ -290,6 +275,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://www.edudel.nic.in/upload/upload_2025_26/CoOrdinationBranch_ChangeintheDateofHoliday_dt_26052026_109_13.pdf",
     },
   ],
-  hub: { list: "18 holidays, notified 11 Dec 2026", factory: "7 a year: 3 national, 4 festival" },
+  hub: { factory: "7 a year: 3 national, 4 festival" },
   checked: "2026-12-22",
 };

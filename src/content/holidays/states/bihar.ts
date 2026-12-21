@@ -57,7 +57,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-23", name: "Holi", kind: "public" },
         { date: "2027-03-24", name: "Holi (second day)", kind: "public" },
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", kind: "bank" },
         { date: "2027-04-14", name: "Dr Bhimrao Ambedkar Jayanti / Samrat Ashok Ashtami", kind: "public" },
         { date: "2027-04-15", name: "Ram Navami", kind: "public" },
         { date: "2027-04-19", name: "Mahavir Jayanti", kind: "public" },
@@ -106,6 +106,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "br-hol-2026",
+      restrictedCount: 22,
       notified: "General Administration Department notification No. 3/एच0-01/2025-सा0प्र0 15401, 19 August 2025, as amended by No. 20490, 6 November 2026",
       restrictedNote:
         "11 office holidays under executive orders and 23 days under the Negotiable Instruments Act; 22 restricted holidays, of which an employee may take three. Notification 20490 moved Chitragupta Puja from 10 to 11 November, and a polling-day holiday on 30 July covered the Bankipur constituency only. Dates of Islamic festivals depend on the moon.",
@@ -128,7 +129,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-26", name: "Samrat Ashok Ashtami", kind: "public" },
         { date: "2026-03-27", name: "Ram Navami", kind: "public" },
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
-        { date: "2026-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2026-04-01", name: "Annual closing of bank accounts", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-14", name: "Dr Bhimrao Ambedkar Jayanti", kind: "public" },
         { date: "2026-04-23", name: "Veer Kunwar Singh Jayanti", kind: "public" },
@@ -172,25 +173,15 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976",
-    national: 4,
-    festival: 4,
-    total: 8,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Bihar Holiday List 2027: 34 Holidays, Factory Rules",
-  description:
-    "Bihar's 2027 holiday list: 34 public and 22 restricted holidays. Factories give 8 paid holidays, 1 May among them, and double pay for working one.",
-  heading: "Holidays in Bihar, 2027.",
-  lede: "The state's 2027 list closes its offices on 34 days and has 22 restricted holidays. Factories give eight paid holidays a year: 26 January, 1 May, 15 August, 2 October and four festivals the workers choose.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "34", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Fixed days", note: "Republic Day, May Day, Independence Day, Gandhi Jayanti", value: "26 Jan, 1 May, 15 Aug, 2 Oct" },
-    { label: "Working one", note: "or wages and a day off within three days", value: "Twice the wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories and plantations", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays chosen by the employees from the Act's Schedule. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days." },
+    { who: "Shops and offices", days: "3 national holidays, up to 5 festivals", text: "26 January, 15 August, 2 October and up to 5 festival holidays declared by the state. Work on a holiday: double wages." },
   ],
+  bank: "23 days are holidays under the Negotiable Instruments Act (NI Act), which also close state offices. 1 April is for banks only.",
+  factory: { act: "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976", total: 8 },
+  title: "Bihar Holiday List 2027: 34 Public Holidays, PDF",
+  description: "Bihar government holiday list 2027: 34 public holidays and 22 restricted holidays with date and day, notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Bihar's 2027 notification, its National and Festival Holidays Act and Rules and its Shops Act",
   rules: [
     {
@@ -225,16 +216,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Bihar?",
+      question: "How many paid holidays are compulsory for factories in Bihar?",
       answer: "Eight paid holidays a year: Republic Day (26 January), May Day (1 May), Independence Day (15 August), Gandhi Jayanti (2 October) and four festivals the workers choose from the Act's Schedule. The same Act gives seven days' casual leave.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Bihar?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a paid holiday on another day within three days. The employer gives 48 hours' notice and records it in the Form 1 register.",
-    },
-    {
-      question: "How many public holidays are there in Bihar in 2027?",
-      answer: "34 days: 12 under executive orders and 23 under the Negotiable Instruments Act, with Ambedkar Jayanti and Samrat Ashok Ashtami both on 14 April. There are 22 restricted holidays besides, of which an employee may take three. The General Administration Department notified the list on 15 October 2026. It closes state government offices; factories and shops follow the holidays above.",
     },
   ],
   sourceIds: [
@@ -297,6 +284,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/921_2_2026.pdf",
     },
   ],
-  hub: { list: "34 holidays, notified 15 Oct 2026", factory: "8 a year: 4 fixed, 4 festival" },
+  hub: { factory: "8 a year: 4 fixed, 4 festival" },
   checked: "2026-12-19",
 };

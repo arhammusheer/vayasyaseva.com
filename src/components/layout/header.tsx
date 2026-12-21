@@ -85,8 +85,11 @@ const LEGAL = new Set(["/privacy", "/terms"]);
  * action. Business: four pages; Resources and Jobs (the Jobs door in the
  * phone bar too on Hindi and Hinglish pages); Request manpower. Reference:
  * the topics; "Manpower supply"; no button. Jobs: languages and Apply.
- * The bar shows no phone number (no taps in 45 days of Umami); the business
- * menu, Contact and the footer keep it. Jobs pages never show it.
+ * Wide screens show the business number in the bar on business, location
+ * and reference pages (owner, 21 Dec 2026): laptop readers dial it from
+ * their own phone, so no tap ever shows in Umami, and calls fell when it left
+ * the bar on 10 Dec. The menus and Contact carry it too. Jobs pages never
+ * show it.
  */
 export type HeaderDoor = "business" | "jobs" | "reference";
 
@@ -382,6 +385,8 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
             title: "Resources",
             sheet: [{ links: [{ href: RESOURCES_PATH, label: "All resources" }] }],
             groups: referenceMenuGroups().map((g, i) => ({ label: g.label, links: g.links, rows: i === 0 })),
+            // Readers are employers' HR and payroll staff: the business line, as on wide screens.
+            talk: { label: "Talk to us", links: [], email: true },
             more: [
               { lead: "Need help with compliance?", links: [{ ...contactLink, label: "Contact us" }] },
               { lead: "Need workers?", links: [manpowerDoor] },
@@ -558,6 +563,11 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
           <nav aria-label={isJobs ? t.sections : "Site sections"} className="header-doors">
             {grouped(nav.doors, DOOR_KINDS, "ctx-door")}
           </nav>
+          {showPhone && (
+            <a className="header-phone font-data" href={phone.href}>
+              {phone.display}
+            </a>
+          )}
           {nav.cta && isJobs && (
             // Apply: /jobs/apply and every market's hub; the context's CSS shows one.
             <span className="ctx-apply">

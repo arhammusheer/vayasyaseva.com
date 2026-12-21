@@ -236,6 +236,9 @@
     "bommasandra-jigani-attibele",
     "electronic-city-whitefield",
     "hoskote-narasapura",
+    "kumbalgodu-bidadi-harohalli",
+    "nelamangala-dabaspet-sompura",
+    "devanahalli-doddaballapur",
     "delhi-ncr",
     "gurugram-manesar",
     "noida-greater-noida",
@@ -274,6 +277,9 @@
     "bommasandra-jigani-attibele",
     "electronic-city-whitefield",
     "hoskote-narasapura",
+    "kumbalgodu-bidadi-harohalli",
+    "nelamangala-dabaspet-sompura",
+    "devanahalli-doddaballapur",
     "haridwar",
     "dehradun",
     "selaqui",
@@ -296,7 +302,10 @@
     "peenya",
     "bommasandra-jigani-attibele",
     "electronic-city-whitefield",
-    "hoskote-narasapura"
+    "hoskote-narasapura",
+    "kumbalgodu-bidadi-harohalli",
+    "nelamangala-dabaspet-sompura",
+    "devanahalli-doddaballapur"
   ],
   "identifiers.LOCATION_ESTATES.delhi-ncr": [
     "gurugram-manesar",

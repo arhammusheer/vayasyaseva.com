@@ -41,6 +41,20 @@ const SRC = {
   attibele: { label: "Attibele", url: "https://en.wikipedia.org/wiki/Attibele" },
   narasapura: { label: "Narasapura Industrial Area", url: "https://en.wikipedia.org/wiki/Narasapura_Industrial_Area" },
   eastCorp: { label: "Bengaluru East City Corporation", url: "https://en.wikipedia.org/wiki/Bengaluru_East_City_Corporation" },
+  investSouth: { label: "Invest Karnataka: Bengaluru South (Ramanagara) district, industrial areas by phase", url: "https://www.investkarnataka.co.in/districts/ramanagara/" },
+  investRuralAreas: { label: "Invest Karnataka: Bengaluru Rural district, industrial areas", url: "https://www.investkarnataka.co.in/districts/bengaluru-rural/" },
+  investKolarAreas: { label: "Invest Karnataka: Kolar district, industrial areas by phase", url: "https://www.investkarnataka.co.in/districts/kolar/" },
+  southRename: { label: "The News Minute: Ramanagara renamed Bengaluru South, Ramanagara town stays the headquarters", url: "https://www.thenewsminute.com/karnataka/karnataka-govt-renames-ramanagara-as-bengaluru-south-district" },
+  bidadi: { label: "Bidadi", url: "https://en.wikipedia.org/wiki/Bidadi" },
+  kumbalgodu: { label: "Kumbalgodu", url: "https://en.wikipedia.org/wiki/Kumbalgodu" },
+  harohalliPark: { label: "Business Standard: environment clearance for the Harohalli industrial park", url: "https://www.business-standard.com/article/pti-stories/green-nod-to-karnataka-s-rs-1-561-cr-harohalli-industrial-park-117100100066_1.html" },
+  metroPhase3: { label: "Deccan Herald: Namma Metro phase 3, and regional rail in place of metro lines to Harohalli and Bidadi", url: "https://www.deccanherald.com/amp/story/india/karnataka/bengaluru/centre-set-to-approve-bengaluru-namma-metro-phase-3-with-double-decker-4034977" },
+  tumakuruMetro: { label: "Siasat: Karnataka cabinet approves the Bengaluru–Tumakuru metro (Dec 2026)", url: "https://www.siasat.com/bengaluru-tumakuru-metro-project-gets-karnataka-cabinet-nod-3595036/" },
+  dobbaspet: { label: "Dobbaspet", url: "https://en.wikipedia.org/wiki/Dobbaspet" },
+  nelamangala: { label: "Nelamangala", url: "https://en.wikipedia.org/wiki/Nelamangala" },
+  aerospacePark: { label: "Lok Sabha unstarred question 566 (3 Feb 2026): Aerospace Park Phase 1, 1,000 acres near Kempegowda airport", url: "https://heavyindustries.gov.in/sites/default/files/2026-02/lsauq_566.pdf" },
+  blueLine: { label: "Swarajya: Blue Line to the airport, Hebbal–airport targeted for September 2027", url: "https://swarajyamag.com/news-brief/bengaluru-metro-blue-line-to-open-in-phases-full-airport-connectivity-now-targeted-for-march-2028" },
+  doddaballapur: { label: "Doddaballapura", url: "https://en.wikipedia.org/wiki/Doddaballapura" },
   kaWages: { label: "Karnataka Labour Department: single minimum wage notification, 22 May 2026", url: "https://karmikaspandana.karnataka.gov.in/uploads/media_to_upload1780292271.pdf" },
 };
 
@@ -55,12 +69,15 @@ export const bengaluruPages: LocationCopy[] = [
     heading: "Labour contractor and manpower supplier in Bengaluru.",
     lede: "Supervised contract workers for factories, warehouses and campuses across Bengaluru's industrial belts.",
     paragraph:
-      "Bengaluru, named Bangalore until 2014, has its factories and warehouses in four belts around the city, most of them KIADB industrial areas: engineering in the north-west, pharma and chemicals on Hosur Road, electronics and tech campuses in the south and east, and new warehousing along Old Madras Road. We take requirements from units in {areas}.",
+      "Bengaluru, named Bangalore until 2014, has its factories and warehouses in belts all round the city, most of them KIADB industrial areas: engineering on Tumakuru Road, pharma and chemicals on Hosur Road, electronics and tech campuses in the south and east, warehousing and components to the east, cars to the south-west and aerospace by the airport. We take requirements from units in {areas}.",
     areas: [
       { href: "/locations/bengaluru/peenya", name: "Peenya" },
       { href: "/locations/bengaluru/bommasandra-jigani-attibele", name: "Bommasandra, Jigani and Attibele" },
       { href: "/locations/bengaluru/electronic-city-whitefield", name: "Electronic City and Whitefield" },
-      { href: "/locations/bengaluru/hoskote-narasapura", name: "Hoskote and Narasapura" },
+      { href: "/locations/bengaluru/nelamangala-dabaspet-sompura", name: "Nelamangala, Dabaspet and Sompura" },
+      { href: "/locations/bengaluru/hoskote-narasapura", name: "Hoskote, Narasapura, Malur and Vemagal" },
+      { href: "/locations/bengaluru/kumbalgodu-bidadi-harohalli", name: "Kumbalgodu, Bidadi and Harohalli" },
+      { href: "/locations/bengaluru/devanahalli-doddaballapur", name: "Devanahalli and Doddaballapur" },
     ],
     faqs: [
       {
@@ -89,9 +106,9 @@ export const bengaluruPages: LocationCopy[] = [
     placeId: "peenya",
     metaTitle: "Labour Contractor in Peenya Industrial Area, Bangalore",
     description:
-      "Manpower supplier for Peenya Industrial Area and the Nelamangala–Dabaspet belt in Bangalore: supervised factory, loading and housekeeping workers.",
+      "Manpower supplier for Peenya Industrial Area in Bangalore: supervised factory, loading and housekeeping workers for its engineering and garment units.",
     heading: "Labour contractor in Peenya Industrial Area.",
-    lede: "Supervised manpower for Peenya's engineering and garment units, and for the Nelamangala warehouse belt beyond it.",
+    lede: "Supervised manpower for the engineering and garment units of Bengaluru's oldest large industrial area.",
     paragraph:
       "Peenya is Bengaluru's oldest large engineering base, on Tumakuru Road (NH 48). Its units are mostly CNC machining, die-casting, fabrication, tooling and garments.",
     faqs: [
@@ -101,8 +118,9 @@ export const bengaluruPages: LocationCopy[] = [
         category: "commercial",
       },
       {
-        question: "Can you supply machine-shop helpers, and cover the Nelamangala warehouses?",
-        answer: "Yes. Shop-floor helpers, packers and material handlers for Peenya's units, and loading, picking and packing workers for the Nelamangala and Dabaspet warehouse belt.",
+        question: "Can you supply machine-shop helpers?",
+        answer: "Yes. Shop-floor helpers, packers and material handlers for Peenya's units. Further out on Tumakuru Road, we also staff the Nelamangala warehouses and the Dabaspet and Sompura industrial areas.",
+        link: { href: "/locations/bengaluru/nelamangala-dabaspet-sompura", label: "Nelamangala, Dabaspet and Sompura" },
         category: "operations",
       },
       wagesFaq("we confirm Peenya's zone for your address before pricing.", false),
@@ -119,7 +137,7 @@ export const bengaluruPages: LocationCopy[] = [
     ],
     // BBMP ward until KIADB became its township authority (SIR, June 2025): Zone 1 or 3 is unsettled, so both.
     wageZones: { state: "karnataka", zones: ["zone-3", "zone-1"] },
-    sources: [SRC.peenyaSir, SRC.msmeDi, SRC.greenLine, SRC.warehouse2026, SRC.kaWages],
+    sources: [SRC.peenyaSir, SRC.msmeDi, SRC.greenLine, SRC.kaWages],
   },
   {
     cluster: "bengaluru",
@@ -133,7 +151,7 @@ export const bengaluruPages: LocationCopy[] = [
     heading: "Labour contractor in Bommasandra, Jigani and Attibele industrial areas.",
     lede: "Supervised manpower for the KIADB parks on Hosur Road and in Anekal taluk, up to the Tamil Nadu border.",
     paragraph:
-      "Bommasandra, Jigani and Attibele run south-east from the city to the Tamil Nadu border at Attibele. The belt leans to pharma, API and chemical units, with cold storage and a stone-cutting cluster in Jigani.",
+      "Bommasandra, Jigani and Attibele run south-east from the city to the Tamil Nadu border at Attibele, with the Bommasandra–Jigani Link Road between the first two. The belt leans to pharma, API and chemical units, with cold storage and a stone-cutting cluster in Jigani.",
     faqs: [
       {
         question: "Do you supply contract labour in Bommasandra, Jigani and Attibele?",
@@ -200,27 +218,28 @@ export const bengaluruPages: LocationCopy[] = [
   {
     cluster: "bengaluru",
     estate: "hoskote-narasapura",
-    name: "Hoskote and Narasapura",
+    name: "Hoskote, Narasapura, Malur and Vemagal",
     placeId: "hoskote-narasapura",
-    metaTitle: "Labour Contractor in Hoskote and Narasapura",
+    // "Malur industrial area" ~2,400 a month, Narasapura and Vemagal ~1,900, Hoskote ~1,600 (KP, 21 Dec 2026).
+    metaTitle: "Labour Contractor: Hoskote, Narasapura, Malur, Vemagal",
     description:
-      "Manpower supplier for Hoskote's warehouses and KIADB Narasapura, east of Bangalore: supervised loading, factory and housekeeping workers on Old Madras Road.",
-    heading: "Labour contractor in Hoskote and Narasapura.",
-    lede: "Supervised manpower for the eastern warehouse belt and the KIADB industrial area at Narasapura in Kolar district.",
+      "Manpower supplier for Hoskote's warehouses and the Narasapura, Malur and Vemagal industrial areas east of Bangalore: supervised loading and factory workers.",
+    heading: "Labour contractor in Hoskote, Narasapura, Malur and Vemagal.",
+    lede: "Supervised manpower for the eastern warehouse belt and the KIADB industrial areas of Kolar district.",
     paragraph:
-      "East of the city, Hoskote took 46% of Bengaluru's warehouse leasing in the first half of 2026, mostly logistics and e-commerce. Narasapura, with a second phase notified, makes automobile, smartphone and machinery components.",
+      "East of the city, Hoskote took 46% of Bengaluru's warehouse leasing in the first half of 2026, mostly logistics and e-commerce. Narasapura, Malur and Vemagal, in Kolar district, make automobile, smartphone, machinery and aerospace components.",
     faqs: [
       {
-        question: "Do you supply contract labour in Hoskote and Narasapura?",
-        answer: "Yes. Loading, picking, packing and dispatch workers for Hoskote's warehouses, and supervised shop-floor helpers and packers for Narasapura's factories.",
+        question: "Do you supply contract labour in Hoskote, Narasapura, Malur and Vemagal?",
+        answer: "Yes. Loading, picking, packing and dispatch workers for Hoskote's warehouses, and supervised shop-floor helpers and packers for the Kolar district factories.",
         category: "commercial",
       },
       {
         question: "How do workers get to sites 50 km out?",
-        answer: "There is no metro, and Narasapura is about 15 km from Kolar and Malur stations. We plan company transport or housing for the workers with you before they start.",
+        answer: "There is no metro. Malur has a station on the Bengaluru–Chennai line, and Narasapura is about 15 km from Kolar. We plan company transport or housing for the workers with you before they start.",
         category: "operations",
       },
-      wagesFaq("Hoskote and Narasapura are in Zone 3.", false),
+      wagesFaq("all four are in Zone 3.", false),
       {
         question: "How do we start?",
         answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
@@ -230,9 +249,126 @@ export const bengaluruPages: LocationCopy[] = [
     facts: [
       { label: "Hoskote", value: "Warehousing on Old Madras Road (NH 75)" },
       { label: "Narasapura", value: "KIADB, about 700 acres, 55 km out in Kolar district" },
-      { label: "Metro", value: "None: buses or company transport" },
+      { label: "Malur and Vemagal", value: "KIADB, about 917 and 666 acres, Kolar district" },
     ],
     wageZones: { state: "karnataka", zones: ["zone-3"] },
-    sources: [SRC.investRural, SRC.investKolar, SRC.narasapura, SRC.warehouse2026, SRC.strr, SRC.kaWages],
+    sources: [SRC.investRural, SRC.investKolar, SRC.investKolarAreas, SRC.narasapura, SRC.warehouse2026, SRC.strr, SRC.kaWages],
+  },
+  {
+    cluster: "bengaluru",
+    estate: "kumbalgodu-bidadi-harohalli",
+    name: "Kumbalgodu, Bidadi and Harohalli",
+    placeId: "kumbalgodu-bidadi-harohalli",
+    // "<area> industrial area": Kumbalgodu ~2,400 a month, Harohalli ~1,900, Bidadi ~1,600 (KP, 21 Dec 2026).
+    metaTitle: "Labour Contractor: Kumbalgodu, Harohalli, Bidadi",
+    description:
+      "Labour supplier for the Kumbalgodu, Bidadi and Harohalli industrial areas, south-west of Bangalore: supervised factory, loading and housekeeping workers.",
+    heading: "Labour contractor in Kumbalgodu, Bidadi and Harohalli industrial areas.",
+    lede: "Supervised manpower for the KIADB parks on Mysuru Road and Kanakapura Road, south-west of the city.",
+    paragraph:
+      "South-west of Bengaluru, Kumbalgodu and Bidadi sit on Mysuru Road and its expressway, and Harohalli on Kanakapura Road, the last two in Bengaluru South district. Bidadi is one of Karnataka's automobile clusters, with food processing beside it; Harohalli is a multi-product park still growing phase by phase.",
+    facts: [
+      { label: "Kumbalgodu", value: "KIADB Phases 1 and 2, on Mysuru Road past Kengeri" },
+      { label: "Bidadi", value: "KIADB, about 1,500 acres, on the Mysuru expressway (NH 275)" },
+      { label: "Harohalli", value: "KIADB, about 3,650 acres in five phases, on Kanakapura Road" },
+    ],
+    wageZones: { state: "karnataka", zones: ["zone-3"] },
+    faqs: [
+      {
+        question: "Do you supply contract labour in Kumbalgodu, Bidadi and Harohalli?",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers, working under your site's induction, safety and hygiene rules.",
+        category: "commercial",
+      },
+      {
+        question: "How do workers reach these sites?",
+        answer: "There is no metro yet: the Purple Line ends at Challaghatta, and lines on to Bidadi and Harohalli are only being studied. Bidadi has a station on the Mysuru line; otherwise we plan buses or company transport with you.",
+        category: "operations",
+      },
+      wagesFaq("these areas are in Zone 3.", false),
+      {
+        question: "How do we start?",
+        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
+        category: "commercial",
+      },
+    ],
+    sources: [SRC.investUrban, SRC.investSouth, SRC.southRename, SRC.kumbalgodu, SRC.bidadi, SRC.harohalliPark, SRC.metroPhase3, SRC.purpleLine, SRC.kaWages],
+  },
+  {
+    cluster: "bengaluru",
+    estate: "nelamangala-dabaspet-sompura",
+    name: "Nelamangala, Dabaspet and Sompura",
+    placeId: "nelamangala-dabaspet-sompura",
+    // Sompura industrial area ~1,900 a month, Dabaspet ~1,000 (+720 companies lists), Nelamangala warehouse ~720 (KP, 21 Dec 2026).
+    metaTitle: "Labour Contractor: Sompura, Dabaspet, Nelamangala",
+    description:
+      "Manpower supplier for Nelamangala's warehouses and the Dabaspet and Sompura industrial areas on Tumakuru Road: supervised loading, factory and cleaning staff.",
+    heading: "Labour contractor in Nelamangala, Dabaspet and Sompura.",
+    lede: "Supervised manpower for the warehouse belt and the KIADB industrial areas on Tumakuru Road, beyond Peenya.",
+    paragraph:
+      "Beyond Peenya, Tumakuru Road (NH 48) runs through Nelamangala, a logistics town, to the industrial areas at Dabaspet and Sompura. The units lean to mechanical, automobile and electrical engineering, with warehouses along the highway.",
+    facts: [
+      { label: "Run by", value: "KIADB: Dabaspet in six phases, Sompura among them; KSSIDC at Nelamangala" },
+      { label: "From the city", value: "About 51 km to Dabaspet on NH 48" },
+      { label: "Metro", value: "None yet: buses or company transport" },
+    ],
+    wageZones: { state: "karnataka", zones: ["zone-3"] },
+    faqs: [
+      {
+        question: "Do you supply contract labour in Nelamangala, Dabaspet and Sompura?",
+        answer: "Yes. Loading, picking, packing and dispatch workers for the warehouses, and supervised shop-floor helpers and packers for the factories.",
+        category: "commercial",
+      },
+      {
+        question: "Will the metro reach these sites?",
+        answer: "Karnataka's cabinet approved a Green Line extension from Madavara to Tumakuru, through Nelamangala, Sompura and Dabaspet, in December 2026. It still needs the Centre's clearance, so for now we plan buses or company transport with you.",
+        category: "operations",
+      },
+      wagesFaq("these areas are in Zone 3.", false),
+      {
+        question: "How do we start?",
+        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
+        category: "commercial",
+      },
+    ],
+    sources: [SRC.investRuralAreas, SRC.dobbaspet, SRC.nelamangala, SRC.tumakuruMetro, SRC.kaWages],
+  },
+  {
+    cluster: "bengaluru",
+    estate: "devanahalli-doddaballapur",
+    name: "Devanahalli and Doddaballapur",
+    placeId: "devanahalli-doddaballapur",
+    // "<area> industrial area": Devanahalli ~1,900 a month, Doddaballapur ~1,000; their jobs searches ~1,200 (KP, 21 Dec 2026).
+    metaTitle: "Labour Contractor in Devanahalli and Doddaballapur",
+    description:
+      "Labour supplier for the aerospace park by Bangalore airport and Doddaballapur's industrial and apparel parks: supervised factory, loading and cleaning staff.",
+    heading: "Labour contractor in Devanahalli and Doddaballapur industrial areas.",
+    lede: "Supervised manpower for the KIADB parks around Kempegowda airport and Doddaballapur's apparel and engineering units.",
+    paragraph:
+      "North of the city, Devanahalli's parks surround Kempegowda International Airport: aerospace and defence, hardware, and a general industrial area. Doddaballapur, to the west, is older, with apparel, food processing and small engineering units.",
+    facts: [
+      { label: "Devanahalli", value: "KIADB Aerospace Park, about 1,000 acres, by the airport" },
+      { label: "Doddaballapur", value: "KIADB industrial area and Apparel Park, about 40 km out" },
+      { label: "Metro", value: "Not yet: Hebbal to the airport is due in 2027" },
+    ],
+    wageZones: { state: "karnataka", zones: ["zone-3"] },
+    faqs: [
+      {
+        question: "Do you supply contract labour in Devanahalli and Doddaballapur?",
+        answer: "Yes. Supervised factory, loading and unloading, and housekeeping workers, working under your site's induction, safety and hygiene rules.",
+        category: "commercial",
+      },
+      {
+        question: "How do workers reach the parks by the airport?",
+        answer: "The airport metro line isn't open: Hebbal to the airport is targeted for September 2027. Until then, buses on Ballari Road (NH 44) or company transport; Doddaballapur has its own railway station.",
+        category: "operations",
+      },
+      wagesFaq("these areas are in Zone 3, and we confirm your address before pricing.", false),
+      {
+        question: "How do we start?",
+        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
+        category: "commercial",
+      },
+    ],
+    sources: [SRC.investRuralAreas, SRC.aerospacePark, SRC.blueLine, SRC.doddaballapur, SRC.kaWages],
   },
 ];

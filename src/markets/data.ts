@@ -147,7 +147,7 @@ export const MARKETS = {
     states: ["KA"],
     defaultStates: ["KA"],
     placeGroups: [
-      { rank: 7, region: ["KA"], words: ["bengaluru", "bangalore", "blr", "peenya", "bommasandra", "jigani", "attibele", "hoskote", "whitefield", "electronic city", "narasapura"] },
+      { rank: 7, region: ["KA"], words: ["bengaluru", "bangalore", "blr", "peenya", "bommasandra", "jigani", "attibele", "hoskote", "whitefield", "electronic city", "narasapura", "malur", "vemagal", "kumbalgodu", "bidadi", "harohalli", "nelamangala", "dabaspet", "sompura", "devanahalli", "doddaballapur"] },
     ],
     languageSet: "karnataka",
     // Karnataka: ಕನ್ನಡ (published 17 Oct 2026) · English · Hinglish.

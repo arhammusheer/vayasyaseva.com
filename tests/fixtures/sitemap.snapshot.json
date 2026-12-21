@@ -2482,6 +2482,18 @@
     "priority": 0.6
   },
   {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/gujarat",
+    "lastModified": "2026-12-19T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/rajasthan",
+    "lastModified": "2026-12-10T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
     "url": "https://www.vayasyaseva.com/en-in/holidays/assam",
     "lastModified": "2026-12-22T00:00:00.000Z",
     "changeFrequency": "monthly",
@@ -2500,7 +2512,19 @@
     "priority": 0.6
   },
   {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/puducherry",
+    "lastModified": "2026-12-10T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
     "url": "https://www.vayasyaseva.com/en-in/holidays/manipur",
+    "lastModified": "2026-12-19T00:00:00.000Z",
+    "changeFrequency": "monthly",
+    "priority": 0.6
+  },
+  {
+    "url": "https://www.vayasyaseva.com/en-in/holidays/bihar",
     "lastModified": "2026-12-19T00:00:00.000Z",
     "changeFrequency": "monthly",
     "priority": 0.6

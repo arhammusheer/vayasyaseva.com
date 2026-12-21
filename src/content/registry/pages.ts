@@ -278,14 +278,10 @@ const SE_REVIEW: ReadonlySet<SeStateSlug> = new Set<SeStateSlug>([
 ]);
 /** Holiday pages kept in review: sources not stable or not watchable yet (2 Dec 2026, src/content/holidays). */
 const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>([
-  "bihar",
-  "gujarat",
   "madhya-pradesh",
-  "rajasthan",
   "jharkhand",
   "meghalaya",
   "himachal-pradesh",
-  "puducherry",
   "tripura",
   "sikkim",
   "nagaland",

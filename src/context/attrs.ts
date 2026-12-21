@@ -12,6 +12,7 @@
  *   data-ctx-j1/-j2     jobs side, in order
  *   data-ctx-m1/-m2     the visitor's markets, in their order
  *   data-ctx-n1..-n3    nearby markets (job seekers outside our markets)
+ *   data-ctx-rate       the state whose manday rate /services shows (region code)
  *   data-ctx-jd         the header's jobs door: none | one (the hub, unlabelled) | labelled
  *   data-ctx-apply      the market whose hub Apply opens
  *   data-ctx-lr-<code>  each other language's rank in the header switch
@@ -29,6 +30,7 @@ export function contextAttributes(ctx: VisitorContext, page: { locale: string; m
     slots("m", ctx.region.markets, 2);
     slots("n", ctx.region.nearby, 3);
   }
+  if (ctx.region.rate) a["data-ctx-rate"] = ctx.region.rate;
   const sure = ctx.region.band === "stated" || ctx.region.band === "confident";
   const jobs = ctx.sides.jobs;
   a["data-ctx-jd"] = !jobs.length ? "none" : jobs.length === 1 && (sure || jobs[0] === page.market) ? "one" : "labelled";

@@ -199,6 +199,23 @@ roles inside by `.ctx-w`.
 | Jobs form "Where do you live?" | The market's areas, then every other market | Same with one market; with two, which market, theirs first | Which market (nearby first) |
 | Crew form state list | The markets' states first | Same | Published states, alphabetical |
 | Location pages (not Hindi) | Jobs button first for a job seeker | Same | Request a crew first |
+| `/services`, the manday rate | The visitor's state (below) | Same | The IP's state, else the Haryana example |
+
+**The manday rate on /services** (22 Dec 2026, `ctx.region.rate`,
+`<html data-ctx-rate>`) is worked out for one state. In order:
+1. The state chosen on the rate itself, or the last page read this visit
+   that is about a state or a market (wages, holidays, PT, LWF, Shops Act,
+   location and jobs pages).
+2. The lead market's state (ad, picks, crew form).
+3. The IP's state, when we publish its minimum wage.
+4. Nothing known: the fixed example (Haryana, one statewide rate).
+
+Delhi NCR is three states: the visitor's own when it is one of them, else
+the estate page's, else Haryana. The rate is an example, not a market put
+first, so the holdout gets it too; the model version is unchanged. Every
+state's rate is in the HTML (`src/content/manday-cost.ts` `rateStates`), and
+`.ctx-rate` shows one before paint. A newly published wage state joins by
+itself; one that pays by zone needs its zones described there.
 
 **The "Jobs in" row** sits on the 10th pass, 12th pass and fresher hubs,
 the role pages and `/jobs/apply` (not with `?cluster=`):

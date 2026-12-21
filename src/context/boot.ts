@@ -49,7 +49,7 @@ export const bootCss = () =>
     contextCss(MARKET_IDS, {
       roles: JOB_ROLE_SLUGS,
       groups: Object.fromEntries(Object.entries(JOB_GROUP_ROLES).flatMap(([g, roles]) => roles.map((r) => [r, g]))),
-    }) +
+    }, contextTables().rates.states) +
     // A hub's hiring lines show only in a session its print campaign started.
     // Where it shows, the hub's breadcrumb steps aside so the numbers lead.
     CALL_DESKS.map((desk) => {

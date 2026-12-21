@@ -8476,6 +8476,54 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
+.rate-state {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  margin-top: 24px;
+  padding-inline: 16px 14px;
+  border: 1px solid var(--neutral-600);
+  border-radius: var(--corner-l);
+  font-family: var(--stack-display);
+  font-size: 20px;
+  font-weight: 500;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.rate-state:hover {
+  border-color: var(--neutral-400);
+}
+.rate-state svg {
+  color: var(--gold-400);
+}
+.rate-state select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--foreground);
+}
+.rate-state:has(select:focus-visible) {
+  border-color: var(--gold-400);
+  outline: 3px solid color-mix(in oklab, var(--gold-400) 35%, transparent);
+}
+.rate-zones {
+  margin-top: 28px;
+  display: grid;
+  gap: 8px;
+  max-width: 42ch;
+  line-height: 1.5;
+  color: var(--neutral-300);
+}
+.rate-zones strong {
+  font-family: var(--stack-display);
+  font-weight: 500;
+  color: var(--neutral-0);
+  font-variant-numeric: tabular-nums;
+}
 .rate-intro {
   margin-top: 22px;
   max-width: 42ch;

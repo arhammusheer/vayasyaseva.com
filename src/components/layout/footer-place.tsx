@@ -6,7 +6,8 @@ import Link from "@/components/i18n/link";
 import { JobsLink, useJobsLocale } from "@/components/i18n/jobs-link";
 import { WORK_DOOR, JOBS_NAV, type NavLink } from "@/components/layout/nav-links";
 import { linkable } from "@/content/registry";
-import { HOLIDAYS_PATH, LOCATIONS_PATH, LWF_PATH, PT_PATH, REGION_STATE_SLUGS, RESOURCES_PATH, SE_PATH, WAGE_HUB_PATH } from "@/content/registry/identifiers";
+import { LOCATIONS_PATH, REGION_STATE_SLUGS, RESOURCES_PATH } from "@/content/registry/identifiers";
+import { STATE_TOPICS, stateName, stateOfPath, stateTopicLinks } from "@/content/registry/state-topics";
 import { currentContext, noteAudience, notePick } from "@/context/runtime";
 import { reportMarketPick } from "@/context/report";
 import { JOBS_AREA_LABEL, jobsAreaHref } from "@/context/surfaces";
@@ -88,32 +89,20 @@ export function PlacesColumn({ places }: { places: FooterPlace[] }) {
   );
 }
 
-const STATE_TOPICS = [
-  { base: WAGE_HUB_PATH, label: "Minimum wages" },
-  { base: HOLIDAYS_PATH, label: "Holidays" },
-  { base: PT_PATH, label: "Professional Tax" },
-  { base: LWF_PATH, label: "Labour Welfare Fund" },
-  { base: SE_PATH, label: "Shops and Establishments" },
-];
-const nameOf = (slug: string) =>
-  slug === "central" ? "Central government" : slug.split("-").map((w) => (w === "and" ? w : w[0].toUpperCase() + w.slice(1))).join(" ");
-
 /** A state's topics: the page's own state, else the one the visitor last read about or is in. */
 export function StateColumn() {
   const { path } = splitLocalePath(usePathname());
   const about = useVisitorContext()?.region.about;
-  const topic = STATE_TOPICS.find((t) => path.startsWith(`${t.base}/`) && linkable(path, "en-IN") && /^[a-z-]+$/.test(path.slice(t.base.length + 1)));
-  const own = topic && path.slice(topic.base.length + 1);
-  const slug = own && (own === "central" || Object.values(REGION_STATE_SLUGS).includes(own)) ? own : about ? REGION_STATE_SLUGS[about] : undefined;
+  const slug = (linkable(path, "en-IN") ? stateOfPath(path)?.slug : undefined) ?? (about ? REGION_STATE_SLUGS[about] : undefined);
   if (!slug) return null;
-  const links = STATE_TOPICS.map((t) => ({ ...t, href: `${t.base}/${slug}` })).filter((t) => t.href !== path && linkable(t.href, "en-IN"));
+  const links = stateTopicLinks(slug, path);
   if (!links.length) return null;
-  const name = nameOf(slug);
+  const name = stateName(slug);
   return (
     <nav aria-label={name} data-wide="">
       <p className="footer-label">{name}</p>
       {links.map((t) => (
-        <Link key={t.base} href={t.href}>
+        <Link key={t.href} href={t.href}>
           {t.label}
           <span className="sr-only"> in {name}</span>
         </Link>
@@ -132,7 +121,7 @@ export function ResourcesDoor() {
       {!topic && <span>Minimum wages, holidays, PF and ESIC? </span>}
       {topic && (
         <Link href={`${topic.base}/${slug}`}>
-          {topic.label} in {nameOf(slug!)} <ArrowRight size={16} aria-hidden="true" />
+          {topic.label} in {stateName(slug!)} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       )}
       <Link href={RESOURCES_PATH}>
@@ -148,7 +137,7 @@ export function RateDoor() {
   const supplied = rate && Object.values(contextTables().rates.market).some((states) => states.includes(rate));
   return (
     <p>
-      <span>Need workers {supplied ? `in ${nameOf(REGION_STATE_SLUGS[rate])}` : "on contract"}? </span>
+      <span>Need workers {supplied ? `in ${stateName(REGION_STATE_SLUGS[rate])}` : "on contract"}? </span>
       <Link href="/services#manday-rate" onClick={() => noteAudience("business")}>
         See the manday rate <ArrowRight size={16} aria-hidden="true" />
       </Link>
@@ -215,9 +204,13 @@ export function JobsColumn({ locale, roles, details }: { locale: Locale; roles: 
 /** Every market's jobs hub, the visitor's first, then nearby (.ctx-j). */
 export function JobPlaces({ places }: { places: { id: string; label: string; href: string }[] }) {
   const ids = places.map((p) => p.id);
+  const pathname = usePathname();
+  const sure = sureOf(useVisitorContext(), "jobs");
+  // The decided place already leads the first column (JobsColumn), but for on its own page.
+  const shown = places.filter((p) => p.id !== sure || p.href === pathname);
   return (
     <div className="ctx-j">
-      {places.map((p) => (
+      {shown.map((p) => (
         <NextLink key={p.id} data-m={p.id} href={p.href} onClick={pick(p.id, "jobs", ids)}>
           {p.label}
         </NextLink>

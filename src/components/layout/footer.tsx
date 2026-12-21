@@ -12,9 +12,8 @@ import { linkable } from "@/content/registry";
 import { RESOURCES_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, estatePath, jobsHubPath, locationPath, type ClusterId } from "@/content/registry/identifiers";
 import { siteConfig } from "@/content/site";
 import { FALLBACK_LOCALE, jobsLocale, localePath, nearestLocalePath, type Locale } from "@/lib/i18n";
-import { jobMarkets } from "@/context/surfaces";
+import { JOBS_AREA_LABEL, jobMarkets } from "@/context/surfaces";
 import { MARKET_IDS } from "@/markets/index";
-import { marketName } from "@/markets/labels";
 
 /**
  * The site footer (docs/footer.md): one template, three plans. Each part
@@ -179,7 +178,7 @@ function jobsPlan(locale: Locale): Plan {
             <JobPlaces
               places={jobMarkets().map((id) => ({
                 id,
-                label: marketName(id, locale) ?? id,
+                label: JOBS_AREA_LABEL[locale][id] ?? id,
                 href: nearestLocalePath(jobsHubPath(id as Exclude<ClusterId, "other">), locale),
               }))}
             />

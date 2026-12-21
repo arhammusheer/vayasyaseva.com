@@ -3,8 +3,7 @@ import { SeCalculator } from "@/components/reference/calculators";
 import { SeWorkingDayFigure } from "@/components/reference/figures";
 import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
-import { linkable } from "@/content/registry";
-import { HOLIDAY_STATE_SLUGS, SE_PATH, WAGE_STATE_SLUGS, holidayStatePath, seStatePath, wageStatePath, type HolidayStateSlug, type SeStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
+import { SE_PATH, seStatePath, type SeStateSlug } from "@/content/registry/identifiers";
 import { SE_CODES_RULES, SE_CODES_SOURCE_IDS, seStates } from "@/content/se";
 import { statutorySources } from "@/content/statutory";
 import { JsonLd, faqSchema, topicSchema } from "@/lib/structured-data";
@@ -36,13 +35,7 @@ function presets(slug: SeStateSlug): number[] {
 export function SeStatePage({ slug }: { slug: SeStateSlug }) {
   const d = seStates[slug];
   const path = seStatePath(slug);
-  const wage = (WAGE_STATE_SLUGS as readonly string[]).includes(slug) ? wageStatePath(slug as WageStateSlug) : undefined;
-  const holidays = (HOLIDAY_STATE_SLUGS as readonly string[]).includes(slug) ? holidayStatePath(slug as HolidayStateSlug) : undefined;
-  const links = [
-    { href: SE_PATH, label: "Shops and Establishments in other states" },
-    ...(holidays && linkable(holidays, "en-IN") ? [{ href: holidays, label: `Holidays in ${d.name}` }] : []),
-    ...(wage && linkable(wage, "en-IN") ? [{ href: wage, label: `Minimum wages in ${d.name}` }] : []),
-  ];
+  const links = [{ href: SE_PATH, label: "Shops and Establishments in other states" }];
   const sourceIds = [...d.sourceIds, ...SE_CODES_SOURCE_IDS.filter((id) => !d.sourceIds.includes(id))];
   return (
     <>

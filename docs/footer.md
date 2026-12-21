@@ -30,5 +30,7 @@ One template (`src/components/layout/footer.tsx`), three plans: business, resour
 - The column that follows the page (`footer-place.tsx`) is how area and state pages link to their neighbours. Do not add a list of all of them.
 - The page comes before the visitor, and the visitor before the general version. With no signal, and for search engines, the footer is the general one.
 - No market is singled out. The order is fixed, and the visitor's own market moves to the front.
+- Jobs places are named in full ("Jobs in Haridwar", `JOBS_AREA_LABEL`): the link says what the page is.
+- The footer does not replace links in the page text. State pages link to the state's other topics and to nearby states above the sources (`src/content/registry/state-topics.ts`).
 - Jobs: no link to fees or fraud pages. Places are one row that opens on a phone.
 - Registered address: Privacy and Terms only.

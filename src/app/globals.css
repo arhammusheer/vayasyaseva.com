@@ -5881,6 +5881,51 @@ html:has(#apply) .ctx-apply .header-contact svg {
   font-variant-numeric: tabular-nums;
 }
 
+/* When an estate's facts were checked, and against which official sources. */
+.loc-checked {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.loc-checked a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A deepened estate: the place's trades and the roles we supply for each. Ruled rows, no boxes. */
+.loc-trades > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding-block: 20px;
+  border-top: 1px solid var(--border);
+}
+.loc-trades > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.loc-trades .trade {
+  font-family: var(--font-data);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+.loc-trades h3 {
+  font-family: var(--stack-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.loc-trades li > p:last-child {
+  max-width: 56ch;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
 /* Dated steps (PT Karnataka): a ruled track, read down on phones and across from 900px. */
 .ref-steps {
   display: grid;

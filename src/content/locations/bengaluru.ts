@@ -29,7 +29,7 @@ const SRC = {
   investUrban: { label: "Invest Karnataka: Bengaluru Urban district", url: "https://investkarnataka.co.in/our-districts/bengaluru-urban/" },
   investRural: { label: "Invest Karnataka: Bengaluru Rural district", url: "https://investkarnataka.co.in/our-districts/bengaluru-rural/" },
   investKolar: { label: "Invest Karnataka: Kolar district", url: "https://investkarnataka.co.in/our-districts/kolar/" },
-  msmeDi: { label: "MSME-DI: Bangalore Urban district industrial profile (2012)", url: "https://dcmsme.gov.in/dips/Bangalore%20Urban%20District.pdf" },
+  msmeDi: { label: "MSME-DI: Bangalore Urban district industrial profile (2012)", url: "https://dcmsme.gov.in/dips/Bangalore%20Urban%20District.pdf", official: true },
   elcita: { label: "ELCITA: Electronic City Industrial Township Authority", url: "https://www.elcita.in/" },
   peenyaSir: { label: "India Briefing: Karnataka notifies Peenya as a Special Investment Region", url: "https://www.india-briefing.com/news/karnataka-notifies-peenya-as-special-investment-region-38147.html/" },
   gba: { label: "Deccan Herald: Greater Bengaluru area to remain the BBMP area", url: "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fgreater-bengaluru-area-to-remain-same-as-bbmp-area-three-corporations-likely-3542788" },
@@ -55,7 +55,7 @@ const SRC = {
   aerospacePark: { label: "Lok Sabha unstarred question 566 (3 Feb 2026): Aerospace Park Phase 1, 1,000 acres near Kempegowda airport", url: "https://heavyindustries.gov.in/sites/default/files/2026-02/lsauq_566.pdf" },
   blueLine: { label: "Swarajya: Blue Line to the airport, Hebbal–airport targeted for September 2027", url: "https://swarajyamag.com/news-brief/bengaluru-metro-blue-line-to-open-in-phases-full-airport-connectivity-now-targeted-for-march-2028" },
   doddaballapur: { label: "Doddaballapura", url: "https://en.wikipedia.org/wiki/Doddaballapura" },
-  kaWages: { label: "Karnataka Labour Department: single minimum wage notification, 22 May 2026", url: "https://karmikaspandana.karnataka.gov.in/uploads/media_to_upload1780292271.pdf" },
+  kaWages: { label: "Karnataka Labour Department: single minimum wage notification, 22 May 2026", url: "https://karmikaspandana.karnataka.gov.in/uploads/media_to_upload1780292271.pdf", official: true },
 };
 
 export const bengaluruPages: LocationCopy[] = [
@@ -129,7 +129,26 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "Most use the Green Line, which has five stations through the area, or buses on Tumakuru Road. Sites on the Nelamangala side need buses or company transport.",
         category: "operations",
       },
+      {
+        question: "What is the minimum team size?",
+        answer: "About 20 workers or more, on 8-hour shifts, for three months or longer. Headcount, supervisor and manday rate are fixed before deployment.",
+        category: "commercial",
+      },
+      {
+        question: "Who arranges relievers when a worker is absent?",
+        answer: "Our supervisor on site. They keep the muster roll, allot shifts and put relievers in for absentees, so your production team doesn't chase attendance.",
+        category: "operations",
+      },
     ],
+    // Peenya's trades (MSME-DI profile) mapped to the roles on the service pages; claims as signed off there.
+    trades: [
+      { trade: "CNC machining and tooling", roles: "Production helpers and material handlers", work: "Load blanks, clear chips and move parts between machines, stores and inspection." },
+      { trade: "Die-casting and fabrication", roles: "Production helpers and loaders", work: "Feed and clear the line, stack castings and load finished lots." },
+      { trade: "Garment units", roles: "Packers and quality check assistants", work: "Fold, tag, count and pack for despatch, and set rejects aside." },
+      { trade: "Stores and despatch", roles: "Loading and unloading workers", work: "Trucks by hand or with our certified forklift operators, loads checked against the challan." },
+      { trade: "Shop floors and canteens", roles: "Housekeeping staff and canteen assistants", work: "A cleaning routine agreed per area, checked by our supervisor through the shift." },
+    ],
+    checked: "2026-12-21",
     facts: [
       { label: "Run by", value: "KIADB, a Special Investment Region since 2025" },
       { label: "Size", value: "About 1,461 acres, Phases 1 to 4, beside KSSIDC's estate" },

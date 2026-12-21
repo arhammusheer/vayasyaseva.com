@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { SE_ACTION_LABEL, seBandLabel, seTierFor } from "@/content/se/logic";
 import type { SeTier } from "@/content/se/types";
-import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
+import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
 
 /**
  * The reference pages' calculators: one amount in, the shares out, worked
@@ -374,30 +374,6 @@ export function PtCalculator({ rule: base, presets, note, places }: { rule: PtRu
         )}
       </div>
       <Result rows={rows} total={["PT for the year", inr(r.year)]} note={r.year ? note : "No tax at this salary."} />
-    </div>
-  );
-}
-
-/**
- * Pay for working on a national or festival holiday, on one day's wages,
- * under the state's Holidays Act (/holidays/<state>).
- */
-export function HolidayPayCalculator({ rule, presets }: { rule: "double" | "double-or-substitute" | "double-and-substitute"; presets: number[] }) {
-  const [wage, setWage] = useState(presets[1] ?? presets[0]);
-  const r = holidayWorkPay(wage, rule);
-  const rows: [string, string][] =
-    rule === "double-or-substitute"
-      ? [
-          ["Or the day's wages", inr(r.single ?? 0)],
-          ["with another day off", "Yes"],
-        ]
-      : rule === "double-and-substitute"
-        ? [["And another day off", "Yes"]]
-        : [];
-  return (
-    <div className="ref-calc">
-      <AmountField label="Wages for one day" value={wage} onChange={setWage} presets={presets} />
-      <Result rows={rows} total={["Twice the day's wages", inr(r.twice ?? 0)]} note={rule === "double-or-substitute" ? "The worker chooses: twice the wages, or the day's wages and another day off." : undefined} />
     </div>
   );
 }

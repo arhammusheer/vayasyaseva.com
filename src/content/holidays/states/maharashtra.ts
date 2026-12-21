@@ -68,7 +68,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-10-09", name: "Dasara", kind: "public" },
         { date: "2027-10-29", name: "Diwali Amavasya (Laxmi Pujan)", kind: "public" },
         { date: "2027-10-30", name: "Diwali (Bali Pratipada)", kind: "public" },
-        { date: "2027-10-31", name: "Bhaubeej", kind: "public" },
+        { date: "2027-10-31", name: "Bhaubeej", only: "State government offices", kind: "public" },
         { date: "2027-11-14", name: "Guru Nanak Jayanti", kind: "public" },
         { date: "2027-12-25", name: "Christmas", kind: "public" },
       ],
@@ -105,7 +105,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-10-20", name: "Dasara", kind: "public" },
         { date: "2026-11-08", name: "Diwali Amavasya (Laxmi Pujan)", kind: "public" },
         { date: "2026-11-10", name: "Diwali (Bali Pratipada)", kind: "public" },
-        { date: "2026-11-11", name: "Bhaubeej", kind: "public" },
+        { date: "2026-11-11", name: "Bhaubeej", only: "State government offices", kind: "public" },
         { date: "2026-11-24", name: "Guru Nanak Jayanti", kind: "public" },
         { date: "2026-12-25", name: "Christmas", kind: "public" },
       ],
@@ -115,25 +115,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
-    national: 4,
-    festival: 4,
-    total: 8,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-and-substitute",
-  },
-  title: "Maharashtra Holidays 2027: Shop and Office Rules",
-  description:
-    "Maharashtra shops and establishments give 8 paid holidays a year: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 agreed ones. Working one earns double pay and a day off.",
-  heading: "Holidays in Maharashtra, 2027.",
-  lede: "Shops, offices and other establishments with 10 or more workers give 8 paid festival holidays a year: 4 fixed days and 4 agreed with the workers before the year starts. The state's 2027 list for its offices has 24 public holidays and Bhaubeej, notified on 21 December 2026.",
-  glance: [
-    { label: "Paid festival holidays", note: "a year, Shops Act", value: "8", key: true },
-    { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
-    { label: "Agreed with workers", note: "before the year starts", value: "4" },
-    { label: "Working one", note: "and another day off", value: "Double pay" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops, offices and warehouses with 10 or more workers", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays agreed with the workers before the year starts. Work on a holiday: double wages and a compensatory off, both." },
+    { who: "Factories", days: "No holidays Act", text: "Maharashtra has no separate festival holidays Act for factories, and the Shops Act does not cover them." },
   ],
+  factory: { act: "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017", total: 8 },
+  title: "Maharashtra Holiday List 2027: 24 Public Holidays, PDF",
+  description: "Maharashtra government holiday list 2027: 24 public holidays with date and day, gazette notification PDF and paid holidays for factories and private companies.",
   updatedFrom: "Maharashtra's 2027 and 2026 notifications and its Shops and Establishments Act",
   rules: [
     {
@@ -165,16 +154,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a shop or office give in Maharashtra?",
+      question: "How many paid holidays are compulsory for shops and offices in Maharashtra?",
       answer: "Eight paid festival holidays a year, where it has 10 or more workers: 26 January, 1 May, 15 August, 2 October and four more agreed with the workers before the year starts.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Maharashtra?",
       answer: "The worker gets double the daily average wage for the day and another day off as well. Both, not one or the other.",
-    },
-    {
-      question: "Is Maharashtra's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 21 December 2026: 24 public holidays, 1 April for banks only, and Bhaubeej on 31 October for state offices. The government's list is for its own offices; shops and establishments fix their four agreed holidays themselves before the year starts.",
     },
   ],
   sourceIds: ["mh-hol-se-act-2017", "mh-hol-2027", "mh-hol-2026", "osh-code-2020"],
@@ -204,6 +189,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://cdn.s3waas.gov.in/s344c4c17332cace2124a1a836d9fc4b6f/uploads/2025/12/17671002949025.pdf",
     },
   ],
-  hub: { list: "25 holidays, notified 21 Dec 2026", factory: "Shops: 8 a year, 4 fixed, 4 agreed" },
+  hub: { factory: "8 a year for shops: 4 fixed, 4 agreed" },
   checked: "2026-12-22",
 };

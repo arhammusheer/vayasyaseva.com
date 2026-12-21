@@ -174,25 +174,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Telangana Factories and Establishments (National, Festival and Other Holidays) Act, 1974",
-    national: 4,
-    festival: 4,
-    total: 8,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Telangana Holiday List 2027: 27 Holidays, Factories",
-  description:
-    "Telangana's 2027 list: 27 general and 25 optional holidays. Factories give 8 paid holidays: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 festivals notified by 10 Dec.",
-  heading: "Holidays in Telangana, 2027.",
-  lede: "The state's 2027 list closes its offices on 27 general holidays, with 25 optional ones. Factories follow a different rule: 8 paid holidays a year, the 4 national days and 4 festivals the Joint Commissioner of Labour notifies for each zone by 10 December.",
-  glance: [
-    { label: "General holidays in 2027", note: "state offices", value: "27", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
-    { label: "Working one", note: "or wages and a day off within 3 days", value: "Twice the wages" },
+  terms: { main: "general", extra: "optional" },
+  applies: [
+    { who: "Factories", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays notified for each zone by the Joint Commissioner of Labour by 10 December. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days before or after." },
+    { who: "Shops and offices", days: "As per the zone's order", text: "The Joint Commissioner of Labour of each zone notifies the paid holidays every year under the Shops Act. For 2021 it was 9." },
   ],
+  factory: { act: "Telangana Factories and Establishments (National, Festival and Other Holidays) Act, 1974", total: 8 },
+  title: "Telangana Holiday List 2027: 27 Public Holidays, PDF",
+  description: "Telangana holiday list 2027: 27 general holidays and 25 optional holidays with date and day, gazette notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Telangana's 2027 and 2026 holiday G.O.s and its Holidays Act and Rules",
   rules: [
     {
@@ -225,16 +214,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Telangana?",
+      question: "How many paid holidays are compulsory for factories in Telangana?",
       answer: "Eight a year, all paid: 26 January, 1 May, 15 August, 2 October and four festivals notified for the zone by the Joint Commissioner of Labour. Shops follow their own zone notification under the Shops Act.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Telangana?",
       answer: "With 24 hours' notice the employer can ask them to work. The worker then chooses twice the day's wages, or the day's wages and a substitute paid holiday within three days either side.",
-    },
-    {
-      question: "How many government holidays are there in Telangana in 2027?",
-      answer: "27 general holidays and 25 optional holidays, of which a state employee may take five. The General Administration Department notified them by G.O.Rt.No.1743 of 28 November 2026. The list closes state government offices; factories follow the 8 holidays above, and the festival holidays for factories are due from each zone by 10 December.",
     },
   ],
   sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-shops-2021", "tg-hol-2027", "tg-hol-2026", "tg-hol-bank-2026", "tg-hol-2026-bakrid", "osh-code-2020"],
@@ -296,6 +281,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://tggazette.cgg.gov.in/viewDocument/1780644988098",
     },
   ],
-  hub: { list: "27 holidays, notified 28 Nov 2026", factory: "8 a year: 4 national, 4 festival" },
+  hub: { factory: "8 a year: 4 national, 4 festival" },
   checked: "2026-12-19",
 };

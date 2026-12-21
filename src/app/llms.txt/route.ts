@@ -23,6 +23,7 @@ import {
 import { linkable } from "@/content/registry";
 import { WAGE_HUB_PATH, WAGE_METHOD_PATH, WAGE_VDA_PATH, LWF_PATH, LWF_STATE_SLUGS, PT_STATE_SLUGS, HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, SE_PATH, SE_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, seStatePath, wageStatePath } from "@/content/registry/identifiers";
 import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
+import { holidayStatus } from "@/content/holidays/list";
 import { ptStates } from "@/content/pt";
 import { lwfStates } from "@/content/lwf";
 import { seStates } from "@/content/se";
@@ -119,7 +120,7 @@ const referenceSection = linkable(WAGE_HUB_PATH, "en-IN")
         ? [
             `- [Holidays in ${HOLIDAY_YEAR}](${baseUrl}/en-in${HOLIDAYS_PATH}): Which governments have notified their ${HOLIDAY_YEAR} holiday list, and how many paid national and festival holidays each state's Holidays Act gives factory and shop workers`,
             ...HOLIDAY_STATE_SLUGS.filter((s) => linkable(holidayStatePath(s), "en-IN")).map(
-              (s) => `- [${holidayStates[s].title}](${baseUrl}/en-in${holidayStatePath(s)}): ${holidayStates[s].lists[HOLIDAY_YEAR] ? `The ${HOLIDAY_YEAR} list (${holidayStates[s].hub.list}), ` : ""}${holidayStates[s].hub.factory}; who chooses the festival days, and pay for working a holiday`,
+              (s) => `- [${holidayStates[s].title}](${baseUrl}/en-in${holidayStatePath(s)}): ${holidayStates[s].lists[HOLIDAY_YEAR] ? `The ${HOLIDAY_YEAR} list (${holidayStatus(holidayStates[s], HOLIDAY_YEAR)}), ` : ""}${holidayStates[s].hub.factory}; who chooses the festival days, and pay for working a holiday`,
             ),
           ]
         : []),

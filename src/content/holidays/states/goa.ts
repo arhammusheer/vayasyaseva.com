@@ -34,6 +34,7 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "ga-hol-2027",
+      restrictedCount: 23,
       notified: "General Administration Department notification No. 37/7/2026-GAD-III/4888, 2 November 2026",
       restrictedNote: "18 public holidays and two special holidays, both falling on a weekend in 2027; employees may take any two of the 23 restricted holidays. Id-ul-Fitr, Id-ul-Zuha and Milad-un-Nabi depend on the moon.",
       holidays: [
@@ -80,7 +81,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-12-08", name: "Feast of the Immaculate Conception of Mary", kind: "restricted" },
         { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
         { date: "2027-12-31", name: "New Year's Eve", kind: "restricted" },
-        { date: "2027-04-01", name: "Yearly closing of accounts (banks only)", kind: "bank" },
+        { date: "2027-04-01", name: "Yearly closing of accounts", kind: "bank" },
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/goa", agrees: "all 18 public, both special and all 23 restricted holidays, and the notification number" },
@@ -89,6 +90,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "ga-hol-2026",
+      restrictedCount: 22,
       notified: "General Administration Department notification No. 37/8/2025-GAD-III/4171, 30 September 2025, with No. 37/8/2025-GAD-III/3790, 24 August 2026",
       restrictedNote: "18 public holidays and two special holidays (Mahashivratri fell on a Sunday; Milad-un-Nabi could be taken on another working day of 2026); employees may take any two of the 22 restricted holidays. The notification of 24 August 2026 moved the Milad-un-Nabi special holiday from 25 to 26 August. Id-ul-Fitr, Id-ul-Zuha and Milad-un-Nabi depend on the moon.",
       holidays: [
@@ -134,7 +136,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-08", name: "Feast of the Immaculate Conception of Mary", kind: "restricted" },
         { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
         { date: "2026-12-31", name: "New Year's Eve", kind: "restricted" },
-        { date: "2026-04-01", name: "Yearly closing of accounts (banks only)", kind: "bank" },
+        { date: "2026-04-01", name: "Yearly closing of accounts", kind: "bank" },
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/goa", agrees: "all 18 public and all 22 restricted holidays" },
@@ -142,25 +144,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Goa, Daman and Diu Shops and Establishments Act, 1973",
-    national: 5,
-    festival: 2,
-    total: 7,
-    compulsory: ["26 January", "1 May", "15 August", "2 October", "19 December"],
-    workRule: "double-and-substitute",
-  },
-  title: "Goa Holiday List 2027: Factory and Shop Rules",
-  description:
-    "Goa's 2027 holiday list: 18 public and 23 restricted holidays. Shops give 7 paid holidays, 19 December among them; working one earns double pay and a day off.",
-  heading: "Holidays in Goa, 2027.",
-  lede: "The state's 2027 list closes its offices on 18 days and has 23 restricted holidays. Shops and establishments give seven paid holidays a year, five of them fixed, Goa Liberation Day on 19 December among them.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "18", key: true },
-    { label: "Shop holidays", note: "a year, with wages", value: "7" },
-    { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct, 19 Dec", value: "5" },
-    { label: "Working one", note: "and a day off in lieu", value: "Double wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops, offices, hotels and restaurants", days: "7 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October, 19 December (Goa Liberation Day) and 2 more declared by the employer in January. Work on a holiday: double wages and a compensatory off, both." },
+    { who: "Commercial and industrial workers", days: "9 holidays in 2027", text: "26 January, 14 April, 1 May, 15 August, 4 September, 2 October, 29 October, 19 December and 25 December, as per the state's 2027 notification." },
   ],
+  factory: { act: "Goa, Daman and Diu Shops and Establishments Act, 1973", total: 7 },
+  title: "Goa Holiday List 2027: 18 Public Holidays, PDF",
+  description: "Goa holiday list 2027: 18 public holidays and 23 restricted holidays with dates, gazette notification PDF and paid holidays for factories and private companies.",
   updatedFrom: "Goa's 2027 notification and its Shops and Establishments Act",
   rules: [
     {
@@ -194,16 +185,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many paid holidays must a shop give in Goa?",
+      question: "How many paid holidays are compulsory for shops and offices in Goa?",
       answer: "Seven a year: Republic Day (26 January), May Day (1 May), Independence Day (15 August), Gandhi Jayanti (2 October) and Goa Liberation Day (19 December), and two more the establishment declares in January.",
     },
     {
-      question: "What if an employee works on one of these holidays?",
+      question: "What is the payment for working on a national or festival holiday in Goa?",
       answer: "The employer pays double the daily wages and also gives a day's leave in lieu on another day.",
-    },
-    {
-      question: "How many public holidays are there in Goa in 2027?",
-      answer: "18, with two special holidays that fall on a weekend in 2027 and 23 restricted holidays, of which an employee may take two. The General Administration Department notified the list on 2 November 2026. It also declares nine commercial and industrial holidays for 2027.",
     },
   ],
   sourceIds: ["ga-hol-2027", "ga-hol-2026", "ga-hol-2026-milad", "ga-hol-shops-act-1973", "osh-code-2020"],
@@ -241,6 +228,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://prsindia.org/files/bills_acts/acts_states/goa/1974/1974GOA13.pdf",
     },
   ],
-  hub: { list: "18 holidays, notified 2 Nov 2026", factory: "7 a year for shops: 5 fixed, 2 chosen" },
+  hub: { factory: "7 a year for shops: 5 fixed, 2 chosen" },
   checked: "2026-12-09",
 };

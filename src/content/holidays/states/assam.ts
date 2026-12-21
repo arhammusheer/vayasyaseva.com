@@ -47,6 +47,7 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "as-hol-2027",
+      count: { n: 37, note: "with Republic Day and Gwthar Bathou San on the same day" },
       notified: "General Administration Department notification e-file No. 221561/445, 15 December 2026",
       restrictedNote: "Each employee may take 2 of the 39 restricted holidays. Lakshmi Puja (15 October) is a half holiday from 1 p.m., and the 2nd and 4th Saturdays are also holidays for state offices. Each District Commissioner may declare one local holiday. Dates that depend on the moon may be changed by a later notification.",
       holidays: [
@@ -74,7 +75,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-24", name: "Tora Chira Bihu", kind: "restricted" },
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
         { date: "2027-03-27", name: "Easter Saturday", kind: "restricted" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (nationalised banks only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", note: "Nationalised banks only", kind: "bank" },
         { date: "2027-04-14", name: "Bohag Bihu", kind: "public" },
         { date: "2027-04-15", name: "Bohag Bihu", kind: "public" },
         { date: "2027-04-16", name: "Bohag Bihu", kind: "public" },
@@ -161,7 +162,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-21", name: "Id-ul-Fitr", kind: "public" },
         { date: "2026-03-25", name: "Tora Chira Bihu", kind: "restricted" },
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "restricted" },
-        { date: "2026-04-01", name: "Annual closing of bank accounts (nationalised banks only)", kind: "bank" },
+        { date: "2026-04-01", name: "Annual closing of bank accounts", note: "Nationalised banks only", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-04", name: "Easter Saturday", kind: "restricted" },
         { date: "2026-04-14", name: "Bohag Bihu", kind: "public" },
@@ -221,25 +222,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Assam Shops and Establishments Act, 2022",
-    national: 3,
-    festival: 5,
-    total: 8,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-and-substitute",
-  },
-  title: "Assam Holidays 2027: Shop and Office Rules",
-  description:
-    "Assam's shops and establishments give 8 paid festival holidays a year: 26 Jan, 15 Aug, 2 Oct and 5 agreed. Working one earns double wages and another day off.",
-  heading: "Holidays in Assam, 2027.",
-  lede: "Shops and establishments in Assam give eight paid festival holidays a year: 26 January, 15 August, 2 October and five agreed with employees before the year begins. The state's 2027 list for its offices has 37 holidays and 39 restricted ones, Ali Aye Ligang among the holidays for the first time.",
-  glance: [
-    { label: "Shop festival holidays", note: "a year, with wages", value: "8", key: true },
-    { label: "Fixed days", note: "26 Jan, 15 Aug, 2 Oct", value: "3" },
-    { label: "Working one", note: "and another day off", value: "Double wages" },
-    { label: "Public holidays in 2027", note: "state offices", value: "37" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices with 10 or more employees", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays agreed with the employees before the year starts. Work on a holiday: double wages and a compensatory off, both." },
+    { who: "Factories", days: "No holidays Act", text: "Assam has no separate festival holidays Act for factories, and the Shops Act does not cover them." },
   ],
+  factory: { act: "Assam Shops and Establishments Act, 2022", total: 8 },
+  title: "Assam Holiday List 2027: 37 Public Holidays, PDF",
+  description: "Assam government holiday list 2027: 37 public holidays and 39 restricted holidays with date and day, notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Assam's 2027 and 2026 notifications and its Shops and Establishments Act, 2022, as amended in 2026",
   rules: [
     {
@@ -271,16 +261,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a shop give in Assam?",
+      question: "How many paid holidays are compulsory for shops and offices in Assam?",
       answer: "Eight paid festival holidays a year: 26 January, 15 August, 2 October and five more agreed between the employer and the employees before the year begins. The rule is in section 17(7) of the Assam Shops and Establishments Act, 2022.",
     },
     {
-      question: "What if an employee works on a festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Assam?",
       answer: "The employer may ask for it, but the employee then gets double the ordinary rate of wages and also another day off in its place.",
-    },
-    {
-      question: "Is Assam's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 15 December 2026: 37 holidays, a half holiday on Lakshmi Puja and 39 restricted holidays, two of which each employee may take. The list closes state government offices; shops agree their five festival days with employees before the year begins.",
     },
   ],
   sourceIds: ["as-hol-2027", "as-hol-2026", "as-hol-shops-act-2022", "as-hol-shops-amend-2026", "osh-code-2020"],
@@ -318,6 +304,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.assam.gov.in/sites/default/files/public_utility/THE%20ASSAM%20SHOPS%20AND%20ESTABLISHMENT%20%28Amendment%29%20Act%2C%202026_compressed.pdf",
     },
   ],
-  hub: { list: "37 holidays, notified 15 Dec 2026", factory: "8 a year: 3 fixed, 5 festival (shops)" },
+  hub: { factory: "8 a year: 3 fixed, 5 festival (shops)" },
   checked: "2026-12-22",
 };

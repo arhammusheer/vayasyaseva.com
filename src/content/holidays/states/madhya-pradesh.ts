@@ -36,25 +36,15 @@ export const holidayState: HolidayStateDetail = {
     lastNotified: "December 2025",
     note: "Madhya Pradesh notified its 2026 list in December 2025. The 2027 list had not been notified on 2 December 2026.",
   },
-  factory: {
-    act: "Madhya Pradesh Industrial Employment (Standing Orders) Act, 1961",
-    national: 3,
-    festival: 5,
-    total: 8,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "none",
-  },
-  title: "Madhya Pradesh Holidays 2027: Factory and Shop Rules",
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories and undertakings with more than 50 employees", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays fixed by the employer after consulting the employees, as per the standard standing orders. Work on a holiday: the holiday's wages, wages for the work and one extra day's wages." },
+    { who: "Shops and offices", days: "Weekly off only", text: "The Shops Act gives a weekly holiday. It has no national or festival holidays." },
+  ],
+  factory: { act: "Madhya Pradesh Industrial Employment (Standing Orders) Act, 1961", total: 8 },
+  title: "Madhya Pradesh Holiday List 2027: Notification Status",
   description:
     "Madhya Pradesh units with over 50 employees give 8 paid holidays: 26 Jan, 15 Aug, 2 Oct and 5 festivals. Working one earns three days' wages for the day.",
-  heading: "Holidays in Madhya Pradesh, 2027.",
-  lede: "Undertakings with more than 50 employees give eight paid holidays a year under the state's standard standing orders: 26 January, 15 August, 2 October and five festivals the employer fixes with the workers' representatives. The state's 2027 list for its offices is not out yet.",
-  glance: [
-    { label: "Paid holidays", note: "a year, more than 50 employees", value: "8", key: true },
-    { label: "Fixed days", note: "26 Jan, 15 Aug, 2 Oct", value: "3" },
-    { label: "Festivals", note: "fixed with the workers' representatives", value: "5" },
-    { label: "Working one", note: "the holiday's, the work's and one more", value: "3 days' wages" },
-  ],
   updatedFrom: "Madhya Pradesh's Standing Orders Act, 1961 and Rules, 1963",
   rules: [
     {
@@ -89,11 +79,11 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Madhya Pradesh?",
+      question: "How many paid holidays are compulsory for factories in Madhya Pradesh?",
       answer: "Eight paid holidays a year where the undertaking has more than 50 employees: Republic Day, Independence Day, Gandhi Jayanti and five festivals the employer fixes with the workers' representatives.",
     },
     {
-      question: "What if a worker works on a national or festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Madhya Pradesh?",
       answer: "The worker gets the holiday's wages, wages for the work done and one day's additional wages: three days' wages for the day.",
     },
     {

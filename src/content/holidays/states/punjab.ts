@@ -59,6 +59,7 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "pb-hol-2027",
+      restrictedCount: 27,
       notified: "Department of Personnel notification No. 06/03/2026-2PP3/551, 15 October 2026, Punjab Government Gazette Part I, 30 October 2026",
       restrictedNote: "All Saturdays and Sundays are holidays too, and 11 of the 32 public holidays fall on one. Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names, from the birthday of Sri Guru Gobind Singh Ji to Christmas. On Raksha Bandhan, Tuesday 17 August, offices open at 11 AM. Dates of Islamic festivals depend on the moon.",
       holidays: [
@@ -131,6 +132,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "pb-hol-2026",
+      restrictedCount: 27,
       notified: "Department of Personnel notification No. 06/01/2025-2PP3/781, 26 November 2025",
       restrictedNote: "Each employee may take any two of the 27 restricted holidays, and four second-half-day holidays to join a Nagar Kirtan or Shobha Yatra on occasions the notification names. The date for the birthday of Sri Guru Gobind Singh Ji was to be announced later. Notification No. 06/01/2025-2PP3/248 of 25 May 2026 moved Id-ul-Zuha from Wednesday, 27 May to Thursday, 28 May.",
       holidays: [
@@ -200,25 +202,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Punjab Industrial Establishments Act, 1965",
-    national: 3,
-    festival: 4,
-    total: 7,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Punjab Holiday List 2027: 32 Holidays, Factories",
-  description:
-    "Punjab's 2027 list: 32 public and 27 restricted holidays. Factories give 7 paid holidays: 26 Jan, 15 Aug, 2 Oct and 4 festivals fixed with the workers.",
-  heading: "Holidays in Punjab, 2027.",
-  lede: "The state's 2027 list closes its offices on 32 public holidays, with 27 restricted ones. Factories follow a different rule: seven paid holidays a year, 26 January, 15 August, 2 October and four festivals the employer settles with the workers before 30 November. Shops give six.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "32", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "7" },
-    { label: "Fixed days", note: "and 4 festivals", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "7 paid holidays per year", text: "26 January, 15 August, 2 October and 4 festival holidays settled with the workers before 30 November. Work on a holiday: double wages, or normal wages and a compensatory off within 90 days." },
+    { who: "Shops and offices", days: "6 paid holidays per year", text: "26 January, 15 August, 2 October and 3 festival holidays notified by the state. Work on a holiday: double wages." },
   ],
+  factory: { act: "Punjab Industrial Establishments Act, 1965", total: 7 },
+  title: "Punjab Holiday List 2027: 32 Public Holidays, PDF",
+  description: "Punjab holiday list 2027: 32 public holidays and 27 restricted holidays with date and day, gazette notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Punjab's 2027 and 2026 notifications, its Holidays Act and Rules and its Shops Act",
   rules: [
     {
@@ -256,16 +247,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Punjab?",
+      question: "How many paid holidays are compulsory for factories in Punjab?",
       answer: "Seven paid holidays a year: 26 January, 15 August, 2 October and four festival holidays the employer settles with the workers' representatives before 30 November. Shops give six.",
     },
     {
-      question: "What if a worker works on a national or festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Punjab?",
       answer: "In a factory the worker chooses twice the average daily wage, or that wage and a paid substitute holiday within 90 days. In a shop the employee is paid double the normal hourly rate.",
-    },
-    {
-      question: "How many government holidays are there in Punjab in 2027?",
-      answer: "32 public holidays, 11 of them on a Saturday or Sunday, and 27 restricted holidays, of which an employee may take two, with four second-half days for a Nagar Kirtan or Shobha Yatra. The Department of Personnel notified them by No. 06/03/2026-2PP3/551 of 15 October 2026. The list closes state government offices; factories follow the seven holidays above.",
     },
   ],
   sourceIds: ["pb-hol-act-1965", "pb-hol-rules-1966", "pb-hol-shops-act-1958", "pb-hol-2027", "pb-hol-2026", "osh-code-2020"],
@@ -301,6 +288,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-10-15",
       authority: "Department of Personnel, Government of Punjab",
       url: "https://egazette.servantsofknowledge.in/details/in.gazette.punjabdsa.2026-10-30.92869/pdf/",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/punjab/pb-hol-2027-1be589a8.pdf",
     },
     {
       id: "pb-hol-2026",
@@ -311,6 +299,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://punjab.gov.in/wp-content/uploads/2025/12/Calender-2026.pdf",
     },
   ],
-  hub: { list: "32 holidays, notified 15 Oct 2026", factory: "7 a year: 3 national, 4 festival" },
+  hub: { factory: "7 a year: 3 national, 4 festival" },
   checked: "2026-12-19",
 };

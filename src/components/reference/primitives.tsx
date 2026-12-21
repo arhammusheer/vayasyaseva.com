@@ -164,6 +164,7 @@ export function TopicHero({
   glance,
   checked,
   updatedFrom,
+  action,
 }: {
   path: string;
   breadcrumb: string;
@@ -172,13 +173,20 @@ export function TopicHero({
   glance: GlanceItem[];
   checked: string;
   updatedFrom: string;
+  /** The document people come for, as a button above the updated line (holiday lists). */
+  action?: React.ReactNode;
 }) {
   return (
     <PageHero
       crumbs={<Breadcrumbs path={path} locale="en-IN" name={breadcrumb} />}
       title={heading}
       lede={lede}
-      footnote={<UpdatedLine date={checked} from={updatedFrom} />}
+      footnote={
+        <>
+          {action}
+          <UpdatedLine date={checked} from={updatedFrom} />
+        </>
+      }
       // No figures (the calculator page): the lede takes the right column.
       aside={glance.length > 0 ? <Glance items={glance} label={`${breadcrumb} at a glance`} /> : undefined}
       className="pb-10 pt-6 sm:pb-12 sm:pt-14 lg:pb-14 lg:pt-14"

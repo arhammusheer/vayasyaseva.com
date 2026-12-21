@@ -157,25 +157,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Andhra Pradesh Factories and Establishments (National, Festival and Other Holidays) Act, 1974",
-    national: 4,
-    festival: 4,
-    total: 8,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Andhra Pradesh Holiday List 2027: Factory Rules",
-  description:
-    "Andhra Pradesh's 2027 list: 23 general and 32 optional holidays. Factories give 8 paid holidays a year, shops 9, and twice the wages to a worker who works one.",
-  heading: "Holidays in Andhra Pradesh, 2027.",
-  lede: "The state's 2027 list has 23 general holidays and 32 optional ones. Factories give 8 paid holidays a year, the 4 national days and 4 festivals the Joint Commissioner of Labour notifies for each zone in December, and shops give 9.",
-  glance: [
-    { label: "General holidays in 2027", note: "state offices", value: "23", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Shop holidays", note: "a year, Shops Act", value: "9" },
-    { label: "Working one", note: "or wages and a day off within 3 days", value: "Twice the wages" },
+  terms: { main: "general", extra: "optional" },
+  applies: [
+    { who: "Factories", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays notified for each zone by the Joint Commissioner of Labour in December. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days before or after." },
+    { who: "Shops and offices", days: "9 paid holidays per year", text: "National and festival holidays as per the zone's order under the Shops Act." },
   ],
+  factory: { act: "Andhra Pradesh Factories and Establishments (National, Festival and Other Holidays) Act, 1974", total: 8 },
+  title: "Andhra Pradesh Holiday List 2027: 23 Public Holidays",
+  description: "Andhra Pradesh holiday list 2027: 23 general holidays and 32 optional holidays with date and day, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "Andhra Pradesh's 2027 and 2026 holiday G.O.s, its Holidays Act and the Labour Department's orders",
   rules: [
     {
@@ -209,16 +198,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Andhra Pradesh?",
+      question: "How many paid holidays are compulsory for factories in Andhra Pradesh?",
       answer: "Eight a year, all paid: 26 January, 1 May, 15 August, 2 October and four festivals notified for the zone by the Joint Commissioner of Labour. Shops and establishments give nine under the Shops Act.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Andhra Pradesh?",
       answer: "With 24 hours' notice the employer can ask them to work. The worker then chooses twice the day's wages, or the day's wages and a substitute paid holiday within three days either side.",
-    },
-    {
-      question: "Is Andhra Pradesh's 2027 holiday list out?",
-      answer: "Yes. G.O.Rt.No.2231 of 30 November 2026 lists 23 general holidays and 32 optional ones, of which an employee may take five; G.O.Rt.No.2232 lists the bank holidays. Each zone's factory and shop holidays for 2027 are due in December.",
     },
   ],
   sourceIds: ["ap-hol-act-1974", "ap-hol-rules-1974", "ap-hol-factories-2025", "ap-hol-shops-2025", "ap-hol-2027", "ap-hol-bank-2027", "ap-hol-2026", "ap-hol-bank-2026", "ap-hol-2026-ramzan", "ap-hol-2026-bakrid", "ap-hol-2026-moharrum", "ap-hol-2026-milad", "ap-hol-2026-maharnavami", "osh-code-2020"],
@@ -328,6 +313,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://goir.ap.gov.in/dgo.ashx?gid=588211&fileType=E",
     },
   ],
-  hub: { list: "23 holidays, notified 30 Nov 2026", factory: "8 a year: 4 national, 4 festival" },
+  hub: { factory: "8 a year: 4 national, 4 festival" },
   checked: "2026-12-19",
 };

@@ -47,7 +47,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-06", name: "Maha Shivaratri", kind: "public" },
         { date: "2027-03-10", name: "Khutub-e-Ramzan", kind: "public" },
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
-        { date: "2027-04-01", name: "Closing of accounts (commercial and co-operative banks)", kind: "bank" },
+        { date: "2027-04-01", name: "Closing of accounts", kind: "bank" },
         { date: "2027-04-07", name: "Ugadi", kind: "public" },
         { date: "2027-04-14", name: "Dr B.R. Ambedkar Jayanthi", kind: "public" },
         { date: "2027-04-15", name: "Sri Ramanavami", kind: "restricted" },
@@ -101,7 +101,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-23", name: "Devara Daseemaiah Jayanthi", kind: "restricted" },
         { date: "2026-03-27", name: "Sri Ramanavami", kind: "restricted" },
         { date: "2026-03-31", name: "Mahaveera Jayanthi", kind: "public" },
-        { date: "2026-04-01", name: "Closing of accounts (commercial and co-operative banks)", kind: "bank" },
+        { date: "2026-04-01", name: "Closing of accounts", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-04", name: "Holy Saturday", kind: "restricted" },
         { date: "2026-04-14", name: "Dr B.R. Ambedkar Jayanthi", kind: "public" },
@@ -137,25 +137,13 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Karnataka Industrial Establishments (National and Festival Holidays) Act, 1963",
-    national: 5,
-    festival: 5,
-    total: 10,
-    compulsory: ["26 January", "1 May", "15 August", "2 October", "1 November"],
-    workRule: "double-or-substitute",
-  },
-  title: "Karnataka Holiday List 2027: 18 Holidays, Factories",
-  description:
-    "Karnataka's 2027 list: 18 general and 19 restricted holidays. Factories and shops give 10 paid holidays: 26 Jan, 1 May, 15 Aug, 2 Oct, 1 Nov and 5 festivals.",
-  heading: "Holidays in Karnataka, 2027.",
-  lede: "The state's 2027 list closes its offices on 18 days, with 19 restricted holidays. Factories and shops follow a different rule: 10 paid holidays a year, five fixed days, 1 November among them, and five festivals the employer picks from the Act's list.",
-  glance: [
-    { label: "General holidays in 2027", note: "state offices", value: "18", key: true },
-    { label: "Factory and shop holidays", note: "a year, with wages", value: "10" },
-    { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct, 1 Nov", value: "5" },
-    { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
+  terms: { main: "general", extra: "restricted" },
+  applies: [
+    { who: "Factories, shops and offices", days: "10 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October, 1 November (Kannada Rajyotsava) and 5 festival holidays chosen by the employer after consulting the workers. Work on a holiday: double wages, or normal wages and a compensatory off." },
   ],
+  factory: { act: "Karnataka Industrial Establishments (National and Festival Holidays) Act, 1963", total: 10 },
+  title: "Karnataka Holiday List 2027: 18 Public Holidays, PDF",
+  description: "Karnataka government holiday list 2027: 18 general holidays and 19 restricted holidays with date and day, notification PDF and holidays for factories and shops.",
   updatedFrom: "Karnataka's 2027 and 2026 notifications and its Holidays Act and Rules",
   rules: [
     {
@@ -190,16 +178,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Karnataka?",
+      question: "How many paid holidays are compulsory for factories in Karnataka?",
       answer: "Ten a year, all paid: 26 January, 1 May, 15 August, 2 October, 1 November and five festivals the employer picks from the Act's Schedule after consulting the workers. Shops and commercial establishments give the same ten.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Karnataka?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a substitute paid holiday on another day.",
-    },
-    {
-      question: "How many government holidays are there in Karnataka in 2027?",
-      answer: "18 general holidays and 19 restricted holidays, of which a state employee may take two. The Department of Personnel and Administrative Reforms notified the list on 21 November 2026. Seven more festivals, on six days, fall on a Sunday or a second or fourth Saturday and are not listed. The list closes state government offices; factories and shops follow the 10 holidays above.",
     },
   ],
   sourceIds: ["ka-hol-act-1963", "ka-hol-rules-1964", "ka-hol-2027", "ka-hol-2026", "ka-hol-2026-valmiki", "osh-code-2020"],
@@ -248,6 +232,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://ksat.karnataka.gov.in/ksatweb/public/notifications/a4cfadf7-4490-459d-b6d5-ece064f4f8bf.pdf",
     },
   ],
-  hub: { list: "18 holidays, notified 21 Nov 2026", factory: "10 a year: 5 fixed, 5 festival" },
+  hub: { factory: "10 a year: 5 fixed, 5 festival" },
   checked: "2026-12-19",
 };

@@ -98,26 +98,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Gujarat Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2019",
-    national: 3,
-    festival: 5,
-    total: 8,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-and-substitute",
-  },
-  title: "Gujarat Holiday List 2027: 18 Holidays, Shop Rules",
-  description:
-    "Gujarat's 2027 list: 18 public holidays for state offices. Shops with 20 or more workers give 8 paid holidays: 26 Jan, 15 Aug, 2 Oct and 5 agreed festivals.",
-  heading: "Holidays in Gujarat, 2027.",
-  lede: "Shops and establishments with 20 or more workers give eight paid festival holidays a year: 26 January, 15 August, 2 October and five festivals agreed with the workers before the year begins. The state's 2027 list closes its offices on 18 public holidays.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "18" },
-    { label: "Paid festival holidays", note: "a year, 20 or more workers", value: "8", key: true },
-    { label: "Fixed days", note: "26 Jan, 15 Aug, 2 Oct", value: "3" },
-    { label: "Festivals agreed", note: "before the year begins", value: "5" },
-    { label: "Working one", note: "and leave on another day", value: "Double wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices with 20 or more workers", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays agreed with the workers before the year starts. Work on a holiday: double wages and a compensatory off, both." },
+    { who: "Factories", days: "No holidays Act", text: "We found no Gujarat law on national and festival holidays for factory workers. Holidays are as per standing orders, settlement or contract." },
   ],
+  factory: { act: "Gujarat Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2019", total: 8 },
+  title: "Gujarat Holiday List 2027: 18 Public Holidays, PDF",
+  description: "Gujarat government holiday list 2027: 18 public holidays with date and day, gazette notification PDF and paid holidays for factories and private companies.",
   updatedFrom: "Gujarat's 2027 notification, its Shops and Establishments Act, 2019 and the 2026 amendment",
   rules: [
     {
@@ -150,16 +138,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many paid holidays must a shop give in Gujarat?",
+      question: "How many paid holidays are compulsory for shops and offices in Gujarat?",
       answer: "Eight a year where the shop or establishment has 20 or more workers: 26 January, 15 August, 2 October and five festivals the employer and workers agree before the year begins.",
     },
     {
-      question: "What if a worker works on one of these holidays?",
+      question: "What is the payment for working on a national or festival holiday in Gujarat?",
       answer: "The worker gets double the ordinary rate of wages for the day and leave on another day in lieu.",
-    },
-    {
-      question: "Is Gujarat's 2027 holiday list out?",
-      answer: "Yes. The General Administration Department notified it on 4 November 2026: 18 public holidays for state government offices, from Makar Sankranti on 14 January to the Vikram Samvat New Year on 30 October. Independence Day, Dussehra and Christmas fall on a Sunday or a second or fourth Saturday, so they are not listed. Shops still give their own eight paid holidays.",
     },
   ],
   sourceIds: ["gj-hol-2027", "gj-hol-2026", "gj-se-act-2019", "gj-se-amendment-2026", "osh-code-2020"],
@@ -183,6 +167,6 @@ export const holidayState: HolidayStateDetail = {
       copy: "https://cdn.vayasyaseva.com/sources/holidays/gujarat/gj-hol-2026-0cfc9256.pdf",
     },
   ],
-  hub: { list: "18 holidays, notified 4 Nov 2026", factory: "8 a year: 3 national, 5 festival" },
+  hub: { factory: "8 a year: 3 national, 5 festival" },
   checked: "2026-12-19",
 };

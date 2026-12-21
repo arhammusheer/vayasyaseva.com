@@ -25,6 +25,7 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "tn-hol-2027",
+      count: { n: 24, note: "including 1 April, which is for banks only" },
       notified: "G.O.(Ms.) No. 613, Public (Miscellaneous) Department, 6 October 2026",
       holidays: [
         { date: "2027-01-01", name: "New Year's Day", kind: "public" },
@@ -59,6 +60,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "tn-hol-2026",
+      count: { n: 24, note: "including 1 April, which is for banks only" },
       notified: "G.O.(Ms.) No. 708, Public (Miscellaneous) Department, 11 November 2025",
       holidays: [
         { date: "2026-01-01", name: "New Year's Day", kind: "public" },
@@ -95,25 +97,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Tamil Nadu Industrial Establishments (National, Festival and Special Holidays) Act, 1958",
-    national: 4,
-    festival: 5,
-    total: 9,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Tamil Nadu Holiday List 2027: Holidays, Factory Rules",
-  description:
-    "Tamil Nadu's 2027 holiday list: 24 days in G.O. 613, 1 April for banks only. Factories and shops give 9 paid holidays a year: 4 national and 5 festival days.",
-  heading: "Holidays in Tamil Nadu, 2027.",
-  lede: "The government's 2027 list has 24 days, one of them, 1 April, for banks only. Factories and shops give 9 paid holidays a year: the 4 national days and 5 festivals fixed for each establishment.",
-  glance: [
-    { label: "Days in the 2027 list", note: "1 April for banks only", value: "24" },
-    { label: "Factory and shop holidays", note: "a year, with wages", value: "9", key: true },
-    { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
-    { label: "Working one", note: "or wages and another day off", value: "Twice the wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories, shops and offices", days: "9 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 5 festival holidays fixed by the Inspector for each establishment. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days before or after." },
   ],
+  bank: "1 April 2027 is the annual closing of accounts for commercial and co-operative banks, and it is a holiday for banks only. It is one of the 24 days in the notification.",
+  factory: { act: "Tamil Nadu Industrial Establishments (National, Festival and Special Holidays) Act, 1958", total: 9 },
+  title: "Tamil Nadu Holiday List 2027: 24 Public Holidays, PDF",
+  description: "Tamil Nadu government holiday list 2027: 24 public holidays with date and day, gazette notification PDF and paid holidays for factories and private companies.",
   updatedFrom: "Tamil Nadu's G.O.s for 2026 and 2027 and its Holidays Act",
   rules: [
     {
@@ -147,15 +138,11 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many public holidays are there in Tamil Nadu in 2027?",
-      answer: "24 days in G.O. 613: 23 for state government offices and banks, and 1 April for banks only. Independence Day and Milad-un-Nabi share Sunday 15 August. State offices are also closed every Saturday and Sunday in 2027.",
-    },
-    {
-      question: "How many holidays must a factory give in Tamil Nadu?",
+      question: "How many paid holidays are compulsory for factories in Tamil Nadu?",
       answer: "Nine a year, all paid: 26 January, 1 May, 15 August, 2 October and five festivals specified by the Inspector for that factory. Shops and establishments give the same nine.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Tamil Nadu?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a substitute paid holiday on one of the three days before or after. The employer gives notice in Form V-A first.",
     },
   ],
@@ -194,6 +181,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://stationeryprinting.tn.gov.in/gazette/2019/11_III_1a.pdf",
     },
   ],
-  hub: { list: "24 holidays, notified 6 Oct 2026", factory: "9 a year: 4 national, 5 festival" },
+  hub: { factory: "9 a year: 4 national, 5 festival" },
   checked: "2026-12-19",
 };

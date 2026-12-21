@@ -12,6 +12,7 @@ import { ptStates } from "@/content/pt";
 import { seStates } from "@/content/se";
 import { lwfStates } from "@/content/lwf";
 import { HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
+import { holidayStatus } from "@/content/holidays/list";
 import { HOLIDAY_STATE_SLUGS, LWF_STATE_SLUGS, PT_STATE_SLUGS, SE_STATE_SLUGS, holidayStatePath, lwfStatePath, ptStatePath, seStatePath } from "@/content/registry/identifiers";
 
 export type ShareContent = { key: string; path: string; locale: Locale; variant: string; heading: string; description: string; eyebrow: string };
@@ -71,7 +72,7 @@ for (const slug of SE_STATE_SLUGS) {
 }
 for (const slug of HOLIDAY_STATE_SLUGS) {
   const d = holidayStates[slug];
-  COMMON[holidayStatePath(slug)] = { heading: `Holidays in\n${d.name}, ${HOLIDAY_YEAR}.`, description: d.lists[HOLIDAY_YEAR] ? `${d.hub.list}. Factories: ${d.hub.factory}.` : `Factories: ${d.hub.factory}.` };
+  COMMON[holidayStatePath(slug)] = { heading: `${d.name}\nholiday list ${HOLIDAY_YEAR}.`, description: d.lists[HOLIDAY_YEAR] ? `${holidayStatus(d, HOLIDAY_YEAR)}. Factories and shops: ${d.hub.factory}.` : `Factories and shops: ${d.hub.factory}.` };
 }
 
 export { quickShareVariant } from "./share-variant";

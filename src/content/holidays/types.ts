@@ -26,8 +26,8 @@ export const HOLIDAY_PREVIOUS_YEAR = 2026 satisfies HolidayYear;
  * A secondary reference (owner rule, 1 Dec 2026): a publisher other than the
  * government (a payroll or compliance publisher, a newspaper) whose copy of
  * the list was compared with ours date for date. Never the source of a date:
- * dates come from the notification. Shown under the list as "Checked
- * against", so a reader can see the list was cross-checked.
+ * dates come from the notification. For the record and the checks; the page
+ * links How we check instead of naming other publishers (22 Dec 2026).
  */
 export type HolidaySecondary = {
   /** "StaffNews", "The Hindu". */
@@ -44,7 +44,15 @@ export type HolidayList = {
   /** "G.O.(Ms.) No. 613, Public (Miscellaneous) Department, 6 October 2026": shown under the table. */
   notified: string;
   holidays: HolidayEntry[];
-  /** How many restricted holidays an employee may take, and from where; one sentence. */
+  /**
+   * The number the government itself gives, only where it is not the count of
+   * statewide public rows (src/content/holidays/list.ts), and why: completes
+   * "24 public holidays in 2027, …".
+   */
+  count?: { n: number; note: string };
+  /** The government's number of restricted holidays, only where it is not the number of restricted rows (one runs over several days, or some are for one group). */
+  restrictedCount?: number;
+  /** The notification's own remarks (how many restricted holidays may be taken, days left out for falling on a Sunday), each sentence one point under the list. */
   restrictedNote?: string;
   /** At least two, each agreeing date for date with `holidays` (content:check C16). */
   secondary: HolidaySecondary[];
@@ -53,18 +61,13 @@ export type HolidayList = {
 /**
  * One day in the list. `kind`: a public (gazetted or general) holiday, a
  * restricted or optional one, or a Negotiable Instruments Act holiday that
- * closes banks only.
+ * closes banks only. `only`: the province, district or group it is for,
+ * where not the whole state ("Jammu Province"), shown as "Jammu Province
+ * only" and left out of the count. `note`: any other small print.
+ * `undeclared`: a festival the notification names but does not count, since
+ * the day is already off (Kerala's Sundays and second Saturdays).
  */
-export type HolidayEntry = { date: string; name: string; kind: "public" | "restricted" | "bank" };
-
-/**
- * What a worker who works on a national or festival holiday gets:
- * - double: twice the day's wages
- * - double-or-substitute: twice the wages, or the wages and another day off
- * - double-and-substitute: twice the wages and another day off (Kerala)
- * - none: the law sets no holiday pay rule (the central government's list)
- */
-export type HolidayWorkRule = "double" | "double-or-substitute" | "double-and-substitute" | "none";
+export type HolidayEntry = { date: string; name: string; only?: string; note?: string; undeclared?: true; kind: "public" | "restricted" | "bank" };
 
 export type HolidayStateDetail = {
   slug: string;
@@ -81,29 +84,28 @@ export type HolidayStateDetail = {
    * so a reader knows when to look. `lastNotified`: "17 November 2025".
    */
   expected?: { lastNotified: string; note: string };
-  /**
-   * The factory and shop law. `national`: the fixed days every worker gets
-   * (Karnataka's 1 May and 1 November among them), listed in `compulsory` as
-   * "26 January"; `festival`: the days chosen each year; 0 where none (the
-   * central government).
-   */
-  factory: { act: string; national: number; festival: number; total: number; compulsory: string[]; workRule: HolidayWorkRule };
+  /** The government's own words: general, gazetted or public holidays; restricted or optional ones. */
+  terms: { main: "public" | "general" | "gazetted"; extra: "restricted" | "optional" };
+  /** What private employers give, one row per kind of establishment: "8 paid holidays per year", then which days and the pay for working one. */
+  applies: { who: string; days: string; text: string }[];
+  /** The bank holidays answer, only where the notification itself gives them. */
+  bank?: string;
+  /** The holidays law and its paid days a year, read by the worker's cost figure (src/content/worker-cost-states.ts); 0 where the law gives none. */
+  factory: { act: string; total: number };
   /** Before " | Vayasya Seva": at most 55 characters. */
   title: string;
   /** 140 to 160 characters. */
   description: string;
-  heading: string;
-  lede: string;
-  glance: { label: string; note?: string; value: string; key?: boolean }[];
   /** Completes "Updated <date> from …". */
   updatedFrom: string;
   rules: { heading: string; rows: TopicRow[] }[];
+  /** On factories, shops and pay; the questions about the list are written by holidayFaqs (list.ts). */
   faqs: { question: string; answer: string }[];
   /** Ids in statutorySources, in the order listed. */
   sourceIds: string[];
   /** New documents this page cites; ids unique across statutory.ts. */
   sources: StatutorySource[];
-  /** The hub table's cells: the list's status, and the factory rule in a few words. */
-  hub: { list: string; factory: string };
+  /** The hub table's factories cell, in a few words; `list` only where no HOLIDAY_YEAR list is out (else the status is worked out). */
+  hub: { list?: string; factory: string };
   checked: string;
 };

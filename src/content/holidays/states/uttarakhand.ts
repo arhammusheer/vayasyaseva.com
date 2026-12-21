@@ -54,7 +54,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-22", name: "Holi", kind: "public" },
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
         { date: "2027-03-29", name: "Easter Monday", kind: "restricted" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (banks and treasuries only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", note: "Banks and treasuries only", kind: "bank" },
         { date: "2027-04-08", name: "Cheti Chand", kind: "public" },
         { date: "2027-04-14", name: "Dr Bhimrao Ambedkar Jayanti", kind: "public" },
         { date: "2027-04-14", name: "Baisakhi", kind: "restricted" },
@@ -94,25 +94,15 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "UP Industrial Establishments (National Holidays) Act, 1961",
-    national: 3,
-    festival: 0,
-    total: 3,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Uttarakhand Holiday List 2027: 29 Holidays, Factories",
-  description:
-    "Uttarakhand's 2027 list: 29 public and 17 restricted holidays, Harela and Igas-Bagwal among them. Factories give 3 paid national holidays; shops give 8.",
-  heading: "Holidays in Uttarakhand, 2027.",
-  lede: "Factories give three paid national holidays a year: 26 January, 15 August and 2 October. Shops and establishments give eight paid festival holidays, five of them agreed with the workers. The state's 2027 list closes its offices on 29 public holidays, Harela and Igas-Bagwal among them, with 17 restricted ones.",
-  glance: [
-    { label: "Public holidays in 2027", note: "state offices", value: "29", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "3" },
-    { label: "Fixed days", note: "Republic Day, Independence Day, Gandhi Jayanti", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Shop festival holidays", note: "a year, with wages", value: "8" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "3 paid holidays per year", text: "26 January, 15 August, 2 October. No festival holidays under the Act. Work on a holiday: double wages, or normal wages and a compensatory off." },
+    { who: "Shops and offices", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays agreed with the workers before the year starts." },
   ],
+  bank: "Banks and treasuries follow Schedule 4 of the notification: 23 days, including 1 April. Mahavir Jayanti, Muharram, Maharshi Valmiki Jayanti and the four executive-order holidays are not bank holidays.",
+  factory: { act: "UP Industrial Establishments (National Holidays) Act, 1961", total: 3 },
+  title: "Uttarakhand Holiday List 2027: 29 Public Holidays, PDF",
+  description: "Uttarakhand holiday list 2027: 29 public holidays and 17 restricted holidays with dates, notification PDF and paid holidays for factories and private companies.",
   updatedFrom: "Uttarakhand's 2027 notification, the UP National Holidays Act as in force in Uttarakhand, and its Shops Act",
   rules: [
     {
@@ -145,16 +135,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Uttarakhand?",
+      question: "How many paid holidays are compulsory for factories in Uttarakhand?",
       answer: "Three paid national holidays a year: 26 January, 15 August and 2 October, under Uttar Pradesh's 1961 Act, which still applies in Uttarakhand. Shops and establishments give eight paid festival holidays under the Shops Act.",
     },
     {
-      question: "What if a factory worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Uttarakhand?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a paid substitute holiday. The employer gives three days' notice and tells the Inspector in Form I.",
-    },
-    {
-      question: "How many government holidays are there in Uttarakhand in 2027?",
-      answer: "29 public holidays: 25 in the main schedule, Harela on 17 July and Igas-Bagwal on 10 November among them, and four under executive orders, which offices on a five-day week take as restricted holidays. There are 17 restricted holidays, of which an employee may take two. The General Administration Department notified the list on 2 December 2026. It closes state government offices; factories and shops follow the Acts above.",
     },
   ],
   sourceIds: ["uk-hol-2027", "up-hol-act-1961", "up-hol-rules-1965", "uk-hol-shops-act-hi", "uk-hol-shops-act-en", "osh-code-2020"],
@@ -166,6 +152,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-12-02",
       authority: "General Administration Department, Government of Uttarakhand",
       url: "https://ekumaon.com/wp-content/uploads/2026/12/HOLIDAY-LIST-OF-2027.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/uttarakhand/uk-hol-2027-7720dad8.pdf",
     },
     {
       id: "uk-hol-shops-act-hi",
@@ -184,6 +171,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://prsindia.org/files/bills_acts/acts_states/uttarakhand/2018/Act%203%20of%202018%20UKD.pdf",
     },
   ],
-  hub: { list: "29 holidays, notified 2 Dec 2026", factory: "3 a year: national days only" },
+  hub: { factory: "3 a year: national days only" },
   checked: "2026-12-09",
 };

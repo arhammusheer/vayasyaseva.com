@@ -102,8 +102,9 @@ export function JobOpeningPage({ opening: o, locale, feed }: { opening: Opening;
         {/* Phones (owner, 1 Dec 2026: one focus, the application): title, place,
             one key line, then the form; the facts, duties and the rest wait in
             one folded row below it, and nothing else links away. Desktop: title
-            and facts on the left, the form beside them. */}
-        <div className="site-shell grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-x-16 lg:gap-y-0">
+            and facts on the left, the form beside them; the second row takes
+            the form's spare height, so the facts stay put as it changes. */}
+        <div className="site-shell grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.4fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0">
           <div className="lg:col-start-1 lg:row-start-1">
             <Breadcrumbs path={path} locale={locale} name={title} className="jobs-wide-only" />
             <h1 className="quick-title">{title}</h1>

@@ -2818,6 +2818,21 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
   min-height: calc(100vh - var(--quick-step-top));
   min-height: calc(100lvh - var(--quick-step-top));
 }
+/* Room after the faded question, so that once the current one lands under the
+   bar, the two fill the screen and the page below (the FAQ) never shows beside
+   them; no more than that, so there is no empty scroll. A float with no width
+   does it: it starts at the current question and stands one screen tall, and
+   the list grows to hold it. CSS, so the room is there from the first paint. */
+.quick-steps {
+  display: flow-root;
+}
+.quick-section.is-current::before {
+  content: "";
+  float: left;
+  width: 0;
+  height: calc(100vh - var(--quick-step-top));
+  height: calc(100lvh - var(--quick-step-top));
+}
 /* The next question, after the current one: translucent, fading from 40%
    at its top to nothing at its bottom; the ones after it are not rendered
    (quick-apply.tsx, FADE_DEPTH). Its controls are disabled but keep their

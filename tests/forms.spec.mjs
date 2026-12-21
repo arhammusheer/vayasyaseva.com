@@ -452,11 +452,11 @@ try {
   await page.locator('.crew-form button[type=submit]').click();await visible('[role=status] h2');
   assert.equal(contactBodies.at(-1).pageCluster,'haridwar');assert.equal(contactBodies.at(-1).siteState,'UK');
   for(const key of ['startWindow','durationBand','shiftPattern','sitePincode','details']) assert.equal(key in contactBodies.at(-1),false,key);
-  // Job seekers who land here get one quiet line in the footer to /jobs (every market), in the language they last
+  // Job seekers who land here get one quiet line in the footer to /jobs, or to their place's jobs once the context is sure of it (Haridwar here), in the language they last
   // picked, else English: never the neutral picker URL, which the client router cannot enter.
-  await open('/en-in/contact');assert.equal(await page.locator('.footer-jobs-door a[href="/en-in/jobs"]').count(),1);
+  await open('/en-in/contact');assert.equal(await page.locator('.footer-doors [data-aud="jobs"] a[href^="/en-in/jobs"]').count(),1);
   await context.addCookies([{name:'vspl_lang',value:'hi-IN',url:origin}]);
-  await open('/en-in/contact');await page.locator('.footer-jobs-door a[href="/hi-in/jobs"]').waitFor();
+  await open('/en-in/contact');await page.locator('.footer-doors [data-aud="jobs"] a[href^="/hi-in/jobs"]').waitFor();
   assert.equal(await page.locator('a[href="/jobs"]').count(),0);
   await context.clearCookies({name:'vspl_lang'});
   console.log('Request manpower: two steps, three required answers with the rest behind one line, drafts stay separate, prefills from links and the Haridwar hub, no lead flags on the page');

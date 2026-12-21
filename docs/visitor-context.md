@@ -202,6 +202,7 @@ roles inside by `.ctx-w`.
 | `/services`, the manday rate | The visitor's state (below) | Same | The IP's state, else the Haryana example |
 | Footer, business: Locations | The region's own areas | Decided market(s) first | Alphabetical |
 | Footer, business: Resources | The wages (else holidays) of the visitor's state | Same | The IP's state, else the index |
+| /resources: the state, its answers and the CTC calculator | The reader's own pick there (kept in the browser), else the state last read about | Same | The IP's state, marked as selected automatically; none: every topic's page for all states |
 | Footer, resources: state column, on pages about no state | The state last read about, else the market's | Same | The IP's state, else none |
 | Footer: Jobs door | "Jobs in Haridwar"; first of the doors for a job seeker | `/jobs` | `/jobs` |
 | Footer, jobs: first column | The market's jobs, the visitor's work, Apply on that market's form | The work, open jobs, `/jobs/apply` | Same |

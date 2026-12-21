@@ -117,6 +117,8 @@ const EDITORIAL_POLICY = "2026-10-16";
 const CONTACT_CREW_FORM = "2026-10-16";
 /** The business pages rebuilt in the site restructure (fewer pages, fewer words). */
 const RESTRUCTURE = "2026-10-16";
+/** Home, the services pages, /compliance and /faq: rates, quotation, headcount and principal employer answers. */
+const BUYER_ANSWERS = "2026-12-22";
 /** The jobs pages rebuilt in the restructure, and the new applicant notice. */
 const JOBS_RESTRUCTURE = "2026-10-16";
 const TERMS_PHONE_FREE = PHONE_FREE_JOBS;
@@ -362,9 +364,9 @@ const jobsPage = (path: string, kind: PageKind, priority: number, changeFrequenc
   }) satisfies PageEntry;
 
 export const pageEntries: readonly PageEntry[] = [
-  { path: "/", kind: "home", audience: "business", locales: EN, updated: RESTRUCTURE, changeFrequency: "monthly", priority: 1 },
+  { path: "/", kind: "home", audience: "business", locales: EN, updated: BUYER_ANSWERS, changeFrequency: "monthly", priority: 1 },
   // The one services hub: crews, sectors (#sectors) and how an engagement runs.
-  { path: "/services", kind: "static", audience: "business", locales: EN, parent: "/", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/services", kind: "static", audience: "business", locales: EN, parent: "/", updated: BUYER_ANSWERS, changeFrequency: "monthly", priority: 0.9 },
   // Merged into /services; the old /hi and /hinglish URLs take the same single hop.
   { path: "/services/contract-labour", kind: "service", audience: "business", locales: RETIRED_ALL, parent: "/services", retiredTo: "/services", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.9 },
   // Merged into loading and unloading (its roles moved there).
@@ -379,7 +381,7 @@ export const pageEntries: readonly PageEntry[] = [
         locales: { "en-IN": "published", "hi-Latn-IN": "retired" },
         parent: "/services",
         retiredTo: { "hi-Latn-IN": `/services/${slug}` },
-        updated: RESTRUCTURE,
+        updated: BUYER_ANSWERS,
         changeFrequency: "monthly",
         priority: 0.8,
       }) satisfies PageEntry,
@@ -441,12 +443,12 @@ export const pageEntries: readonly PageEntry[] = [
   // Sectors and engagement steps now live on /services.
   { path: "/industries", kind: "static", audience: "business", locales: RETIRED_EN, parent: "/", retiredTo: "/services#sectors", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
   { path: "/how-we-operate", kind: "static", audience: "business", locales: RETIRED_EN, parent: "/", retiredTo: "/services", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
-  { path: "/compliance", kind: "static", audience: "business", locales: EN, parent: "/", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/compliance", kind: "static", audience: "business", locales: EN, parent: "/", updated: BUYER_ANSWERS, changeFrequency: "monthly", priority: 0.8 },
   { path: "/vayasya-setu", kind: "static", audience: "business", locales: EN, parent: "/about", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", kind: "static", audience: "business", locales: EN, parent: "/", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.7 },
   // Every buyer question, grouped; home, the service landings and the
   // location pages show their own few and link to /faq#<group>.
-  { path: "/faq", kind: "static", audience: "business", locales: EN, parent: "/", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.6 },
+  { path: "/faq", kind: "static", audience: "business", locales: EN, parent: "/", updated: BUYER_ANSWERS, changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", kind: "static", audience: "business", locales: EN, parent: "/", updated: CONTACT_CREW_FORM, changeFrequency: "yearly", priority: 0.9 },
   { path: WAGE_HUB_PATH, kind: "wage-hub", audience: "mixed", locales: { ...EN, "hi-IN": WAGE_HI_STATUS }, parent: RESOURCES_PATH, updated: WAGE_HUB_UPDATED(), changeFrequency: "monthly", priority: 0.7 },
   ...Object.entries(WAGE_STATE_STATUS).map(

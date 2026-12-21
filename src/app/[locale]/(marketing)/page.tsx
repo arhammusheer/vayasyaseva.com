@@ -12,6 +12,7 @@ import { localeParams } from "@/lib/i18n";
 import { locationHubItems } from "@/components/pages/location";
 import { MarketList } from "@/components/sections/market-list";
 import { LOCATIONS_PATH } from "@/content/registry/identifiers";
+import { marketDayCost } from "@/content/manday-cost";
 import { siteConfig } from "@/content/site";
 import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 export const dynamicParams = false;
@@ -174,30 +175,51 @@ export default function HomePage() {
       <section className="site-shell home-intro home-locations">
         <p className="eyebrow">WHERE WE SUPPLY</p>
         <div>
-          <h2>Manpower near your site.</h2>
-          {/* Names only: each place's line is on its own page, and eight
-              near-identical lines read as a wall of text here. */}
+          <h2>
+            Manpower near your site, <br className="hidden sm:block" />
+            and what a manday costs.
+          </h2>
+          <p>
+            One unskilled worker, for one day: the minimum wage of the place with the statutory dues on it. Our service
+            charge is added to this.
+          </p>
+          {/* Each place with its own day cost (src/content/manday-cost.ts), the
+              answer buyers look for first (owner, 22 Dec 2026). */}
           <MarketList
-            items={locationHubItems().map((item) => ({ ...item, text: undefined }))}
+            items={locationHubItems().map((item) => ({ ...item, text: marketDayCost(item.cluster) }))}
             side="business"
             surface="home"
-            className="location-areas location-grid"
+            className="location-areas location-costs"
           />
-          <Link href={LOCATIONS_PATH} className="text-link">
-            All locations <ArrowRight size={18} aria-hidden="true" />
-          </Link>
+          <p className="link-row">
+            <Link href="/services#manday-rate" className="text-link">
+              How a manday rate is built <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link href={LOCATIONS_PATH} className="text-link">
+              All locations <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
       <section className="home-faq" id="questions">
         <div className="site-shell home-faq-inner">
           <div>
             <h2>Questions.</h2>
+            <p className="faq-call ctx-aud-default">
+              Rather talk it through? Call{" "}
+              <a href={businessPhoneHref}>{businessPhone.display}</a>
+            </p>
           </div>
           <div className="faq-prose">
             {homeFaqs.map((f) => (
               <div key={f.question}>
                 <h3>{f.question}</h3>
                 <p>{f.answer}</p>
+                {f.link && f.link.href !== "/services#manday-rate" && (
+                  <Link href={f.link.href} className="text-link mt-2">
+                    {f.link.label} <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             ))}
             <Link href={FAQ_PATH} className="text-link">

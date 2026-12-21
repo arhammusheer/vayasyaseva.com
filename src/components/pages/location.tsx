@@ -22,8 +22,7 @@ import { PausedNotice } from "@/components/sections/paused-notice";
 import { StateReference } from "@/components/sections/state-reference";
 import { serviceMarketPath } from "@/content/service-markets";
 import { businessPhone, businessPhoneHref } from "@/content/business-contact";
-import { costStateOf, startingRate } from "@/content/worker-cost-states";
-import { defaultSettings, minimumPay, workerCost } from "@/content/worker-cost";
+import { rupees, unskilledCost } from "@/content/manday-cost";
 import { DEPLOYMENT_STEPS } from "@/content/services";
 import { servicePages } from "@/content/service-pages";
 import { formatDate } from "@/content/wages";
@@ -96,17 +95,12 @@ const DUES = [
 type ZoneCost = { zone: string; day: string; month: string; dues: string[] };
 
 function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): ZoneCost[] | null {
-  const state = costStateOf(wz.state);
-  if (!state) return null;
-  const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
   const days = wz.zones.flatMap((id) => {
-    const zone = state.zones.find((z) => z.id === id);
-    if (!zone) return [];
-    const rate = startingRate(state, id, "unskilled");
-    const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSettings(state.rules));
+    const u = unskilledCost(wz.state, id);
+    if (!u) return [];
     // Only the dues that apply at this wage: above ₹21,000 a month (Zone 1) there is no ESIC or statutory bonus.
-    const due = new Set(r.employer.filter((c) => c.on && c.due && c.amount >= 1).map((c) => c.id as string));
-    return [{ zone: zone.name, day: rupees(r.day), month: rupees(r.month), dues: DUES.filter(([id]) => due.has(id)).map(([, name]) => name) }];
+    const due = new Set(u.due.map((c) => c.id as string));
+    return [{ zone: u.state.zones.find((z) => z.id === id)!.name, day: rupees(u.cost.day), month: rupees(u.cost.month), dues: DUES.filter(([d]) => due.has(d)).map(([, name]) => name) }];
   });
   if (days.length === 0) return null;
   return days;
@@ -195,9 +189,14 @@ function BuyerFirst({ page, days, jobsMarket, state }: { page: LocationCopy; day
             <p className="loc-cost-text">
               That is {days.map((d) => d.month).join(" to ")} a month ÷ 26: the minimum wage plus {listed(days[0].dues)}. Our service charge is added to it, and you are billed monthly by mandays.
             </p>
-            <Link href={`/ctc-calculator?state=${state}#calculator`} className="text-link">
-              CTC for other grades <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <p className="link-row mt-3">
+              <Link href="/services#manday-rate" className="text-link">
+                How a manday rate is built <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href={`/ctc-calculator?state=${state}#calculator`} className="text-link">
+                CTC for other grades <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </p>
             <StateReference market={jobsMarket} />
           </div>
         </div>

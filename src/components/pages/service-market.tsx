@@ -87,6 +87,9 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
               ))}
             </ul>
             <p className="mt-10 text-lg leading-relaxed">{page.paragraph}</p>
+            <Link href={`/services/${page.service}#${service.guide.id}`} className="text-link">
+              {service.guide.heading.replace(/\.$/, "")} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
             <nav aria-label={`Contract labour in ${page.name}`} className="mt-8">
               <p className="text-sm text-muted-foreground">{page.name}</p>
               <ul className="link-row mt-2">

@@ -1,20 +1,24 @@
 import { pageMetadata } from "@/lib/metadata";
 import Link from "@/components/i18n/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
+import { RuledRows } from "@/components/sections/ruled-rows";
 import { CtaBlock } from "@/components/sections/cta-block";
 import { JsonLd, webPageSchema, breadcrumbSchema, servicePageSchema } from "@/lib/structured-data";
 import { servicePages } from "@/content/service-pages";
-import { ENGAGEMENT_STEPS, SECTORS } from "@/content/services";
+import { DEPLOYMENT_STEPS, QUOTATION_ITEMS, SITES } from "@/content/services";
+import { rateBreakup } from "@/content/manday-cost";
+import { businessPhone, businessPhoneHref } from "@/content/business-contact";
+import { Button } from "@/components/ui/button";
 import { localeParams } from "@/lib/i18n";
 
 export const dynamicParams = false;
 export const generateStaticParams = localeParams("/services");
 
-const TITLE = "Contract Labour: Factory, Loading and Housekeeping";
+const TITLE = "Contract Labour Services: Roles, Rates, Quotation";
 const DESCRIPTION =
-  "Factory, loading and housekeeping workers in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam, and how an engagement runs.";
+  "Factory, loading and housekeeping workers on contract: the roles, how a manday rate is built, line by line, and what to send for a manpower supply quotation.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -22,8 +26,16 @@ export const metadata = pageMetadata({
   alternates: { canonical: "/services" },
 });
 
-/** The services hub: the three crews, the sectors we staff, and the four engagement steps. */
+/**
+ * The worked example under "How a manday rate is built": one statewide rate
+ * and every due in play, so the reader sees each line. Not a priority
+ * market; the other places' day costs are on the home page.
+ */
+const EXAMPLE_STATE = "haryana";
+
+/** The services hub: what we supply, the sites, how the rate is built, what to send for a quotation, and how deployment starts. */
 export default function ServicesPage() {
+  const rate = rateBreakup(EXAMPLE_STATE);
   return (
     <>
       <JsonLd data={webPageSchema({ type: "CollectionPage", name: TITLE, description: DESCRIPTION, url: "/services" })} />
@@ -35,10 +47,22 @@ export default function ServicesPage() {
       />
       <JsonLd data={servicePageSchema(servicePages)} />
       <PageHero
-        title="What we supply."
-        lede="Supervised manpower for shopfloors, docks and premises, wherever your site is."
+        title="Contract labour and manpower supply."
+        lede="Supervised workers for factories, warehouses and premises. Here is what we supply, how the rate is built and what to send us for a quotation."
+        footnote={
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+            <Button asChild size="lg">
+              <Link href="/contact">
+                Request manpower <ArrowUpRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <a href={businessPhoneHref} className="text-link mt-0 tabular-nums">
+              <Phone size={18} aria-hidden="true" /> {businessPhone.display}
+            </a>
+          </div>
+        }
       />
-      <section className="capability-section">
+      <section className="capability-section home-supply">
         <div className="site-shell">
           <div className="capability-list">
             {servicePages.map((s) => (
@@ -51,27 +75,89 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-      <Section id="sectors" className="scroll-mt-28">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
+      <Section id="sectors" className="scroll-mt-20">
+        <div className="biz-split">
           <h2 className="text-4xl font-medium">Sites we staff.</h2>
-          <p className="max-w-[40ch] text-xl leading-relaxed sm:text-2xl">{SECTORS}</p>
+          <RuledRows items={SITES} />
+        </div>
+      </Section>
+      {rate && (
+        <section id="manday-rate" className="compliance-feature rate-band">
+          <div className="site-shell biz-split">
+            <div>
+              <h2>How a manday rate is built.</h2>
+              <p className="rate-intro">
+                One unskilled worker in {rate.place}, on the minimum wage from {rate.from}. The month’s cost is divided by{" "}
+                {rate.days} working days.
+              </p>
+              <p className="rate-figure">
+                {rate.day} <span>a manday, before our service charge</span>
+              </p>
+            </div>
+            <div>
+              <table className="rate-lines">
+                <caption className="sr-only">Manday rate for one unskilled worker in {rate.place}, a month</caption>
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Line</th>
+                    <th scope="col">Amount a month</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rate.lines.map((l) => (
+                    <tr key={l.name}>
+                      <th scope="row">
+                        {l.name} <span>{l.how}</span>
+                      </th>
+                      <td>{l.amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Cost a month</th>
+                    <td>{rate.month}</td>
+                  </tr>
+                </tfoot>
+              </table>
+              <p className="rate-note">
+                Our service charge is agreed with you before anyone starts, and GST is charged on the bill. Skilled and
+                semi-skilled grades start from their own minimum wage.
+              </p>
+              <p className="link-row">
+                <Link href={rate.calculator} className="light-link">
+                  Work it out for your state <ArrowRight size={19} aria-hidden="true" />
+                </Link>
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+      <Section id="quotation" className="scroll-mt-20">
+        <div className="biz-split">
+          <div>
+            <h2 className="text-4xl font-medium">What to send for a quotation.</h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+              Six things decide a manpower supply quotation. Send what you have; we work out the rest at the site visit.
+            </p>
+            <Link href="/contact" className="text-link">
+              Request manpower <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <RuledRows items={QUOTATION_ITEMS} />
         </div>
       </Section>
       <Section variant="subtle" id="engagement">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
-          <h2 className="text-4xl font-medium">How an engagement runs.</h2>
-          <ol className="tracked-list is-steps">
-            {ENGAGEMENT_STEPS.map((step, i) => (
-              <li key={step.title}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <h2 className="text-4xl font-medium">How deployment starts.</h2>
+        <ol className="ref-steps mt-10">
+          {DEPLOYMENT_STEPS.map((s, i) => (
+            <li key={s.title}>
+              <span className="n" aria-hidden="true">{i + 1}</span>
+              <p className="when">{s.title}</p>
+              <p className="detail">{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
       <CtaBlock />
     </>

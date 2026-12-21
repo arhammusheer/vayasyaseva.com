@@ -133,6 +133,10 @@ export const lwfBespoke: Record<"haryana" | "delhi", LwfStateDetail> = {
     },
     faqs: [
       {
+        question: "What is the Labour Welfare Fund contribution in Haryana?",
+        answer: "From 1 January 2026, the worker pays 0.2% of wages, up to ₹35 a month, and the employer pays twice that, up to ₹70. The employer deposits both shares online once a year, before 31 December.",
+      },
+      {
         question: "Is Haryana's Labour Welfare Fund paid monthly?",
         answer: "The shares are worked out every month, but the employer deposits them once a year: both shares, online, before 31 December. More than a month late, interest of 12% a year applies.",
       },
@@ -191,6 +195,10 @@ export const lwfBespoke: Record<"haryana" | "delhi", LwfStateDetail> = {
       link: { href: "https://dlabourwelfareboard.delhi.gov.in/index.php", label: "Delhi Labour Welfare Board portal" },
     },
     faqs: [
+      {
+        question: "What is the Labour Welfare Fund contribution in Delhi?",
+        answer: "₹0.75 from the worker and ₹2.25 from the employer every six months, for each worker on the register on 30 June and 31 December. The employer pays both before 15 July and 15 January.",
+      },
       {
         question: "Is Delhi's Labour Welfare Fund a percentage of wages?",
         answer: "No. It is a fixed amount for each worker on the register on 30 June and 31 December: ₹0.75 from the worker and ₹2.25 from the employer, whatever the wage.",

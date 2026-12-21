@@ -178,6 +178,7 @@ export function ProfessionalTaxHubPage() {
                   <th scope="row">
                     {s.href && linkable(s.href, "en-IN") ? (
                       <Link href={s.href} className="wage-row-link">
+                        <span className="sr-only">Professional tax in </span>
                         {s.name}
                       </Link>
                     ) : (

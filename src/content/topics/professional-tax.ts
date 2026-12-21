@@ -141,10 +141,6 @@ export const professionalTaxTopic: TopicPage = {
       answer: "Delhi, Haryana, Uttar Pradesh, Uttarakhand, Himachal Pradesh, Jammu and Kashmir, Goa and Chandigarh levy none. Chhattisgarh has exempted everyone since April 2011, and Odisha repealed its tax from 1 April 2026.",
     },
     {
-      question: "Does Punjab have professional tax?",
-      answer: "It levies the Punjab State Development Tax instead: ₹200 a month for people assessable to income tax on their salary, deducted by the employer. Workers below the income-tax threshold pay nothing.",
-    },
-    {
       question: "Which state's tax applies to a worker?",
       answer: "The state where the worker is employed. A contractor with workers in two states deducts each state's tax on its own bands, and registers as an employer in each state that levies one.",
     },

@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { CtaBlock } from "@/components/sections/cta-block";
 import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { homeFaqs, FAQ_PATH } from "@/content/faq";
@@ -13,6 +13,7 @@ import { locationHubItems } from "@/components/pages/location";
 import { MarketList } from "@/components/sections/market-list";
 import { LOCATIONS_PATH } from "@/content/registry/identifiers";
 import { siteConfig } from "@/content/site";
+import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 export const dynamicParams = false;
 export const generateStaticParams = localeParams("/");
 
@@ -104,6 +105,14 @@ export default function HomePage() {
             <Link href="/contact" className="light-link">
               Request manpower <ArrowUpRight size={20} aria-hidden="true" />
             </Link>
+            {/* Buyers call before they fill a form (owner, 21 Dec 2026); hidden
+                from a visitor the context reads as a job seeker (src/context/css.ts). */}
+            <p className="hero-seeker ctx-aud-default">
+              Or call
+              <a href={businessPhoneHref} className="font-data">
+                <Phone size={18} aria-hidden="true" /> {businessPhone.display}
+              </a>
+            </p>
             <p className="hero-seeker">
               Looking for work?
               <JobsLink path="/jobs" locale="en-IN">

@@ -133,8 +133,11 @@ export interface BrowserEventProps {
   form_abandon: { form: string; last_field: string; filled: string; empty: string; errors: string; tried_send: YesNo; form_seconds: number };
 
   // Links (AnalyticsTracker's one click listener).
-  /** line: which hiring line on a jobs hub's call desk was tapped, "1" to "3" in the desk's order. */
-  contact_click: { method: "phone" | "email" | "whatsapp"; zone: Zone; line?: string };
+  /**
+   * line: which hiring line on a jobs hub's call desk was tapped, "1" to "3" in the desk's order.
+   * phone_copy: a number copied, not tapped (laptop readers dial from their own phone).
+   */
+  contact_click: { method: "phone" | "phone_copy" | "email" | "whatsapp"; zone: Zone; line?: string };
   file_download: { file: string };
   outbound_click: { domain: string };
 

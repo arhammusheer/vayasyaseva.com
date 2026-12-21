@@ -1,5 +1,5 @@
 import Link from "@/components/i18n/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
@@ -21,6 +21,7 @@ import { MarketList, type MarketItem } from "@/components/sections/market-list";
 import { PausedNotice } from "@/components/sections/paused-notice";
 import { StateReference } from "@/components/sections/state-reference";
 import { serviceMarketPath } from "@/content/service-markets";
+import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 
 const pathOf = (p: LocationCopy) => (p.estate ? estatePath(p.cluster, p.estate) : locationPath(p.cluster));
 
@@ -64,8 +65,11 @@ function areaLinks(areas: LocationCopy["areas"]) {
  * Every market's location page (owner direction, 17 Oct 2026): the hero
  * with Request manpower (prefilled with the place) and a quiet jobs line where
  * the cluster has a jobs hub; the client strip; one paragraph on the place
- * with its areas and the crews we supply; four questions; the crew band. No
- * phone (the (locations) layout). In Hindi the jobs door comes first, as a
+ * with its areas and the crews we supply; four questions; the crew band.
+ * The business number sits beside Request manpower in the business-first
+ * hero only (owner, 21 Dec 2026: buyers call before they fill a form), so a
+ * visitor read as a job seeker, and every Hindi page, never sees it there.
+ * In Hindi the jobs door comes first, as a
  * button: most hi-IN visitors to a place page are job seekers. Elsewhere
  * both orders are in the HTML and the visitor context shows the jobs-first
  * one to a visitor it reads as a job seeker (src/context/css.ts).
@@ -132,6 +136,9 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
             {!jobsFirst && (
               <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 pt-2 ${jobsHub ? "ctx-aud-default" : ""}`}>
                 {crewButton(false)}
+                <a href={businessPhoneHref} className="text-link mt-0 font-data">
+                  <Phone size={18} aria-hidden="true" /> {businessPhone.display}
+                </a>
                 {jobsHub && (
                   <p className="seeker-line">
                     {ui.seeker}{" "}

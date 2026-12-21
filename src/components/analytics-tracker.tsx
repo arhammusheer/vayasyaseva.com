@@ -11,8 +11,9 @@ import { FALLBACK_LOCALE, splitLocalePath } from "@/lib/i18n";
 
 /**
  * The page view, and the few events that need no code at the call site:
- * phone, email and WhatsApp taps, file downloads and outbound links (one
- * click listener), and a started form left unsent. Everything else Umami
+ * phone, email and WhatsApp taps (and a phone number copied), file
+ * downloads and outbound links (one click listener), and a started form
+ * left unsent. Everything else Umami
  * records itself (the page, referrer, campaign tags, time on page, web
  * vitals; heatmaps and replays), so nothing here fires
  * without the visitor doing something. Every value is a fixed label, a file
@@ -112,6 +113,14 @@ export function AnalyticsTracker() {
       note(target.form);
       if (event instanceof InputEvent && event.inputType.startsWith("delete")) formWatch.correction(target.form, target.field);
     };
+    // A phone number copied from the page: on a laptop the number is read
+    // and dialled on the reader's own phone, so a tap never shows (21 Dec 2026).
+    const onCopy = () => {
+      const node = document.getSelection()?.anchorNode;
+      const el = node instanceof Element ? node : node?.parentElement;
+      const number = el?.closest<HTMLAnchorElement>('a[href^="tel:"]');
+      if (number && once(`copy:${number.getAttribute("href")}`)) track("contact_click", { method: "phone_copy", zone: zoneOf(number) });
+    };
     const onPaste = (event: ClipboardEvent) => {
       const target = fieldOf(event.target);
       if (target) formWatch.paste(target.form, target.field);
@@ -144,6 +153,7 @@ export function AnalyticsTracker() {
     document.addEventListener("focusin", onFocus);
     document.addEventListener("input", onInput, true);
     document.addEventListener("paste", onPaste, true);
+    document.addEventListener("copy", onCopy);
     window.addEventListener(FORM_STEP_EVENT, onFormStep);
     window.addEventListener("pagehide", onLeave);
     return () => {
@@ -153,6 +163,7 @@ export function AnalyticsTracker() {
       document.removeEventListener("focusin", onFocus);
       document.removeEventListener("input", onInput, true);
       document.removeEventListener("paste", onPaste, true);
+      document.removeEventListener("copy", onCopy);
       window.removeEventListener(FORM_STEP_EVENT, onFormStep);
       window.removeEventListener("pagehide", onLeave);
     };

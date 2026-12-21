@@ -679,6 +679,8 @@ export const wageUi = {
     what: "Who pays what",
     worker: "Worker",
     employer: "Employer",
+    /** The line a due's working details open from (rates-first pages). */
+    more: (due: string) => `More on the ${due}`,
     help: "Behind on any of this? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.",
   },
   inLanguage: { hi: "In Hindi", kn: "In Kannada", te: "In English and Telugu", gu: "In Gujarati" } as Record<"hi" | "kn" | "te" | "gu", string>,
@@ -731,6 +733,8 @@ export const wageUi = {
     noMatch: "No match. The list goes by industry, not designation: a security guard, driver or helper gets the rate of the establishment they work in, as per skill category. Search by industry instead.",
     /** Where the list takes in every shop, office and factory (Delhi, Haryana, Punjab), a job not named in it is still covered. */
     noMatchAllCovered: (name: string) => `The rates above apply. ${name}'s list covers all shops, offices and factories, so a security guard, driver or helper gets the rate as per skill category.`,
+    showAll: (count: number) => `Show all ${count} kinds of work`,
+    andMore: (names: string, count: number) => `${names} and ${count} more`,
     found: "Covered:",
     jobsOnly: "No industry by that name. These industries have it as a designation, each with its own rate.",
     only: (amount: string, unit?: string) => `${amount}${unit ? ` ${unit.toLowerCase()}` : ""}`,

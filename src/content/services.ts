@@ -22,7 +22,7 @@ export const ENGAGEMENT_STEPS = [
  * the FAQs (docs/claims-register.md); the zone line is the estate's own.
  */
 export const DEPLOYMENT_STEPS = [
-  { title: "Site visit", text: "We see the floor, the shifts and your safety rules, and confirm the wage zone of your address." },
+  { title: "Site visit", text: "We see the floor, the shifts and your safety rules, and confirm the minimum wage for your address and work." },
   { title: "Headcount and rate", text: "Headcount, supervisor and manday rate, fixed before anyone starts." },
   { title: "Deployment", text: "Workers on our payroll, inducted to your site before day one, with our supervisor on the floor." },
   { title: "Monthly billing", text: "One bill a month by mandays, with the muster roll, wage register and EPF and ESIC challans." },

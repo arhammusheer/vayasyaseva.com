@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { RateAlertSignup } from "@/components/reference/rate-alert-signup";
-import { WorkerCostFigure } from "@/components/reference/worker-cost-figure";
+import { WorkerCostFigure, WorkerCostLine } from "@/components/reference/worker-cost-figure";
 import Link from "@/components/i18n/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { pageMetadata } from "@/lib/metadata";
@@ -93,6 +93,8 @@ export const hubYear = (states = listedStates(), today = todayIso()) => states.m
 
 /** A shorter hero than a business page's, so the first rates show on the first screen. */
 export const HERO_TIGHT = "pb-8 pt-6 sm:pb-10 sm:pt-14 lg:pb-12 lg:pt-14";
+/** Rates-first pages: the hero is only the crumbs, the H1 and the answer. */
+const HERO_COMPACT = "pb-0 pt-5 sm:pb-0 sm:pt-10 lg:pb-0 lg:pt-10";
 
 function stateOrThrow(slug: WageStateSlug, states: readonly WageState[]) {
   const state = states.find((s) => s.state === slug);
@@ -184,7 +186,7 @@ function sourceLine(state: WageState, table: WageTable) {
  * listed under it. A single-zone table shows the basic + VDA split as quiet
  * columns on a wide screen (behind "Show breakdown" on a phone).
  */
-function RateTable({ state, table, note }: { state: WageState; table: WageTable; note?: string }) {
+function RateTable({ state, table, note, quiet = false }: { state: WageState; table: WageTable; note?: string; /** The chooser above already names the table. */ quiet?: boolean }) {
   const split = table.rates.some((r) => r.vda > 0);
   const zoned = table.zones.length > 1;
   const skills = [...new Set(table.rates.map((r) => r.skill))];
@@ -199,7 +201,7 @@ function RateTable({ state, table, note }: { state: WageState; table: WageTable;
   const hasDay = table.rates.some((r) => r.daily !== null);
   return (
     <div className="wage-table-block" id={table.id}>
-      <h3>{table.title}</h3>
+      <h3 className={quiet ? "sr-only" : undefined}>{table.title}</h3>
       {note && <p className="wage-note">{note}</p>}
       <div className="wage-table-scroll">
         {zoned ? (
@@ -415,7 +417,7 @@ const COVERS_EVERY_BUSINESS = new Set<WageStateSlug>(["delhi", "haryana", "punja
  * Notifications the state cites but has not published say so instead of
  * guessing a figure.
  */
-function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: string }) {
+function EmploymentSchedule({ state, intro: own, first }: { state: WageState; intro?: string; /** The groups on show before "Show all" (six), by id; then the rest with rates of their own, then the ones without. */ first?: readonly string[] }) {
   const schedule = state.employments;
   if (!schedule) return null;
   const s = x.schedule;
@@ -439,15 +441,17 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
   const notifications = new Set(schedule.groups.map((g) => `${g.number}|${g.date}`)).size;
   // Karnataka's copy writes its own: one notification with a VDA for most rows, earlier notifications with their own for the rest.
   const intro = own ?? (cpi ? s.introIndex(state.name, notifications, formatDate(cpi.effectiveFrom)) : schedule.vda && vda ? s.intro(state.name, count, vda, formatDate(schedule.vda.effectiveFrom)) : s.introOneRate(state.name));
+  const place = (g: EmploymentGroup) => (first!.includes(g.id) ? first!.indexOf(g.id) : g.rows?.length ? 10 : g.table || g.allowance ? 11 : 12);
+  const groups = first ? [...schedule.groups].sort((a, b) => place(a) - place(b)) : schedule.groups;
   return (
     <Section id="employments" className="pt-0 pb-12 sm:pb-14 lg:pb-16">
       <div className="wage-split">
         <h2 className="wage-h2">{s.heading}</h2>
         <div>
           <p className="wage-emp-intro">{intro}</p>
-          <EmploymentFinder label={s.find} hint={s.findHint(schedule.groups.flatMap((g) => g.employments))} noMatch={COVERS_EVERY_BUSINESS.has(state.state) ? s.noMatchAllCovered(state.name) : s.noMatch} found={s.found} jobsOnly={s.jobsOnly}>
+          <EmploymentFinder label={s.find} hint={s.findHint(schedule.groups.flatMap((g) => g.employments))} noMatch={COVERS_EVERY_BUSINESS.has(state.state) ? s.noMatchAllCovered(state.name) : s.noMatch} found={s.found} jobsOnly={s.jobsOnly} {...(first ? { first: 6 as const, showAll: s.showAll(count) } : {})}>
             <ul className="wage-emp-list">
-              {schedule.groups.map((g) => {
+              {groups.map((g) => {
                 const table = g.table ? state.tables.find((t) => t.id === g.table) : undefined;
                 const source = g.source ? sourceById(state, g.source) : undefined;
                 const date = formatDate(g.date);
@@ -469,11 +473,13 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
                         : s.notOnline;
                 const columns = g.columns ?? [{ name: g.unit ?? s.perMonth }];
                 const names = g.employments.join(", ");
+                // Rates-first pages name three and count the rest; the row opens to all of them.
+                const short = first && !g.title && g.employments.length > 4 ? s.andMore(g.employments.slice(0, 3).join(", "), g.employments.length - 3) : undefined;
                 return (
                   <li key={g.id} data-names={g.employments.join("\n")} data-jobs={g.rows?.map((r) => r.label).join(" ")}>
                     <details className="wage-emp">
                       <summary>
-                        <span className="wage-emp-name">{g.title ?? names}</span>
+                        <span className="wage-emp-name">{g.title ?? short ?? names}</span>
                         {g.quashed ? (
                           <span className="wage-emp-rate is-warning">{s.quashedSummary}</span>
                         ) : (
@@ -481,7 +487,7 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
                         )}
                       </summary>
                       <div className="wage-emp-body">
-                        {g.title && <p className="wage-emp-names">{names}.</p>}
+                        {(g.title || short) && <p className="wage-emp-names">{names}.</p>}
                         {g.quashed && (
                           <p className="wage-note is-warning" role="note">
                             <strong>{s.quashedLead}</strong> {s.quashed(formatDate(g.quashed.on), g.quashed.court, g.quashed.upheld)} {g.quashed.meanwhile} {s.quashedRates}
@@ -801,12 +807,33 @@ function Standing({ state, standing }: { state: WageState; standing: NonNullable
   );
 }
 
+/** A due's working details: when, on whom, under which rule; behind one line where a label is given. */
+function Explain({ items, label }: { items: readonly (readonly [string, string])[]; label?: string }) {
+  const list = (
+    <dl>
+      {items.map(([term, text]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  if (!label) return list;
+  return (
+    <details className="wage-more">
+      <summary>{label}</summary>
+      {list}
+    </details>
+  );
+}
+
 /**
  * What an employer owes in the state beyond the wage: the due dates as one
  * strip, then who pays what for the contributions, one note and one line on
  * compliance help.
  */
-function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
+function Dues({ slug, name, fold = false }: { slug: WageStateSlug; name: string; /** A row's working details wait behind one line. */ fold?: boolean }) {
   const dues = employerDues[slug];
   if (!dues) return null;
   return (
@@ -852,14 +879,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
                 {r.explain && (
                   <tr className="dues-explain">
                     <td colSpan={3}>
-                      <dl>
-                        {r.explain.map(([label, text]) => (
-                          <div key={label}>
-                            <dt>{label}</dt>
-                            <dd>{text}</dd>
-                          </div>
-                        ))}
-                      </dl>
+                      <Explain items={r.explain} label={fold ? x.dues.more(r.name) : undefined} />
                     </td>
                   </tr>
                 )}
@@ -886,7 +906,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
  * that show one table at a time (CSS :has, globals.css "Wage table
  * chooser"). Both tables stay in the HTML; without :has both show.
  */
-function TableChooser({ state, which }: { state: WageState; which: NonNullable<WageStateCopy["whichTable"]> }) {
+function TableChooser({ state, which, rule = true }: { state: WageState; which: NonNullable<WageStateCopy["whichTable"]>; rule?: boolean }) {
   return (
     <fieldset className="wage-pick">
       <legend>{which.legend ?? x.table.which}</legend>
@@ -898,7 +918,7 @@ function TableChooser({ state, which }: { state: WageState; which: NonNullable<W
           </label>
         ))}
       </div>
-      <p>{which.rule}</p>
+      {rule && <p>{which.rule}</p>}
     </fieldset>
   );
 }
@@ -945,6 +965,17 @@ function CopySections({ sections }: { sections: NonNullable<WageStateCopy["secti
 
 // ── State page ──────────────────────────────────────────────────────────────
 
+/**
+ * The rates-first layout (owner, 22 Dec 2026), on trial on one state: the
+ * table shares a phone's first screen, the cost of a worker and the alert
+ * stand beside it, and the long lists open on demand.
+ * The ids are the six employments on show before "Show all": the ones most
+ * businesses fall under.
+ */
+const RATES_FIRST: Partial<Record<WageStateSlug, readonly string[]>> = {
+  uttarakhand: ["shops", "hotels", "construction", "stone-bakery-cold-storage", "schools", "transport"],
+};
+
 export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
   const { state, t } = stateOrThrow(slug, await checkedWageStates());
   const today = todayIso();
@@ -953,6 +984,8 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
   const doors = stateDoors(slug, state.name, t.labourDepartment);
   const jobs = stateJobsLink(slug);
   const citation = wageStateCitation(state);
+  const firstEmployments = RATES_FIRST[slug];
+  const lean = Boolean(firstEmployments);
   return (
     <>
       <CitationLinks url={citation.url} />
@@ -961,25 +994,43 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
       <PageHero
         crumbs={<Breadcrumbs path={wageStatePath(slug)} locale="en-IN" name={state.name} />}
         title={x.stateHeading(t.headingPlace ?? state.name, month ?? year)}
-        lede={still ? `${t.answer} ${still}` : t.answer}
+        lede={still && !lean ? `${t.answer} ${still}` : t.answer}
         footnote={
-          <>
-            <CheckedLine state={state} today={today} />
-            {jobs && <JobsLine link={jobs} />}
-          </>
+          lean ? undefined : (
+            <>
+              <CheckedLine state={state} today={today} />
+              {jobs && <JobsLine link={jobs} />}
+            </>
+          )
         }
-        className={HERO_TIGHT}
+        compact={lean}
+        className={lean ? HERO_COMPACT : HERO_TIGHT}
       />
       {/* The rates straight under the answer; the hero already says whose they are. */}
-      <Section id="rates" className="pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
+      <Section id="rates" className={lean ? "wage-lean pb-14 sm:pb-16 lg:pb-20" : "pt-8 pb-12 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16"}>
         <h2 className="sr-only">{x.sections.rates(inPhrase(state))}</h2>
-        <div className="wage-picker">
-          {t.whichTable && <TableChooser state={state} which={t.whichTable} />}
-          <div className="wage-tables">
-            {state.tables.map((table) => (
-              <RateTable key={table.id} state={state} table={table} note={t.tableNotes?.[table.id]} />
-            ))}
+        <div className={lean ? "wage-lean-grid" : undefined}>
+          <div className="wage-picker">
+            {t.whichTable && <TableChooser state={state} which={t.whichTable} rule={!lean} />}
+            <div className="wage-tables">
+              {state.tables.map((table) => (
+                <RateTable key={table.id} state={state} table={table} note={t.tableNotes?.[table.id]} quiet={lean && Boolean(t.whichTable)} />
+              ))}
+            </div>
+            {lean && (
+              <div className="wage-lean-foot">
+                {(t.whichTable || still) && <p className="wage-checked">{[t.whichTable?.rule, still].filter(Boolean).join(" ")}</p>}
+                <CheckedLine state={state} today={today} />
+                {jobs && <JobsLine link={jobs} />}
+              </div>
+            )}
           </div>
+          {lean && (
+            <aside className="wage-lean-aside">
+              <WorkerCostLine slug={slug} />
+              <RateAlertSignup state={slug} name={state.name} phrase={state.phrase} />
+            </aside>
+          )}
         </div>
         {t.note && (
           <p className="wage-note">
@@ -998,14 +1049,14 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           </p>
         )}
         {/* The one thing the page asks of its readers: an email when these rates change. */}
-        <RateAlertSignup state={slug} name={state.name} phrase={state.phrase} />
+        {!lean && <RateAlertSignup state={slug} name={state.name} phrase={state.phrase} />}
       </Section>
       {/* The step from the rates to a crew: what one worker costs on them (10 Dec 2026). */}
-      <WorkerCostFigure slug={slug} place={`in ${inPhrase(state)}`} />
-      <EmploymentSchedule state={state} intro={t.scheduleIntro} />
+      {!lean && <WorkerCostFigure slug={slug} place={`in ${inPhrase(state)}`} />}
+      <EmploymentSchedule state={state} intro={t.scheduleIntro} first={firstEmployments} />
       {t.standing && <Standing state={state} standing={t.standing} />}
       {t.sections && <CopySections sections={t.sections} />}
-      <Dues slug={slug} name={inPhrase(state)} />
+      <Dues slug={slug} name={inPhrase(state)} fold={lean} />
       <Faqs faqs={t.faqs}>
         <Documents state={state} slug={slug} citation={citation} />
       </Faqs>

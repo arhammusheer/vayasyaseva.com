@@ -33,8 +33,8 @@ export const metadata = pageMetadata({
 });
 
 /**
- * What a buyer gets, one line each. The third is the site's one contractor
- * line (with the agency FAQ below). The training line is described only: no
+ * What a buyer gets, one line each. The payroll line after them is the
+ * site's one contractor line (with the agency FAQ below). The training line is described only: no
  * figures until measured and signed off (docs/claim-policy.md).
  */
 const benefits = [
@@ -46,24 +46,6 @@ const benefits = [
     title: "A team that learns your line.",
     text: "We track each worker’s training and how long they stay.",
   },
-  {
-    title: "Our payroll, our paperwork.",
-    text: "Wages, EPF, ESIC and the registers are ours. You get one invoice.",
-  },
-];
-
-/**
- * The home compliance band: what we run for the crew, nationally. PT and
- * LWF are state levies; the licence depends on the state and crew size
- * (docs/claims-register.md). The detail lives on /compliance.
- */
-const statutory: [string, string][] = [
-  ["Payroll and wage slips", "Every worker, every wage period"],
-  ["Attendance and wage registers", "Every shift"],
-  ["EPF and ESIC", "Deposited every month"],
-  ["Professional Tax", "Where the state levies it"],
-  ["Labour Welfare Fund", "Where the state levies it"],
-  ["Contract labour licence", "For your site, where required"],
 ];
 
 export default function HomePage() {
@@ -130,28 +112,7 @@ export default function HomePage() {
         </div>
       </section>
       <ClientStrip />
-      <section id="introduction" className="site-shell home-intro">
-        <p className="eyebrow">WHY TEAMS USE US</p>
-        <div>
-          <h2>
-            You run the line.
-            <br />
-            We run the team.
-          </h2>
-          <ol className="tracked-list">
-            {benefits.map((item, i) => (
-              <li key={item.title}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="capability-section">
+      <section className="capability-section home-supply">
         <div className="site-shell">
           <div className="section-intro">
             <p className="eyebrow">WHAT WE SUPPLY</p>
@@ -161,7 +122,7 @@ export default function HomePage() {
                 <br />
                 work you run.
               </h2>
-              <p>A workforce partner for your operations.</p>
+              <p>Sized to your headcount and shifts, with our supervisor on the floor.</p>
             </div>
           </div>
           <div className="capability-list">
@@ -176,6 +137,35 @@ export default function HomePage() {
           <Link href="/services" className="text-link">
             All services <ArrowRight size={18} aria-hidden="true" />
           </Link>
+        </div>
+      </section>
+      {/* Why teams use us, with the statutory work inside it: one dark band
+          where there were two sections (owner, 22 Dec 2026). */}
+      <section id="introduction" className="compliance-feature home-run">
+        <div className="site-shell compliance-inner">
+          <h2>
+            You run the line.
+            <br />
+            We run the team.
+          </h2>
+          <ul className="home-run-list">
+            {benefits.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+            <li>
+              <h3>Payroll and compliance, handled.</h3>
+              <p>
+                Wages, EPF, ESIC, Professional Tax, LWF and the registers are ours. You get one invoice, with every
+                record open to your audit.
+              </p>
+              <Link href="/compliance" className="light-link">
+                How we handle compliance <ArrowUpRight size={19} aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
       {/* Every market's buyer page, linked from the home page so search
@@ -196,37 +186,6 @@ export default function HomePage() {
           <Link href={LOCATIONS_PATH} className="text-link">
             All locations <ArrowRight size={18} aria-hidden="true" />
           </Link>
-        </div>
-      </section>
-      <section className="compliance-feature">
-        <div className="site-shell compliance-inner">
-          <div>
-            <p className="eyebrow">COMPLIANCE</p>
-            <h2>
-              Payroll and
-              <br />
-              compliance,
-              <br />
-              handled.
-            </h2>
-          </div>
-          <div className="compliance-detail">
-            <p>
-              We run the statutory work for the workers by each state’s rules, and
-              keep every record open to your audit.
-            </p>
-            <ul className="statutory-list">
-              {statutory.map(([name, note]) => (
-                <li key={name}>
-                  <span>{name}</span>
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
-            <Link href="/compliance" className="light-link">
-              How we handle compliance <ArrowUpRight size={19} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
       <section className="home-faq" id="questions">

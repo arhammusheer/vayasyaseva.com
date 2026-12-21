@@ -25,6 +25,7 @@ import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 import { costStateOf, startingRate } from "@/content/worker-cost-states";
 import { defaultSettings, minimumPay, workerCost } from "@/content/worker-cost";
 import { DEPLOYMENT_STEPS } from "@/content/services";
+import { servicePages } from "@/content/service-pages";
 import { formatDate } from "@/content/wages";
 
 const pathOf = (p: LocationCopy) => (p.estate ? estatePath(p.cluster, p.estate) : locationPath(p.cluster));
@@ -92,7 +93,7 @@ const DUES = [
   ["holidays", "holidays"],
 ] as const;
 
-type ZoneCost = { zone: string; day: string; dues: string[] };
+type ZoneCost = { zone: string; day: string; month: string; dues: string[] };
 
 function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): ZoneCost[] | null {
   const state = costStateOf(wz.state);
@@ -105,7 +106,7 @@ function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): ZoneCost[] | nul
     const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSettings(state.rules));
     // Only the dues that apply at this wage: above ₹21,000 a month (Zone 1) there is no ESIC or statutory bonus.
     const due = new Set(r.employer.filter((c) => c.on && c.due && c.amount >= 1).map((c) => c.id as string));
-    return [{ zone: zone.name, day: rupees(r.day), dues: DUES.filter(([id]) => due.has(id)).map(([, name]) => name) }];
+    return [{ zone: zone.name, day: rupees(r.day), month: rupees(r.month), dues: DUES.filter(([id]) => due.has(id)).map(([, name]) => name) }];
   });
   if (days.length === 0) return null;
   return days;
@@ -123,6 +124,89 @@ function costSentence(days: ZoneCost[]): string {
   return `With ${dues}, an unskilled worker costs ${cost}. Our rate per manday covers those dues.`;
 }
 
+/** The service's own page for this market where it has one (housekeeping by city). */
+function serviceHref(base: (typeof SERVICE_HREFS)[number], cluster: string) {
+  const local = serviceMarketPath(base.split("/").pop() as "housekeeping", cluster);
+  return linkable(local, "en-IN") ? local : base;
+}
+
+/** How a deployment starts, the same four steps on every place page that shows them. */
+function DeploymentSteps({ place }: { place: string }) {
+  return (
+    <Section>
+      <h2 className="text-4xl font-medium">Starting deployment in {place}.</h2>
+      <ol className="ref-steps mt-10">
+        {DEPLOYMENT_STEPS.map((s, i) => (
+          <li key={s.title}>
+            <span className="n" aria-hidden="true">{i + 1}</span>
+            <p className="when">{s.title}</p>
+            <p className="detail">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
+/**
+ * The buyer's order (types.ts, buyerFirst): the manpower with its roles, the
+ * cost of a manday in one large figure, then the steps. The place's own
+ * paragraph sits beside the roles instead of in a section by itself.
+ */
+function BuyerFirst({ page, days, jobsMarket, state }: { page: LocationCopy; days: ZoneCost[]; jobsMarket: string; state: NonNullable<LocationCopy["wageZones"]>["state"] }) {
+  const [before, after] = page.areas ? page.paragraph.split("{areas}") : [page.paragraph, ""];
+  return (
+    <>
+      <Section className="pt-6 sm:pt-10">
+        <div className="loc-supply">
+          <div>
+            <h2 className="text-4xl font-medium">Manpower for your plant or warehouse.</h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+              {before}
+              {page.areas && <Areas areas={page.areas} and="and" />}
+              {after}
+            </p>
+          </div>
+          <ul className="loc-roles">
+            {servicePages.map((s, i) => (
+              <li key={s.slug}>
+                <Link href={serviceHref(SERVICE_HREFS[i], page.cluster)}>
+                  <h3>
+                    {s.name}&nbsp;<ArrowUpRight size={22} aria-hidden="true" />
+                  </h3>
+                  <p>{s.summary}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+      <section className="loc-cost" aria-labelledby="cost">
+        <div className="site-shell">
+          <div>
+            <h2 id="cost">What an unskilled worker costs</h2>
+            {days.map((d) => (
+              <p key={d.zone} className="loc-cost-figure">
+                {d.day} <span>per manday</span>
+              </p>
+            ))}
+          </div>
+          <div>
+            <p className="loc-cost-text">
+              That is {days.map((d) => d.month).join(" to ")} a month ÷ 26: the minimum wage plus {listed(days[0].dues)}. Our service charge is added to it, and you are billed monthly by mandays.
+            </p>
+            <Link href={`/ctc-calculator?state=${state}#calculator`} className="text-link">
+              CTC for other grades <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <StateReference market={jobsMarket} />
+          </div>
+        </div>
+      </section>
+      <DeploymentSteps place={page.name} />
+    </>
+  );
+}
+
 export function LocationPage({ page: source, locale = "en-IN" }: { page: LocationCopy; locale?: Locale }) {
   // The registry builds a language only where the region's copy has it; never serve English under another language's URL.
   if (locale !== "en-IN" && !source.translations?.[locale]) throw new Error(`${pathOf(source)} has no ${locale} translation; write it or remove ${locale} from LOCATION_LOCALES`);
@@ -133,7 +217,9 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
   const crewHref = `/contact#location=${page.placeId}`;
   // English only: the cost a day ends the wages answer (the one linking the state's wage page).
   const days = locale === "en-IN" && source.wageZones ? zoneCosts(source.wageZones) : null;
-  const cost = days ? costSentence(days) : null;
+  const buyerFirst = locale === "en-IN" && Boolean(source.buyerFirst) && Boolean(days);
+  // The buyer-first page has the cost in a section of its own.
+  const cost = days && !buyerFirst ? costSentence(days) : null;
   const facts =
     locale === "en-IN" && source.facts
       ? [...source.facts, ...(days ? [{ label: days.length > 1 ? "An unskilled worker costs, by zone" : "An unskilled worker costs", value: `${days.map((d) => d.day).join(" to ")} a day`, key: true }] : [])]
@@ -223,6 +309,9 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
           <PausedNotice kind="business" locale={locale} />
         </div>
       )}
+      {buyerFirst ? (
+        <BuyerFirst page={page} days={days!} jobsMarket={jobsMarket} state={source.wageZones!.state} />
+      ) : (
       <Section>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <div>
@@ -287,9 +376,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
               <p className="text-sm text-muted-foreground">{ui.servicesLabel}</p>
               <ul className="link-row mt-2">
                 {SERVICE_HREFS.map((base, i) => {
-                  // The service's own page for this market where it has one (housekeeping by city).
-                  const local = serviceMarketPath(base.split("/").pop() as "housekeeping", page.cluster);
-                  const href = linkable(local, "en-IN") ? local : base;
+                  const href = serviceHref(base, page.cluster);
                   return (
                   <li key={href}>
                     <Link href={href} className="text-link" hrefLang={englishOnly}>
@@ -304,6 +391,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
           </div>
         </div>
       </Section>
+      )}
       {locale === "en-IN" && source.trades && (
         <>
           <Section>
@@ -328,18 +416,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
               </ul>
             </div>
           </Section>
-          <Section>
-            <h2 className="text-4xl font-medium">Starting deployment in {page.name}.</h2>
-            <ol className="ref-steps mt-10">
-              {DEPLOYMENT_STEPS.map((s, i) => (
-                <li key={s.title}>
-                  <span className="n" aria-hidden="true">{i + 1}</span>
-                  <p className="when">{s.title}</p>
-                  <p className="detail">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </Section>
+          <DeploymentSteps place={page.name} />
         </>
       )}
       <FaqSection title={ui.faqHeading} variant="subtle" items={faqs} open more={{ href: FAQ_PATH, label: ui.moreFaqs }} />

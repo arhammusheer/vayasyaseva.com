@@ -4123,7 +4123,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
 }
 .home-faq-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
   align-items: baseline;
   gap: 70px;
 }
@@ -8112,5 +8112,297 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   .ref-calc select,
   .res-pick select {
     max-width: none;
+  }
+}
+
+/* Rates-first wage pages (owner, 22 Dec 2026, on trial on Uttarakhand): the
+   table on a phone's first screen; beside it on a laptop, the cost of a
+   worker and the rate alert. */
+.wage-lean {
+  padding-top: 20px;
+}
+.wage-lean .wage-pick {
+  margin-top: 0;
+}
+.wage-lean .wage-pick legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wage-lean .wage-pick > div {
+  margin-top: 0;
+}
+.wage-lean .wage-pick + .wage-tables {
+  margin-top: 0;
+}
+.wage-lean .wage-table-scroll {
+  margin-top: 20px;
+}
+.wage-lean-foot {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 68ch;
+}
+.wage-lean-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+.wage-lean-aside {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+.wage-lean-aside .rate-alert {
+  margin-top: 0;
+}
+.wcost-line h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.wcost-line-figure {
+  margin-top: 6px;
+  font-family: var(--stack-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--gold-700);
+  font-variant-numeric: tabular-nums;
+}
+.wcost-line-figure span {
+  font-size: 18px;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.wcost-line > p:not(.wcost-line-figure) {
+  margin: 8px 0 14px;
+  max-width: 46ch;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+@media (min-width: 1024px) {
+  .wage-lean {
+    padding-top: 28px;
+  }
+  .wage-lean-grid {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 72px;
+  }
+}
+
+/* The employment list, short until "Show all" or a search; whole without JavaScript. */
+@media (scripting: enabled) {
+  .is-first-6 .wage-emp-list > li:nth-child(n + 7) {
+    display: none;
+  }
+}
+.wage-show-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wage-show-all svg {
+  color: var(--gold-700);
+}
+@media (scripting: none) {
+  .wage-show-all {
+    display: none;
+  }
+}
+
+/* Buyer-first location pages: the roles as large links, the cost as one figure on cream. */
+.loc-supply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.loc-roles > li + li {
+  border-top: 1px solid var(--border);
+}
+.loc-roles a {
+  display: block;
+  padding-block: 24px;
+}
+.loc-roles > li:first-child a {
+  padding-top: 0;
+}
+.loc-roles h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.loc-roles h3 svg {
+  display: inline-block;
+  vertical-align: -0.1em;
+  color: var(--gold-700);
+}
+.loc-roles a:hover h3 {
+  color: var(--gold-700);
+}
+.loc-roles p {
+  margin-top: 6px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+.loc-cost {
+  background: var(--gold-50);
+  padding-block: 64px;
+}
+.loc-cost > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.loc-cost h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.loc-cost-figure {
+  margin-top: 8px;
+  font-family: var(--stack-display);
+  font-size: clamp(72px, 9vw, 128px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.loc-cost-figure span {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  letter-spacing: 0;
+  color: var(--gold-700);
+}
+.loc-cost-text {
+  max-width: 52ch;
+  font-size: 19px;
+  line-height: 1.6;
+}
+.loc-cost .text-link {
+  margin-top: 12px;
+}
+.loc-cost .link-row .text-link {
+  margin-top: 0;
+}
+@media (min-width: 768px) {
+  .loc-supply,
+  .loc-cost > div {
+    /* The FAQ section's grid, so both right columns start at one edge. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 40px;
+    align-items: baseline;
+  }
+  .loc-cost {
+    padding-block: 88px;
+  }
+}
+
+/* Home: why teams use us and the statutory work, one dark band. */
+.home-run h2 {
+  margin: 0;
+}
+.home-run-list > li {
+  padding-block: 26px;
+}
+.home-run-list > li:first-child {
+  padding-top: 0;
+}
+.home-run-list > li:last-child {
+  padding-bottom: 0;
+}
+.home-run-list > li + li {
+  border-top: 1px solid var(--neutral-700);
+}
+.home-run-list h3 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.home-run-list p {
+  margin-top: 8px;
+  max-width: 48ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--neutral-300);
+}
+.home-run-list .light-link {
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  /* Place names two across: eight full-width rows were a phone screen by themselves. */
+  .location-grid.ctx-b {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  .location-grid strong {
+    font-size: 17px;
+    gap: 6px;
+  }
+}
+@media (min-width: 701px) {
+  /* Every section's right column starts at one edge. */
+  .home-supply .capability-row {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 70px;
+  }
+  .home-supply .capability-row > svg {
+    position: absolute;
+    top: 32px;
+    right: 0;
+  }
+  .home-supply .capability-row:first-child > svg {
+    top: 0;
+  }
+  .home-supply .capability-row p {
+    max-width: 48ch;
+    text-wrap: balance;
+  }
+  .home-run .compliance-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: baseline;
+    gap: 70px;
+  }
+  .home-run h2 {
+    font-size: clamp(38px, 4.4vw, 62px);
+  }
+}
+.location-grid strong svg {
+  color: var(--gold-700);
+}
+@media (max-width: 639px) {
+  .dues-table tr.has-explain > td {
+    padding-block: 2px;
+  }
+}
+/* The opened details of a due: one step under its row, not a section away. */
+.dues-table tr.dues-explain .wage-more {
+  margin-top: 0;
+}
+.dues-table tr.dues-explain .wage-more > summary {
+  padding-block: 4px;
+  font-size: 15px;
+}
+.dues-table tr.dues-explain .wage-more > dl {
+  margin-top: 10px;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  /* The other sections' gap at this width. */
+  .home-supply .capability-row,
+  .home-run .compliance-inner {
+    gap: 35px;
   }
 }

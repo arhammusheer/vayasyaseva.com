@@ -285,7 +285,6 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
   "jharkhand",
   "meghalaya",
   "himachal-pradesh",
-  "jammu-and-kashmir",
   "puducherry",
   "tripura",
   "sikkim",

@@ -17,6 +17,8 @@
  *                 [data-door=l1|l2][data-m] labelled doors
  *   .ctx-apply    header Apply: [data-m=""] /jobs/apply; [data-m] a hub
  *   .ctx-j        list ordered by the jobs side, then nearby; .ctx-b by the business side
+ *   .ctx-jg       groups of markets (/jobs: one per state), the group holding the visitor's market first;
+ *                 [data-ms] on each group is its markets, space-separated
  *   .ctx-jrow     "Jobs in" row: the jobs side and nearby when decided, every market when not
  *   .ctx-lang-bar.lang-k<N> / .ctx-lang-more   header language switch (N = bar size), More inside the bar;
  *                 links carry data-l (code) and data-fixed (q = bar, m = More) for the neutral split
@@ -57,6 +59,12 @@ export function contextCss(markets: readonly string[], work?: { roles: readonly 
     [1, 2, 3].forEach((n) => r.push(`html[data-ctx-n${n}=${q(m)}] .ctx-j>[data-m=${q(m)}],html[data-ctx-n${n}=${q(m)}] .ctx-jrow>[data-m=${q(m)}]{order:${2 + n}}`));
     [1, 2].forEach((n) => r.push(`html[data-ctx-j${n}=${q(m)}] .ctx-j>[data-m=${q(m)}],html[data-ctx-j${n}=${q(m)}] .ctx-jrow>[data-m=${q(m)}]{order:${n}}`));
     [1, 2].forEach((n) => r.push(`html[data-ctx-b${n}=${q(m)}] .ctx-b>[data-m=${q(m)}]{order:${n}}`));
+  }
+
+  // Groups of markets: the best-ranked market in a group places it. Written worst rank first, so the best wins.
+  r.push(`.ctx-jg>[data-ms]{order:10}`);
+  for (const [attr, order] of [["n3", 5], ["n2", 4], ["n1", 3], ["j2", 2], ["j1", 1]] as const) {
+    for (const m of markets) r.push(`html[data-ctx-${attr}=${q(m)}] .ctx-jg>[data-ms~=${q(m)}]{order:${order}}`);
   }
 
   // "Jobs in" row: once something is decided (or nearby is known), only those markets; "More places" lists every one.

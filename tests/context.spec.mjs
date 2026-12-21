@@ -293,6 +293,9 @@ test("boot script: self-contained, runs before paint and sets the attributes", (
 test("css: one rule set per market; rules only hide, order or mark", () => {
   const css = bootCss();
   for (const m of T.markets) assert.ok(css.includes(`[data-ctx-j1="${m}"]`), m);
+  // The visitor's own state (its markets in data-ms) goes first on /jobs, after the nearby ones' rules so it wins.
+  const own = css.indexOf('html[data-ctx-j1="kapurthala"] .ctx-jg>[data-ms~="kapurthala"]{order:1}');
+  assert.ok(own > css.lastIndexOf("[data-ctx-n1=\"visakhapatnam\"] .ctx-jg"));
   const declarations = [...css.matchAll(/\{([^}]*)\}/g)].map((x) => x[1]);
   for (const d of declarations) assert.match(d, /^(display:none|order:-?\d+|font-weight:600;text-decoration-color:var\(--gold-700\))$/, d);
 });

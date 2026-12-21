@@ -75,6 +75,17 @@ jobs:
           for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3000 && break; sleep 1; done
           pnpm seo:check http://localhost:3000
 
+      # Both lead forms end to end in a phone-sized Chromium, every API answered
+      # by a mock and everything off the site blocked (tests/forms.spec.mjs).
+      - name: Forms check (jobs application, manpower enquiry, call back, rate alerts)
+        run: |
+          pnpm exec playwright install --with-deps --only-shell chromium
+          pnpm start -p 3001 > /tmp/next-forms.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3001 && break; sleep 1; done
+          pnpm forms:check
+        env:
+          FORM_TEST_ORIGIN: http://localhost:3001
+
       - name: Public denylist in the built HTML, and no wage data in client chunks
         run: pnpm content:check
         env:

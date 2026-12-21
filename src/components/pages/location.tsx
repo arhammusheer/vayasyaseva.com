@@ -81,7 +81,18 @@ function areaLinks(areas: LocationCopy["areas"]) {
  * the place's zone with what the law adds, a month ÷ 26, the same figure as
  * the wage page's "What one worker costs you" and /ctc-calculator.
  */
-function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): { zone: string; day: string }[] | null {
+/** The dues the sentence names, in this order; the welfare fund (₹8 a month) is in the figure but not named. */
+const DUES = [
+  ["epf", "EPF"],
+  ["esic", "ESIC"],
+  ["bonus", "bonus"],
+  ["leave", "leave"],
+  ["holidays", "holidays"],
+] as const;
+
+type ZoneCost = { zone: string; day: string; dues: string[] };
+
+function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): ZoneCost[] | null {
   const state = costStateOf(wz.state);
   if (!state) return null;
   const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
@@ -90,15 +101,24 @@ function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): { zone: string; 
     if (!zone) return [];
     const rate = startingRate(state, id, "unskilled");
     const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSettings(state.rules));
-    return [{ zone: zone.name, day: rupees(r.day) }];
+    // Only the dues that apply at this wage: above ₹21,000 a month (Zone 1) there is no ESIC or statutory bonus.
+    const due = new Set(r.employer.filter((c) => c.on && c.due && c.amount >= 1).map((c) => c.id as string));
+    return [{ zone: zone.name, day: rupees(r.day), dues: DUES.filter(([id]) => due.has(id)).map(([, name]) => name) }];
   });
   if (days.length === 0) return null;
   return days;
 }
 
-function costSentence(days: { zone: string; day: string }[]): string {
+const listed = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+/** "With EPF, leave and holidays, and ESIC and bonus where they apply, an unskilled worker costs about …": only the dues each zone's wage carries. */
+function costSentence(days: ZoneCost[]): string {
+  const all = DUES.map(([, name]) => name).filter((n) => days.some((d) => d.dues.includes(n)));
+  const common = all.filter((n) => days.every((d) => d.dues.includes(n)));
+  const some = all.filter((n) => !common.includes(n));
+  const dues = some.length ? `${listed(common)}, and ${listed(some)} where they apply` : listed(common);
   const cost = days.length === 1 ? `about ${days[0].day} a day` : `about ${days.map((d) => `${d.day} a day in ${d.zone}`).join(" and ")}`;
-  return `With EPF, ESIC, bonus, leave and holidays, an unskilled worker costs ${cost}. Our rate per manday covers those dues.`;
+  return `With ${dues}, an unskilled worker costs ${cost}. Our rate per manday covers those dues.`;
 }
 
 export function LocationPage({ page: source, locale = "en-IN" }: { page: LocationCopy; locale?: Locale }) {

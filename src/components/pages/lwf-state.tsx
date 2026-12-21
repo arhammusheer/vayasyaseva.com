@@ -4,7 +4,7 @@ import { DelhiLwfCalculator, HaryanaLwfCalculator, LwfFixedCalculator } from "@/
 import { DelhiHalves, HaryanaCurve, LwfYear } from "@/components/reference/figures";
 import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
 import { lwfStates } from "@/content/lwf";
-import { wageDoors } from "@/content/pages/minimum-wages";
+import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
 import { LWF_PATH, WAGE_STATE_SLUGS, lwfStatePath, wageStatePath, type LwfStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
 import { getWageState, headlineRate } from "@/content/wages";
@@ -92,7 +92,7 @@ export function LwfStatePage({ slug }: { slug: LwfStateSlug }) {
         />
       </RefSection>
       <TopicEnd faqs={d.faqs} self={path} links={links} sources={d.sources} />
-      <Doors doors={[wageDoors.business, wageDoors.jobsAll]} />
+      <Doors doors={[stateBusinessDoor(slug, d.name), wageDoors.jobsAll]} />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/componen
 import { holidayHubTopic } from "@/content/holidays/hub";
 import { HOLIDAY_PREVIOUS_YEAR, HOLIDAY_YEAR, holidayStates } from "@/content/holidays";
 import type { HolidayEntry, HolidayList, HolidaySecondary } from "@/content/holidays/types";
-import { wageDoors } from "@/content/pages/minimum-wages";
+import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { ptStates } from "@/content/pt";
 import { linkable } from "@/content/registry";
 import { HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, PT_STATE_SLUGS, WAGE_STATE_SLUGS, holidayStatePath, ptStatePath, wageStatePath, type HolidayStateSlug, type PtStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
@@ -226,7 +226,7 @@ export function HolidayStatePage({ slug }: { slug: HolidayStateSlug }) {
         <RuleGroups groups={d.rules} />
       </RefSection>
       <TopicEnd faqs={d.faqs} self={path} links={stateLinks(slug, d.name)} sources={d.sourceIds} />
-      <Doors doors={[wageDoors.business, wageDoors.jobsAll]} />
+      <Doors doors={[stateBusinessDoor(slug, d.name), wageDoors.jobsAll]} />
     </>
   );
 }

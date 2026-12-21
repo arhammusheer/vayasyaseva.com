@@ -2,7 +2,7 @@ import { Doors } from "@/components/pages/minimum-wages";
 import { PtCalculator } from "@/components/reference/calculators";
 import { PtLadder } from "@/components/reference/figures";
 import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
-import { wageDoors } from "@/content/pages/minimum-wages";
+import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { ptStates } from "@/content/pt";
 import { linkable } from "@/content/registry";
 import { PT_PATH, WAGE_STATE_SLUGS, ptStatePath, wageStatePath, type PtStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
@@ -70,7 +70,7 @@ export function PtStatePage({ slug }: { slug: PtStateSlug }) {
         <RuleGroups groups={d.rules} />
       </RefSection>
       <TopicEnd faqs={d.faqs} self={path} links={links} sources={d.sourceIds} />
-      <Doors doors={[wageDoors.business, wageDoors.jobsAll]} />
+      <Doors doors={[stateBusinessDoor(slug, d.name), wageDoors.jobsAll]} />
     </>
   );
 }

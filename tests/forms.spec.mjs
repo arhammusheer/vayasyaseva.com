@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-const origin=process.env.FORM_TEST_ORIGIN ?? 'http://localhost:3000';
+const origin=new URL(process.env.FORM_TEST_ORIGIN ?? 'http://localhost:3000').origin;
 const browser=await chromium.launch({...process.env.PLAYWRIGHT_CHROME ? {executablePath:process.env.PLAYWRIGHT_CHROME} : {}});
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
 const errors=[];
@@ -15,10 +15,16 @@ await context.addInitScript(() => {
     remove:id=>{widgets.delete(id);window.widgetStats.removed++;},
   };
 });
-await context.route('**/api/**',r=>r.abort());
+// A production build carries the live site's analytics and ad tags: nothing leaves the machine and no /api
+// request reaches the server unless a mock below answers it (Playwright tries the last route added first).
+async function sealed(target){
+  await target.route(url=>url.origin!==origin,r=>r.abort());
+  await target.route('**/api/**',r=>r.abort());
+  await target.route('**/_t/**',r=>r.abort());
+  await target.route('**/_vercel/**',r=>r.abort());
+}
+await sealed(context);
 await context.route('**/challenges.cloudflare.com/**',r=>r.fulfill({body:'',contentType:'application/javascript'}));
-await context.route('**/_t/**',r=>r.abort());
-await context.route('**/_vercel/insights/**',r=>r.abort());
 await context.route('**/api/jobs/start',r=>{
   starts++;
   const body=r.request().postDataJSON();
@@ -35,7 +41,14 @@ const alertCalls=[];let alertStatus=200;
 await context.route('**/api/alerts/*',r=>{alertCalls.push({path:new URL(r.request().url()).pathname,body:r.request().postDataJSON(),headers:r.request().headers()});r.fulfill(alertStatus===200?{json:{success:true,states:['uttarakhand','punjab']}}:{status:alertStatus,json:{error:'This link is no longer valid.'}});});
 const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
 const complete='?work=any&experience=fresher&education=12th&shift=day&start=now&area=laksar';
-async function open(path){await page.goto(origin+path);await page.waitForTimeout(150);}
+// A tap before React has taken over a page follows the plain HTML (or does nothing), so wait until every control in
+// <main> is React's: a slow machine needs longer than any fixed wait.
+async function ready(p=page){
+  await p.waitForFunction(()=>{const react=el=>Object.keys(el).some(k=>k.startsWith('__reactProps'));const main=document.querySelector('main');return main&&react(main)&&[...main.querySelectorAll('a,button,input:not([type=hidden]),select,textarea')].every(react);});
+  await p.waitForTimeout(150);
+}
+async function open(path){await page.goto(origin+path);await ready();}
+async function reload(){await page.reload();await ready();}
 async function tick(){await page.waitForTimeout(100);}
 async function send(){await page.locator('[data-analytics-form=quick] button[type=submit]').click();}
 async function fill(){await page.locator('#quick-name').fill('Form Test');await page.locator('#quick-phone').fill('9999900001');}
@@ -64,12 +77,17 @@ try {
   await open('/en-in/jobs');
   assert.equal(await page.locator('main a[href="/en-in/jobs/packing"]').count(),1);
   assert.equal(await page.locator('main a[href="/en-in/jobs/freshers"]').count(),1);
+  // On a phone the places wait behind a closed row (src/components/jobs/phone-fold.tsx).
+  assert.equal(await page.locator('main a[href="/en-in/jobs/haridwar"]:visible').count(),0);
+  await page.locator('main .phone-fold-summary').first().click();
   // Apply renders every market's hub for the visitor context's CSS to choose from (src/context/css.ts): count what shows.
   assert.equal(await page.locator('main a[href="/en-in/jobs/haridwar"]:visible').count(),1);
   for (const id of ['helper','machine','iti','office']) assert.equal(await page.locator('main section#'+id).count(),1,'/jobs #'+id);
-  // Every market is listed; with no signal none comes first (alphabetical) and Apply opens the form that asks.
-  assert.deepEqual(await page.locator('main .ctx-j > [data-m]').evaluateAll((els)=>els.map((e)=>e.getAttribute('data-m'))),['andhra-pradesh','bengaluru','dehradun','haridwar','hyderabad','jalandhar','kapurthala','punjab','telangana','uttarakhand','visakhapatnam']);
-  await page.locator('.jobs-submit:visible').click();await page.waitForURL('**/en-in/jobs/apply');assert.equal(new URL(page.url()).pathname,'/en-in/jobs/apply');
+  // Every market is listed under its state (states alphabetical, the state's own market after its cities);
+  // with no signal none comes first and Apply opens the form that asks.
+  assert.deepEqual(await page.locator('main .jobs-state-markets > [data-m]').evaluateAll((els)=>els.map((e)=>e.getAttribute('data-m'))),['visakhapatnam','andhra-pradesh','bengaluru','jalandhar','kapurthala','punjab','hyderabad','telangana','dehradun','haridwar','uttarakhand']);
+  // Apply is the hero's button, or a line under the open jobs when there are any (the openings feed is live).
+  await page.locator('main .ctx-apply a:visible').first().click();await page.waitForURL('**/en-in/jobs/apply');assert.equal(new URL(page.url()).pathname,'/en-in/jobs/apply');
   console.log('Job landing pages preserve self-canonicals, unique content, role links and guided application access');
   await open('/en-in/jobs/apply'+complete);
   await page.locator('#quick-name').waitFor();
@@ -88,17 +106,19 @@ try {
   const saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('vayasya-quick-apply')));
   assert.equal(saved.name,'Form Test');assert.equal(saved.phone,'9999900001');assert.equal('consent' in saved,false);assert.equal('agreed' in saved,false);
   // Restored silently (owner, 1 Dec 2026): no notice, no Resume or Clear draft.
-  await page.reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Form Test');
+  await reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Form Test');
   assert.equal(await page.locator('[data-draft-notice]').count(),0);
   assert.equal(await page.locator('#quick-name').inputValue(),'Form Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
-  await page.evaluate(()=>sessionStorage.removeItem('vayasya-quick-apply'));await page.reload();await visible('#quick-q-work');
+  // With the draft gone, the link's own answers still stand (one confirmed line each) and the name is asked again.
+  await page.evaluate(()=>sessionStorage.removeItem('vayasya-quick-apply'));await reload();await page.locator('[data-step=area].quick-answered').waitFor();await tick();
+  assert.equal(await page.locator('#quick-name').inputValue(),'');assert.equal(await page.locator('#quick-phone').inputValue(),'');
   console.log('Inline errors clear without stealing focus; the consent line sits above Send; drafts restore all text');
   // A response is lost after the application was accepted: the retry must
   // use the exact frozen payload, even after reloading the browser tab.
   await open('/en-in/jobs/apply'+complete);await fill();failSubmit=true;
   const before=starts;await send();await page.locator('[data-retry-notice]').waitFor();
   assert.equal(starts,before+1);assert.equal(await page.locator('#quick-phone').isDisabled(),true);
-  const original=submits.at(-1);await page.reload();await page.locator('[data-retry-notice]').waitFor();
+  const original=submits.at(-1);await reload();await page.locator('[data-retry-notice]').waitFor();
   await send();await visible('.jobs-done h2');assert.equal(starts,before+1);assert.deepEqual(submits.at(-1),original);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('vayasya-quick-submission')),null);
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('vayasya-quick-apply')),null);
@@ -117,8 +137,12 @@ try {
   // (a wrong File.size from an Android picker cost an applicant four 413s on 13 Dec 2026). Send is pressed
   // straight after picking, so it must wait for the photo instead of leaving it out.
   await open('/en-in/jobs/apply'+complete);await fill();
-  const photo=await page.evaluate(async()=>{const c=document.createElement('canvas');c.width=4800;c.height=3600;const x=c.getContext('2d');const img=x.createImageData(c.width,c.height);const d=new Uint32Array(img.data.buffer);for(let i=0;i<d.length;i++)d[i]=(Math.random()*0xffffff)|0xff000000;x.putImageData(img,0,0);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.97));return Array.from(new Uint8Array(await b.arrayBuffer()));});
-  const photoBytes=Buffer.from(photo);assert.ok(photoBytes.length>10*1024*1024,'test photo is above the 10 MB limit: '+photoBytes.length);
+  // Drawn in a blank tab and handed over as one string: as a list of 19 million numbers from the form's own page it
+  // took up to a minute and once lost the page ("Execution context was destroyed").
+  const blank=await context.newPage();
+  const photoBytes=Buffer.from(await blank.evaluate(()=>{const c=document.createElement('canvas');c.width=4800;c.height=3600;const x=c.getContext('2d');const img=x.createImageData(c.width,c.height);const d=new Uint32Array(img.data.buffer);for(let i=0;i<d.length;i++)d[i]=(Math.random()*0xffffff)|0xff000000;x.putImageData(img,0,0);return c.toDataURL('image/jpeg',0.97).split(',')[1];}),'base64');
+  await blank.close();
+  assert.ok(photoBytes.length>10*1024*1024,'test photo is above the 10 MB limit: '+photoBytes.length);
   const photoBefore=starts;await page.locator('input[type=file]').setInputFiles({name:'camera.jpg',mimeType:'image/jpeg',buffer:photoBytes});await send();await visible('.jobs-done h2');
   assert.equal(starts,photoBefore+1);const declaredPhoto=startedBodies.at(-1).files;
   assert.equal(declaredPhoto.length,1);assert.equal(declaredPhoto[0].mime,'image/jpeg');assert.equal(declaredPhoto[0].size,uploadSizes.at(-1));
@@ -143,11 +167,11 @@ try {
   assert.equal(await details.getAttribute('href'),'/en-in/jobs/privacy');assert.equal(await details.getAttribute('target'),'_blank');
   await page.locator('#quick-name').fill('Draft Test');await page.locator('#quick-phone').fill('9999900001');await tick();
   const [notice]=await Promise.all([page.context().waitForEvent('page'),details.click()]);
-  await notice.locator('main a.jobs-submit').waitFor();
+  await notice.locator('main a.jobs-submit').waitFor();await ready(notice);
   await Promise.all([notice.waitForEvent('close',{timeout:5000}),notice.locator('main a.jobs-submit').click()]);
   assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
   // In the same tab, Back to Apply returns to a restored draft.
-  await page.goto(origin+'/en-in/jobs/privacy');await page.locator('h1').waitFor();
+  await open('/en-in/jobs/privacy');await page.locator('h1').waitFor();
   assert.equal(await page.locator('main a[href="/en-in/privacy#job-seekers"]').count(),1);
   await page.locator('main a.jobs-submit').click();await page.waitForURL('**/en-in/jobs/apply**');await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Draft Test');
   assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');assert.equal(await page.locator('#quick-phone').inputValue(),'9999900001');
@@ -164,7 +188,7 @@ try {
   assert.equal(await page.locator('[data-step=work] .is-selected').textContent(),'आईटीआई ट्रेड');
   assert.ok(await page.locator('[data-step=trade] .is-selected').count());
   for(const locale of ['hi-in','hi-latn-in']) {
-    await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/apply'+complete);await page.locator('#quick-name').fill('Draft Test');await page.locator('#quick-phone').fill('9999900001');await tick();await page.reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Draft Test');assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');
+    await page.evaluate(()=>sessionStorage.clear());await open('/'+locale+'/jobs/apply'+complete);await page.locator('#quick-name').fill('Draft Test');await page.locator('#quick-phone').fill('9999900001');await tick();await reload();await page.waitForFunction(()=>document.querySelector('#quick-name')?.value==='Draft Test');assert.equal(await page.locator('#quick-name').inputValue(),'Draft Test');
   }
   // Route props prefill category answers and preserve intake tagging.
   for (const [slug, step, label] of [['freshers','experience','fresher'],['10th-pass','education','10th'],['12th-pass','education','12th']]) {
@@ -238,6 +262,8 @@ try {
   async function requirement(){
     await pill('roles','Packing').click();await pill('headcountBand','50 to 99').click();
     await page.locator('#siteState').selectOption('UK');await page.locator('#siteCity').fill('SIDCUL Haridwar');
+    // Leaving the field closes its suggestions, which otherwise cover the line below once the place list has loaded.
+    await page.locator('#siteCity').blur();await page.locator('.site-suggest-list').waitFor({state:'hidden'});
     // Start and duration are optional, behind one line (a restored draft that has them shows them already).
     const more=page.locator('.crew-more-open');if(await more.count())await more.click();
     await pill('startWindow','In 2 to 4 weeks').click();await pill('durationBand','Ongoing').click();
@@ -257,10 +283,10 @@ try {
     assert.equal(await pill('roles','Packing').getAttribute('aria-pressed'),'true');
     await pill('roles','Packing').click();
     await requirement();await tick();
-    await page.reload();await page.waitForFunction(()=>document.querySelector('#siteCity')?.value==='SIDCUL Haridwar');
+    await reload();await page.waitForFunction(()=>document.querySelector('#siteCity')?.value==='SIDCUL Haridwar');
     assert.equal(await page.locator('[data-draft-notice]').count(),0,'restored silently');
     assert.equal(await page.locator('#siteCity').inputValue(),'SIDCUL Haridwar');assert.equal(await pill('roles','Packing').getAttribute('aria-pressed'),'true');
-    await page.evaluate(key=>sessionStorage.removeItem(key),query?'vayasya-assessment-draft':'vayasya-contact-draft');await page.reload();await page.locator('#siteCity').waitFor();
+    await page.evaluate(key=>sessionStorage.removeItem(key),query?'vayasya-assessment-draft':'vayasya-contact-draft');await reload();await page.locator('#siteCity').waitFor();
     await requirement();await page.locator('.crew-form button[type=submit]').click();await page.locator('#name').waitFor();
     assert.ok((await page.locator('.crew-recap').textContent()).includes('Work: Packing'));
     await page.locator('.crew-form button[type=submit]').click();await visible('#name');
@@ -276,18 +302,19 @@ try {
     for(const key of ['qualified','priority','outOfScope']) assert.equal(key in body,false);
     assert.doesNotMatch(await page.locator('main').textContent(),/qualified|out of scope/i);
   }
-  // The call back (contract 1.4.0): one button on the page; its four fields open in a dialog, sent as requestType callback.
+  // The call back (contract 1.4.0): one row of the "Or talk to us" card; its four fields open in a dialog, sent as requestType callback.
   await page.evaluate(()=>sessionStorage.clear());
   await open('/en-in/services/factory-labour');
   // A service page's hero now carries Request a crew, not only the job seekers' line.
   await page.locator('main section').first().locator('a[href="/en-in/contact"]').click();await page.waitForURL('**/en-in/contact');
-  const callBack=page.getByRole('button',{name:'Request a call back'});
+  const callBack=page.getByRole('button',{name:'Call me back'});
   await callBack.waitFor();
   {
     // The page shows one form: the call-back fields are not on it until asked for.
     assert.equal(await page.locator('#cb-name').count(),0);
-    const [cb,full]=await Promise.all([callBack.evaluate(el=>el.getBoundingClientRect().top),page.locator('.crew-form').evaluate(el=>el.getBoundingClientRect().top)]);
-    assert.ok(cb<full,'call back before the form on a phone');
+    // On a phone both doors, the form and WhatsApp, are offered before the form itself.
+    const [doors,full]=await Promise.all(['.talk-doors','.crew-form'].map(s=>page.locator(s).evaluate(el=>el.getBoundingClientRect().top)));
+    assert.ok(doors<full,'both doors before the form on a phone');assert.equal(await page.locator('.talk-doors a:visible').count(),2);
     await callBack.click();
     const dialog=page.getByRole('dialog');await dialog.waitFor();
     assert.ok((await dialog.textContent()).includes('within one working day'));
@@ -315,7 +342,7 @@ try {
     // Closed, the page says it was sent, in place of the button; the full form is still there.
     await dialog.getByRole('button',{name:'Close',exact:true}).first().click();await dialog.waitFor({state:'detached'});
     assert.equal(await callBack.count(),0);
-    assert.ok((await page.locator('.callback [role=status]').textContent()).includes('REQ-20261016-1A2B3C4D'));
+    assert.ok((await page.locator('.talk-callback [role=status]').textContent()).includes('REQ-20261016-1A2B3C4D'));
     assert.ok(await page.locator('.crew-form #roles').isVisible());
   }
   // A place page's link carries its market into the call back too, and the full form still gets its prefill.
@@ -323,15 +350,15 @@ try {
   await page.evaluate(()=>sessionStorage.clear());await page.goto('about:blank');
   await open('/en-in/contact#location=haridwar&name=Callback%20Place');
   await page.waitForFunction(()=>document.querySelector('#siteCity')?.value==='Haridwar');
-  await page.getByRole('button',{name:'Request a call back'}).click();
+  await page.getByRole('button',{name:'Call me back'}).click();
   assert.equal(await page.locator('#cb-name').inputValue(),'Callback Place');
   await page.locator('#cb-company').fill('Place Company');
   await page.locator('#cb-phone').fill('9999900004');await page.locator('#cb-headcountBand').selectOption('50-99');
-  await page.getByRole('dialog').locator('button[type=submit]').click();await page.locator('.callback [role=status]').waitFor();
+  await page.getByRole('dialog').locator('button[type=submit]').click();await page.locator('.talk-callback [role=status]').waitFor();
   assert.equal(contactBodies.at(-1).pageCluster,'haridwar');assert.equal(contactBodies.at(-1).requestType,'callback');
   // The other requests have their own questions: no call back there.
-  for(const type of ['assessment','compliance']){await open('/en-in/contact?type='+type);await page.locator('.crew-form').waitFor();assert.equal(await page.locator('.callback').count(),0,type);}
-  console.log('Call back: a button beside the form opens a dialog with four fields, sent as requestType callback with the page market; service heroes link to Request manpower');
+  for(const type of ['assessment','compliance']){await open('/en-in/contact?type='+type);await page.locator('.crew-form').waitFor();assert.equal(await page.locator('.talk-callback').count(),0,type);}
+  console.log('Call back: a row beside the form opens a dialog with four fields, sent as requestType callback with the page market; service heroes link to Request manpower');
   // Minimum wage rate alerts: a line and a button under the rates; the email field opens in a dialog.
   await open('/en-in/minimum-wages/uttarakhand');
   {
@@ -425,11 +452,11 @@ try {
   await page.locator('.crew-form button[type=submit]').click();await visible('[role=status] h2');
   assert.equal(contactBodies.at(-1).pageCluster,'haridwar');assert.equal(contactBodies.at(-1).siteState,'UK');
   for(const key of ['startWindow','durationBand','shiftPattern','sitePincode','details']) assert.equal(key in contactBodies.at(-1),false,key);
-  // Job seekers who land here get one quiet line to /jobs (every market), in the language they last
+  // Job seekers who land here get one quiet line in the footer to /jobs (every market), in the language they last
   // picked, else English: never the neutral picker URL, which the client router cannot enter.
-  await open('/en-in/contact');assert.equal(await page.locator('main a[href="/en-in/jobs"]').count(),1);
+  await open('/en-in/contact');assert.equal(await page.locator('.footer-jobs-door a[href="/en-in/jobs"]').count(),1);
   await context.addCookies([{name:'vspl_lang',value:'hi-IN',url:origin}]);
-  await open('/en-in/contact');await page.locator('main a[href="/hi-in/jobs"]').waitFor();
+  await open('/en-in/contact');await page.locator('.footer-jobs-door a[href="/hi-in/jobs"]').waitFor();
   assert.equal(await page.locator('a[href="/jobs"]').count(),0);
   await context.clearCookies({name:'vspl_lang'});
   console.log('Request manpower: two steps, three required answers with the rest behind one line, drafts stay separate, prefills from links and the Haridwar hub, no lead flags on the page');
@@ -452,19 +479,20 @@ try {
     ['Haridwar ad click', null, {country:'IN'}, '/en-in/jobs?utm_campaign=search_jobs&cluster=haridwar', 'haridwar', '/en-in/jobs/haridwar', 'Laksar'],
   ]) {
     const visitor=await browser.newContext({viewport:{width:390,height:844}});
-    await visitor.route('**/_t/**',r=>r.abort());await visitor.route('**/_vercel/insights/**',r=>r.abort());
+    await sealed(visitor);
     // Outside the 10% holdout, which sees the neutral site (the draw is Math.random at session start).
     await visitor.addInitScript(()=>{Math.random=()=>0.5;});
     await visitor.route('**/api/context',r=>r.fulfill({json:geo ?? {}}));
     if (cookie) await visitor.addCookies([{name:'vs_geo',value:cookie,url:origin}]);
     const v=await visitor.newPage();v.on('pageerror',e=>errors.push(e.message));
-    await v.goto(origin+landing);
-    // The list's first market on screen (CSS order, not DOM order).
-    const first=()=>v.evaluate(()=>[...document.querySelectorAll('main .ctx-j > [data-m]')].sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0]?.getAttribute('data-m'));
-    await v.waitForFunction((m)=>[...document.querySelectorAll('main .ctx-j > [data-m]')].sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top)[0]?.getAttribute('data-m')===m,market,{timeout:8000});
-    assert.equal(await first(),market,label+': first in the list');
-    assert.equal(await v.locator('main a.jobs-submit:visible').getAttribute('href'),apply,label+': Apply');
-    assert.equal(await v.locator('main a.jobs-submit:visible').count(),1,label+': one Apply');
+    await v.goto(origin+landing);await ready(v);
+    // The list's first market on screen (CSS order, not DOM order): the visitor's state leads, their market first in it.
+    await v.locator('main .phone-fold-summary').first().click();
+    await v.waitForFunction((m)=>[...document.querySelectorAll('main .jobs-state-markets > [data-m]')].map(el=>({m:el.getAttribute('data-m'),box:el.getBoundingClientRect()})).sort((a,b)=>a.box.top-b.box.top||a.box.left-b.box.left)[0]?.m===m,market,{timeout:8000})
+      .catch(()=>assert.fail(label+': '+market+' is not first in the list'));
+    // The hero's Apply, the line under the open jobs, or both (it depends on where the openings are): each shows one link, all to one form.
+    const applies=await v.locator('main .ctx-apply').evaluateAll(els=>els.map(el=>[...el.querySelectorAll('a')].filter(a=>a.offsetParent).map(a=>a.getAttribute('href'))).filter(shown=>shown.length));
+    assert.ok(applies.length>0,label+': Apply');for(const shown of applies)assert.deepEqual(shown,[apply],label+': one Apply');
     // The form with no market of its own asks the decided market's areas.
     await v.goto(origin+'/en-in/jobs/apply?work=any&experience=fresher&education=12th&shift=day&start=now');
     await v.locator('[data-step=area]').getByText(areaLabel,{exact:false}).first().waitFor({timeout:8000});
@@ -473,11 +501,11 @@ try {
   // A tap on the "Jobs in" row is the visitor's pick: the page stays, the form asks that market's areas.
   {
     const visitor=await browser.newContext({viewport:{width:390,height:844}});
-    await visitor.route('**/_t/**',r=>r.abort());await visitor.route('**/_vercel/insights/**',r=>r.abort());
+    await sealed(visitor);
     await visitor.route('**/api/context',r=>r.fulfill({json:{}}));
     await visitor.addInitScript(()=>{Math.random=()=>0.5;});
     const v=await visitor.newPage();v.on('pageerror',e=>errors.push(e.message));
-    await v.goto(origin+'/en-in/jobs/10th-pass?work=any&experience=fresher&shift=day&start=now');
+    await v.goto(origin+'/en-in/jobs/10th-pass?work=any&experience=fresher&shift=day&start=now');await ready(v);
     assert.equal(await v.locator('.ctx-jrow > [data-m]:visible').count(),11,'every market before anything is known');
     await v.locator('.ctx-jrow > [data-m="bengaluru"]').click();
     assert.equal(new URL(v.url()).pathname,'/en-in/jobs/10th-pass');

@@ -2184,20 +2184,19 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .openings-apply .ctx-apply {
   display: inline;
 }
+/* Reordered by the visitor's place: every state has the same rule and space above
+   it, and those of whichever comes first are clipped (20px + 1px). */
 .jobs-states {
   display: grid;
+  margin-top: -21px;
+  clip-path: inset(21px -8px -8px);
 }
 .jobs-state {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 6px 32px;
   padding-block: 20px;
-}
-.jobs-state + .jobs-state {
   border-top: 1px solid var(--border);
-}
-.jobs-state:first-child {
-  padding-top: 0;
 }
 .jobs-state h3 {
   color: var(--muted-foreground);

@@ -179,13 +179,17 @@ export async function JobsPage({ locale }: { locale: Locale }) {
             <p className="jobs-index-intro">{c.whereIntro}</p>
           </div>
           <PhoneFold summary={c.whereHeading}>
-            <div className="jobs-states">
-              {states.map((state) => (
-                <div key={state} className="jobs-state">
-                  <h3>{STATE_NAMES[state]?.[jl] ?? state}</h3>
-                  <MarketList items={markets.filter((m) => m.state === state).sort((a, b) => Number(a.cluster === a.state) - Number(b.cluster === b.state))} side="jobs" surface="jobs-index" className="jobs-state-markets" />
-                </div>
-              ))}
+            {/* The visitor's state first (.ctx-jg), and their market first inside it (MarketList's .ctx-j). */}
+            <div className="ctx-jg jobs-states">
+              {states.map((state) => {
+                const own = markets.filter((m) => m.state === state).sort((a, b) => Number(a.cluster === a.state) - Number(b.cluster === b.state));
+                return (
+                  <div key={state} className="jobs-state" data-ms={own.map((m) => m.cluster).join(" ")}>
+                    <h3>{STATE_NAMES[state]?.[jl] ?? state}</h3>
+                    <MarketList items={own} side="jobs" surface="jobs-index" className="jobs-state-markets" />
+                  </div>
+                );
+              })}
             </div>
           </PhoneFold>
         </div>

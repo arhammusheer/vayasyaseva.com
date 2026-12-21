@@ -112,7 +112,12 @@ Both words are search terms in their own right: keep "SIDCUL" and "Haridwar" tog
 ## 3. Visual rules not covered by `/brand`
 
 - Gold is the only accent; keep it under 20% of the visible surface. Use Gold 700 for text on light backgrounds.
-- Buttons use an 8px radius, never pills. The large button on the closing gold strip uses 14px at 56px high, the same proportion as the product kit's 8px at 32px.
+- Controls follow the Vayasya product kit (owner, 22 Dec 2026). The corner is a quarter of the height: `--corner-s` 8px (up to 38px high), `--corner-m` 10px (40 to 46), `--corner-l` 12px (48 to 54), `--corner-xl` 14px (56 and up). Fields take the same corner as a button of their height. Never pills.
+- Gold buttons are medium weight and flat, with a light top edge. A hover changes the colour; a press gives a little (98.5%). Nothing lifts.
+- A field in use has a Gold 600 edge and a soft gold halo.
+- Quiet sections sit on the warm canvas (`--canvas`), never a cool grey. Lines are ink at low strength (`--border`, `--line-strong` on fields); neutral parts of a figure use `--fill-light` and `--fill-mid`.
+- Three speeds of movement: `--motion-fast` 120ms (hover, press), `--motion-base` 160ms (a change in place), `--motion-slow` 220ms (something arriving), all on `--motion-ease`.
+- No drawn sample documents on the site (owner, 22 Dec 2026).
 - Prefer photography of real industrial sites. No stock handshakes.
 - Icons come from lucide-react. The only exceptions are third-party marks (such as LinkedIn), drawn inline.
 

@@ -29,7 +29,7 @@ import { TURNSTILE_SCRIPT_URL } from "@/lib/turnstile";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const field =
-  "mt-2 h-12 rounded-lg border-neutral-300 bg-background px-4 text-base text-foreground shadow-none placeholder:text-neutral-400 focus-visible:border-gold-500 focus-visible:ring-gold-500/25 md:text-base";
+  "mt-2 h-12 rounded-(--corner-l) border-input bg-background px-4 text-base text-foreground shadow-none placeholder:text-neutral-500 focus-visible:border-gold-600 focus-visible:ring-gold-500/25 md:text-base";
 
 /** name: the title ("Delhi rate alerts."); phrase: inside a sentence, where it differs ("the central sphere"). */
 export function RateAlertSignup({ state, name, phrase }: { state: string; name: string; phrase?: string }) {

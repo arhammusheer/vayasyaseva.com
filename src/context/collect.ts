@@ -41,13 +41,15 @@ export type Session = {
   holdout: boolean;
   /** Role pages viewed this session, by role (model 12). */
   work?: Record<string, number>;
+  /** The last page's place, or the state chosen on the manday rate (core.ts, ContextSignals.place). */
+  place?: { state?: string; market?: string };
   /** Roles the arrival named: ?work=, ?role=, role words in UTM tags. */
   workArrival?: string[];
 };
 
 export type CollectData = {
-  /** Neutral path → [market, audience (b, j, m), locale codes, wage page's market]. */
-  pages: Readonly<Record<string, readonly [string, string, string, string]>>;
+  /** Neutral path → [market, audience (b, j, m), locale codes, wage page's market, the state the page is about]. */
+  pages: Readonly<Record<string, readonly [string, string, string, string, string?]>>;
   /** Locale segment → locale tag ("hi-latn-in" → "hi-Latn-IN"). */
   segments: Readonly<Record<string, string>>;
   /** Locale code (as in `pages`) → locale tag. */
@@ -145,6 +147,9 @@ export function collectSignals(input: CollectInput, d: CollectData): { signals: 
     const role = path.indexOf("/jobs/") === 0 ? path.slice(6) : "";
     if (d.roles.indexOf(role) >= 0 && s.work) s.work[role] = (s.work[role] || 0) + 1;
   }
+  // The last page about a place says whose manday rate to show next.
+  if (entry && entry[4]) s.place = { state: entry[4] };
+  else if (pageMarket) s.place = { market: pageMarket };
   if (s.landing === undefined) s.landing = pageMarket || "";
 
   // Arrival: ?cluster=, the markets' words in UTM tags, who the ad is for.
@@ -227,6 +232,7 @@ export function collectSignals(input: CollectInput, d: CollectData): { signals: 
     holdout: s.holdout,
     work: { views: s.work, arrival: s.workArrival },
     workPick,
+    place: s.place,
   };
   return { signals, session: s, path, locale: pageLocale, picks };
 }

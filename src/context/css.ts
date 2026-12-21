@@ -20,12 +20,13 @@
  *   .ctx-jrow     "Jobs in" row: the jobs side and nearby when decided, every market when not
  *   .ctx-lang-bar.lang-k<N> / .ctx-lang-more   header language switch (N = bar size), More inside the bar;
  *                 links carry data-l (code) and data-fixed (q = bar, m = More) for the neutral split
+ *   .ctx-rate     one manday rate by state: [data-r=<region>]; the one marked data-fixed when no state is known
  *   .ctx-aud-jobs / .ctx-aud-default   a mixed page's actions for a job seeker / everyone else
  */
 
 const LANG_CODES = ["en", "hi", "hl", "pa", "kn"] as const;
 
-export function contextCss(markets: readonly string[], work?: { roles: readonly string[]; groups: Readonly<Record<string, string>> }): string {
+export function contextCss(markets: readonly string[], work?: { roles: readonly string[]; groups: Readonly<Record<string, string>> }, rates: readonly string[] = []): string {
   const r: string[] = [];
   const q = (v: string) => JSON.stringify(v);
   const not = (attr: string, values: readonly string[]) => values.map((v) => `:not([${attr}=${q(v)}])`).join("");
@@ -92,6 +93,10 @@ export function contextCss(markets: readonly string[], work?: { roles: readonly 
       if (g) [1, 2].forEach((n) => r.push(`html[data-ctx-w${n}=${q(role)}] .ctx-wg>[data-wg=${q(g)}]{order:${n}}`));
     }
   }
+
+  // The manday rate on /services: the visitor's state, else the fixed example.
+  if (rates.length) r.push(`html:not([data-ctx-rate]) .ctx-rate>[data-r]:not([data-fixed]){display:none}`);
+  for (const s of rates) r.push(`html[data-ctx-rate]:not([data-ctx-rate=${q(s)}]) .ctx-rate>[data-r=${q(s)}]{display:none}`);
 
   // Mixed pages (location pages): the jobs-first actions for a visitor read as a job seeker.
   r.push(`html:not([data-ctx-aud="jobs"]) .ctx-aud-jobs,html[data-ctx-aud="jobs"] .ctx-aud-default{display:none}`);

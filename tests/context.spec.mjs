@@ -207,6 +207,43 @@ test("attributes: header doors, Apply and the language switch follow the band", 
   assert.equal(p["data-ctx-lr-en"], "1");
 });
 
+test("manday rate: the state chosen or last read, then the market, then the IP's state", async () => {
+  const biz = { page: { audience: "business", locale: "en-IN", locales: ["en-IN"] } };
+  const rate = (over) => decide({ ...biz, ...over }).region.rate;
+  const geo = (state, market) => ({ country: "IN", state, market, level: "state" });
+  assert.equal(rate({}), undefined);
+  // A buyer's IP alone decides no market, but it is enough to pick the example.
+  assert.equal(rate({ geo: geo("KA", "bengaluru") }), "KA");
+  assert.equal(rate({ geo: geo("GJ") }), "GJ");
+  // A state with no published rate shows the fixed example.
+  assert.equal(rate({ geo: geo("TN") }), undefined);
+  // What they came for or read beats where they sit.
+  assert.equal(rate({ arrival: { param: "hyderabad" }, geo: geo("KA", "bengaluru") }), "TS");
+  assert.equal(rate({ arrival: { param: "hyderabad" }, place: { state: "UP" }, geo: geo("KA", "bengaluru") }), "UP");
+  assert.equal(rate({ place: { market: "bengaluru" }, geo: geo("UK", "haridwar") }), "KA");
+  // Delhi NCR is three states: the visitor's own when it is one of them.
+  assert.equal(rate({ place: { market: "delhi-ncr" }, geo: geo("DL", "delhi-ncr") }), "DL");
+  assert.equal(rate({ place: { market: "delhi-ncr" }, geo: geo("KA", "bengaluru") }), "HR");
+  // The holdout is about markets put first; everyone gets their state's rate.
+  const held = decide({ ...biz, holdout: true, geo: geo("KA", "bengaluru") });
+  assert.deepEqual([held.region.rate, held.sides.business], ["KA", []]);
+
+  // Every page about a place names it, and it lasts to the next page.
+  const view = (pathname, session = null) => collectSignals({ now: NOW, pathname, search: "", cookie: "", session, languages: [], random: 0.5 }, collectData());
+  const after = (path) => view("/en-in/services", view(path).session).signals.place;
+  assert.deepEqual(after("/en-in/holidays/karnataka"), { state: "KA" });
+  assert.deepEqual(after("/en-in/minimum-wages/uttar-pradesh"), { state: "UP" });
+  assert.deepEqual(after("/en-in/locations/delhi-ncr/noida-greater-noida"), { state: "UP" });
+  assert.deepEqual(after("/en-in/locations/hyderabad"), { market: "hyderabad" });
+  assert.equal(after("/en-in/about"), undefined);
+
+  // The page has a rate for every state the context can name, and every market leads to one.
+  const { rateStates } = await importTs("src/content/manday-cost.ts");
+  assert.deepEqual(rateStates().map((r) => r.region).sort(), [...T.rates.states].sort());
+  for (const m of T.markets) assert.ok(T.rates.market[m].length, m);
+  for (const r of T.rates.states) assert.ok(bootCss().includes(`[data-ctx-rate="${r}"]`), r);
+});
+
 test("boot script: self-contained, runs before paint and sets the attributes", () => {
   const run = (url, cookie, languages = ["en-IN"]) => {
     const u = new URL(url);

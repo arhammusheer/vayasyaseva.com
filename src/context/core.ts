@@ -76,6 +76,8 @@ export type ContextSignals = {
   /** Work this session: role pages viewed (by role) and the roles the arrival named (?work=, ?role=, UTM words). */
   work?: { views?: Readonly<Record<string, number>>; arrival?: readonly string[] };
   /** The jobs form's work answer (vs_ctx cookie). */
+  /** The last place this visit was about: the state chosen on the manday rate, or the last page read that belongs to a state or market. */
+  place?: { state?: string; market?: string };
   workPick?: { role: string; at: number };
 };
 
@@ -122,6 +124,8 @@ export type ContextTables = {
   markets: readonly string[];
   /** Which sides each market has a published page on. */
   surfaces: Readonly<Record<string, { business?: boolean; jobs?: boolean }>>;
+  /** The states we have a manday rate for, and each market's states among them, the one to show first leading. */
+  rates: { states: readonly string[]; market: Readonly<Record<string, readonly string[]>> };
   /** The market whose page stands in for one with no page on a side. */
   standIn: Readonly<Record<string, Partial<Record<Side, string>>>>;
   /** Markets near a state no market covers, or near a market with no jobs side (job seekers). */
@@ -167,6 +171,8 @@ export type VisitorContext = {
     parts: Partial<Record<Family, number>>;
     /** The IP's state, kept even where no market covers it. */
     state?: string;
+    /** The state whose manday rate to show (/services): the visitor's own choice or last page, else their market's, else the IP's. Not a market, so the holdout gets it too. */
+    rate?: string;
     /** Markets near the visitor when theirs has no jobs side (or none covers their state): an order hint, never a decision. */
     nearby: string[];
   };
@@ -318,6 +324,14 @@ export function resolveContext(s: ContextSignals, t: ContextTables): VisitorCont
     return out.slice(0, 2);
   };
 
+  // Whose manday rate to show. A market in several states (Delhi NCR) goes by the IP's state when it is one of them.
+  const rated = (r: string | undefined) => (r && t.rates.states.indexOf(r) >= 0 ? r : undefined);
+  const rateOf = (m: string | undefined) => {
+    const own = (m && t.rates.market[m]) || [];
+    return s.geo?.state && own.indexOf(s.geo.state) >= 0 ? s.geo.state : own[0];
+  };
+  const rate = rated(s.place?.state) ?? rateOf(s.place?.market) ?? rateOf(lead) ?? rated(s.geo?.state);
+
   /* ---------- Which language ---------- */
   // The picker's precedence (PLAN §6.4, owner directions of 17 Oct 2026):
   // the picked language; with no pick and no intent, the region's set
@@ -417,6 +431,7 @@ export function resolveContext(s: ContextSignals, t: ContextTables): VisitorCont
       share,
       parts: lead ? (parts[lead] ?? {}) : {},
       state: s.geo?.state,
+      rate,
       nearby: nearby.filter((m) => markets.indexOf(m) < 0),
     },
     sides: { business: side("business"), jobs: side("jobs") },

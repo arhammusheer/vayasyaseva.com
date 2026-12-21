@@ -18,8 +18,10 @@ import { Phrase, wordy } from "@/components/reference/primitives";
 /**
  * /labour-welfare-fund: the Labour Welfare Fund of every state the wage
  * pages cover, from the employer dues in src/content/statutory.ts. One
- * table to compare, then a short section per state (its own heading, for
- * "labour welfare fund <state>" searches) with the cited documents.
+ * table to compare, then a short section for each state without a page of
+ * its own, with the cited documents. A state with its own page has no
+ * section here (22 Dec 2026): the hub's sections were taking "labour
+ * welfare fund <state>" searches from the state pages.
  */
 
 export function lwfMetadata() {
@@ -101,6 +103,7 @@ export function LabourWelfareFundPage() {
   const funds = stateFunds();
   const names = funds.map((f) => f.name);
   const faqs = l.faqs(funds);
+  const pageless = funds.filter((f) => !statePage(f.slug));
   return (
     <>
       <JsonLd data={webPageSchema({ name: l.title, description: l.description(names), url: localePath(LWF_PATH, "en-IN") })} />
@@ -130,6 +133,7 @@ export function LabourWelfareFundPage() {
                   <th scope="row">
                     {statePage(f.slug) ? (
                       <Link href={statePage(f.slug)!} className="wage-row-link">
+                        <span className="sr-only">Labour Welfare Fund in </span>
                         {f.name} <ArrowRight size={18} aria-hidden="true" />
                       </Link>
                     ) : (
@@ -165,13 +169,15 @@ export function LabourWelfareFundPage() {
           </Link>
         </p>
       </Section>
-      <Section id="by-state" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
-        <div className="lwf-states">
-          {funds.map((f) => (
-            <StateSection key={f.slug} fund={f} />
-          ))}
-        </div>
-      </Section>
+      {pageless.length > 0 && (
+        <Section id="by-state" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+          <div className="lwf-states">
+            {pageless.map((f) => (
+              <StateSection key={f.slug} fund={f} />
+            ))}
+          </div>
+        </Section>
+      )}
       <Faqs faqs={faqs} self={LWF_PATH}>
         <p className="method-back">
           <Link href={WAGE_HUB_PATH} className="text-link">

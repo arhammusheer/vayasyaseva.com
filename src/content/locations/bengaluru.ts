@@ -16,9 +16,10 @@ const RULES_LINK = { href: wageStatePath("karnataka"), label: "Karnataka minimum
 
 const KA_DUES = "Professional Tax is ₹200 a month on wages of ₹25,000 or more (₹300 in February), and the Labour Welfare Fund is ₹50 from the worker and ₹100 from the employer each year.";
 
-const wagesFaq = (zone: string): FaqItem => ({
+// Estates end the answer with the cost a day (wageZones) instead of the dues, which the linked wage page shows.
+const wagesFaq = (zone: string, dues = true): FaqItem => ({
   question: "Which minimum wage and rules apply?",
-  answer: `Karnataka's notification of 22 May 2026, by skill and zone; ${zone} ${KA_DUES}`,
+  answer: `Karnataka's notification of 22 May 2026, by skill and zone; ${zone}${dues ? ` ${KA_DUES}` : ""}`,
   link: RULES_LINK,
   category: "compliance",
 });
@@ -92,7 +93,7 @@ export const bengaluruPages: LocationCopy[] = [
     heading: "Labour contractor in Peenya Industrial Area.",
     lede: "Supervised manpower for Peenya's engineering and garment units, and for the Nelamangala warehouse belt beyond it.",
     paragraph:
-      "Peenya is Bengaluru's oldest large engineering base, on Tumakuru Road: about 1,461 acres of KIADB industrial area beside KSSIDC's Peenya Industrial Estate, notified as a Special Investment Region in 2025. Its units are mostly CNC machining, die-casting, fabrication, tooling and garments.",
+      "Peenya is Bengaluru's oldest large engineering base, on Tumakuru Road (NH 48). Its units are mostly CNC machining, die-casting, fabrication, tooling and garments.",
     faqs: [
       {
         question: "Do you supply contract labour in Peenya?",
@@ -104,13 +105,20 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "Yes. Shop-floor helpers, packers and material handlers for Peenya's units, and loading, picking and packing workers for the Nelamangala and Dabaspet warehouse belt.",
         category: "operations",
       },
-      wagesFaq("we confirm Peenya's zone for your address before pricing."),
+      wagesFaq("we confirm Peenya's zone for your address before pricing.", false),
       {
         question: "How do workers reach Peenya?",
         answer: "Most use the Green Line, which has five stations through the area, or buses on Tumakuru Road. Sites on the Nelamangala side need buses or company transport.",
         category: "operations",
       },
     ],
+    facts: [
+      { label: "Run by", value: "KIADB, a Special Investment Region since 2025" },
+      { label: "Size", value: "About 1,461 acres, Phases 1 to 4, beside KSSIDC's estate" },
+      { label: "Metro", value: "Green Line: Peenya, Peenya Industry, Jalahalli, Dasarahalli, Nagasandra" },
+    ],
+    // BBMP ward until KIADB became its township authority (SIR, June 2025): Zone 1 or 3 is unsettled, so both.
+    wageZones: { state: "karnataka", zones: ["zone-3", "zone-1"] },
     sources: [SRC.peenyaSir, SRC.msmeDi, SRC.greenLine, SRC.warehouse2026, SRC.kaWages],
   },
   {
@@ -125,7 +133,7 @@ export const bengaluruPages: LocationCopy[] = [
     heading: "Labour contractor in Bommasandra, Jigani and Attibele industrial areas.",
     lede: "Supervised manpower for the KIADB parks on Hosur Road and in Anekal taluk, up to the Tamil Nadu border.",
     paragraph:
-      "Bommasandra, Jigani and Attibele are KIADB industrial areas in Anekal taluk, along Hosur Road and the NICE Road, with KSSIDC estates among them. The belt leans to pharma, API and chemical units, with cold storage and a stone-cutting cluster in Jigani, and runs to the Tamil Nadu border at Attibele.",
+      "Bommasandra, Jigani and Attibele run south-east from the city to the Tamil Nadu border at Attibele. The belt leans to pharma, API and chemical units, with cold storage and a stone-cutting cluster in Jigani.",
     faqs: [
       {
         question: "Do you supply contract labour in Bommasandra, Jigani and Attibele?",
@@ -137,13 +145,19 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "The site's. Workers in Karnataka are paid at least Karnataka's rate for the zone, whatever state they live in.",
         category: "compliance",
       },
-      wagesFaq("these areas are in Zone 3."),
+      wagesFaq("these areas are in Zone 3.", false),
       {
         question: "Is there a metro to these sites?",
         answer: "To Bommasandra, yes: the Yellow Line ends at Hebbagodi and Bommasandra. Jigani and Attibele need buses or company transport.",
         category: "operations",
       },
     ],
+    facts: [
+      { label: "Run by", value: "KIADB, with KSSIDC estates among its parks" },
+      { label: "Roads", value: "Hosur Road (NH 44) and the NICE Road, Anekal taluk" },
+      { label: "Metro", value: "Yellow Line to Hebbagodi and Bommasandra" },
+    ],
+    wageZones: { state: "karnataka", zones: ["zone-3"] },
     sources: [SRC.investUrban, SRC.msmeDi, SRC.attibele, SRC.yellowLine, SRC.gba, SRC.kaWages],
   },
   {
@@ -157,7 +171,7 @@ export const bengaluruPages: LocationCopy[] = [
     heading: "Contract labour in Electronic City and Whitefield.",
     lede: "Supervised manpower for electronics and biotech units, and for the facility work of Bengaluru's large tech campuses.",
     paragraph:
-      "Electronic City and Whitefield are Bengaluru's two technology districts, at opposite ends of the city. Electronic City is an industrial township of about 903 acres run by its own authority, ELCITA; Whitefield grew around KIADB's Export Promotion Industrial Park. Both hold electronics and biotech units alongside large tech campuses.",
+      "Electronic City and Whitefield are Bengaluru's two technology districts, at opposite ends of the city. Both hold electronics and biotech units alongside large tech campuses, which need housekeeping, pantry and grounds teams as much as shop-floor hands.",
     faqs: [
       {
         question: "Do you supply contract labour in Electronic City and Whitefield?",
@@ -169,13 +183,18 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "Housekeeping, pantry and washroom teams, yes, with our supervisor checking the routine through the day. Security, no: it needs a private security agency licence, which we don't hold.",
         category: "operations",
       },
-      wagesFaq("Whitefield is Zone 1, and we confirm Electronic City's zone for your address before pricing."),
+      wagesFaq("Whitefield is Zone 1, and we confirm Electronic City's zone for your address before pricing.", false),
       {
         question: "How do workers reach these sites?",
         answer: "By metro: the Yellow Line serves Electronic City, and the Purple Line runs through Hoodi and Kundalahalli to Whitefield.",
         category: "operations",
       },
     ],
+    facts: [
+      { label: "Electronic City", value: "ELCITA township, about 903 acres, on the Yellow Line" },
+      { label: "Whitefield", value: "KIADB's EPIP, inside Greater Bengaluru, on the Purple Line" },
+    ],
+    wageZones: { state: "karnataka", zones: ["zone-3", "zone-1"] },
     sources: [SRC.elcita, SRC.msmeDi, SRC.eastCorp, SRC.yellowLine, SRC.purpleLine, SRC.gba, SRC.kaWages],
   },
   {
@@ -189,7 +208,7 @@ export const bengaluruPages: LocationCopy[] = [
     heading: "Labour contractor in Hoskote and Narasapura.",
     lede: "Supervised manpower for the eastern warehouse belt and the KIADB industrial area at Narasapura in Kolar district.",
     paragraph:
-      "East of the city, Hoskote took 46% of Bengaluru's warehouse leasing in the first half of 2026, mostly logistics and e-commerce. Narasapura, about 55 km out in Kolar district, is a KIADB industrial area of about 700 acres with a second phase notified, making automobile, smartphone and machinery components.",
+      "East of the city, Hoskote took 46% of Bengaluru's warehouse leasing in the first half of 2026, mostly logistics and e-commerce. Narasapura, with a second phase notified, makes automobile, smartphone and machinery components.",
     faqs: [
       {
         question: "Do you supply contract labour in Hoskote and Narasapura?",
@@ -201,13 +220,19 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "There is no metro, and Narasapura is about 15 km from Kolar and Malur stations. We plan company transport or housing for the workers with you before they start.",
         category: "operations",
       },
-      wagesFaq("Hoskote and Narasapura are in Zone 3."),
+      wagesFaq("Hoskote and Narasapura are in Zone 3.", false),
       {
         question: "How do we start?",
         answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
         category: "commercial",
       },
     ],
+    facts: [
+      { label: "Hoskote", value: "Warehousing on Old Madras Road (NH 75)" },
+      { label: "Narasapura", value: "KIADB, about 700 acres, 55 km out in Kolar district" },
+      { label: "Metro", value: "None: buses or company transport" },
+    ],
+    wageZones: { state: "karnataka", zones: ["zone-3"] },
     sources: [SRC.investRural, SRC.investKolar, SRC.narasapura, SRC.warehouse2026, SRC.strr, SRC.kaWages],
   },
 ];

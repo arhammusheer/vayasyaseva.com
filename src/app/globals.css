@@ -5853,6 +5853,102 @@ html:has(#apply) .ctx-apply .header-contact svg {
   color: var(--gold-700);
 }
 
+/* An estate at a glance (location pages): who runs it, the way in, the cost a day. Ruled rows under the place name. */
+.loc-facts {
+  margin-top: 20px;
+  border-top: 1px solid var(--foreground);
+}
+.loc-facts > div {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.loc-facts dt {
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.loc-facts dd {
+  margin-top: 2px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.loc-facts .is-key dd {
+  font-family: var(--stack-display);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--gold-700);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dated steps (PT Karnataka): a ruled track, read down on phones and across from 900px. */
+.ref-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  counter-reset: none;
+}
+.ref-steps > li {
+  position: relative;
+  padding: 18px 0 20px 44px;
+  border-top: 1px solid var(--border);
+}
+.ref-steps > li:first-child {
+  border-top-color: var(--foreground);
+}
+.ref-steps .n {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--foreground);
+  border-radius: 999px;
+  font-family: var(--font-data);
+  font-size: 13px;
+}
+.ref-steps .when {
+  font-family: var(--stack-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.ref-steps .what {
+  margin-top: 4px;
+  font-weight: 600;
+}
+.ref-steps .detail {
+  margin-top: 6px;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.ref-steps .is-key .n {
+  border-color: var(--gold-500);
+  background: var(--gold-500);
+}
+.ref-steps .is-key .when {
+  color: var(--gold-700);
+}
+@media (min-width: 900px) {
+  .ref-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+    border-top: 1px solid var(--foreground);
+  }
+  .ref-steps > li,
+  .ref-steps > li:first-child {
+    padding: 20px 0 0;
+    border-top: 0;
+  }
+  .ref-steps .n {
+    position: static;
+    margin-bottom: 14px;
+  }
+}
+
 /* A section: heading left, body right on wide screens (the wage pages' split). */
 .ref-split {
   display: grid;

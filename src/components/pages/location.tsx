@@ -13,7 +13,7 @@ import { isPaused, linkable } from "@/content/registry";
 import { JsonLd, pageUrl, webPageSchema } from "@/lib/structured-data";
 import { JOBS_AREA_LABEL, marketSurfaces } from "@/context/surfaces";
 import { locationCopyIn, locationPages, type LocationCopy } from "@/content/locations";
-import { estatePath, jobsHubPath, locationPath } from "@/content/registry/identifiers";
+import { estatePath, jobsHubPath, locationPath, wageStatePath } from "@/content/registry/identifiers";
 import { JobsLink } from "@/components/i18n/jobs-link";
 import { localePath, localizeHref, locales, type Locale } from "@/lib/i18n";
 import { MARKET_IDS as MARKET_ORDER } from "@/markets/index";
@@ -22,6 +22,8 @@ import { PausedNotice } from "@/components/sections/paused-notice";
 import { StateReference } from "@/components/sections/state-reference";
 import { serviceMarketPath } from "@/content/service-markets";
 import { businessPhone, businessPhoneHref } from "@/content/business-contact";
+import { costStateOf, startingRate } from "@/content/worker-cost-states";
+import { defaultSettings, minimumPay, workerCost } from "@/content/worker-cost";
 
 const pathOf = (p: LocationCopy) => (p.estate ? estatePath(p.cluster, p.estate) : locationPath(p.cluster));
 
@@ -74,6 +76,31 @@ function areaLinks(areas: LocationCopy["areas"]) {
  * both orders are in the HTML and the visitor context shows the jobs-first
  * one to a visitor it reads as a job seeker (src/context/css.ts).
  */
+/**
+ * "An unskilled worker costs about ₹1,190 a day here": the minimum wage of
+ * the place's zone with what the law adds, a month ÷ 26, the same figure as
+ * the wage page's "What one worker costs you" and /ctc-calculator.
+ */
+function zoneCosts(wz: NonNullable<LocationCopy["wageZones"]>): { zone: string; day: string }[] | null {
+  const state = costStateOf(wz.state);
+  if (!state) return null;
+  const rupees = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+  const days = wz.zones.flatMap((id) => {
+    const zone = state.zones.find((z) => z.id === id);
+    if (!zone) return [];
+    const rate = startingRate(state, id, "unskilled");
+    const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSettings(state.rules));
+    return [{ zone: zone.name, day: rupees(r.day) }];
+  });
+  if (days.length === 0) return null;
+  return days;
+}
+
+function costSentence(days: { zone: string; day: string }[]): string {
+  const cost = days.length === 1 ? `about ${days[0].day} a day` : `about ${days.map((d) => `${d.day} a day in ${d.zone}`).join(" and ")}`;
+  return `With EPF, ESIC, bonus, leave and holidays, an unskilled worker costs ${cost}. Our rate per manday covers those dues.`;
+}
+
 export function LocationPage({ page: source, locale = "en-IN" }: { page: LocationCopy; locale?: Locale }) {
   // The registry builds a language only where the region's copy has it; never serve English under another language's URL.
   if (locale !== "en-IN" && !source.translations?.[locale]) throw new Error(`${pathOf(source)} has no ${locale} translation; write it or remove ${locale} from LOCATION_LOCALES`);
@@ -82,6 +109,14 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
   const path = pathOf(page);
   const url = localePath(path, locale);
   const crewHref = `/contact#location=${page.placeId}`;
+  // English only: the cost a day ends the wages answer (the one linking the state's wage page).
+  const days = locale === "en-IN" && source.wageZones ? zoneCosts(source.wageZones) : null;
+  const cost = days ? costSentence(days) : null;
+  const facts =
+    locale === "en-IN" && source.facts
+      ? [...source.facts, ...(days ? [{ label: days.length > 1 ? "An unskilled worker costs, by zone" : "An unskilled worker costs", value: `${days.map((d) => d.day).join(" to ")} a day`, key: true }] : [])]
+      : [];
+  const faqs = cost ? page.faqs.map((f) => (f.link?.href === wageStatePath(source.wageZones!.state) ? { ...f, answer: `${f.answer} ${cost}` } : f)) : page.faqs;
   // The jobs market for this page's job seekers: the region's, unless the
   // estate lies in a jobs market of its own (Kapurthala in the Jalandhar region).
   const jobsMarket = page.jobsMarket ?? page.cluster;
@@ -160,7 +195,19 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
       )}
       <Section className="border-t border-border">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
-          <p className="eyebrow text-gold-700">{locale === "en-IN" ? page.name.toUpperCase() : page.name}</p>
+          <div>
+            <p className="eyebrow text-gold-700">{locale === "en-IN" ? page.name.toUpperCase() : page.name}</p>
+            {facts.length > 0 && (
+              <dl className="loc-facts" aria-label={`${page.name} at a glance`}>
+                {facts.map((f) => (
+                  <div key={f.label} className={"key" in f ? "is-key" : undefined}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
           <div>
             <p className="text-xl leading-relaxed sm:text-2xl">
               {before}
@@ -202,7 +249,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
           </div>
         </div>
       </Section>
-      <FaqSection title={ui.faqHeading} variant="subtle" items={page.faqs} open more={{ href: FAQ_PATH, label: ui.moreFaqs }} />
+      <FaqSection title={ui.faqHeading} variant="subtle" items={faqs} open more={{ href: FAQ_PATH, label: ui.moreFaqs }} />
       <CtaBlock locale={locale} href={crewHref} />
     </>
   );

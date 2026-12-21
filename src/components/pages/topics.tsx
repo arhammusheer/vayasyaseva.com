@@ -2,7 +2,7 @@ import Link from "@/components/i18n/link";
 import { Section } from "@/components/layout/section";
 import { Doors } from "@/components/pages/minimum-wages";
 import { BonusCalculator, EpfCalculator, EsicCalculator, GratuityCalculator, KarnatakaPtCalculator, type BonusPlace } from "@/components/reference/calculators";
-import { BonusCalendar, EpfSplit, EsicPeriods, GratuityStairs, KarnatakaPtYear } from "@/components/reference/figures";
+import { BonusCalendar, DatedSteps, EpfSplit, EsicPeriods, GratuityStairs, KarnatakaPtYear } from "@/components/reference/figures";
 import { Phrase, RefSection, RefWide, RuleGroups, TopicEnd, TopicHero, wordy } from "@/components/reference/primitives";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
@@ -15,7 +15,7 @@ import { costStates } from "@/content/worker-cost-states";
 import { WorkerCostCalculator } from "@/components/reference/worker-cost-calculator";
 import { headlineTable, wageStates } from "@/content/wages";
 import { wageStatePath } from "@/content/registry/identifiers";
-import { karnatakaPtTopic, professionalTaxTopic } from "@/content/topics/professional-tax";
+import { karnatakaPtSteps, karnatakaPtTopic, professionalTaxTopic } from "@/content/topics/professional-tax";
 import { ptHubOnly, ptNotLevied, ptStates } from "@/content/pt";
 import { PT_STATE_SLUGS, ptStatePath } from "@/content/registry/identifiers";
 import type { TopicPage } from "@/content/topics/types";
@@ -127,6 +127,9 @@ export function KarnatakaPtPage() {
       <Hero topic={t} />
       <RefWide id="year" heading="₹2,500 a year, in twelve parts." intro="The financial year from April: the same ₹200 each month, and ₹300 in February to reach the Constitution's limit.">
         <KarnatakaPtYear />
+      </RefWide>
+      <RefWide id="steps" heading="Four dates in the employer's year." intro="Register once; then the same three dates every year, all on the Commercial Taxes Department's portal.">
+        <DatedSteps steps={karnatakaPtSteps} keyStep={1} label="Professional Tax in Karnataka, step by step" />
       </RefWide>
       <RefSection id="calculator" heading="Work it out." intro="For one worker's salary in a month." subtle>
         <KarnatakaPtCalculator />

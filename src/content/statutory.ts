@@ -307,6 +307,14 @@ const baseSources: StatutorySource[] = [
     url: "https://gst.karnataka.gov.in/Othertaxlaws/PTRULES27012020ason31032019.pdf",
   },
   {
+    id: "ka-pt-exempt-2023",
+    title: "Karnataka professional tax exemptions: persons with a 40% or more disability, the armed forces and central armed police, and other notified classes (TeamLease RegTech summary of the notification)",
+    number: "FD 09 CPT 2023",
+    date: "2023-07-13",
+    authority: "Finance Department, Government of Karnataka (via TeamLease RegTech)",
+    url: "https://www.teamleaseregtech.com/updates/article/24991/karnataka-govt-exempted-certain-taxes-payable-under-the-karnataka-tax/",
+  },
+  {
     id: "constitution-276",
     title: "Constitution of India, Article 276(2): professional tax of at most ₹2,500 a person a year",
     number: "Constitution of India, as on 1 May 2024",

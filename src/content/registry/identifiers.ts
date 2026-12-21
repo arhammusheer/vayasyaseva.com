@@ -58,7 +58,7 @@ export const LOCATIONS_PATH = "/locations";
 export const LOCATION_ESTATES = {
   // Selaqui stays listed (a stored slug) but moved to Dehradun's hub: MOVED_ESTATES.
   uttarakhand: ["selaqui"],
-  bengaluru: ["peenya", "bommasandra-jigani-attibele", "electronic-city-whitefield", "hoskote-narasapura"],
+  bengaluru: ["peenya", "bommasandra-jigani-attibele", "electronic-city-whitefield", "hoskote-narasapura", "kumbalgodu-bidadi-harohalli", "nelamangala-dabaspet-sompura", "devanahalli-doddaballapur"],
   "delhi-ncr": ["gurugram-manesar", "noida-greater-noida", "faridabad-ghaziabad", "delhi-industrial-areas"],
   jalandhar: ["kapurthala", "jalandhar-focal-point", "phagwara-goraya"],
   haridwar: [],

@@ -79,14 +79,14 @@ export default function HomePage() {
       <JsonLd data={faqSchema(homeFaqs)} />
       <section className="home-hero">
         <Image
-          src="/assets/images/warehouse.webp"
+          src="/assets/images/factory-floor.webp"
           alt=""
           fill
           // The LCP on every screen size. Next 16 deprecated `priority`; the
           // docs prefer fetchPriority over `preload` (Lighthouse, 21 Dec 2026:
           // home mobile LCP 3.4 s with the preload alone). Quality 50 halves
-          // the bytes (60 KB to about 32 KB on a phone) with no visible loss
-          // under the shade.
+          // the bytes (factory floor: about 32 KB to 17 KB on a phone, 135 KB
+          // to 69 KB at 1920) with no visible loss, faces included.
           loading="eager"
           fetchPriority="high"
           quality={50}
@@ -116,7 +116,7 @@ export default function HomePage() {
                 from a visitor the context reads as a job seeker (src/context/css.ts). */}
             <p className="hero-seeker ctx-aud-default">
               Or call
-              <a href={businessPhoneHref} className="font-data">
+              <a href={businessPhoneHref} className="tabular-nums">
                 <Phone size={18} aria-hidden="true" /> {businessPhone.display}
               </a>
             </p>

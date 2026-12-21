@@ -37,7 +37,7 @@ function Figure({ slug }: { slug: LwfStateSlug }) {
   if (slug === "delhi") return <DelhiHalves />;
   const s = d.scheme!;
   const top = s.bands[s.bands.length - 1];
-  return <LwfYear name={d.name} period={s.period} dueMonths={s.dueMonths} worker={top.worker} employer={top.employer} />;
+  return <LwfYear name={d.name} period={s.period} dueMonths={s.dueMonths} worker={top.worker} employer={top.employer} aboveMinimum={s.employerMinimum ? Math.floor(s.employerMinimum / top.employer) : undefined} />;
 }
 
 function Calculator({ slug }: { slug: LwfStateSlug }) {
@@ -45,7 +45,7 @@ function Calculator({ slug }: { slug: LwfStateSlug }) {
   if (slug === "haryana") return <HaryanaLwfCalculator minimumWage={haryanaMinimumWage()} />;
   if (slug === "delhi") return <DelhiLwfCalculator />;
   const s = d.scheme!;
-  return <LwfFixedCalculator scheme={{ period: s.period, bands: s.bands, government: s.government, employerMinimum: s.employerMinimum }} dueLabel={s.dueLabel} />;
+  return <LwfFixedCalculator scheme={{ period: s.period, dueMonths: s.dueMonths, bands: s.bands, government: s.government, employerMinimum: s.employerMinimum }} dueLabel={s.dueLabel} />;
 }
 
 export function LwfStatePage({ slug }: { slug: LwfStateSlug }) {
@@ -61,10 +61,10 @@ export function LwfStatePage({ slug }: { slug: LwfStateSlug }) {
       <RefWide id="how-it-works" heading={d.figure.heading} intro={d.figure.intro}>
         <Figure slug={slug} />
       </RefWide>
-      <RefSection id="calculator" heading="Work it out." intro={d.calculator.intro} subtle>
+      <RefSection id="calculator" heading={`LWF calculator for ${d.name}.`} intro={d.calculator.intro} subtle>
         <Calculator slug={slug} />
       </RefSection>
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading={`Labour Welfare Fund rules in ${d.name}.`}>
         <RuleGroups
           groups={[
             ...d.rules,
@@ -79,7 +79,7 @@ export function LwfStatePage({ slug }: { slug: LwfStateSlug }) {
                           <>
                             {d.pay.text}{" "}
                             <a href={d.pay.link.href} className="wage-inline-link" rel="noopener">
-                              {d.pay.link.label} <ArrowUpRight size={16} aria-hidden="true" />
+                              {d.pay.link.label}<ArrowUpRight size={16} aria-hidden="true" />
                             </a>
                           </>
                         ),

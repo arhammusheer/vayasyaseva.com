@@ -18,10 +18,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Kerala.",
   lede: "₹45 from each worker and ₹45 from the employer every half-year, paid before 15 July and 15 January. It covers factories, plantations and shops with two or more persons.",
   glance: [
-    { label: "Worker pays", note: "each half-year", value: "₹45" },
-    { label: "Employer pays", note: "each half-year, for each worker", value: "₹45", key: true },
+    { label: "Employee contribution", note: "per half-year", value: "₹45" },
+    { label: "Employer contribution", note: "per half-year, per employee", value: "₹45", key: true },
     { label: "Shops covered from", value: "2 persons" },
-    { label: "Due", value: "15 Jul, 15 Jan" },
+    { label: "Due date", value: "15 Jul, 15 Jan" },
   ],
   figure: {
     heading: "₹180 a year for each worker.",

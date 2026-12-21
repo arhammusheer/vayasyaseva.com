@@ -153,18 +153,15 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: { act: "No central Act; each state's", national: 0, festival: 0, total: 0, compulsory: [], workRule: "none" },
-  title: "Central Government Holiday List 2027: 17 Holidays",
-  description:
-    "The central government's 2027 holiday list: 17 holidays for its offices in Delhi, plus any 2 of 32 restricted holidays. Offices elsewhere keep 14 and pick 3.",
-  heading: "Central government holidays, 2027.",
-  lede: "Central government offices in Delhi and New Delhi close on 17 days in 2027, and each employee can take two restricted holidays as well. The list binds government offices only: private factories and shops follow their state's law.",
-  glance: [
-    { label: "Holidays in 2027", note: "offices in Delhi and New Delhi", value: "17", key: true },
-    { label: "Restricted holidays", note: "each employee picks two", value: "2 of 32" },
-    { label: "Offices outside Delhi", note: "compulsory, plus 3 chosen in the state", value: "14 + 3" },
-    { label: "Central industrial units", note: "including 26 Jan, 15 Aug, 2 Oct", value: "Up to 16" },
+  terms: { main: "gazetted", extra: "restricted" },
+  applies: [
+    { who: "Central government offices outside Delhi", days: "14 compulsory, 3 chosen in the state", text: "The 3 are chosen from a list of 12 by the Central Government Employees Welfare Coordination Committee in the state capital." },
+    { who: "Central industrial and commercial units", days: "Up to 16 holidays per year", text: "26 January, 15 August, 2 October are compulsory. The unit chooses the rest." },
+    { who: "Private companies, factories and shops", days: "As per the state's law", text: "This list is not binding on private employers. They follow the Holidays Act and Shops Act of their state." },
   ],
+  factory: { act: "No central Act; each state's", total: 0 },
+  title: "Central Government Holiday List 2027: 17 Holidays, PDF",
+  description: "Central government holiday list 2027: 17 gazetted holidays and 32 restricted holidays with dates, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "the Department of Personnel and Training's office memorandums for 2026 and 2027",
   rules: [
     {
@@ -192,14 +189,6 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   faqs: [
-    {
-      question: "How many gazetted holidays are there in 2027?",
-      answer: "Seventeen, for central government offices in Delhi and New Delhi. Independence Day and Id-e-Milad both fall on Sunday, 15 August. Each employee can also take any two of the 32 restricted holidays.",
-    },
-    {
-      question: "Do private companies have to follow the central government's list?",
-      answer: "No. It closes central government offices. A private factory or shop gives the paid holidays its state's Holidays Act and Shops Act require, usually 26 January, 15 August and 2 October and a few festivals.",
-    },
     {
       question: "Which holidays do central offices outside Delhi observe?",
       answer: "Fourteen compulsory holidays, including the three national days, Diwali, Dussehra, Christmas and both Ids, and three more chosen by the coordination committee in the state capital from a list of 12.",
@@ -240,6 +229,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://www.icmr.gov.in/icmrobject/uploads/Circular/1779704410_changeofdateofholidayonaccountofid-u-zuha.pdf",
     },
   ],
-  hub: { list: "17 holidays, notified 16 Jul 2026", factory: "None: each state's Act applies" },
+  hub: { factory: "None: each state's Act applies" },
   checked: "2026-12-19",
 };

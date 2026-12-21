@@ -64,7 +64,7 @@ export const seState: SeStateDetail = {
   title: "Kerala Shops Act Registration 2026: Fee, Renewal",
   description:
     "Kerala shops and commercial establishments register on LCAS within 60 days: ₹70 to ₹5,250 a year by headcount, renewed each year at least 30 days before expiry.",
-  heading: "Shops and Establishments in Kerala.",
+  heading: "Shop and establishment registration in Kerala.",
   lede: "Every shop and commercial establishment in Kerala registers on the Labour Commissionerate's LCAS portal within 60 days of starting work, even with no employees. The certificate runs for the calendar year and is renewed automatically when the fee of ₹70 to ₹5,250 is paid at least 30 days before it ends.",
   glance: [
     { label: "Register within", note: "of starting work", value: "60 days" },

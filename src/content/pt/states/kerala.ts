@@ -9,7 +9,7 @@ import type { PtStateDetail } from "../types";
  *
  * Left out, not confirmed: interest on late payment, the municipal
  * procedure under the Kerala Municipality (Profession Tax) Rules, 2005,
- * exemptions beyond the nil band, and the professiontax.lsgkerala.gov.in
+ * exemptions beyond the nil slab, and the professiontax.lsgkerala.gov.in
  * portal (not readable on the day).
  */
 export const ptState: PtStateDetail = {
@@ -33,22 +33,22 @@ export const ptState: PtStateDetail = {
   heading: "Professional Tax in Kerala.",
   lede: "Panchayats and municipalities levy it every half-year: nothing below ₹12,000 of income for the half-year, then ₹320 up to ₹1,250. The employer recovers it from salaries and pays the local body.",
   glance: [
-    { label: "From income of", note: "a half-year", value: "₹12,000" },
-    { label: "Top band", note: "₹1,25,000 or more a half-year", value: "₹1,250", key: true },
+    { label: "From income of", note: "a half-year, or ₹2,000 a month", value: "₹12,000" },
+    { label: "Top slab", note: "₹1,25,000 or more a half-year", value: "₹1,250", key: true },
     { label: "Most in a year", note: "two half-years at ₹1,250", value: "₹2,500" },
     { label: "Paid by", note: "in a panchayat", value: "Aug, Feb" },
   ],
   updatedFrom: "the Local Self Government Department's 2024 order and the Panchayat Raj Act",
   figure: {
-    heading: "₹1,250 a half-year at the top band.",
-    intro: "Seven bands on income for the half-year, as revised from 1 October 2024 on the Sixth State Finance Commission's recommendation.",
+    heading: "Professional tax slab in Kerala.",
+    intro: "Seven slabs on income for the half-year, as revised from 1 October 2024 on the Sixth State Finance Commission's recommendation.",
   },
   calculatorNote: "In a panchayat, the employer recovers it from salary and pays it before the end of August and of February.",
   rules: [
     {
       heading: "Who pays",
       rows: [
-        { label: "Workers", text: "In a panchayat, anyone who holds an appointment in its area for 60 days or more in the half-year, on the band for their income in that half-year." },
+        { label: "Workers", text: "In a panchayat, anyone who holds an appointment in its area for 60 days or more in the half-year, on the slab for their income in that half-year." },
         { label: "What counts", text: "House rent, city compensatory, conveyance and travelling allowances are left out of the income." },
         { label: "Changing workplace", text: "Tax already paid to another local body in Kerala for the same half-year counts. Only the difference, if any, is due to the new one." },
         { label: "The business itself", text: "A company that transacts business in the area for 60 days or more in the half-year also pays for itself." },
@@ -74,11 +74,11 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Kerala?",
-      answer: "Seven bands on income for the half-year: nothing up to ₹11,999, then ₹320, ₹450, ₹600, ₹750, ₹1,000, and ₹1,250 from ₹1,25,000. These rates apply in panchayats and municipalities from 1 October 2024.",
+      answer: "Seven slabs on income for the half-year: nothing up to ₹11,999, then ₹320, ₹450, ₹600, ₹750, ₹1,000, and ₹1,250 from ₹1,25,000. These rates apply in panchayats and municipalities from 1 October 2024.",
     },
     {
       question: "When did Kerala's professional tax rates change?",
-      answer: "From 1 October 2024, by a Local Self Government Department order of 27 June 2024. The three lowest taxed bands rose from ₹120, ₹180 and ₹300 to ₹320, ₹450 and ₹600; the three bands from ₹45,000 to ₹99,999 became one at ₹750; ₹1,000 and ₹1,250 stayed.",
+      answer: "From 1 October 2024, by a Local Self Government Department order of 27 June 2024. The three lowest taxed slabs rose from ₹120, ₹180 and ₹300 to ₹320, ₹450 and ₹600; the three slabs from ₹45,000 to ₹99,999 became one at ₹750; ₹1,000 and ₹1,250 stayed.",
     },
     {
       question: "Who deducts professional tax for contract workers in Kerala?",

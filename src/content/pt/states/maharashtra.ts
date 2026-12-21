@@ -28,15 +28,15 @@ export const ptState: PtStateDetail = {
   heading: "Professional Tax in Maharashtra.",
   lede: "Men earning more than ₹10,000 a month and women earning more than ₹25,000 pay ₹200 a month and ₹300 in February, ₹2,500 a year. Men earning ₹7,501 to ₹10,000 pay ₹175; the employer deducts it from salary.",
   glance: [
-    { label: "Each month", note: "top band", value: "₹200", key: true },
+    { label: "Each month", note: "top slab", value: "₹200", key: true },
     { label: "February", value: "₹300" },
     { label: "Men pay above", note: "a month", value: "₹7,500" },
     { label: "Women pay above", note: "a month", value: "₹25,000" },
   ],
   updatedFrom: "Maharashtra's Act, its rules and the State Tax Department",
   figure: {
-    heading: "₹2,500 a year at the top band.",
-    intro: "Separate bands for men and women, on the month's salary or wages.",
+    heading: "Professional tax slab in Maharashtra.",
+    intro: "Separate slabs for men and women, on the month's salary or wages.",
   },
   calculatorNote: "The employer deducts it from salary and pays it by challan before filing its monthly or annual return.",
   rules: [

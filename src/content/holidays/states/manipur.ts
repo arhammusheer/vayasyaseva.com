@@ -67,7 +67,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-25", name: "Yaosang (fourth day)", kind: "restricted" },
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
         { date: "2027-03-27", name: "Bijoy Govinda Halankar", kind: "restricted" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", kind: "bank" },
         { date: "2027-04-05", name: "Baruni", kind: "restricted" },
         { date: "2027-04-07", name: "Sajibu Nongmapanba (Cheiraoba)", kind: "public" },
         { date: "2027-04-07", name: "Hun-Thadou Cultural Festival", kind: "restricted" },
@@ -144,7 +144,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-21", name: "Id-ul-Fitr", kind: "public" },
         { date: "2026-03-25", name: "Kongba Leithong Phatpa", kind: "restricted" },
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "restricted" },
-        { date: "2026-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2026-04-01", name: "Annual closing of bank accounts", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-07", name: "Hun-Thadou Cultural Festival", kind: "restricted" },
         { date: "2026-04-11", name: "176th Death Anniversary of Maharaja Nara Singh", kind: "restricted" },
@@ -195,25 +195,15 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Manipur Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2021",
-    national: 3,
-    festival: 5,
-    total: 8,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "none",
-  },
-  title: "Manipur Holiday List 2027: 29 Holidays, Shop Rules",
-  description:
-    "Manipur's 2027 list: 29 general and 35 restricted holidays, Imoinu and Gaan-Ngai among them. Shops with 10 or more workers give 8 paid festival holidays.",
-  heading: "Holidays in Manipur, 2027.",
-  lede: "The state's 2027 list closes its offices on 29 general holidays, Imoinu and Gaan-Ngai among them, with 35 restricted ones. Shops and establishments with ten or more workers follow a different rule: eight paid festival holidays a year, Republic Day, Independence Day, Gandhi Jayanti and five festivals agreed with the workers before the year begins.",
-  glance: [
-    { label: "General holidays in 2027", note: "state offices", value: "29", key: true },
-    { label: "Shop festival holidays", note: "a year, with wages, 10 or more workers", value: "8" },
-    { label: "Fixed days", note: "Republic Day, Independence Day, Gandhi Jayanti", value: "26 Jan, 15 Aug, 2 Oct" },
-    { label: "Other five", note: "agreed between employer and workers", value: "Before the year" },
+  terms: { main: "general", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices with 10 or more workers", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays agreed with the workers before the year starts." },
+    { who: "Factories", days: "No holidays Act", text: "Manipur has no national and festival holidays Act for factory workers." },
   ],
+  bank: "22 days are public holidays under the Negotiable Instruments Act (NI Act). All of them are general holidays too, except 1 April, which is for banks only.",
+  factory: { act: "Manipur Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2021", total: 8 },
+  title: "Manipur Holiday List 2027: 29 Public Holidays, PDF",
+  description: "Manipur holiday list 2027: 29 general holidays and 35 restricted holidays with date and day, gazette notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Manipur's 2027 and 2026 holiday orders and its Shops and Establishments Act, 2021",
   rules: [
     {
@@ -247,16 +237,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many paid holidays must a shop give in Manipur?",
+      question: "How many paid holidays are compulsory for shops and offices in Manipur?",
       answer: "Eight festival holidays a year, all paid: Republic Day, Independence Day, Gandhi Jayanti and five festivals the employer and workers agree before the year begins. This applies to shops and establishments with ten or more workers.",
     },
     {
       question: "Do factories in Manipur get festival holidays by law?",
       answer: "No. Manipur has no Act on national and festival holidays for factories, and its Shops Act does not cover factory premises or establishments under the Factories Act.",
-    },
-    {
-      question: "How many government holidays are there in Manipur in 2027?",
-      answer: "29 general holidays, Imoinu on 19 January and Gaan-Ngai on 20 January among them, and 35 restricted holidays, of which an employee may take two. The General Administration Department notified them on 22 October 2026, in the Manipur Gazette of 27 October. The list closes state government offices; shops follow the eight festival holidays above, and Manipur has no holidays Act for factories.",
     },
   ],
   sourceIds: ["mn-hol-2027", "mn-hol-2026", "mn-shops-act-2021", "osh-code-2020"],
@@ -286,6 +272,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://manipur.gov.in/wp-content/uploads/2026/04/Manipur-Shops-and-Establishments-Regulation-of-Employment-and-Conditions-of-Service-Act-2021.pdf",
     },
   ],
-  hub: { list: "29 holidays, notified 22 Oct 2026", factory: "8 a year in shops: 3 national, 5 festival" },
+  hub: { factory: "8 a year in shops: 3 national, 5 festival" },
   checked: "2026-12-19",
 };

@@ -160,7 +160,7 @@ function CheckedLine({ state, today }: { state: WageState; today: string }) {
         due.length > 0 && <>{due.length > 1 ? x.notice.many(listDates(due)) : x.notice.one(formatDate(due[0]))} </>
       )}
       <Link href={EDITORIAL_HREF}>
-        {x.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
+        {x.howWeCheck}<ArrowRight size={16} aria-hidden="true" />
       </Link>
     </p>
   );
@@ -184,7 +184,7 @@ function sourceLine(state: WageState, table: WageTable) {
  * listed under it. A single-zone table shows the basic + VDA split as quiet
  * columns on a wide screen (behind "Show breakdown" on a phone).
  */
-function RateTable({ state, table }: { state: WageState; table: WageTable }) {
+function RateTable({ state, table, note }: { state: WageState; table: WageTable; note?: string }) {
   const split = table.rates.some((r) => r.vda > 0);
   const zoned = table.zones.length > 1;
   const skills = [...new Set(table.rates.map((r) => r.skill))];
@@ -200,6 +200,7 @@ function RateTable({ state, table }: { state: WageState; table: WageTable }) {
   return (
     <div className="wage-table-block" id={table.id}>
       <h3>{table.title}</h3>
+      {note && <p className="wage-note">{note}</p>}
       <div className="wage-table-scroll">
         {zoned ? (
           <table className="wage-table is-matrix">
@@ -404,6 +405,9 @@ function Documents({ state, slug, citation }: { state: WageState; slug: WageStat
   );
 }
 
+/** Lists that take in every shop, commercial establishment and factory: Delhi and Haryana by their catch-all entries, Punjab by "all employments". */
+const COVERS_EVERY_BUSINESS = new Set<WageStateSlug>(["delhi", "haryana", "punjab"]);
+
 /**
  * Every scheduled employment, one closed row per notification: the work it
  * covers and the lowest rate it sets, opening to its full table. The main
@@ -441,7 +445,7 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
         <h2 className="wage-h2">{s.heading}</h2>
         <div>
           <p className="wage-emp-intro">{intro}</p>
-          <EmploymentFinder label={s.find} hint={s.findHint} noMatch={s.noMatch}>
+          <EmploymentFinder label={s.find} hint={s.findHint(schedule.groups.flatMap((g) => g.employments))} noMatch={COVERS_EVERY_BUSINESS.has(state.state) ? s.noMatchAllCovered(state.name) : s.noMatch} found={s.found} jobsOnly={s.jobsOnly}>
             <ul className="wage-emp-list">
               {schedule.groups.map((g) => {
                 const table = g.table ? state.tables.find((t) => t.id === g.table) : undefined;
@@ -466,7 +470,7 @@ function EmploymentSchedule({ state, intro: own }: { state: WageState; intro?: s
                 const columns = g.columns ?? [{ name: g.unit ?? s.perMonth }];
                 const names = g.employments.join(", ");
                 return (
-                  <li key={g.id} data-search={`${g.employments.join(" ")} ${g.rows?.map((r) => r.label).join(" ") ?? ""} ${g.number}`.toLowerCase()}>
+                  <li key={g.id} data-names={g.employments.join("\n")} data-jobs={g.rows?.map((r) => r.label).join(" ")}>
                     <details className="wage-emp">
                       <summary>
                         <span className="wage-emp-name">{g.title ?? names}</span>
@@ -670,7 +674,7 @@ function JobsLine({ link }: { link: { href: string; label: string } }) {
     <p className="wage-checked">
       {x.lookingForWork}{" "}
       <Link href={link.href}>
-        {link.label} <ArrowRight size={16} aria-hidden="true" />
+        {link.label}<ArrowRight size={16} aria-hidden="true" />
       </Link>
     </p>
   );
@@ -735,7 +739,7 @@ function Standing({ state, standing }: { state: WageState; standing: NonNullable
   const table = state.tables.find((t) => t.headline) ?? state.tables[0];
   const earlier = state.history.filter((h) => h.table === table.id).sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom));
   return (
-    <Section id="court" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+    <Section id="court" className="pt-12 sm:pt-14 lg:pt-16">
       <div className="wage-split">
         <h2 className="wage-h2">{standing.heading}</h2>
         <div className="wage-prose">
@@ -806,7 +810,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
   const dues = employerDues[slug];
   if (!dues) return null;
   return (
-    <Section id="employer-dues" className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+    <Section id="employer-dues" className="pt-12 sm:pt-14 lg:pt-16">
       <h2 className="wage-h2">{x.dues.heading(name)}</h2>
       <ol className="dues-strip">
         {dues.deadlines.map((d) => (
@@ -870,7 +874,7 @@ function Dues({ slug, name }: { slug: WageStateSlug; name: string }) {
       <p className="wage-note">
         {x.dues.help}{" "}
         <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
-          {COMPLIANCE_HELP.label} <ArrowRight size={16} aria-hidden="true" />
+          {COMPLIANCE_HELP.label}<ArrowRight size={16} aria-hidden="true" />
         </Link>
       </p>
     </Section>
@@ -911,7 +915,7 @@ function CopySections({ sections }: { sections: NonNullable<WageStateCopy["secti
       {sections.map((section) => {
         const links = (section.links ?? []).filter((l) => linkable(l.href, "en-IN"));
         return (
-          <Section key={section.id} id={section.id} className="border-t border-border pt-12 sm:pt-14 lg:pt-16">
+          <Section key={section.id} id={section.id} className="pt-12 sm:pt-14 lg:pt-16">
             <div className="wage-split">
               <h2 className="wage-h2">{section.heading}</h2>
               <div className="wage-prose">
@@ -924,7 +928,7 @@ function CopySections({ sections }: { sections: NonNullable<WageStateCopy["secti
                       <Fragment key={l.href}>
                         {i > 0 && " "}
                         <Link href={l.href} className="wage-inline-link">
-                          {l.label} <ArrowRight size={16} aria-hidden="true" />
+                          {l.label}<ArrowRight size={16} aria-hidden="true" />
                         </Link>
                       </Fragment>
                     ))}
@@ -973,7 +977,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           {t.whichTable && <TableChooser state={state} which={t.whichTable} />}
           <div className="wage-tables">
             {state.tables.map((table) => (
-              <RateTable key={table.id} state={state} table={table} />
+              <RateTable key={table.id} state={state} table={table} note={t.tableNotes?.[table.id]} />
             ))}
           </div>
         </div>
@@ -981,7 +985,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           <p className="wage-note">
             {t.note.text}{" "}
             <Link href={t.note.link.href} className="wage-inline-link">
-              {t.note.link.label} <ArrowRight size={16} aria-hidden="true" />
+              {t.note.link.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         )}
@@ -989,7 +993,7 @@ export async function WageStatePage({ slug }: { slug: WageStateSlug }) {
           <p className="wage-note">
             {t.also.text}{" "}
             <Link href={t.also.link.href} className="wage-inline-link">
-              {t.also.link.label} <ArrowRight size={16} aria-hidden="true" />
+              {t.also.link.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         )}
@@ -1109,12 +1113,12 @@ export async function WageHubPage({ locale = "en-IN" }: { locale?: Locale }) {
           {linkable(WAGE_VDA_PATH, "en-IN") && (
             <>
               <Link href={WAGE_VDA_PATH} className="wage-inline-link">
-                {x.hub.vda} <ArrowRight size={16} aria-hidden="true" />
+                {x.hub.vda}<ArrowRight size={16} aria-hidden="true" />
               </Link>{" "}
             </>
           )}
           <Link href={EDITORIAL_HREF} className="wage-inline-link">
-            {x.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
+            {x.howWeCheck}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
         {/* The data behind the table, for software and assistants: one quiet line, no banner. */}
@@ -1159,7 +1163,7 @@ function WageHubPageHi({ all }: { all: readonly WageState[] }) {
           <p className="wage-checked">
             {h.jobsLine.before}{" "}
             <Link href={h.jobsLine.href}>
-              {h.jobsLine.label} <ArrowRight size={16} aria-hidden="true" />
+              {h.jobsLine.label}<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         }
@@ -1266,7 +1270,7 @@ function WageHubPageHi({ all }: { all: readonly WageState[] }) {
         <p className="wage-note">
           {h.checked(formatDateHi(lastChecked))}{" "}
           <Link href={EDITORIAL_HREF} className="wage-inline-link">
-            {h.howWeCheck} <ArrowRight size={16} aria-hidden="true" />
+            {h.howWeCheck}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
       </Section>

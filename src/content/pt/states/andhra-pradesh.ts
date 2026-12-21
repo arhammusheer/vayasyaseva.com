@@ -33,7 +33,7 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Andhra Pradesh's Act, its 2013 Schedule and the Rules",
   figure: {
-    heading: "Three bands on the month's salary.",
+    heading: "Professional tax slab in Andhra Pradesh.",
     intro: "The salary entry of the First Schedule, as substituted from 6 February 2013: nothing up to ₹15,000, then ₹150, then ₹200 a month.",
   },
   calculatorNote: "The employer deducts it from the month's salary and pays it with the Form V return by the 10th of the next month.",
@@ -75,7 +75,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Andhra Pradesh?",
-      answer: "Three bands on the month's salary or wage: nothing up to ₹15,000, ₹150 from ₹15,001 to ₹20,000, and ₹200 above ₹20,000. These are the rates of the First Schedule as substituted from 6 February 2013.",
+      answer: "Three slabs on the month's salary or wage: nothing up to ₹15,000, ₹150 from ₹15,001 to ₹20,000, and ₹200 above ₹20,000. These are the rates of the First Schedule as substituted from 6 February 2013.",
     },
     {
       question: "When is professional tax due in Andhra Pradesh?",
@@ -83,7 +83,7 @@ export const ptState: PtStateDetail = {
     },
     {
       question: "Is professional tax deducted from contract workers?",
-      answer: "Yes, on the same bands, from those earning more than ₹15,000 in the month. The contractor that pays their wages is the employer: it registers, deducts the tax and files Form V for them.",
+      answer: "Yes, on the same slabs, from those earning more than ₹15,000 in the month. The contractor that pays their wages is the employer: it registers, deducts the tax and files Form V for them.",
     },
   ],
   sourceIds: ["ap-pt-act", "ap-pt-schedule", "ap-pt-2013", "tg-pt-due-date", "tg-pt-rules"],

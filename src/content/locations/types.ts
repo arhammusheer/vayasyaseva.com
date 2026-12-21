@@ -42,8 +42,11 @@ export type LocationCopy = {
   paragraph: string;
   /** Hubs: the areas named inline at `{areas}`, each a link once it has a page (plain text until then). */
   areas?: { href?: string; name: string }[];
-  /** Exactly four; one covers wages and the state's rules. */
-  faqs: [FaqItem, FaqItem, FaqItem, FaqItem];
+  /**
+   * Four, one covering wages and the state's rules. A deepened estate page
+   * (Peenya first, owner 22 Dec 2026) may carry up to eight.
+   */
+  faqs: [FaqItem, FaqItem, FaqItem, FaqItem, ...FaqItem[]];
   /**
    * Estates, English: the place at a glance, beside the paragraph (owner,
    * 21 Dec 2026: people looking up "<area> industrial area" scan for who
@@ -59,8 +62,17 @@ export type LocationCopy = {
    * address decides.
    */
   wageZones?: { state: WageStateSlug; zones: string[] };
-  /** Where each fact comes from. Not rendered. */
-  sources: { label: string; url: string }[];
+  /**
+   * Deepened estates (owner, 22 Dec 2026, after the SuperGig teardown): the
+   * place's trades mapped to the roles we supply, then the deployment steps
+   * and the manday cost by grade. Wording mixes what buyers type into search
+   * with Indian procurement terms (manday, deployment, relievers, muster roll).
+   */
+  trades?: { trade: string; roles: string; work: string }[];
+  /** When the page's facts were last checked against `sources` (ISO date), shown under the glance. */
+  checked?: string;
+  /** Where each fact comes from. Only `official` ones are shown, beside `checked`. */
+  sources: { label: string; url: string; official?: boolean }[];
   /**
    * The page in other languages, same facts and order. Drafts pending native
    * review, like the other hi-IN pages; keep them in step with the English.

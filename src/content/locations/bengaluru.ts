@@ -24,13 +24,31 @@ const wagesFaq = (zone: string, dues = true): FaqItem => ({
   category: "compliance",
 });
 
+// Deepened estates (owner, 22 Dec 2026): two buyer questions every estate page answers, in signed-off claims.
+const TEAM_FAQ: FaqItem = {
+  question: "What is the minimum team size?",
+  answer: "About 20 workers or more, on 8-hour shifts, for three months or longer. Headcount, supervisor and manday rate are fixed before deployment.",
+  category: "commercial",
+};
+const RELIEVER_FAQ: FaqItem = {
+  question: "Who arranges relievers when a worker is absent?",
+  answer: "Our supervisor on site. They keep the muster roll, allot shifts and put relievers in for absentees, so your production team doesn't chase attendance.",
+  category: "operations",
+};
+
+// Trade rows shared by several estates; each estate names only trades its own `sources` back.
+const HOUSEKEEPING = { trade: "Shop floors and canteens", roles: "Housekeeping staff and canteen assistants", work: "A cleaning routine agreed per area, checked by our supervisor through the shift." };
+const DESPATCH = { trade: "Stores and despatch", roles: "Loading and unloading workers", work: "Trucks by hand or with our certified forklift operators, loads checked against the challan." };
+const WAREHOUSE = (trade: string) => ({ trade, roles: "Loading, picking and packing workers", work: "Trucks by hand or with our certified forklift operators; orders picked, packed and staged for dispatch." });
+const FOOD = { trade: "Food processing", roles: "Packers and labellers", work: "Pack, label and seal finished goods, under your hygiene rules." };
+
 const SRC = {
   rename: { label: "Bengaluru: renamed from Bangalore on 1 November 2014", url: "https://en.wikipedia.org/wiki/Bengaluru" },
-  investUrban: { label: "Invest Karnataka: Bengaluru Urban district", url: "https://investkarnataka.co.in/our-districts/bengaluru-urban/" },
-  investRural: { label: "Invest Karnataka: Bengaluru Rural district", url: "https://investkarnataka.co.in/our-districts/bengaluru-rural/" },
-  investKolar: { label: "Invest Karnataka: Kolar district", url: "https://investkarnataka.co.in/our-districts/kolar/" },
-  msmeDi: { label: "MSME-DI: Bangalore Urban district industrial profile (2012)", url: "https://dcmsme.gov.in/dips/Bangalore%20Urban%20District.pdf" },
-  elcita: { label: "ELCITA: Electronic City Industrial Township Authority", url: "https://www.elcita.in/" },
+  investUrban: { label: "Invest Karnataka: Bengaluru Urban district", url: "https://investkarnataka.co.in/our-districts/bengaluru-urban/", official: true },
+  investRural: { label: "Invest Karnataka: Bengaluru Rural district", url: "https://investkarnataka.co.in/our-districts/bengaluru-rural/", official: true },
+  investKolar: { label: "Invest Karnataka: Kolar district", url: "https://investkarnataka.co.in/our-districts/kolar/", official: true },
+  msmeDi: { label: "MSME-DI: Bangalore Urban district industrial profile (2012)", url: "https://dcmsme.gov.in/dips/Bangalore%20Urban%20District.pdf", official: true },
+  elcita: { label: "ELCITA: Electronic City Industrial Township Authority", url: "https://www.elcita.in/", official: true },
   peenyaSir: { label: "India Briefing: Karnataka notifies Peenya as a Special Investment Region", url: "https://www.india-briefing.com/news/karnataka-notifies-peenya-as-special-investment-region-38147.html/" },
   gba: { label: "Deccan Herald: Greater Bengaluru area to remain the BBMP area", url: "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Fgreater-bengaluru-area-to-remain-same-as-bbmp-area-three-corporations-likely-3542788" },
   greenLine: { label: "Green Line (Namma Metro)", url: "https://en.wikipedia.org/wiki/Green_Line_(Namma_Metro)" },
@@ -41,9 +59,9 @@ const SRC = {
   attibele: { label: "Attibele", url: "https://en.wikipedia.org/wiki/Attibele" },
   narasapura: { label: "Narasapura Industrial Area", url: "https://en.wikipedia.org/wiki/Narasapura_Industrial_Area" },
   eastCorp: { label: "Bengaluru East City Corporation", url: "https://en.wikipedia.org/wiki/Bengaluru_East_City_Corporation" },
-  investSouth: { label: "Invest Karnataka: Bengaluru South (Ramanagara) district, industrial areas by phase", url: "https://www.investkarnataka.co.in/districts/ramanagara/" },
-  investRuralAreas: { label: "Invest Karnataka: Bengaluru Rural district, industrial areas", url: "https://www.investkarnataka.co.in/districts/bengaluru-rural/" },
-  investKolarAreas: { label: "Invest Karnataka: Kolar district, industrial areas by phase", url: "https://www.investkarnataka.co.in/districts/kolar/" },
+  investSouth: { label: "Invest Karnataka: Bengaluru South (Ramanagara) district, industrial areas by phase", url: "https://www.investkarnataka.co.in/districts/ramanagara/", official: true },
+  investRuralAreas: { label: "Invest Karnataka: Bengaluru Rural district, industrial areas", url: "https://www.investkarnataka.co.in/districts/bengaluru-rural/", official: true },
+  investKolarAreas: { label: "Invest Karnataka: Kolar district, industrial areas by phase", url: "https://www.investkarnataka.co.in/districts/kolar/", official: true },
   southRename: { label: "The News Minute: Ramanagara renamed Bengaluru South, Ramanagara town stays the headquarters", url: "https://www.thenewsminute.com/karnataka/karnataka-govt-renames-ramanagara-as-bengaluru-south-district" },
   bidadi: { label: "Bidadi", url: "https://en.wikipedia.org/wiki/Bidadi" },
   kumbalgodu: { label: "Kumbalgodu", url: "https://en.wikipedia.org/wiki/Kumbalgodu" },
@@ -52,10 +70,10 @@ const SRC = {
   tumakuruMetro: { label: "Siasat: Karnataka cabinet approves the Bengaluru–Tumakuru metro (Dec 2026)", url: "https://www.siasat.com/bengaluru-tumakuru-metro-project-gets-karnataka-cabinet-nod-3595036/" },
   dobbaspet: { label: "Dobbaspet", url: "https://en.wikipedia.org/wiki/Dobbaspet" },
   nelamangala: { label: "Nelamangala", url: "https://en.wikipedia.org/wiki/Nelamangala" },
-  aerospacePark: { label: "Lok Sabha unstarred question 566 (3 Feb 2026): Aerospace Park Phase 1, 1,000 acres near Kempegowda airport", url: "https://heavyindustries.gov.in/sites/default/files/2026-02/lsauq_566.pdf" },
+  aerospacePark: { label: "Lok Sabha unstarred question 566 (3 Feb 2026): Aerospace Park Phase 1, 1,000 acres near Kempegowda airport", url: "https://heavyindustries.gov.in/sites/default/files/2026-02/lsauq_566.pdf", official: true },
   blueLine: { label: "Swarajya: Blue Line to the airport, Hebbal–airport targeted for September 2027", url: "https://swarajyamag.com/news-brief/bengaluru-metro-blue-line-to-open-in-phases-full-airport-connectivity-now-targeted-for-march-2028" },
   doddaballapur: { label: "Doddaballapura", url: "https://en.wikipedia.org/wiki/Doddaballapura" },
-  kaWages: { label: "Karnataka Labour Department: single minimum wage notification, 22 May 2026", url: "https://karmikaspandana.karnataka.gov.in/uploads/media_to_upload1780292271.pdf" },
+  kaWages: { label: "Karnataka Labour Department: single minimum wage notification, 22 May 2026", url: "https://karmikaspandana.karnataka.gov.in/uploads/media_to_upload1780292271.pdf", official: true },
 };
 
 export const bengaluruPages: LocationCopy[] = [
@@ -129,7 +147,18 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "Most use the Green Line, which has five stations through the area, or buses on Tumakuru Road. Sites on the Nelamangala side need buses or company transport.",
         category: "operations",
       },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
+    // Peenya's trades (MSME-DI profile) mapped to the roles on the service pages; claims as signed off there.
+    trades: [
+      { trade: "CNC machining and tooling", roles: "Production helpers and material handlers", work: "Load blanks, clear chips and move parts between machines, stores and inspection." },
+      { trade: "Die-casting and fabrication", roles: "Production helpers and loaders", work: "Feed and clear the line, stack castings and load finished lots." },
+      { trade: "Garment units", roles: "Packers and quality check assistants", work: "Fold, tag, count and pack for despatch, and set rejects aside." },
+      DESPATCH,
+      HOUSEKEEPING,
+    ],
+    checked: "2026-12-21",
     facts: [
       { label: "Run by", value: "KIADB, a Special Investment Region since 2025" },
       { label: "Size", value: "About 1,461 acres, Phases 1 to 4, beside KSSIDC's estate" },
@@ -169,6 +198,8 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "To Bommasandra, yes: the Yellow Line ends at Hebbagodi and Bommasandra. Jigani and Attibele need buses or company transport.",
         category: "operations",
       },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
     facts: [
       { label: "Run by", value: "KIADB, with KSSIDC estates among its parks" },
@@ -176,6 +207,13 @@ export const bengaluruPages: LocationCopy[] = [
       { label: "Metro", value: "Yellow Line to Hebbagodi and Bommasandra" },
     ],
     wageZones: { state: "karnataka", zones: ["zone-3"] },
+    trades: [
+      { trade: "Pharma and API units", roles: "Production helpers and packers", work: "Line and packing work under your site's induction, hygiene and PPE rules." },
+      { trade: "Chemical units", roles: "Material handlers and loaders", work: "Drums, bags and raw material moved between stores and the plant, under your PPE rules." },
+      { trade: "Cold storage", roles: "Loading and unloading workers", work: "Trucks in and out of the chambers, loads checked against the challan." },
+      HOUSEKEEPING,
+    ],
+    checked: "2026-12-21",
     sources: [SRC.investUrban, SRC.msmeDi, SRC.attibele, SRC.yellowLine, SRC.gba, SRC.kaWages],
   },
   {
@@ -207,12 +245,21 @@ export const bengaluruPages: LocationCopy[] = [
         answer: "By metro: the Yellow Line serves Electronic City, and the Purple Line runs through Hoodi and Kundalahalli to Whitefield.",
         category: "operations",
       },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
     facts: [
       { label: "Electronic City", value: "ELCITA township, about 903 acres, on the Yellow Line" },
       { label: "Whitefield", value: "KIADB's EPIP, inside Greater Bengaluru, on the Purple Line" },
     ],
     wageZones: { state: "karnataka", zones: ["zone-3", "zone-1"] },
+    trades: [
+      { trade: "Electronics units", roles: "Production helpers, packers and quality check assistants", work: "Assist the line, pack and label, and sort out rejects, under your gowning rules." },
+      { trade: "Biotech units", roles: "Production helpers and material handlers", work: "Materials, packing and clean-area upkeep, under your hygiene rules." },
+      { trade: "Tech campuses", roles: "Housekeeping staff and washroom attendants", work: "A cleaning routine agreed per area, checked by our supervisor through the day." },
+      { trade: "Pantries and grounds", roles: "Pantry assistants and gardeners", work: "Serve and clear the pantry; lawns, beds and outdoor areas kept up." },
+    ],
+    checked: "2026-12-21",
     sources: [SRC.elcita, SRC.msmeDi, SRC.eastCorp, SRC.yellowLine, SRC.purpleLine, SRC.gba, SRC.kaWages],
   },
   {
@@ -240,11 +287,8 @@ export const bengaluruPages: LocationCopy[] = [
         category: "operations",
       },
       wagesFaq("all four are in Zone 3.", false),
-      {
-        question: "How do we start?",
-        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
-        category: "commercial",
-      },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
     facts: [
       { label: "Hoskote", value: "Warehousing on Old Madras Road (NH 75)" },
@@ -252,6 +296,13 @@ export const bengaluruPages: LocationCopy[] = [
       { label: "Malur and Vemagal", value: "KIADB, about 917 and 666 acres, Kolar district" },
     ],
     wageZones: { state: "karnataka", zones: ["zone-3"] },
+    trades: [
+      WAREHOUSE("Hoskote's warehouses"),
+      { trade: "Automobile and machinery components", roles: "Production helpers and material handlers", work: "Feed and clear the line, and move parts between stores and the line." },
+      { trade: "Smartphone components", roles: "Packers and quality check assistants", work: "Pack, label and count, and set rejects aside." },
+      HOUSEKEEPING,
+    ],
+    checked: "2026-12-21",
     sources: [SRC.investRural, SRC.investKolar, SRC.investKolarAreas, SRC.narasapura, SRC.warehouse2026, SRC.strr, SRC.kaWages],
   },
   {
@@ -285,12 +336,16 @@ export const bengaluruPages: LocationCopy[] = [
         category: "operations",
       },
       wagesFaq("these areas are in Zone 3.", false),
-      {
-        question: "How do we start?",
-        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
-        category: "commercial",
-      },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
+    trades: [
+      { trade: "Automobile plants and suppliers", roles: "Production helpers and line feeders", work: "Keep material at every station, and feed and clear the line." },
+      FOOD,
+      DESPATCH,
+      HOUSEKEEPING,
+    ],
+    checked: "2026-12-21",
     sources: [SRC.investUrban, SRC.investSouth, SRC.southRename, SRC.kumbalgodu, SRC.bidadi, SRC.harohalliPark, SRC.metroPhase3, SRC.purpleLine, SRC.kaWages],
   },
   {
@@ -324,12 +379,16 @@ export const bengaluruPages: LocationCopy[] = [
         category: "operations",
       },
       wagesFaq("these areas are in Zone 3.", false),
-      {
-        question: "How do we start?",
-        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
-        category: "commercial",
-      },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
+    trades: [
+      WAREHOUSE("Warehouses on NH 48"),
+      { trade: "Mechanical and automobile engineering", roles: "Production helpers and material handlers", work: "Feed and clear the line, and move parts between machines, stores and inspection." },
+      { trade: "Electrical engineering", roles: "Packers and quality check assistants", work: "Pack, label and count finished goods, and set rejects aside." },
+      HOUSEKEEPING,
+    ],
+    checked: "2026-12-21",
     sources: [SRC.investRuralAreas, SRC.dobbaspet, SRC.nelamangala, SRC.tumakuruMetro, SRC.kaWages],
   },
   {
@@ -363,12 +422,16 @@ export const bengaluruPages: LocationCopy[] = [
         category: "operations",
       },
       wagesFaq("these areas are in Zone 3, and we confirm your address before pricing.", false),
-      {
-        question: "How do we start?",
-        answer: "Request manpower with the site address and the roles. We'll tell you plainly whether we can staff it, and plan the team from there.",
-        category: "commercial",
-      },
+      TEAM_FAQ,
+      RELIEVER_FAQ,
     ],
+    trades: [
+      { trade: "Aerospace and hardware parks", roles: "Material handlers and housekeeping staff", work: "Stores and material movement, and clean shop floors, under your site's safety rules." },
+      { trade: "Apparel units", roles: "Packers and quality check assistants", work: "Fold, tag, count and pack for despatch, and set rejects aside." },
+      FOOD,
+      DESPATCH,
+    ],
+    checked: "2026-12-21",
     sources: [SRC.investRuralAreas, SRC.aerospacePark, SRC.blueLine, SRC.doddaballapur, SRC.kaWages],
   },
 ];

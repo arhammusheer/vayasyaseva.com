@@ -564,7 +564,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
             {grouped(nav.doors, DOOR_KINDS, "ctx-door")}
           </nav>
           {showPhone && (
-            <a className="header-phone font-data" href={phone.href}>
+            <a className="header-phone" href={phone.href}>
               {phone.display}
             </a>
           )}
@@ -636,7 +636,7 @@ export function Header({ door = "business", phone }: { door?: HeaderDoor; phone?
                   <p className="sheet-label">{nav.talk.label}</p>
                   {nav.talk.links.map((item) => navLink(item, { onClick: close }))}
                   {showPhone && (
-                    <a href={phone.href} className="font-data">
+                    <a href={phone.href} className="tabular-nums">
                       {phone.display}
                     </a>
                   )}

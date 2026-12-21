@@ -334,6 +334,11 @@ for (const slug of WAGE_STATE_SLUGS) {
 // lead year's list says when the last one came.
 {
   const { holidayStates, HOLIDAY_YEARS, HOLIDAY_YEAR } = await importTs("src/content/holidays/index.ts");
+  const { holidayCount, restrictedCount } = await importTs("src/content/holidays/list.ts");
+  const { holidayHubTopic } = await importTs("src/content/holidays/hub.ts");
+  // The numbers written by hand agree with the list (22 Dec 2026: seven pages disagreed with themselves).
+  const central = holidayStates.central.lists[HOLIDAY_YEAR];
+  if (central && holidayHubTopic.glance[0].value !== String(holidayCount(central))) fail(`C16 src/content/holidays/hub.ts: the glance says ${holidayHubTopic.glance[0].value} central holidays, the list has ${holidayCount(central)}`);
   for (const d of Object.values(holidayStates)) {
     const where = `C16 src/content/holidays/states/${d.slug}.ts`;
     for (const [y, list] of Object.entries(d.lists ?? {})) {
@@ -347,7 +352,7 @@ for (const slug of WAGE_STATE_SLUGS) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(h.date) || Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== h.date) fail(`${where}: ${h.date} (${h.name}) is not a real date`);
         else if (!h.date.startsWith(`${y}-`)) fail(`${where}: ${h.date} (${h.name}) is in the ${y} list`);
         if (!["public", "restricted", "bank"].includes(h.kind)) fail(`${where}: ${h.date} has kind "${h.kind}"`);
-        const key = `${h.date} ${h.name}`;
+        const key = `${h.date} ${h.name} ${h.only ?? ""}`;
         if (seen.has(key)) fail(`${where}: ${key} is listed twice in ${y}`);
         seen.add(key);
       }
@@ -360,6 +365,14 @@ for (const slug of WAGE_STATE_SLUGS) {
         if (!s.agrees) fail(`${where}: secondary ${s.publisher} needs what it agrees with`);
       }
     }
+    const lead = d.lists?.[HOLIDAY_YEAR];
+    if (lead) {
+      const n = holidayCount(lead);
+      const r = restrictedCount(lead);
+      if (!new RegExp(`: ${n} (Public )?Holidays`).test(d.title)) fail(`${where}: the title does not say ${n} holidays, the list's count`);
+      if (!d.description.includes(` ${n} ${d.terms.main} holidays`) || (r && !d.description.includes(`${r} ${d.terms.extra} holidays`))) fail(`${where}: the description does not say ${n} ${d.terms.main}${r ? ` and ${r} ${d.terms.extra}` : ""} holidays, the list's counts`);
+    }
+    if (!d.applies.length) fail(`${where}: no row on what factories or shops give`);
     if (!d.lists?.[HOLIDAY_YEAR] && !d.expected) fail(`${where}: no ${HOLIDAY_YEAR} list and no \`expected\` note`);
     if (d.lists?.[HOLIDAY_YEAR] && d.expected) fail(`${where}: has the ${HOLIDAY_YEAR} list, so drop \`expected\``);
     if (d.title.length > 55) fail(`${where}: title is ${d.title.length} characters (55 at most)`);

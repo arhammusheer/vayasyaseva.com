@@ -6,15 +6,16 @@ import type { HolidayStateDetail } from "../types";
  * Sick Leave) Act, 1969 (Act 7 of 1970; ss.2(d), 3, 4, 5, 13, 16 and the
  * Schedule), in PRS Legislative Research's copy of the H.P. Code. Section 3
  * as printed there gives three national and four festival holidays; the
- * page follows the substituted s.3(1)(b) of the Amendment Bill, 2010 (Bill
- * No. 10 of 2010, PRS copy): five festival holidays, Himachal Day and
- * Statehood Day among them, and a 40-festival Schedule. India Code lists
- * the substitution as H.P. Act No. 13 of 2010 (assent 25 May 2010), but
- * India Code did not load on 2 or 3 Dec 2026, so the enacted text was not read.
- * The State's own consolidated copy (himachal.nic.in, Internet Archive
- * capture of 15 Mar 2025) still prints the 1969 s.3(1)(b), four festival
- * holidays with Himachal Day among them, and lists no amendment after 1973:
- * the count stays in review until the 2010 Act's text is read.
+ * page follows s.3(1)(b) as substituted by the Amendment Act, 2010 (H.P.
+ * Act No. 13 of 2010, assent 25 May 2010; Law Department notification No.
+ * LLR-D(6)-13/2010-Leg of 26 May 2010, Rajpatra (Extraordinary) of 2 June
+ * 2010, pp. 1049 to 1056, read on 22 Dec 2026): five festival holidays, one
+ * of them Himachal Day and another Statehood Day, and a new Schedule of 40
+ * festivals, word for word as the Bill (No. 10 of 2010, PRS copy). India
+ * Code's 2019 consolidation (indiacode.gov.in) prints the same text and
+ * lists no later amendment. The State's consolidated copy on himachal.nic.in
+ * (Internet Archive capture of 15 Mar 2025), which still prints four
+ * festival holidays, is out of date.
  * The Act repealed the Punjab Act of 1965 in the areas added to Himachal in
  * 1966 (s.16). The 1970 Rules (manner of allowing holidays, the account of
  * holidays) were not read: the Labour Department's copy is no longer online.
@@ -42,6 +43,7 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "hp-hol-2027",
+      restrictedCount: 12,
       notified: "General Administration Department notification No. GAD-A(F)10-8/2025, 26 November 2026 (Rajpatra, 3 December 2026)",
       restrictedNote:
         "Each employee may take 2 of the 12 restricted holidays. Karva Chauth and Bhai Duj are gazetted holidays for women employees only, shown here as restricted, and each Deputy Commissioner may declare two local holidays. Dates of Islamic festivals depend on the moon.",
@@ -76,10 +78,10 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-10-07", name: "Maha Ashtami", kind: "restricted" },
         { date: "2027-10-09", name: "Dussehra", kind: "public" },
         { date: "2027-10-15", name: "Maharishi Valmiki's Birthday", kind: "public" },
-        { date: "2027-10-18", name: "Karva Chauth (women employees only)", kind: "restricted" },
+        { date: "2027-10-18", name: "Karva Chauth", only: "Women employees", kind: "restricted" },
         { date: "2027-10-29", name: "Diwali", kind: "public" },
         { date: "2027-10-30", name: "Govardhan Puja", kind: "restricted" },
-        { date: "2027-10-31", name: "Bhai Duj (women employees only)", kind: "restricted" },
+        { date: "2027-10-31", name: "Bhai Duj", only: "Women employees", kind: "restricted" },
         { date: "2027-11-14", name: "Guru Nanak's Birthday", kind: "public" },
         { date: "2027-11-24", name: "Guru Teg Bahadur Martyrdom Day", kind: "restricted" },
         { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
@@ -92,6 +94,7 @@ export const holidayState: HolidayStateDetail = {
     },
     2026: {
       sourceId: "hp-hol-2026",
+      restrictedCount: 12,
       notified: "General Administration Department notification No. GAD-A(F)10-8/2025, 23 October 2025 (Rajpatra, 26 November 2025), with Id-ul-Zuha moved to 28 May on 25 May 2026",
       restrictedNote:
         "Each employee may take 2 of the 12 restricted holidays. Raksha Bandhan, Karva Chauth and Bhai Duj are gazetted holidays for women employees only. The State also declared Maha Ashtami and Govardhan Puja local holidays for offices within Shimla's municipal limits. Each Deputy Commissioner may declare two local holidays.",
@@ -120,17 +123,17 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-06-26", name: "Muharram", kind: "public" },
         { date: "2026-06-29", name: "Sant Guru Kabir Jayanti (Prakat Diwas)", kind: "public" },
         { date: "2026-08-15", name: "Independence Day", kind: "public" },
-        { date: "2026-08-28", name: "Raksha Bandhan (women employees only)", kind: "restricted" },
+        { date: "2026-08-28", name: "Raksha Bandhan", only: "Women employees", kind: "restricted" },
         { date: "2026-09-04", name: "Janmashtami", kind: "public" },
         { date: "2026-09-14", name: "Ganesh Chaturthi", kind: "restricted" },
         { date: "2026-10-02", name: "Mahatma Gandhi's Birthday", kind: "public" },
         { date: "2026-10-19", name: "Maha Ashtami (local holiday within Shimla municipal limits)", kind: "restricted" },
         { date: "2026-10-20", name: "Dussehra", kind: "public" },
         { date: "2026-10-26", name: "Maharishi Valmiki's Birthday", kind: "public" },
-        { date: "2026-10-29", name: "Karva Chauth (women employees only)", kind: "restricted" },
+        { date: "2026-10-29", name: "Karva Chauth", only: "Women employees", kind: "restricted" },
         { date: "2026-11-08", name: "Diwali", kind: "public" },
         { date: "2026-11-09", name: "Govardhan Puja (local holiday within Shimla municipal limits)", kind: "restricted" },
-        { date: "2026-11-11", name: "Bhai Duj (women employees only)", kind: "restricted" },
+        { date: "2026-11-11", name: "Bhai Duj", only: "Women employees", kind: "restricted" },
         { date: "2026-11-24", name: "Guru Nanak's Birthday", kind: "public" },
         { date: "2026-11-24", name: "Guru Teg Bahadur Martyrdom Day", kind: "restricted" },
         { date: "2026-12-24", name: "Christmas Eve", kind: "restricted" },
@@ -142,25 +145,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Himachal Pradesh Industrial Establishments Act, 1969",
-    national: 5,
-    festival: 3,
-    total: 8,
-    compulsory: ["25 January", "26 January", "15 April", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Himachal Holiday List 2027: 24 Holidays, Factory Rules",
-  description:
-    "Himachal Pradesh's 2027 list: 24 gazetted and 12 restricted holidays. Factories give 8 paid holidays, Statehood Day and Himachal Day among them; shops give 6.",
-  heading: "Holidays in Himachal Pradesh, 2027.",
-  lede: "The state's 2027 list closes its offices on 24 days and has 12 restricted holidays. Factories give eight paid holidays a year: 26 January, 15 August, 2 October, Statehood Day, Himachal Day and three festivals; shops give six.",
-  glance: [
-    { label: "Gazetted holidays in 2027", note: "state offices", value: "24", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Fixed days", note: "and 3 festivals", value: "25 Jan, 26 Jan, 15 Apr, 15 Aug, 2 Oct" },
-    { label: "Shop holidays", note: "3 national, 3 festival", value: "6" },
+  terms: { main: "gazetted", extra: "restricted" },
+  applies: [
+    { who: "Factories", days: "8 paid holidays per year", text: "25 January, 26 January, 15 April, 15 August, 2 October and 3 festival holidays from the Act's Schedule. Work on a holiday: double wages, or normal wages and a compensatory off within 90 days." },
+    { who: "Shops and offices", days: "6 paid holidays per year", text: "26 January, 15 August, 2 October and 3 festival holidays notified by the state. Work on a holiday: double wages." },
   ],
+  factory: { act: "Himachal Pradesh Industrial Establishments Act, 1969", total: 8 },
+  title: "Himachal Pradesh Holiday List 2027: 24 Public Holidays",
+  description: "Himachal Pradesh holiday list 2027: 24 gazetted holidays and 12 restricted holidays with dates, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "the State Portal's 2027 and 2026 holiday lists, Himachal Pradesh's Holidays Act and its Shops Act",
   rules: [
     {
@@ -198,16 +190,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Himachal Pradesh?",
+      question: "How many paid holidays are compulsory for factories in Himachal Pradesh?",
       answer: "Eight paid holidays a year: 26 January, 15 August and 2 October, and five festival holidays, two of which are Statehood Day (25 January) and Himachal Day (15 April). Shops give six.",
     },
     {
-      question: "What if a worker works on a national or festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Himachal Pradesh?",
       answer: "In a factory the worker chooses twice the average daily wage, or that wage and a paid substitute holiday within 90 days. In a shop the employee is paid twice the normal hourly rate.",
-    },
-    {
-      question: "How many public holidays are there in Himachal Pradesh in 2027?",
-      answer: "24 gazetted holidays, with 12 restricted holidays of which each employee may take two, and Karva Chauth and Bhai Duj for women employees. The list closes state government offices; factories and shops follow the holidays above.",
     },
   ],
   sourceIds: ["hp-hol-2027", "hp-hol-2026", "hp-hol-2026-bakrid", "hp-hol-portal", "hp-hol-act-1969", "hp-hol-amendment-2010", "hp-hol-shops-act-1969", "osh-code-2020"],
@@ -254,11 +242,11 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       id: "hp-hol-amendment-2010",
-      title: "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Bill, 2010 (section 3(1)(b): five festival holidays, Himachal Day and Statehood Day among them; new Schedule of 40 festivals), enacted as H.P. Act No. 13 of 2010",
-      number: "Bill No. 10 of 2010",
+      title: "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Act, 2010 (section 2: section 3(1)(b) substituted, five festival holidays, one Himachal Day and another Statehood Day; section 8: new Schedule of 40 festivals), in the Rajpatra, Himachal Pradesh (Extraordinary), of 2 June 2010, pp. 1049 to 1056",
+      number: "H.P. Act No. 13 of 2010",
       date: "2010-05-25",
-      authority: "Himachal Pradesh Legislative Assembly (PRS Legislative Research's copy)",
-      url: "https://prsindia.org/files/bills_acts/bills_states/himachal-pradesh/2010/Bill10of2010HP.pdf",
+      authority: "Law Department, Government of Himachal Pradesh",
+      url: "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=42/GAZETTE/2010-02/06/2010%20&etype=SPECIAL",
     },
     {
       id: "hp-hol-shops-act-1969",
@@ -269,6 +257,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://himachal.nic.in/law/ControlsAsync/ViewFTPFile?qs=KI3gZ53zz1xcHARKd%2FYiMZcuH4f4%2Fj6vN0mnDImosqHRH6iml7oZt2PKZg77UXXRuP94ZmS6I44rzmZhrCtjzDrawDa8QUjh",
     },
   ],
-  hub: { list: "24 holidays, notified 26 Nov 2026", factory: "8 a year: 5 fixed, 3 festival" },
-  checked: "2026-12-09",
+  hub: { factory: "8 a year: 5 fixed, 3 festival" },
+  checked: "2026-12-22",
 };

@@ -46,7 +46,7 @@ export default function SetuPage() {
         }
       />
       <Section>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">What Setu keeps.</h2>
           <ul className="jobs-work">
             {rows.map((r) => (

@@ -6,7 +6,7 @@ import type { PtStateDetail } from "../types";
  * copy: ss.3, 3A, 4, 5, 5A, 7, 12A, 12B), Assam Act XXVIII of 2021 (s.3
  * Explanation, new s.5B, s.7(3) penalty), the Rules of 1947 (rule 12) and
  * Finance (Taxation) notification eCF No.169350/124 of 1 Apr 2025, in force
- * on its publication on 2 Apr 2025. Band edges as the notification prints
+ * on its publication on 2 Apr 2025. Slab edges as the notification prints
  * them: up to ₹15,000; ₹15,001 or more but less than ₹25,000; ₹25,000 and
  * more.
  *
@@ -36,8 +36,8 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Assam's Act and the Finance (Taxation) Department",
   figure: {
-    heading: "Three bands on the month's salary.",
-    intro: "In force since 2 April 2025, when the Finance (Taxation) Department replaced the salary entry in the Schedule. The top band comes to ₹2,496 a year.",
+    heading: "Professional tax slab in Assam.",
+    intro: "In force since 2 April 2025, when the Finance (Taxation) Department replaced the salary entry in the Schedule. The top slab comes to ₹2,496 a year.",
   },
   calculatorNote: "The employer deducts it from salary and pays it with the Form III return by the last day of the following month.",
   rules: [
@@ -78,7 +78,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Assam?",
-      answer: "Three bands on the month's salary or wage: nil up to ₹15,000, ₹180 from ₹15,001 to below ₹25,000, and ₹208 from ₹25,000. These rates apply from 2 April 2025.",
+      answer: "Three slabs on the month's salary or wage: nil up to ₹15,000, ₹180 from ₹15,001 to below ₹25,000, and ₹208 from ₹25,000. These rates apply from 2 April 2025.",
     },
     {
       question: "When is professional tax due in Assam?",

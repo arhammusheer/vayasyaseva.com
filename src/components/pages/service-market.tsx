@@ -73,9 +73,9 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
           </div>
         }
       />
-      <ClientStrip label="Our experience includes work with" afterRule />
-      <Section className="border-t border-border">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+      <ClientStrip label="Our experience includes work with" />
+      <Section>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">{service.rolesHeading}</h2>
           <div>
             <ul className="jobs-work">
@@ -86,7 +86,7 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-10 border-t pt-8 text-lg leading-relaxed">{page.paragraph}</p>
+            <p className="mt-10 text-lg leading-relaxed">{page.paragraph}</p>
             <nav aria-label={`Contract labour in ${page.name}`} className="mt-8">
               <p className="text-sm text-muted-foreground">{page.name}</p>
               <ul className="link-row mt-2">

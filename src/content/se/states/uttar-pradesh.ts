@@ -76,7 +76,7 @@ export const seState: SeStateDetail = {
   title: "Shop Registration in Uttar Pradesh 2026: Fee, Hours",
   description:
     "UP shop registration: the Act applies from 20 employees, who register online within six months for a one-time fee of ₹6,000 to ₹30,000. No renewal; 9-hour day.",
-  heading: "Shops and Establishments in Uttar Pradesh.",
+  heading: "Shop and establishment registration in Uttar Pradesh.",
   lede: "A shop or commercial establishment in Uttar Pradesh with 20 or more employees registers online within six months of starting and pays a one-time fee. Below 20 employees the Act does not apply.",
   glance: [
     { label: "Register from", note: "employees", value: "20", key: true },

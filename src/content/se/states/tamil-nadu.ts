@@ -65,7 +65,7 @@ export const seState: SeStateDetail = {
   title: "Shop Act Registration in Tamil Nadu 2026: Form Y, Fee",
   description:
     "Tamil Nadu shops and establishments with 10 or more workers register online in Form Y within six months: ₹100 once, certificate in 24 hours, no renewal.",
-  heading: "Shops and Establishments in Tamil Nadu.",
+  heading: "Shop and establishment registration in Tamil Nadu.",
   lede: "A shop or establishment in Tamil Nadu with ten or more workers, contract workers included, registers online in Form Y within six months of starting business. The fee is ₹100, the certificate comes within 24 hours, and there is no renewal.",
   glance: [
     { label: "Registers from", note: "contract workers included", value: "10 workers", key: true },

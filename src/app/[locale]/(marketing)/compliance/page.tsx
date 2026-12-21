@@ -73,7 +73,7 @@ export default function CompliancePage() {
         lede="What we keep for every worker on your site, what to check with any contractor, and how to get the documents."
       />
       <Section>
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">For every worker.</h2>
           <div>
             <Rows items={COMPLIANCE_RECORDS} />
@@ -90,12 +90,12 @@ export default function CompliancePage() {
         </div>
       </Section>
       <Section variant="subtle">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">Before you sign with any contractor.</h2>
           <div>
             <Rows items={CONTRACTOR_CHECKS} />
             {resources.length > 0 && (
-              <p className="link-row mt-10 border-t pt-4">
+              <p className="link-row mt-8">
                 {resources.map((r) => (
                   <Link key={r.href} href={r.href} className="text-link">
                     {r.label} <ArrowUpRight size={18} aria-hidden="true" />
@@ -107,7 +107,7 @@ export default function CompliancePage() {
         </div>
       </Section>
       <Section id="help">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">{COMPLIANCE_HELP.heading}</h2>
           <div>
             <p className="text-lg leading-relaxed text-muted-foreground">{COMPLIANCE_HELP.text}</p>

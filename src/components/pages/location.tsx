@@ -24,6 +24,8 @@ import { serviceMarketPath } from "@/content/service-markets";
 import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 import { costStateOf, startingRate } from "@/content/worker-cost-states";
 import { defaultSettings, minimumPay, workerCost } from "@/content/worker-cost";
+import { DEPLOYMENT_STEPS } from "@/content/services";
+import { formatDate } from "@/content/wages";
 
 const pathOf = (p: LocationCopy) => (p.estate ? estatePath(p.cluster, p.estate) : locationPath(p.cluster));
 
@@ -136,6 +138,14 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
     locale === "en-IN" && source.facts
       ? [...source.facts, ...(days ? [{ label: days.length > 1 ? "An unskilled worker costs, by zone" : "An unskilled worker costs", value: `${days.map((d) => d.day).join(" to ")} a day`, key: true }] : [])]
       : [];
+  // Official sources, one mention per publisher ("Invest Karnataka (Kolar district; …)").
+  const official = (locale === "en-IN" && source.checked ? source.sources.filter((s) => s.official) : []).reduce<{ publisher: string; items: LocationCopy["sources"] }[]>((groups, o) => {
+    const publisher = o.label.split(": ")[0];
+    const g = groups.find((x) => x.publisher === publisher);
+    if (g) g.items.push(o);
+    else groups.push({ publisher, items: [o] });
+    return groups;
+  }, []);
   const faqs = cost ? page.faqs.map((f) => (f.link?.href === wageStatePath(source.wageZones!.state) ? { ...f, answer: `${f.answer} ${cost}` } : f)) : page.faqs;
   // The jobs market for this page's job seekers: the region's, unless the
   // estate lies in a jobs market of its own (Kapurthala in the Jalandhar region).
@@ -191,7 +201,7 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
             {!jobsFirst && (
               <div className={`flex flex-wrap items-center gap-x-8 gap-y-4 pt-2 ${jobsHub ? "ctx-aud-default" : ""}`}>
                 {crewButton(false)}
-                <a href={businessPhoneHref} className="text-link mt-0 font-data">
+                <a href={businessPhoneHref} className="text-link mt-0 tabular-nums">
                   <Phone size={18} aria-hidden="true" /> {businessPhone.display}
                 </a>
                 {jobsHub && (
@@ -207,14 +217,14 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
           </>
         }
       />
-      <ClientStrip label={ui.clients} afterRule />
+      <ClientStrip label={ui.clients} />
       {isPaused(path, locale) && (
         <div className="site-shell pb-10">
           <PausedNotice kind="business" locale={locale} />
         </div>
       )}
-      <Section className="border-t border-border">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+      <Section>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <div>
             <p className="eyebrow text-gold-700">{locale === "en-IN" ? page.name.toUpperCase() : page.name}</p>
             {facts.length > 0 && (
@@ -226,6 +236,31 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
                   </div>
                 ))}
               </dl>
+            )}
+            {official.length > 0 && (
+              <p className="loc-checked">
+                Facts checked {formatDate(source.checked!)} against{" "}
+                {official.map((g, i) => (
+                  <span key={g.publisher}>
+                    {i > 0 && (i === official.length - 1 ? " and " : ", ")}
+                    {g.items.length === 1 ? (
+                      <a href={g.items[0].url} rel="noopener" target="_blank">{g.publisher}</a>
+                    ) : (
+                      <>
+                        {g.publisher} (
+                        {g.items.map((o, j) => (
+                          <span key={o.url}>
+                            {j > 0 && "; "}
+                            <a href={o.url} rel="noopener" target="_blank">{o.label.split(": ").slice(1).join(": ")}</a>
+                          </span>
+                        ))}
+                        )
+                      </>
+                    )}
+                  </span>
+                ))}
+                .
+              </p>
             )}
           </div>
           <div>
@@ -269,6 +304,44 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
           </div>
         </div>
       </Section>
+      {locale === "en-IN" && source.trades && (
+        <>
+          <Section>
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
+              <div>
+                <h2 className="text-4xl font-medium">Manpower for {page.name}&rsquo;s trades.</h2>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+                  Priced per manday: the minimum wage for the grade, statutory dues and our service charge, billed monthly.
+                </p>
+                <Link href="/ctc-calculator" className="text-link mt-6">
+                  Work out the CTC for a grade <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="loc-trades">
+                {source.trades.map((t) => (
+                  <li key={t.trade}>
+                    <p className="trade">{t.trade}</p>
+                    <h3>{t.roles}</h3>
+                    <p>{t.work}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Section>
+          <Section>
+            <h2 className="text-4xl font-medium">Starting deployment in {page.name}.</h2>
+            <ol className="ref-steps mt-10">
+              {DEPLOYMENT_STEPS.map((s, i) => (
+                <li key={s.title}>
+                  <span className="n" aria-hidden="true">{i + 1}</span>
+                  <p className="when">{s.title}</p>
+                  <p className="detail">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
+        </>
+      )}
       <FaqSection title={ui.faqHeading} variant="subtle" items={faqs} open more={{ href: FAQ_PATH, label: ui.moreFaqs }} />
       <CtaBlock locale={locale} href={crewHref} />
     </>
@@ -296,7 +369,7 @@ export function LocationsIndex() {
     <>
       <JsonLd data={webPageSchema({ name: "Locations", description: "Where Vayasya Seva supplies contract labour.", url: "/locations", type: "CollectionPage" })} />
       <PageHero title="Where we supply manpower." lede="Andhra Pradesh, Bengaluru, Delhi NCR, Punjab, Telangana and Uttarakhand. Pick a region, or tell us where your site is." />
-      <Section className="border-t border-border">
+      <Section>
         <MarketList items={items} side="business" surface="locations-index" className="location-areas" />
       </Section>
       <CtaBlock />

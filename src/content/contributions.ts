@@ -99,26 +99,14 @@ export function ptTax(rule: PtRule, monthlySalary: number, gender?: "men" | "wom
   return { frame: rule.frame, base, period: half, month: undefined, special: undefined, year: half * 2 };
 }
 
-/**
- * Pay for working on a national or festival holiday, on one day's wages,
- * under the state's Holidays Act: twice the wages; or the worker's choice of
- * twice the wages or the wages and another day off; or (Kerala) both.
- */
-export function holidayWorkPay(dayWage: number, rule: "double" | "double-or-substitute" | "double-and-substitute" | "none") {
-  const wage = Math.round(dayWage * 100) / 100;
-  const twice = Math.round(wage * 200) / 100;
-  if (rule === "none") return { rule, twice: undefined, single: wage, dayOff: false };
-  if (rule === "double") return { rule, twice, single: undefined, dayOff: false };
-  if (rule === "double-and-substitute") return { rule, twice, single: undefined, dayOff: true };
-  return { rule, twice, single: wage, dayOff: true };
-}
-
 /** A fixed-amount Labour Welfare Fund (src/content/lwf-states.ts LwfScheme), as the calculator needs it. */
 export type LwfFixed = {
   period: "month" | "half-year" | "year";
   bands: { upTo?: number; worker: number; employer: number }[];
   government?: number;
   employerMinimum?: number;
+  /** The months a deposit is due in: fewer than the period has (Punjab: worked out monthly, deposited twice a year). */
+  dueMonths?: number[];
 };
 const LWF_PERIODS = { month: 12, "half-year": 2, year: 1 } as const;
 
@@ -135,7 +123,8 @@ export function lwfFixed(scheme: LwfFixed, workers: number, monthlyWage = 0) {
   const employer = n > 0 ? Math.max(band.employer * n, scheme.employerMinimum ?? 0) : 0;
   const government = (scheme.government ?? 0) * n;
   const deposit = worker + employer;
-  return { band, worker, employer, government, deposit, periods, year: deposit * periods, yearEmployer: employer * periods };
+  const deposits = scheme.period === "month" && scheme.dueMonths ? scheme.dueMonths.length : periods;
+  return { band, worker, employer, government, deposit, periods, year: deposit * periods, yearEmployer: employer * periods, eachDeposit: (deposit * periods) / deposits, deposits };
 }
 
 export const BONUS_ELIGIBLE_UP_TO = 21_000;

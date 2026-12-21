@@ -33,7 +33,7 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Telangana's Act and the Commercial Taxes Department",
   figure: {
-    heading: "Three bands on the month's salary.",
+    heading: "Professional tax slab in Telangana.",
     intro: "Entry 1 of the First Schedule, as substituted in February 2013 and printed by the Commercial Taxes Department: nothing up to ₹15,000, then ₹150, then ₹200.",
   },
   calculatorNote: "The employer deducts it from salary and pays it with the Form V return by the 10th of the next month.",
@@ -52,7 +52,7 @@ export const ptState: PtStateDetail = {
       rows: [
         { label: "Register", text: "Apply for a certificate of registration in Form I within 30 days of becoming liable. Places of work under different assessing authorities need a separate application to each." },
         { label: "Deduct and pay", text: "Deduct the tax before the salary is paid. The employer owes it whether or not it was deducted." },
-        { label: "Return", text: "File Form V for each month, showing workers by salary band and the tax, with the payment, by the 10th of the next month. A return without proof of payment does not count as filed." },
+        { label: "Return", text: "File Form V for each month, showing workers by salary slab and the tax, with the payment, by the 10th of the next month. A return without proof of payment does not count as filed." },
         { label: "Where", text: "The Act, Rules, Schedule and forms are on the Commercial Taxes Department's site, tgct.gov.in." },
       ],
     },
@@ -75,7 +75,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Telangana?",
-      answer: "Three bands on the month's salary or wage: nothing up to ₹15,000, ₹150 from ₹15,001 to ₹20,000, and ₹200 above ₹20,000. A worker above ₹20,000 every month pays ₹2,400 in the year.",
+      answer: "Three slabs on the month's salary or wage: nothing up to ₹15,000, ₹150 from ₹15,001 to ₹20,000, and ₹200 above ₹20,000. A worker above ₹20,000 every month pays ₹2,400 in the year.",
     },
     {
       question: "What is the due date for professional tax in Telangana?",

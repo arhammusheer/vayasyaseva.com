@@ -23,10 +23,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in West Bengal.",
   lede: "₹3 from each worker and ₹30 from the employer for every half-year, deposited before 15 July and 15 January. The State Government adds an amount equal to the employer's share.",
   glance: [
-    { label: "Worker pays", note: "each half-year", value: "₹3" },
-    { label: "Employer pays", note: "each half-year", value: "₹30", key: true },
+    { label: "Employee contribution", note: "per half-year", value: "₹3" },
+    { label: "Employer contribution", note: "per half-year", value: "₹30", key: true },
     { label: "State adds", note: "equal to the employer's share", value: "₹30" },
-    { label: "Due", value: "15 Jul, 15 Jan" },
+    { label: "Due date", value: "15 Jul, 15 Jan" },
   ],
   figure: {
     heading: "₹66 a year for each worker.",

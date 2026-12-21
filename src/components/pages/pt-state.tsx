@@ -59,14 +59,14 @@ export function PtStatePage({ slug }: { slug: PtStateSlug }) {
       <TopicHero path={path} breadcrumb={d.name} heading={d.heading} lede={d.lede} glance={d.glance} checked={d.checked} updatedFrom={d.updatedFrom} />
       <RefWide id="bands" heading={d.figure.heading} intro={d.figure.intro}>
         {/* Punjab's tax is one flat amount: no bands to draw (the heading says it). */}
-        {d.slabs.length > 0 && <PtLadder name={d.name} frame={d.frame} slabs={d.slabs} february={d.february} note={d.localBodyNote} />}
+        {d.slabs.length > 0 && <PtLadder name={d.name} frame={d.frame} slabs={d.slabs} february={d.february} note={d.localBodyNote} places={d.places} />}
       </RefWide>
       {d.slabs.length > 0 && (
-        <RefSection id="calculator" heading="Work it out." intro="For one worker on the same salary every month." subtle>
-          <PtCalculator rule={{ frame: d.frame, slabs: d.slabs, february: d.february, annualSplit: d.annualSplit }} presets={presets(slug)} note={d.calculatorNote} />
+        <RefSection id="calculator" heading={`Professional tax calculator for ${d.name}.`} intro="For one employee drawing the same salary every month." subtle>
+          <PtCalculator rule={{ frame: d.frame, slabs: d.slabs, february: d.february, annualSplit: d.annualSplit }} presets={presets(slug)} note={d.calculatorNote} places={d.places} />
         </RefSection>
       )}
-      <RefSection id="rules" heading="The rules.">
+      <RefSection id="rules" heading={`Professional tax rules in ${d.name}.`}>
         <RuleGroups groups={d.rules} />
       </RefSection>
       <TopicEnd faqs={d.faqs} self={path} links={links} sources={d.sourceIds} />

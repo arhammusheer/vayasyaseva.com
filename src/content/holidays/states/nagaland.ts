@@ -23,10 +23,10 @@ import type { HolidayStateDetail } from "../types";
  * per day; Annexure II, 58 restricted holidays, one row per day; Annexure
  * III, 12 holidays under the Negotiable Instruments Act, all of them days
  * already in Annexure I, so only the 1 April closing of bank accounts is a
- * bank row. No other publisher carries Annexure II date for date:
- * qppstudio agrees on every general holiday to August and TeamLease
- * RegTech on the dates it names and the counts, so the restricted dates
- * rest on the gazette alone.
+ * bank row. Checked (22 Dec 2026) against SarkariJobs (every general,
+ * restricted and bank date) and factoHR (every general holiday day; of
+ * Annexure II only the count and two dates), so the restricted dates have
+ * one publisher beside the gazette. qppstudio and Hyring were dropped.
  *
  * Left out: the 2026 list (No. GAB/GEN/16/2010 (Pt), 29 Oct 2025; DIPR
  * noticed two corrections), in the Nagaland Gazette of 15 Dec 2025, Part
@@ -39,6 +39,8 @@ export const holidayState: HolidayStateDetail = {
   lists: {
     2027: {
       sourceId: "nl-hol-2027",
+      restrictedCount: 58,
+      count: { n: 15, note: "spread over 24 days" },
       notified: "Home Department notification No. GAB/GEN/16/2010(Pt), 1 October 2026 (Nagaland Gazette, Part IIA, 15 October 2026)",
       restrictedNote: "15 general holidays over 24 days, Christmas from 23 to 31 December among them; employees may take up to three days of the 58 restricted holidays, most of them tribal festivals. Banks close on 12 of the general holidays under the Negotiable Instruments Act (Christmas from 24 to 27 December) and on 1 April. Muslim holidays depend on the moon.",
       holidays: [
@@ -75,7 +77,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-01-17", name: "Mimkut (Kuki)", kind: "restricted" },
         { date: "2027-01-18", name: "Kuhlang-Nyi (Tikhir)", kind: "restricted" },
         { date: "2027-01-20", name: "Khaozaosie-Hok-Ah (Khiamniungan)", kind: "restricted" },
-        { date: "2027-01-23", name: "Tsahyok-Nyi (Tikhir; women only)", kind: "restricted" },
+        { date: "2027-01-23", name: "Tsahyok-Nyi (Tikhir)", only: "Women", kind: "restricted" },
         { date: "2027-01-27", name: "Bishu (Kachari)", kind: "restricted" },
         { date: "2027-02-11", name: "Basant Panchami / Sri Panchami", kind: "restricted" },
         { date: "2027-02-18", name: "Totino", kind: "restricted" },
@@ -132,33 +134,23 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-11-27", name: "Ngada (Rengma)", kind: "restricted" },
         { date: "2027-11-28", name: "Ngada (Rengma)", kind: "restricted" },
         { date: "2027-12-09", name: "Terhüni (Angami)", kind: "restricted" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", kind: "bank" },
       ],
       secondary: [
-        { publisher: "qppstudio", url: "https://www.qppstudio.net/public-holidays/india-nagaland.htm", agrees: "every general holiday from January to August 2027 and the 1 April bank closing" },
-        { publisher: "TeamLease RegTech", url: "https://teamleaseregtech.com/updates/article/61600/govt-of-nagaland-issued-a-notification-regarding-holidays-for-calendar/", agrees: "the seven general holidays it names, Christmas from 23 to 31 December, the 58 restricted holidays and the three an employee may take" },
+        { publisher: "SarkariJobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/nagaland/", date: "2026-12-13", agrees: "all 24 general holiday days, all 58 restricted holidays and the Negotiable Instruments Act days with 1 April, date for date" },
+        { publisher: "factoHR", url: "https://factohr.com/holiday-list-in-india/nagaland/", date: "2026-12-14", agrees: "all 15 general holidays over 24 days and the notification number; of the restricted holidays it gives the count and two dates" },
       ],
     },
   },
-  factory: {
-    act: "Nagaland Shops and Establishments Act, 1982",
-    national: 0,
-    festival: 0,
-    total: 0,
-    compulsory: [],
-    workRule: "none",
-  },
-  title: "Nagaland Holiday List 2027: Shop and Factory Rules",
-  description:
-    "Nagaland's 2027 list: 15 general holidays over 24 days. The Shops Act sets no paid festival holidays: one rest day in seven and 3 days' religious leave.",
-  heading: "Holidays in Nagaland, 2027.",
-  lede: "Nagaland's Shops Act gives no paid national or festival holidays. It gives every employee one whole day of rest a week and up to three days' leave a year for religious ceremonies, on days the employee picks. The state's 2027 list closes its offices for 15 general holidays over 24 days, nine of them at Christmas.",
-  glance: [
-    { label: "Paid festival holidays", note: "under the Shops Act", value: "None", key: true },
-    { label: "Weekly rest", note: "in every seven days, without deduction", value: "1 day" },
-    { label: "Religious leave", note: "days a year, the employee picks", value: "3" },
-    { label: "General holidays in 2027", note: "state offices, over 24 days", value: "15" },
+  terms: { main: "general", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices", days: "Weekly off only", text: "The Shops Act has no paid national or festival holidays. Employees can take up to 3 days' leave a year for religious ceremonies." },
+    { who: "Factories", days: "No holidays Act", text: "Nagaland has no national and festival holidays Act for factory workers." },
   ],
+  bank: "Banks are closed on 12 of the general holidays under the Negotiable Instruments Act (NI Act), with Christmas from 24 to 27 December, and on 1 April.",
+  factory: { act: "Nagaland Shops and Establishments Act, 1982", total: 0 },
+  title: "Nagaland Holiday List 2027: 15 Public Holidays, PDF",
+  description: "Nagaland government holiday list 2027: 15 general holidays and 58 restricted holidays with dates, gazette notification PDF and holidays for factories and shops.",
   updatedFrom: "Nagaland's 2027 notification, its Shops and Establishments Act and its 2026 Ordinance",
   rules: [
     {
@@ -196,11 +188,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "The Shops and Establishments Act does not name any. It requires one whole day of rest in every seven, 16 days of privilege leave after a year's service, and up to three days' leave a year for religious ceremonies.",
     },
     {
-      question: "Is Nagaland's 2027 holiday list out?",
-      answer: "Yes. The Home Department notified it on 1 October 2026 and it was published in the Nagaland Gazette of 15 October 2026: 15 general holidays over 24 days, Christmas from 23 to 31 December among them, and 58 restricted holidays, of which an employee may take three days. It closes state government offices; shops follow the Shops Act.",
-    },
-    {
-      question: "What if an employee works on a holiday in Nagaland?",
+      question: "What is the payment for working on a national or festival holiday in Nagaland?",
       answer: "The Shops Act sets no holiday pay rule. Hours beyond ten a day or 48 a week are overtime, paid at twice the ordinary rate.",
     },
   ],
@@ -231,6 +219,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://govtpress.nagaland.gov.in/wp-content/uploads/2026/11/15-October-GB-1_compressed.pdf",
     },
   ],
-  hub: { list: "15 holidays, notified 1 Oct 2026", factory: "None: weekly rest and religious leave only" },
-  checked: "2026-12-10",
+  hub: { factory: "None: weekly rest and religious leave only" },
+  checked: "2026-12-22",
 };

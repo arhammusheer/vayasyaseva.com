@@ -52,13 +52,13 @@ export default function ServicesPage() {
         </div>
       </section>
       <Section id="sectors" className="scroll-mt-28">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">Sites we staff.</h2>
           <p className="max-w-[40ch] text-xl leading-relaxed sm:text-2xl">{SECTORS}</p>
         </div>
       </Section>
       <Section variant="subtle" id="engagement">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.6fr] md:items-baseline">
           <h2 className="text-4xl font-medium">How an engagement runs.</h2>
           <ol className="tracked-list is-steps">
             {ENGAGEMENT_STEPS.map((step, i) => (

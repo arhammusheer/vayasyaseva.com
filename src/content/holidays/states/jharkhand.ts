@@ -46,6 +46,10 @@ import type { HolidayStateDetail } from "../types";
  * Sunday festivals included; SarkariJobs with all 23 and 18 (it leaves out
  * 1 April). DCPSOL and TeamLease RegTech give the number and counts only.
  *
+ * Our copies (22 Dec 2026) of Gazette Extraordinary 571 of 2026 and 542 of
+ * 2025 (dated 15 Dec 2025), as the e-Gazette's search serves them, are on
+ * cdn.vayasyaseva.com, since the search gives no link that lasts.
+ *
  * Left out: the 1976 Act's casual and sick leave beyond the seven days of
  * s.4, and any Jharkhand amendment to the Schedule or to s.12-A (none found
  * in the copies read).
@@ -72,7 +76,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-03-22", name: "Holika Dahan", kind: "public" },
         { date: "2027-03-23", name: "Holi", kind: "public" },
         { date: "2027-03-26", name: "Good Friday", kind: "public" },
-        { date: "2027-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", kind: "bank" },
         { date: "2027-04-09", name: "Sarhul", kind: "public" },
         { date: "2027-04-10", name: "Sarhul (Phulkhonsi)", kind: "public" },
         { date: "2027-04-14", name: "Ambedkar Jayanti", kind: "public" },
@@ -136,7 +140,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-21", name: "Id-ul-Fitr / Sarhul", kind: "public" },
         { date: "2026-03-27", name: "Ram Navami", kind: "public" },
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "public" },
-        { date: "2026-04-01", name: "Annual closing of bank accounts (banks only)", kind: "bank" },
+        { date: "2026-04-01", name: "Annual closing of bank accounts", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-14", name: "Ambedkar Jayanti", kind: "public" },
         { date: "2026-05-01", name: "Buddha Purnima / Pandit Raghunath Murmu's Birthday", kind: "public" },
@@ -177,25 +181,15 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976, as continued in Jharkhand",
-    national: 4,
-    festival: 4,
-    total: 8,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "double-or-substitute",
-  },
-  title: "Jharkhand Holiday List 2027: 41 Holidays, Factories",
-  description:
-    "Jharkhand's 2027 list: 23 holidays under the NI Act and 18 by executive order. Factories give 8 paid holidays: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 festivals.",
-  heading: "Holidays in Jharkhand, 2027.",
-  lede: "The state's 2027 list closes its offices on 41 days: 23 holidays under the Negotiable Instruments Act and 18 by executive order, Sohrai, Sarhul and Karma Puja among them. Factories and plantations follow a different rule: eight paid holidays a year, 26 January, 1 May, 15 August, 2 October and four festivals each worker picks from the Act's list. Shops give three national holidays and five festival days.",
-  glance: [
-    { label: "Holidays in 2027", note: "state offices: 23 under the NI Act, 18 by executive order", value: "41", key: true },
-    { label: "Factory holidays", note: "a year, with wages", value: "8" },
-    { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
-    { label: "Working one", note: "or wages and a day off within three days", value: "Twice the wages" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Factories and plantations", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays chosen by each worker from the Act's Schedule. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days." },
+    { who: "Shops and offices", days: "3 national holidays, up to 5 festivals", text: "26 January, 15 August, 2 October and up to 5 festival holidays declared by the state, on full pay. Work on a holiday: double wages." },
   ],
+  bank: "23 days are holidays under the Negotiable Instruments Act (NI Act), and 1 April is for banks only. The other 18 days are for state government and revenue offices.",
+  factory: { act: "Bihar Industrial Establishments (National and Festival Holidays and Casual Leave) Act, 1976, as continued in Jharkhand", total: 8 },
+  title: "Jharkhand Holiday List 2027: 41 Public Holidays, PDF",
+  description: "Jharkhand government holiday list 2027: 41 public holidays with date and day, gazette notification PDF, bank holidays and paid holidays for factories and shops.",
   updatedFrom: "Jharkhand's 2027 notification, the 2026 notification and its amendments, the 1976 Holidays Act and Rules, and the Shops Act",
   rules: [
     {
@@ -235,16 +229,12 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a factory give in Jharkhand?",
+      question: "How many paid holidays are compulsory for factories in Jharkhand?",
       answer: "Eight a year, all paid: 26 January, 1 May, 15 August, 2 October and four festivals each worker picks from the Act's Schedule at the start of the year. Workers also get at least seven days' casual leave.",
     },
     {
-      question: "What if a worker works on a national holiday?",
+      question: "What is the payment for working on a national or festival holiday in Jharkhand?",
       answer: "The worker chooses: twice the day's wages, or the day's wages and a paid holiday on another day within three days. The employer serves 48 hours' notice first and records it in Form 1.",
-    },
-    {
-      question: "How many government holidays are there in Jharkhand in 2027?",
-      answer: "41: 23 under the Negotiable Instruments Act and 18 under executive orders, which together close state government and revenue offices. Banks also close on 1 April. Four days fall on a Sunday and are not declared separately, Independence Day among them. The Personnel Department notified the list on 25 November 2026 (No. 7024), and the Jharkhand Gazette carried it on 2 December. Factories and shops follow the Acts above.",
     },
   ],
   sourceIds: ["jh-hol-2027", "jh-hol-2026", "jh-hol-act-1976", "jh-hol-shops-act-1953", "osh-code-2020"],
@@ -257,6 +247,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-11-25",
       authority: "Personnel, Administrative Reforms and Rajbhasha Department, Government of Jharkhand",
       url: "https://egazette.jharkhand.gov.in/SearchNotification.aspx",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/jharkhand/jh-hol-2027-7a9fff80.pdf",
     },
     {
       id: "jh-hol-2026",
@@ -266,6 +257,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2025-12-10",
       authority: "Personnel, Administrative Reforms and Rajbhasha Department, Government of Jharkhand",
       url: "https://egazette.jharkhand.gov.in/SearchNotification.aspx",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/jharkhand/jh-hol-2026-754c0e5c.pdf",
     },
     {
       id: "jh-hol-act-1976",
@@ -286,6 +278,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://shramadhan.jharkhand.gov.in/ftp/WebAdmin/documents/Jharkhand_ShopEstablishment_Act.pdf",
     },
   ],
-  hub: { list: "41 holidays, notified 25 Nov 2026", factory: "8 a year: 4 fixed, 4 festival" },
-  checked: "2026-12-19",
+  hub: { factory: "8 a year: 4 fixed, 4 festival" },
+  checked: "2026-12-22",
 };

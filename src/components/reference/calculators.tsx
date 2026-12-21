@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { SE_ACTION_LABEL, seBandLabel, seTierFor } from "@/content/se/logic";
 import type { SeTier } from "@/content/se/types";
-import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, holidayWorkPay, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
+import { BONUS_ELIGIBLE_UP_TO, EPF_CEILING, ESIC_LIMIT, GRATUITY_CEILING, KA_PT_FROM, bonus, delhiLwf, epf, esic, gratuity, haryanaLwf, karnatakaPt, lwfFixed, ptTax, type GratuityExit, type LwfFixed, type PtRule } from "@/content/contributions";
 
 /**
  * The reference pages' calculators: one amount in, the shares out, worked
@@ -324,7 +324,9 @@ export function GratuityCalculator({ places, initial = 0 }: { places: BonusPlace
  * over the months, or a half-year), with a men/women switch where the
  * Schedule has separate bands.
  */
-export function PtCalculator({ rule, presets, note }: { rule: PtRule; presets: number[]; note: string }) {
+export function PtCalculator({ rule: base, presets, note, places }: { rule: PtRule; presets: number[]; note: string; places?: { rest: string; own: { name: string; slabs: PtRule["slabs"] }[] } }) {
+  const [place, setPlace] = useState(0);
+  const rule = place && places ? { ...base, slabs: places.own[place - 1].slabs } : base;
   const [salary, setSalary] = useState(presets[1] ?? presets[0]);
   const split = rule.slabs.some((s) => s.gender);
   const [women, setWomen] = useState(false);
@@ -333,7 +335,7 @@ export function PtCalculator({ rule, presets, note }: { rule: PtRule; presets: n
     r.frame === "monthly"
       ? r.special
         ? [[`Each month except ${r.special.month}`, inr(r.month ?? 0)], [r.special.month, inr(r.special.tax)]]
-        : [["Each month", inr(r.month ?? 0)]]
+        : [["PT per month", inr(r.month ?? 0)]]
       : r.frame === "annual"
         ? [
             ["Salary for the year", inr(r.base)],
@@ -345,49 +347,38 @@ export function PtCalculator({ rule, presets, note }: { rule: PtRule; presets: n
           ]
         : [
             ["Income for the half-year", inr(r.base)],
-            ["Each half-year", inr(r.period)],
+            ["PT per half-year", inr(r.period)],
           ];
   return (
     <div className="ref-calc">
       <div>
-        <AmountField label="Salary for the month" value={salary} onChange={setSalary} presets={presets} />
+        <AmountField label="Monthly salary" value={salary} onChange={setSalary} presets={presets} />
+        {places && (
+          <div className="mt-5">
+            <label htmlFor="pt-place">Place of work</label>
+            <select id="pt-place" value={place} onChange={(e) => setPlace(Number(e.target.value))}>
+              <option value={0}>{places.rest}</option>
+              {places.own.map((p, i) => (
+                <option key={p.name} value={i + 1}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         {split && (
           <label className="ref-calc-toggle mt-5">
             <input type="checkbox" checked={women} onChange={(e) => setWomen(e.target.checked)} />
-            The worker is a woman
+            Female employee
           </label>
         )}
       </div>
-      <Result rows={rows} total={["The year", inr(r.year)]} note={r.year ? note : "No tax at this salary."} />
+      <Result rows={rows} total={["PT for the year", inr(r.year)]} note={r.year ? note : "No tax at this salary."} />
     </div>
   );
 }
 
-/**
- * Pay for working on a national or festival holiday, on one day's wages,
- * under the state's Holidays Act (/holidays/<state>).
- */
-export function HolidayPayCalculator({ rule, presets }: { rule: "double" | "double-or-substitute" | "double-and-substitute"; presets: number[] }) {
-  const [wage, setWage] = useState(presets[1] ?? presets[0]);
-  const r = holidayWorkPay(wage, rule);
-  const rows: [string, string][] =
-    rule === "double-or-substitute"
-      ? [
-          ["Or the day's wages", inr(r.single ?? 0)],
-          ["with another day off", "Yes"],
-        ]
-      : rule === "double-and-substitute"
-        ? [["And another day off", "Yes"]]
-        : [];
-  return (
-    <div className="ref-calc">
-      <AmountField label="Wages for one day" value={wage} onChange={setWage} presets={presets} />
-      <Result rows={rows} total={["Twice the day's wages", inr(r.twice ?? 0)]} note={rule === "double-or-substitute" ? "The worker chooses: twice the wages, or the day's wages and another day off." : undefined} />
-    </div>
-  );
-}
-
-const LWF_EACH = { month: "Each month", "half-year": "Each half-year", year: "Each year" } as const;
+const LWF_EACH = { month: "Per month", "half-year": "Per half-year", year: "Per year" } as const;
 
 /**
  * A fixed-amount Labour Welfare Fund (/labour-welfare-fund/<state>): the
@@ -401,9 +392,15 @@ export function LwfFixedCalculator({ scheme, dueLabel }: { scheme: LwfFixed; due
   const r = lwfFixed(scheme, workers, wage);
   const each = LWF_EACH[scheme.period];
   const rows: [string, string][] = [
-    [`Workers' share, ${each.toLowerCase()}`, inr(r.worker)],
-    [`Employer's share, ${each.toLowerCase()}`, inr(r.employer)],
-    [`Deposit, ${each.toLowerCase()}`, inr(r.deposit)],
+    [`Employee contribution, ${each.toLowerCase()}`, inr(r.worker)],
+    [`Employer contribution, ${each.toLowerCase()}`, inr(r.employer)],
+    // Worked out monthly, deposited six months at a time (Punjab, Chandigarh).
+    ...((r.deposits === r.periods
+      ? [[`Deposit, ${each.toLowerCase()}`, inr(r.deposit)]]
+      : [
+          [`Total, ${each.toLowerCase()}`, inr(r.deposit)],
+          ["Deposit once in six months", inr(r.eachDeposit)],
+        ]) as [string, string][]),
     ...(r.government ? ([["The government adds", inr(r.government)]] as [string, string][]) : []),
   ];
   return (
@@ -416,7 +413,7 @@ export function LwfFixedCalculator({ scheme, dueLabel }: { scheme: LwfFixed; due
           </div>
         )}
       </div>
-      <Result rows={rows} total={["In a year", inr(r.year)]} note={`Paid ${dueLabel}. The employer deducts the workers' share from wages and deposits both.`} />
+      <Result rows={rows} total={["Total per year", inr(r.year)]} note={`Paid ${dueLabel}. The employer deducts the employee contribution from wages and deposits both.`} />
     </div>
   );
 }

@@ -143,10 +143,10 @@ export function ResourcesRouter({ data, crumbs }: { data: ResourcesData; crumbs:
         className="pb-10 pt-6 sm:pb-12 sm:pt-14 lg:pb-14 lg:pt-14"
       />
       {/* Phones: the state's list, then the national one. Desktop: side by side. */}
-      <Section id="state" className="pt-10 pb-0 sm:pt-12 sm:pb-0 lg:pt-14 lg:pb-0">
+      <Section id="state" className="pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
         <div className="res-cols">
           <div>
-            <h2 className="res-label">{state ? state.name : "Every state"}</h2>
+            <h2 className="res-label">{state ? state.name : "By state"}</h2>
             <ul className="res-list" aria-live="polite">
               {order.map((i) => {
                 const t = data.topics[i];

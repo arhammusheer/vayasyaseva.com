@@ -26,15 +26,115 @@ import type { HolidayStateDetail } from "../types";
  * Also left out, as neither was found on gad.assam.gov.in or with a
  * number: Id-ul-Zuha moved to 28 May and 9 April (polling day) made an NI
  * Act holiday, both reported by the Sentinel (March and May 2026).
- * The 2027 list was reported as notified on 16 Dec 2026 (NE Now and The
- * Sentinel: 37 holidays and 39 restricted); the General Administration
- * Department's copy was not on gad.assam.gov.in on 19 Dec 2026, so no 2027
- * rows are shown.
+ *
+ * The 2027 list (22 Dec 2026) is the General Administration Department's
+ * notification e-file No. 221561/445 (File No. GAD-14021/18/2022-ESTT-GAD),
+ * e-signed on 15 Dec 2026, in the department's copy on gad.assam.gov.in (a
+ * text PDF; every date checked against its printed weekday): 37 holidays
+ * (para 1; 26 January carries Republic Day and Gwthar Bathou San, shown as
+ * two rows), a half holiday on Lakshmi Puja, 15 October (para 2, in
+ * restrictedNote), 19 NI Act days that are all office holidays too (para
+ * 3, so the only bank row is 1 April, para 3(a)) and 39 restricted holidays
+ * (para 5). Ali Aye Ligang is a full state holiday for the first time.
+ * Every date agrees with NE Now and Pratidin Time (both 16 Dec 2026; their
+ * texts read alike, so one may draw on the other). Left out: para 4 (2nd
+ * and 4th Saturdays off), local holidays and the two further holidays the
+ * department may declare (paras 7 and 8).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "assam",
   name: "Assam",
   lists: {
+    2027: {
+      sourceId: "as-hol-2027",
+      count: { n: 37, note: "with Republic Day and Gwthar Bathou San on the same day" },
+      notified: "General Administration Department notification e-file No. 221561/445, 15 December 2026",
+      restrictedNote: "Each employee may take 2 of the 39 restricted holidays. Lakshmi Puja (15 October) is a half holiday from 1 p.m., and the 2nd and 4th Saturdays are also holidays for state offices. Each District Commissioner may declare one local holiday. Dates that depend on the moon may be changed by a later notification.",
+      holidays: [
+        { date: "2027-01-01", name: "New Year's Day", kind: "restricted" },
+        { date: "2027-01-05", name: "Rongker Karkli", kind: "restricted" },
+        { date: "2027-01-14", name: "Uruka of Magh Bihu", kind: "restricted" },
+        { date: "2027-01-15", name: "Magh Bihu & Tusu Puja", kind: "public" },
+        { date: "2027-01-16", name: "Magh Bihu & Tusu Puja", kind: "public" },
+        { date: "2027-01-17", name: "Silpi Divas", kind: "restricted" },
+        { date: "2027-01-23", name: "Netaji's Birthday", kind: "public" },
+        { date: "2027-01-24", name: "Shab-e-Barat", kind: "restricted" },
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-01-26", name: "Gwthar Bathou San", kind: "public" },
+        { date: "2027-01-27", name: "Busu Dima Festival", kind: "restricted" },
+        { date: "2027-01-31", name: "Me-Dam-Me-Phi", kind: "public" },
+        { date: "2027-02-16", name: "Karbi-Dehal-Kachir Dom", kind: "restricted" },
+        { date: "2027-02-17", name: "Ali Aye Ligang", kind: "public" },
+        { date: "2027-02-20", name: "Bir Chilaray Divas", kind: "public" },
+        { date: "2027-03-06", name: "Sivaratri", kind: "restricted" },
+        { date: "2027-03-07", name: "Lailatul Qadar", kind: "restricted" },
+        { date: "2027-03-10", name: "Id-ul-Fitr", kind: "public" },
+        { date: "2027-03-13", name: "Baha Parab", kind: "restricted" },
+        { date: "2027-03-15", name: "Khring Khring Baithow Puja", kind: "restricted" },
+        { date: "2027-03-22", name: "Dol Jatra", kind: "public" },
+        { date: "2027-03-24", name: "Tora Chira Bihu", kind: "restricted" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-03-27", name: "Easter Saturday", kind: "restricted" },
+        { date: "2027-04-01", name: "Annual closing of bank accounts", note: "Nationalised banks only", kind: "bank" },
+        { date: "2027-04-14", name: "Bohag Bihu", kind: "public" },
+        { date: "2027-04-15", name: "Bohag Bihu", kind: "public" },
+        { date: "2027-04-16", name: "Bohag Bihu", kind: "public" },
+        { date: "2027-04-18", name: "Birthday of Gurudev Kalicharan Brahma", kind: "restricted" },
+        { date: "2027-04-19", name: "Mahavir Jayanti", kind: "restricted" },
+        { date: "2027-04-21", name: "Sati Sadhani Divas", kind: "public" },
+        { date: "2027-04-21", name: "Deuri Bihu", kind: "restricted" },
+        { date: "2027-04-22", name: "Moran Bihu", kind: "restricted" },
+        { date: "2027-05-01", name: "May Day", kind: "public" },
+        { date: "2027-05-07", name: "Tithi of Damodar Deva", kind: "public" },
+        { date: "2027-05-11", name: "Tithi of Gopal Dev", kind: "restricted" },
+        { date: "2027-05-17", name: "Id-ul-Zuha", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Purnima", kind: "public" },
+        { date: "2027-05-20", name: "Sati Radhika Utsav & Baikhowa Festival", kind: "restricted" },
+        { date: "2027-05-21", name: "Janmotsav of Sri Sri Madhabdeva", kind: "public" },
+        { date: "2027-05-24", name: "Motak Roja Swargadeo Sarbananda Singha Divas", kind: "restricted" },
+        { date: "2027-06-04", name: "Tithi of Hari Dev", kind: "restricted" },
+        { date: "2027-06-11", name: "Birthday of Sri Sri Krishnaguru", kind: "restricted" },
+        { date: "2027-06-20", name: "Death Anniversary of Bishnu Prasad Rabha", kind: "restricted" },
+        { date: "2027-06-30", name: "Hul Divas", kind: "restricted" },
+        { date: "2027-07-05", name: "Rath Yatra", kind: "restricted" },
+        { date: "2027-07-13", name: "Birthday of Nepali Poet Bhanu Bhakta Acharya", kind: "restricted" },
+        { date: "2027-08-13", name: "Death Anniversary of Bir Tikendrajit", kind: "restricted" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Fateha-e-Dwaz-Daham", kind: "restricted" },
+        { date: "2027-08-22", name: "Tirubhav Tithi of Sri Sri Madhabdeva", kind: "public" },
+        { date: "2027-08-25", name: "Janmashtami", kind: "public" },
+        { date: "2027-09-02", name: "Tirubhav Tithi of Srimanta Sankardeva", kind: "public" },
+        { date: "2027-09-05", name: "Nau Khai Festival", kind: "restricted" },
+        { date: "2027-09-11", name: "Karam Puja", kind: "public" },
+        { date: "2027-09-16", name: "Birthday of Sri Sri Thakur Anukul Chandra", kind: "restricted" },
+        { date: "2027-10-02", name: "Birthday of Mahatma Gandhi", kind: "public" },
+        { date: "2027-10-07", name: "Durga Puja", kind: "public" },
+        { date: "2027-10-08", name: "Durga Puja", kind: "public" },
+        { date: "2027-10-09", name: "Durga Puja", kind: "public" },
+        { date: "2027-10-10", name: "Vijaya Dashomi & Janmotsav of Sri Sri Sankardeva", kind: "public" },
+        { date: "2027-10-18", name: "Kati Bihu", kind: "public" },
+        { date: "2027-10-28", name: "Kali Puja & Diwali", kind: "public" },
+        { date: "2027-10-31", name: "Bhatri Dwitiya", kind: "public" },
+        { date: "2027-10-31", name: "Abhirbhab Tithi of Sri Sri Bhubaneswar Sadhu Thakur & Langkhon Festival", kind: "restricted" },
+        { date: "2027-11-01", name: "Kuki Chavang Kut", kind: "restricted" },
+        { date: "2027-11-04", name: "Chhath Puja", kind: "public" },
+        { date: "2027-11-07", name: "Wangala Festival", kind: "restricted" },
+        { date: "2027-11-14", name: "Guru Nanak's Birthday", kind: "public" },
+        { date: "2027-11-19", name: "Bir Raghav Moran Divas", kind: "restricted" },
+        { date: "2027-11-24", name: "Lachit Divas", kind: "public" },
+        { date: "2027-11-24", name: "Death Anniversary of Guru Teg Bahadur", kind: "restricted" },
+        { date: "2027-12-02", name: "Asom Divas (Su-Ka-Pha Divas)", kind: "public" },
+        { date: "2027-12-05", name: "Sikpui Ruoi (Harvest Festival of the Hmar Community)", kind: "restricted" },
+        { date: "2027-12-10", name: "Martyrs' Day", kind: "restricted" },
+        { date: "2027-12-12", name: "Gaan Ngai", kind: "restricted" },
+        { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
+        { date: "2027-12-25", name: "Christmas Day", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "NE Now", url: "https://nenow.in/north-east-news/assam/assam-government-announces-2027-holiday-calendar-check-full-list.html", date: "2026-12-16", agrees: "all 37 holiday dates, the half holiday, 1 April for banks and the 39 restricted holidays" },
+        { publisher: "Pratidin Time", url: "https://www.pratidintime.com/latest-assam-news-breaking-news-assam/assam-government-releases-2027-holiday-list-check-full-schedule-12912310", date: "2026-12-16", agrees: "all 37 holiday dates, 1 April for banks and the restricted holidays it lists" },
+      ],
+    },
     2026: {
       sourceId: "as-hol-2026",
       notified: "General Administration Department notification e-file No. 221561/440, 17 November 2025",
@@ -62,7 +162,7 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-03-21", name: "Id-ul-Fitr", kind: "public" },
         { date: "2026-03-25", name: "Tora Chira Bihu", kind: "restricted" },
         { date: "2026-03-31", name: "Mahavir Jayanti", kind: "restricted" },
-        { date: "2026-04-01", name: "Annual closing of bank accounts (nationalised banks only)", kind: "bank" },
+        { date: "2026-04-01", name: "Annual closing of bank accounts", note: "Nationalised banks only", kind: "bank" },
         { date: "2026-04-03", name: "Good Friday", kind: "public" },
         { date: "2026-04-04", name: "Easter Saturday", kind: "restricted" },
         { date: "2026-04-14", name: "Bohag Bihu", kind: "public" },
@@ -122,30 +222,15 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "17 November 2025",
-    note: "Assam notified its 2026 list on 17 November 2025. The 2027 list was reported as notified on 16 December 2026 (NE Now, The Sentinel), but the government's copy was not online on 19 December 2026, so it is not shown yet.",
-  },
-  factory: {
-    act: "Assam Shops and Establishments Act, 2022",
-    national: 3,
-    festival: 5,
-    total: 8,
-    compulsory: ["26 January", "15 August", "2 October"],
-    workRule: "double-and-substitute",
-  },
-  title: "Assam Holidays 2027: Shop and Office Rules",
-  description:
-    "Assam's shops and establishments give 8 paid festival holidays a year: 26 Jan, 15 Aug, 2 Oct and 5 agreed. Working one earns double wages and another day off.",
-  heading: "Holidays in Assam, 2027.",
-  lede: "Shops and establishments in Assam give eight paid festival holidays a year: 26 January, 15 August, 2 October and five agreed with employees before the year begins. The state's 2027 list for its offices was reported as notified on 16 December 2026 and goes up here when the government's copy is online; the 2026 list is below.",
-  glance: [
-    { label: "Shop festival holidays", note: "a year, with wages", value: "8", key: true },
-    { label: "Fixed days", note: "26 Jan, 15 Aug, 2 Oct", value: "3" },
-    { label: "Working one", note: "and another day off", value: "Double wages" },
-    { label: "Public holidays in 2026", note: "state offices", value: "35" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices with 10 or more employees", days: "8 paid holidays per year", text: "26 January, 15 August, 2 October and 5 festival holidays agreed with the employees before the year starts. Work on a holiday: double wages and a compensatory off, both." },
+    { who: "Factories", days: "No holidays Act", text: "Assam has no separate festival holidays Act for factories, and the Shops Act does not cover them." },
   ],
-  updatedFrom: "Assam's 2026 notification and its Shops and Establishments Act, 2022, as amended in 2026",
+  factory: { act: "Assam Shops and Establishments Act, 2022", total: 8 },
+  title: "Assam Holiday List 2027: 37 Public Holidays, PDF",
+  description: "Assam government holiday list 2027: 37 public holidays and 39 restricted holidays with date and day, notification PDF and paid holidays for factories and shops.",
+  updatedFrom: "Assam's 2027 and 2026 notifications and its Shops and Establishments Act, 2022, as amended in 2026",
   rules: [
     {
       heading: "Shops and establishments",
@@ -176,20 +261,24 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many holidays must a shop give in Assam?",
+      question: "How many paid holidays are compulsory for shops and offices in Assam?",
       answer: "Eight paid festival holidays a year: 26 January, 15 August, 2 October and five more agreed between the employer and the employees before the year begins. The rule is in section 17(7) of the Assam Shops and Establishments Act, 2022.",
     },
     {
-      question: "What if an employee works on a festival holiday?",
+      question: "What is the payment for working on a national or festival holiday in Assam?",
       answer: "The employer may ask for it, but the employee then gets double the ordinary rate of wages and also another day off in its place.",
     },
-    {
-      question: "Is Assam's 2027 holiday list out?",
-      answer: "It was reported as notified on 16 December 2026 (NE Now, The Sentinel), but the government's copy was not online on 19 December 2026; the list goes up here once it is. The General Administration Department notified the 2026 list on 17 November 2025: 35 holidays and 39 restricted holidays. The list closes state government offices; shops agree their five festival days with employees before the year begins whether or not it is out.",
-    },
   ],
-  sourceIds: ["as-hol-2026", "as-hol-shops-act-2022", "as-hol-shops-amend-2026", "osh-code-2020"],
+  sourceIds: ["as-hol-2027", "as-hol-2026", "as-hol-shops-act-2022", "as-hol-shops-amend-2026", "osh-code-2020"],
   sources: [
+    {
+      id: "as-hol-2027",
+      title: "List of holidays for the year 2027 in the State of Assam (para 1: 37 holidays; para 2: half holiday; para 3: Negotiable Instruments Act holidays; para 5: 39 restricted holidays, two a year)",
+      number: "e-file No. 221561/445",
+      date: "2026-12-15",
+      authority: "General Administration Department, Government of Assam",
+      url: "https://gad.assam.gov.in/sites/default/files/public_utility/Holiday%20List%202027%20Assam_0.pdf",
+    },
     {
       id: "as-hol-2026",
       title: "List of holidays for the year 2026 in the State of Assam (para 1: 35 holidays; para 2: half holiday; para 3: Negotiable Instruments Act holidays; para 5: 39 restricted holidays, two a year)",
@@ -215,6 +304,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.assam.gov.in/sites/default/files/public_utility/THE%20ASSAM%20SHOPS%20AND%20ESTABLISHMENT%20%28Amendment%29%20Act%2C%202026_compressed.pdf",
     },
   ],
-  hub: { list: "Reported 16 Dec 2026, not online", factory: "8 a year: 3 fixed, 5 festival (shops)" },
-  checked: "2026-12-19",
+  hub: { factory: "8 a year: 3 fixed, 5 festival (shops)" },
+  checked: "2026-12-22",
 };

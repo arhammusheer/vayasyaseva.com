@@ -40,7 +40,7 @@ export function ColorSwatches() {
             <p className="max-w-2xl text-sm text-muted-foreground">{scale.role}</p>
           </div>
           <ul
-            className="grid gap-1 [grid-template-columns:repeat(auto-fit,minmax(3.5rem,1fr))]"
+            className="grid gap-1 [grid-template-columns:repeat(auto-fit,minmax(3.25rem,1fr))]"
             aria-label={`${scale.title} scale`}
           >
             {scale.swatches.map((s) => {

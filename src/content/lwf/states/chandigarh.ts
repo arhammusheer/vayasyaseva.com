@@ -20,15 +20,14 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Chandigarh.",
   lede: "₹5 a month from each worker and ₹20 a month from the employer, under the Punjab Labour Welfare Fund Act as it applies in Chandigarh. The employer deposits six months at a time, before 15 October and 15 April.",
   glance: [
-    { label: "Worker pays", note: "a month", value: "₹5" },
-    { label: "Employer pays", note: "a month", value: "₹20", key: true },
-    { label: "Covered from", note: "outside factories and bus services", value: "21 persons" },
-    { label: "Due", note: "six months at a time", value: "15 Oct, 15 Apr" },
+    { label: "Employee contribution", note: "per month", value: "₹5" },
+    { label: "Employer contribution", note: "per month", value: "₹20", key: true },
+    { label: "Applicable from", note: "outside factories and bus services", value: "21 persons" },
+    { label: "Due date", note: "six months at a time", value: "15 Oct, 15 Apr" },
   ],
   figure: {
-    // In the bars' own unit, a month (audit, 10 Dec 2026).
-    heading: "₹25 a month for each worker.",
-    intro: "₹5 from the worker and ₹20 from the employer, for each worker on the register on the month's last working day, deposited six months (₹150) at a time.",
+    heading: "₹150 per employee every six months.",
+    intro: "₹25 per month for each employee on the register on the last working day of the month, deposited once in six months.",
   },
   calculator: { intro: "For one month, by the workers on the register on its last working day. The employer deposits six months together." },
   scheme: {

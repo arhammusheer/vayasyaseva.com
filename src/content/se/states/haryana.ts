@@ -66,7 +66,7 @@ export const seState: SeStateDetail = {
   title: "Shop Registration in Haryana 2026: 20 Workers, Hours",
   description:
     "Haryana shop registration: 20 or more workers register online within a month; fewer than 20 file an intimation. No renewal. 10 hours a day, 48 a week.",
-  heading: "Shops and Establishments in Haryana.",
+  heading: "Shop and establishment registration in Haryana.",
   lede: "A shop or commercial establishment in Haryana with 20 or more workers registers online within one month of starting; one with fewer than 20 files an online intimation instead. The certificate needs no renewal.",
   glance: [
     { label: "Register from", note: "workers", value: "20", key: true },

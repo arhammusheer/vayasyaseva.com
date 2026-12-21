@@ -33,10 +33,13 @@ import type { HolidayStateDetail } from "../types";
  * 22 June (Rev. Thomas Jones Day, seven districts only) and the up to three
  * local holidays each Deputy Commissioner may declare.
  *
- * In review (3 Dec 2026): only Keka matches either list date for date.
- * Hyring and publicholidays.in were compared and differ from the
- * notification (Holi on 22 March 2027 against its 23 March; old Dussehra
- * dates for 2026), so they are not listed as secondaries.
+ * Published 22 Dec 2026: the 2027 list matches Keka and SarkariJobs date
+ * for date (factoHR too, general holidays only). No publisher carries the
+ * 2026 list as amended in full: Keka has every date as first notified, the
+ * corrigendum's 20 and 21 October included, and the later changes are
+ * confirmed by TeamLease RegTech (October), DCPSOL (28 May) and The
+ * Sentinel (the December compensatory days). Hyring and publicholidays.in
+ * differ from the notifications and are not used.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "meghalaya",
@@ -84,7 +87,7 @@ export const holidayState: HolidayStateDetail = {
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/meghalaya", agrees: "all 23 general and 10 restricted dates and the notification number" },
-        { publisher: "TeamLease RegTech", url: "https://teamleaseregtech.com/updates/article/61454/govt-of-meghalaya-issued-a-notification-regarding-general-local-specia/", date: "2026-11-20", agrees: "the notification number and date, 23 general and 22 Negotiable Instruments Act holidays, 2 restricted and the 22 June special holiday" },
+        { publisher: "SarkariJobs", url: "https://www.sarkarijobs.com/government-holidays/india-2027/meghalaya/", date: "2026-12-13", agrees: "all 23 general and 10 restricted dates, the 22 June special holiday and the 22 Negotiable Instruments Act days" },
       ],
     },
     2026: {
@@ -124,10 +127,10 @@ export const holidayState: HolidayStateDetail = {
         { date: "2026-12-25", name: "Christmas Festival", kind: "public" },
         { date: "2026-12-26", name: "Christmas Festival", kind: "public" },
         { date: "2026-12-27", name: "Christmas Festival", kind: "public" },
-        { date: "2026-12-28", name: "Compensatory holiday (office order of 4 December 2026)", kind: "public" },
-        { date: "2026-12-29", name: "Compensatory holiday (office order of 4 December 2026)", kind: "public" },
+        { date: "2026-12-28", name: "Compensatory holiday", note: "Office order of 4 December 2026", kind: "public" },
+        { date: "2026-12-29", name: "Compensatory holiday", note: "Office order of 4 December 2026", kind: "public" },
         { date: "2026-12-30", name: "Death Anniversary of U Kiang Nongbah", kind: "public" },
-        { date: "2026-12-31", name: "Compensatory holiday (office order of 4 December 2026)", kind: "public" },
+        { date: "2026-12-31", name: "Compensatory holiday", note: "Office order of 4 December 2026", kind: "public" },
       ],
       secondary: [
         { publisher: "Keka", url: "https://www.keka.com/compliance/public-holiday/meghalaya", agrees: "all 23 general and 9 restricted dates, with the corrigendum's 20 and 21 October; its general table keeps Id-ul-Zuha on 27 May, its bank table has 28 May" },
@@ -135,25 +138,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Meghalaya Shops and Establishment Act, 2003",
-    national: 4,
-    festival: 0,
-    total: 4,
-    compulsory: ["26 January", "1 May", "15 August", "2 October"],
-    workRule: "none",
-  },
-  title: "Meghalaya Holiday List 2027: 23 Holidays, Shop Rules",
-  description:
-    "Meghalaya's 2027 holiday list: 23 general holidays and any 2 of 10 restricted. Shops give 4 paid holidays a year: 26 Jan, 1 May, 15 Aug and 2 Oct.",
-  heading: "Holidays in Meghalaya, 2027.",
-  lede: "The state's 2027 list closes its offices on 23 days, and each employee can take two of ten restricted holidays. Shops and commercial establishments give four paid holidays a year under the Shops Act: 26 January, 1 May, 15 August and 2 October.",
-  glance: [
-    { label: "General holidays in 2027", note: "state offices", value: "23", key: true },
-    { label: "Restricted holidays", note: "each employee picks two", value: "2 of 10" },
-    { label: "Shop paid holidays", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
-    { label: "Religious leave", note: "days a year, the employee picks", value: "3" },
+  terms: { main: "general", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices", days: "4 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October, as per the Shops Act. Employees can also take up to 3 days' leave a year for religious ceremonies." },
+    { who: "Factories", days: "No holidays Act", text: "Meghalaya has no national and festival holidays Act for factory workers." },
   ],
+  factory: { act: "Meghalaya Shops and Establishment Act, 2003", total: 4 },
+  title: "Meghalaya Holiday List 2027: 23 Public Holidays, PDF",
+  description: "Meghalaya government holiday list 2027: 23 general holidays and 10 restricted holidays with date and day, notification PDF and holidays for factories and shops.",
   updatedFrom: "Meghalaya's 2026 and 2027 notifications and its Shops and Establishment Act",
   rules: [
     {
@@ -186,15 +178,11 @@ export const holidayState: HolidayStateDetail = {
   ],
   faqs: [
     {
-      question: "How many paid holidays must a shop give in Meghalaya?",
+      question: "How many paid holidays are compulsory for shops and offices in Meghalaya?",
       answer: "Four a year: 26 January, 1 May, 15 August and 2 October, under section 14 of the Shops and Establishment Act. Each employee can also take up to three days of leave a year for religious ceremonies.",
     },
     {
-      question: "How many public holidays are there in Meghalaya in 2027?",
-      answer: "23 general holidays, notified on 15 October 2026, with four days for Christmas from 24 to 27 December. Each employee can also take any 2 of the 10 restricted holidays. The list closes state government offices; shops follow the Shops Act's four holidays.",
-    },
-    {
-      question: "What if an employee works on a holiday in Meghalaya?",
+      question: "What is the payment for working on a national or festival holiday in Meghalaya?",
       answer: "The Shops Act sets no holiday pay rule for working on 26 January, 1 May, 15 August or 2 October. It pays overtime at twice the ordinary rate of wages.",
     },
   ],
@@ -249,6 +237,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://prsindia.org/files/bills_acts/acts_states/meghalaya/2004/2004MG4.pdf",
     },
   ],
-  hub: { list: "23 holidays, notified 15 Oct 2026", factory: "4 a year for shops: national days only" },
-  checked: "2026-12-19",
+  hub: { factory: "4 a year for shops: national days only" },
+  checked: "2026-12-22",
 };

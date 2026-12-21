@@ -8,7 +8,8 @@ import type { WageStateSlug } from "@/content/registry/identifiers";
 /**
  * "What one worker costs you" on each wage state page, under the rates: the
  * unskilled minimum wage with the dues the law adds, as one bar, ending in
- * the cost a day; then the calculator for the reader's own pay, and our
+ * the employer's cost, set small and named so it is not read as the minimum
+ * wage (22 Dec 2026); then the calculator for the reader's own pay, and our
  * per-manday offer. The numbers are /ctc-calculator's defaults for the state
  * (src/content/worker-cost.ts), so both pages agree.
  */
@@ -36,7 +37,7 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
   const zone = state.zones.length > 1 ? state.zones.find((z) => z.id === rate.zone)?.name : undefined;
   const who = `An unskilled worker${zone ? ` in ${zone}` : ""}`;
   return (
-    <Section id="worker-cost" className="border-t border-border pt-12 pb-12 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
+    <Section id="worker-cost" className="pt-12 pb-12 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
       <div className="wcost">
         <div>
           <h2 className="wage-h2">What one worker costs you {place}.</h2>
@@ -60,20 +61,20 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
             ))}
           </ul>
           <figcaption className="wcost-total">
-            <strong>{rupees(r.day)}</strong>
+            <strong>Cost to company (CTC): {rupees(r.month)} per month</strong>
             <span>
-              a day, or {rupees(r.month)} a month: the month&apos;s cost ÷ 26 working days. Gratuity, overtime and allowances not included.
+              This is the employer&apos;s cost, not the minimum wage. Per day it comes to {rupees(r.day)} (÷ 26 days). Gratuity, overtime and allowances are extra.
             </span>
           </figcaption>
         </figure>
         <div className="wcost-links">
           <Link href={`/ctc-calculator?state=${slug}#calculator`} className="wage-inline-link">
-            Work it out with your own pay and skill <ArrowRight size={16} aria-hidden="true" />
+            CTC calculator with your own salary and skill<ArrowRight size={16} aria-hidden="true" />
           </Link>
           <p>
             Or let us supply the workers: we charge a rate per manday, with these dues paid by us.{" "}
             <Link href="/contact" className="wage-inline-link">
-              Request manpower <ArrowRight size={16} aria-hidden="true" />
+              Request manpower<ArrowRight size={16} aria-hidden="true" />
             </Link>
           </p>
         </div>

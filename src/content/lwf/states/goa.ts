@@ -20,10 +20,10 @@ export const lwfState: LwfStateDetail = {
   heading: "Labour Welfare Fund in Goa.",
   lede: "₹60 from each worker and ₹180 from the employer every six months, paid by 31 July and 31 January. The Government of Goa adds ₹120 for each worker.",
   glance: [
-    { label: "Worker pays", note: "each half-year, ₹120 a year", value: "₹60" },
-    { label: "Employer pays", note: "each half-year, ₹360 a year", value: "₹180", key: true },
-    { label: "Covered from", note: "no minimum headcount", value: "Any size" },
-    { label: "Due", value: "31 Jul, 31 Jan" },
+    { label: "Employee contribution", note: "each half-year, ₹120 a year", value: "₹60" },
+    { label: "Employer contribution", note: "each half-year, ₹360 a year", value: "₹180", key: true },
+    { label: "Applicable from", note: "no minimum headcount", value: "Any size" },
+    { label: "Due date", value: "31 Jul, 31 Jan" },
   ],
   figure: {
     heading: "₹480 a year for each worker.",

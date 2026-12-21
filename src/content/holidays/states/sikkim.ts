@@ -44,7 +44,10 @@ import type { HolidayStateDetail } from "../types";
  * Guzom on 3 and 4 Jan 2028), outside HOLIDAY_YEARS; it is in
  * restrictedNote. Every date, the 2028 days and the 7 restricted agree
  * with The Voice of Sikkim (19 Nov 2026) and SarkariJobs (13 Dec 2026).
- * Replace the source with the Gazette copy once sikkim.gov.in posts it.
+ * Replace the source with the Gazette copy once sikkim.gov.in posts it
+ * (still not there on 22 Dec 2026). Published 22 Dec 2026 on the owner's
+ * rule for Karnataka 2027 (a signed scan published by a third party, with
+ * our copy on cdn.vayasyaseva.com).
  *
  * Left out: the bank holidays notification (No. 96/Home/2025), a separate
  * list, and rule 3 of the Shops Rules, 1984 (festivals on which the State
@@ -187,25 +190,14 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  factory: {
-    act: "Sikkim Shops and Commercial Establishments Act, 1983",
-    national: 0,
-    festival: 0,
-    total: 0,
-    compulsory: [],
-    workRule: "none",
-  },
-  title: "Sikkim Holiday List 2027: 44 Holidays, Shop Rules",
-  description:
-    "Sikkim's 2027 list: 44 public and 7 restricted holidays for state offices. Its Shops Act sets no paid festival holidays: a weekly day off and 20 days' leave.",
-  heading: "Holidays in Sikkim, 2027.",
-  lede: "The state's 2027 list closes its offices on 44 days, Losoong and Namsoong among them, with 7 restricted holidays and every second and fourth Saturday. Private employers follow a different rule: Sikkim's Shops Act gives no paid national or festival holidays, only a weekly closing day and 20 days of annual leave with wages.",
-  glance: [
-    { label: "Public holidays in 2027", note: "days, state offices", value: "44", key: true },
-    { label: "Paid festival holidays", note: "under the Shops Act", value: "None" },
-    { label: "Annual leave with wages", note: "after 12 months' service", value: "20 days" },
-    { label: "Weekly closing", note: "day fixed by the employer", value: "1 day" },
+  terms: { main: "public", extra: "restricted" },
+  applies: [
+    { who: "Shops and offices", days: "Weekly off and 20 days' annual leave", text: "The Shops Act has no paid national or festival holidays. The 20 days' leave with wages is after 12 months' service." },
+    { who: "Factories", days: "No holidays Act", text: "Sikkim has no national and festival holidays Act for factory workers." },
   ],
+  factory: { act: "Sikkim Shops and Commercial Establishments Act, 1983", total: 0 },
+  title: "Sikkim Holiday List 2027: 44 Public Holidays, PDF",
+  description: "Sikkim government holiday list 2027: 44 public holidays and 7 restricted holidays with date and day, notification PDF and paid holidays for factories and shops.",
   updatedFrom: "Sikkim's 2027 and 2026 holiday notifications and its Shops and Commercial Establishments Act",
   rules: [
     {
@@ -241,14 +233,6 @@ export const holidayState: HolidayStateDetail = {
       question: "Do shops in Sikkim have to give paid national holidays?",
       answer: "The Shops and Commercial Establishments Act, 1983 does not name any. It requires a weekly closing day and 20 days of annual leave with wages after a year's service, with sickness and casual leave besides.",
     },
-    {
-      question: "How many government holidays are there in Sikkim in 2027?",
-      answer: "44 days for state government offices, public sector undertakings and educational institutions, besides every second and fourth Saturday, and 7 restricted holidays, of which an employee may take one. The Home Department notified them on 13 October 2026; the notification's total line reads 45 days, but its dates add up to 44. Losoong and Namsoong run from 28 December 2027 to 1 January 2028. The list closes state government offices; shops follow the Shops Act above.",
-    },
-    {
-      question: "How many public holidays did Sikkim have in 2026?",
-      answer: "50 days for state government offices: the 49 notified on 10 October 2025, and Holi, moved to 4 March in February 2026 while 3 March stayed a holiday for Bhumchu. Each employee could also take one of 7 restricted holidays.",
-    },
   ],
   sourceIds: ["sk-hol-2027", "sk-hol-2026", "sk-hol-2026-holi", "sk-shops-act-1983", "osh-code-2020"],
   sources: [
@@ -259,6 +243,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-10-13",
       authority: "Home Department, Government of Sikkim",
       url: "https://comply4hr.com/noti/2016/SIKSNE2026Oct13.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/sikkim/sk-hol-2027-a890a9a7.pdf",
     },
     {
       id: "sk-hol-2026",
@@ -285,6 +270,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://prsindia.org/files/bills_acts/acts_states/sikkim/1983/1983SK6.pdf",
     },
   ],
-  hub: { list: "44 holidays, notified 13 Oct 2026", factory: "None: weekly closing and annual leave only" },
-  checked: "2026-12-19",
+  hub: { factory: "None: weekly closing and annual leave only" },
+  checked: "2026-12-22",
 };

@@ -3,7 +3,7 @@ import type { PtStateDetail } from "../types";
 /**
  * Madhya Pradesh, read on 1 Dec 2026 against the Vritti Kar Adhiniyam, 1995
  * (PRS copy and the Commercial Tax Department's compilation: ss.2, 4, 8, 9,
- * 12, 13), Act 20 of 2018 (the Schedule from 1 Apr 2018: annual bands, with
+ * 12, 13), Act 20 of 2018 (the Schedule from 1 Apr 2018: annual slabs, with
  * ₹166 × 11 + ₹174 and ₹208 × 11 + ₹212 "for the twelfth month") and the
  * Rules (rule 3: Form 1; rule 13: a twelfth of the year's tax each month).
  * "Year" is the financial year (s.2), so the twelfth month is March.
@@ -27,7 +27,7 @@ export const ptState: PtStateDetail = {
   description:
     "Madhya Pradesh professional tax: ₹1,500 to ₹2,500 a year on salaries above ₹2,25,000, deducted monthly by the employer and paid within 10 days of month-end.",
   heading: "Professional Tax in Madhya Pradesh.",
-  lede: "Workers earning more than ₹2,25,000 a year pay ₹1,500, ₹2,000 or ₹2,500 a year, by band. The employer deducts a twelfth of it each month and pays it within 10 days of the month's end.",
+  lede: "Workers earning more than ₹2,25,000 a year pay ₹1,500, ₹2,000 or ₹2,500 a year, as per slab. The employer deducts a twelfth of it each month and pays it within 10 days of the month's end.",
   glance: [
     { label: "Tax starts above", note: "a year", value: "₹2,25,000" },
     { label: "Each month", note: "above ₹4,00,000 a year", value: "₹208", key: true },
@@ -36,8 +36,8 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Madhya Pradesh's Act and the Commercial Tax Department",
   figure: {
-    heading: "₹2,500 a year at the top band.",
-    intro: "Four bands on the year's salary, taken from it in twelve monthly parts.",
+    heading: "Professional tax slab in Madhya Pradesh.",
+    intro: "Four slabs on the year's salary, taken from it in twelve monthly parts.",
   },
   calculatorNote: "The employer deducts a twelfth of the year's tax each month, the balance in the last month of the year (March), and pays it within 10 days of the month's end.",
   rules: [
@@ -93,7 +93,7 @@ export const ptState: PtStateDetail = {
     },
     {
       id: "mp-pt-act-2018",
-      title: "Madhya Pradesh Vritti Kar (Sanshodhan) Adhiniyam, 2018: the Schedule replaced, salary bands on the year's salary, from 1 April 2018 (Madhya Pradesh Gazette)",
+      title: "Madhya Pradesh Vritti Kar (Sanshodhan) Adhiniyam, 2018: the Schedule replaced, salary slabs on the year's salary, from 1 April 2018 (Madhya Pradesh Gazette)",
       number: "M.P. Act No. 20 of 2018",
       date: "2018-07-18",
       authority: "Law and Legislative Affairs Department, Government of Madhya Pradesh",

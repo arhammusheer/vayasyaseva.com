@@ -43,8 +43,8 @@ export const ptState: PtStateDetail = {
   ],
   updatedFrom: "Manipur's Act and its 2020 and 2022 amendments",
   figure: {
-    heading: "₹2,500 a year at the top band.",
-    intro: "Three bands on the year's total gross income, as the Ninth Amendment Act, 2020 set them.",
+    heading: "Professional tax slab in Manipur.",
+    intro: "Three slabs on the year's total gross income, as the Ninth Amendment Act, 2020 set them.",
   },
   calculatorNote: "The employer deducts it in equal monthly instalments and pays each into a Government treasury within 30 days of deducting it.",
   rules: [
@@ -84,7 +84,7 @@ export const ptState: PtStateDetail = {
   faqs: [
     {
       question: "What is the professional tax slab in Manipur?",
-      answer: "Three bands on total gross income for the year: nil up to ₹1,00,000, ₹1,800 from ₹1,00,001 to ₹2,00,000, and ₹2,500 above ₹2,00,000. For a salaried employee it is taken in equal monthly instalments.",
+      answer: "Three slabs on total gross income for the year: nil up to ₹1,00,000, ₹1,800 from ₹1,00,001 to ₹2,00,000, and ₹2,500 above ₹2,00,000. For a salaried employee it is taken in equal monthly instalments.",
     },
     {
       question: "When is professional tax paid in Manipur?",

@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo } from "react";
+import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useTurnstile } from "@/lib/use-turnstile";
@@ -135,9 +135,13 @@ export function QuickApply({
   const neutral = !ctx || ctx.region.band === "unknown" || (ctx.holdout && ctx.region.band !== "stated");
   const decidedMarket = !neutral && ctx.sides.jobs.length === 1 ? ctx.sides.jobs[0] : null;
   const firstMarkets = ctx && !neutral ? [...ctx.sides.jobs, ...ctx.region.nearby] : (ctx?.region.nearby ?? []);
-  const [answers, setAnswers] = useState<Answers>({});
+  // What the page itself answers (a role or hub page) is in the server HTML
+  // already folded, so nothing closes up on load (22 Dec 2026); the link's
+  // answers and a saved draft join after hydration.
+  const [pagePreset] = useState<Answers>(() => (cleanQuickAnswers(pageAnswers(pageRole, pageHub)) ?? {}) as Answers);
+  const [answers, setAnswers] = useState<Answers>(pagePreset);
   // Multi-choice questions count as answered once Next is pressed.
-  const [confirmed, setConfirmed] = useState<string[]>([]);
+  const [confirmed, setConfirmed] = useState<string[]>(() => Object.keys(pagePreset));
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [failedChecks, setFailedChecks] = useState<string[] | null>(null);
@@ -166,7 +170,7 @@ export function QuickApply({
   // show as one confirmed line ("Work: Packing ✓ · change") until the
   // visitor reopens them, so the first open question is the active step.
   // Demand Gen visitors toggled a pre-ticked list and left (Oct 2026).
-  const [given, setGiven] = useState<string[]>([]);
+  const [given, setGiven] = useState<string[]>(() => Object.keys(pagePreset));
   // When the last click on a waiting question came (NUDGE_WINDOW_MS).
   const lastWaitingClick = useRef(Number.NEGATIVE_INFINITY);
   const [reopened, setReopened] = useState<string[]>([]);
@@ -185,40 +189,6 @@ export function QuickApply({
   // most), or undefined for the current and answered ones; null past it.
   const fadeOf = (i: number) => (!isWaiting(i) ? undefined : i - firstOpen <= FADE_DEPTH ? i - firstOpen : null);
   const detailsUnlocked = firstOpen === -1;
-  const currentId = firstOpen === -1 ? "details" : active[firstOpen].id;
-
-  // Room after the faded question, so that once the current question lands
-  // under the bar, it and the faded one fill the screen and the page below
-  // (the FAQ) never shows beside it; no more than that, so there is no
-  // empty scroll. Measured, since questions differ in height.
-  const [tailRoom, setTailRoom] = useState(0);
-  useLayoutEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const screen = document.createElement("div");
-    screen.style.cssText = "position:absolute;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
-    document.body.append(screen);
-    const measure = () => {
-      const current = el.querySelector<HTMLElement>(`[data-step="${currentId}"]`);
-      const steps = el.querySelectorAll<HTMLElement>("[data-step]");
-      const last = steps[steps.length - 1];
-      if (!current || !last) return;
-      // Where a step lands: html's 64px scroll padding plus the step's own margin.
-      const stepTop = 64 + parseFloat(getComputedStyle(current).scrollMarginTop || "0");
-      const filled = last.getBoundingClientRect().bottom - current.getBoundingClientRect().top;
-      setTailRoom(Math.max(0, Math.ceil(screen.offsetHeight - stepTop - filled)));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-      screen.remove();
-    };
-    // Re-run when the form comes back after "apply again" (root was gone).
-  }, [currentId, phase.name]);
 
   const markStarted = () => {
     if (started.current) return;
@@ -584,6 +554,8 @@ export function QuickApply({
       {hasDraft && draft.restored && !submission.attempt && <FormDraftNotice locale={locale} missingFiles={missingFiles && files.length === 0} />}
       {submission.attempt && phase.name === "form" && <p role="status" className="mb-6 text-sm leading-relaxed" data-retry-notice>{form.retryNotice} <strong className="font-data">{submission.attempt.started.ref}</strong></p>}
       <Script src={TURNSTILE_SCRIPT_URL} onReady={onVerificationReady} onError={onVerificationError} />
+      {/* The current question keeps room below itself for a full screen (globals.css, .quick-steps). */}
+      <div className="quick-steps">
       {/* The current step is lit, with its number (owner, 1 Dec 2026: empty bars read as long). */}
       <div className="quick-progress-row" aria-hidden="true">
         <div className="quick-progress" style={{ gridTemplateColumns: `repeat(${total}, 1fr)` }}>
@@ -620,7 +592,7 @@ export function QuickApply({
           );
         }
         return (
-          <section key={step.id} className={cn("quick-section", waiting && "is-waiting")} data-step={step.id}>
+          <section key={step.id} className={cn("quick-section", waiting && "is-waiting", i === firstOpen && "is-current")} data-step={step.id}>
             <h2 id={`quick-q-${step.id}`} tabIndex={-1} className="quick-question form-scroll-target">{q.question}</h2>
             {q.hint && <p className="quick-hint">{q.hint}</p>}
             {step.id === "area" ? (
@@ -748,7 +720,7 @@ export function QuickApply({
           </form>
         </section>
       )}
-      {tailRoom > 0 && <div aria-hidden="true" style={{ height: tailRoom }} />}
+      </div>
 
       {/* One Turnstile box for the whole flow: it checks the browser while the
           questions are answered, and only shows if it needs an interaction. */}

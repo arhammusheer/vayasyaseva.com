@@ -42,6 +42,7 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
   const hubPath = locationPath(page.market);
   const hub = locationPages.get(hubPath);
   const crewHref = hub ? `/contact#location=${hub.placeId}` : "/contact";
+  const others = serviceMarketLinks(page.service).filter((m) => m.href !== url);
   const areaLinks = (hub?.areas ?? []).filter((a): a is typeof a & { href: string } => Boolean(a.href) && linkable(a.href!, "en-IN"));
   return (
     <>
@@ -109,6 +110,20 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
                 ))}
               </ul>
             </nav>
+            {others.length > 0 && (
+              <nav aria-label={`${service.name} in other cities`} className="mt-8">
+                <p className="text-sm text-muted-foreground">{service.name} in other cities</p>
+                <ul className="link-row mt-2">
+                  {others.map((m) => (
+                    <li key={m.href}>
+                      <Link href={m.href} className="text-link">
+                        {m.name} <ArrowRight size={18} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
             <StateReference market={page.market} />
           </div>
         </div>

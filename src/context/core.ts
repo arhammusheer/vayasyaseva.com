@@ -173,6 +173,8 @@ export type VisitorContext = {
     state?: string;
     /** The state whose manday rate to show (/services): the visitor's own choice or last page, else their market's, else the IP's. Not a market, so the holdout gets it too. */
     rate?: string;
+    /** The state whose reference pages to put first: as `rate`, but any state, with a published wage or not. */
+    about?: string;
     /** Markets near the visitor when theirs has no jobs side (or none covers their state): an order hint, never a decision. */
     nearby: string[];
   };
@@ -331,6 +333,7 @@ export function resolveContext(s: ContextSignals, t: ContextTables): VisitorCont
     return s.geo?.state && own.indexOf(s.geo.state) >= 0 ? s.geo.state : own[0];
   };
   const rate = rated(s.place?.state) ?? rateOf(s.place?.market) ?? rateOf(lead) ?? rated(s.geo?.state);
+  const about = s.place?.state ?? rateOf(s.place?.market) ?? rateOf(lead) ?? s.geo?.state;
 
   /* ---------- Which language ---------- */
   // The picker's precedence (PLAN §6.4, owner directions of 17 Oct 2026):
@@ -432,6 +435,7 @@ export function resolveContext(s: ContextSignals, t: ContextTables): VisitorCont
       parts: lead ? (parts[lead] ?? {}) : {},
       state: s.geo?.state,
       rate,
+      about,
       nearby: nearby.filter((m) => markets.indexOf(m) < 0),
     },
     sides: { business: side("business"), jobs: side("jobs") },

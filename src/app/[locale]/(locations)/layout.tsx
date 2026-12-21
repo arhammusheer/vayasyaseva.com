@@ -21,7 +21,7 @@ export default async function LocationsLayout({ children, params }: { children: 
       <JsonLd data={businessGraphSchema()} />
       <Header door="business" phone={phone} />
       <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-      <Footer door="business" locale={locale} />
+      <Footer door="business" locale={locale} phone={phone} />
     </div>
   );
 }

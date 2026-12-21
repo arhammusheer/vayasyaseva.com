@@ -99,6 +99,8 @@ export function contextCss(markets: readonly string[], work?: { roles: readonly 
   for (const s of rates) r.push(`html[data-ctx-rate]:not([data-ctx-rate=${q(s)}]) .ctx-rate>[data-r=${q(s)}]{display:none}`);
 
   // Mixed pages (location pages): the jobs-first actions for a visitor read as a job seeker.
+  // The footer's doors: a job seeker's Jobs door first.
+  r.push(`html[data-ctx-aud="jobs"] .ctx-doors>[data-aud="jobs"]{order:-1}`);
   r.push(`html:not([data-ctx-aud="jobs"]) .ctx-aud-jobs,html[data-ctx-aud="jobs"] .ctx-aud-default{display:none}`);
   return r.join("\n");
 }

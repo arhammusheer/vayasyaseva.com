@@ -9,9 +9,8 @@ import { HOLIDAY_PREVIOUS_YEAR, HOLIDAY_YEAR, holidayStates } from "@/content/ho
 import { holidayCount, holidayFaqs, holidayLede, holidayNotes, holidayNotification, holidayRows, holidayStatus, restrictedCount, restrictedHolidays } from "@/content/holidays/list";
 import type { HolidayEntry, HolidayList, HolidayStateDetail } from "@/content/holidays/types";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
-import { ptStates } from "@/content/pt";
 import { linkable } from "@/content/registry";
-import { HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, PT_STATE_SLUGS, WAGE_STATE_SLUGS, holidayStatePath, ptStatePath, wageStatePath, type HolidayStateSlug, type PtStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
+import { HOLIDAYS_PATH, HOLIDAY_STATE_SLUGS, holidayStatePath, type HolidayStateSlug } from "@/content/registry/identifiers";
 import { statutorySources } from "@/content/statutory";
 import { JsonLd, faqSchema, topicSchema } from "@/lib/structured-data";
 import { localePath } from "@/lib/i18n";
@@ -129,15 +128,6 @@ export function holidayHubMetadata() {
   return pageMetadata({ title: t.title, description: t.description, alternates: { canonical: localePath(t.path, "en-IN") }, locale: "en-IN" });
 }
 
-/** The other reference pages for the same state, where they are published. */
-function stateLinks(slug: HolidayStateSlug, name: string) {
-  const links = [{ href: HOLIDAYS_PATH, label: "Holiday list of other states" }];
-  if ((WAGE_STATE_SLUGS as readonly string[]).includes(slug)) links.push({ href: wageStatePath(slug as WageStateSlug), label: `Minimum wages in ${name}` });
-  if ((PT_STATE_SLUGS as readonly string[]).includes(slug)) links.push({ href: ptStatePath(slug as PtStateSlug), label: `Professional Tax in ${ptStates[slug as PtStateSlug].name}` });
-  if (slug === "karnataka") links.push({ href: "/professional-tax/karnataka", label: "Professional Tax in Karnataka" });
-  return links.filter((l) => linkable(l.href, "en-IN"));
-}
-
 export function HolidayStatePage({ slug }: { slug: HolidayStateSlug }) {
   const d = holidayStates[slug];
   const path = holidayStatePath(slug);
@@ -217,7 +207,7 @@ export function HolidayStatePage({ slug }: { slug: HolidayStateSlug }) {
           </div>
         </details>
       </RefSection>
-      <TopicEnd faqs={faqs} self={path} links={stateLinks(slug, d.name)} sources={d.sourceIds} />
+      <TopicEnd faqs={faqs} self={path} links={[{ href: HOLIDAYS_PATH, label: "Holiday list of other states" }, ...(slug === "central" ? [{ href: "/minimum-wages/central", label: "Central government minimum wages" }] : [])]} sources={d.sourceIds} />
       <Doors doors={[stateBusinessDoor(slug, d.name), wageDoors.jobsAll]} />
     </>
   );

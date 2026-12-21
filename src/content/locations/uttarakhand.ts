@@ -23,7 +23,8 @@ export const uttarakhandPages: LocationCopy[] = [
       "Most of Uttarakhand's factories sit in integrated industrial estates run by SIIDCUL, the state's industrial development corporation: Haridwar, Pantnagar, Sitarganj, Kashipur, Kotdwar and Selaqui. Pharma, auto components, electronics, plastics and packaging lead. We take requirements from units in {areas}.",
     areas: [
       { href: "/locations/haridwar", name: "SIDCUL Haridwar" },
-      { href: "/locations/dehradun", name: "Dehradun and Selaqui" },
+      { href: "/locations/dehradun", name: "Dehradun" },
+      { href: "/locations/dehradun/selaqui", name: "Selaqui" },
     ],
     faqs: [
       {
@@ -75,7 +76,8 @@ export const uttarakhandPages: LocationCopy[] = [
           "उत्तराखंड की ज़्यादातर फ़ैक्टरियाँ SIIDCUL (राज्य का इंडस्ट्रियल डेवलपमेंट कॉरपोरेशन) के इंडस्ट्रियल एस्टेट में हैं: हरिद्वार, पंतनगर, सितारगंज, काशीपुर, कोटद्वार और सेलाकुई। इनमें दवा, ऑटो कंपोनेंट, इलेक्ट्रॉनिक्स, प्लास्टिक और पैकेजिंग की यूनिटें सबसे आगे हैं। हम {areas} की यूनिटों से रिक्वायरमेंट लेते हैं।",
         areas: [
           { href: "/locations/haridwar", name: "सिडकुल हरिद्वार" },
-          { href: "/locations/dehradun", name: "देहरादून और सेलाकुई" },
+          { href: "/locations/dehradun", name: "देहरादून" },
+          { href: "/locations/dehradun/selaqui", name: "सेलाकुई" },
         ],
         faqs: [
           {
@@ -115,7 +117,8 @@ export const uttarakhandPages: LocationCopy[] = [
           "Uttarakhand ki zyadatar factories SIIDCUL (state ki industrial development corporation) ke integrated industrial estates mein hain: Haridwar, Pantnagar, Sitarganj, Kashipur, Kotdwar aur Selaqui. Sabse zyada units pharma, auto components, electronics, plastics aur packaging ki hain. Hum {areas} ki units se requirements lete hain.",
         areas: [
           { href: "/locations/haridwar", name: "SIDCUL Haridwar" },
-          { href: "/locations/dehradun", name: "Dehradun aur Selaqui" },
+          { href: "/locations/dehradun", name: "Dehradun" },
+          { href: "/locations/dehradun/selaqui", name: "Selaqui" },
         ],
         faqs: [
           {

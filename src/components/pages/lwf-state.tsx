@@ -5,8 +5,7 @@ import { DelhiHalves, HaryanaCurve, LwfYear } from "@/components/reference/figur
 import { RefSection, RefWide, RuleGroups, TopicEnd, TopicHero } from "@/components/reference/primitives";
 import { lwfStates } from "@/content/lwf";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
-import { linkable } from "@/content/registry";
-import { LWF_PATH, WAGE_STATE_SLUGS, lwfStatePath, wageStatePath, type LwfStateSlug, type WageStateSlug } from "@/content/registry/identifiers";
+import { LWF_PATH, lwfStatePath, type LwfStateSlug } from "@/content/registry/identifiers";
 import { getWageState, headlineRate } from "@/content/wages";
 import { JsonLd, faqSchema, webPageSchema } from "@/lib/structured-data";
 import { localePath } from "@/lib/i18n";
@@ -51,8 +50,7 @@ function Calculator({ slug }: { slug: LwfStateSlug }) {
 export function LwfStatePage({ slug }: { slug: LwfStateSlug }) {
   const d = lwfStates[slug];
   const path = lwfStatePath(slug);
-  const wagePage = (WAGE_STATE_SLUGS as readonly string[]).includes(slug) ? wageStatePath(slug as WageStateSlug) : undefined;
-  const links = [{ href: LWF_PATH, label: "Labour Welfare Fund in other states" }, ...(wagePage && linkable(wagePage, "en-IN") ? [{ href: wagePage, label: `Minimum wages in ${d.name}` }] : [])];
+  const links = [{ href: LWF_PATH, label: "Labour Welfare Fund in other states" }];
   return (
     <>
       <JsonLd data={webPageSchema({ name: d.title, description: d.description, url: localePath(path, "en-IN") })} />

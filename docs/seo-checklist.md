@@ -36,7 +36,8 @@ Goal: improve qualified visibility for labour, manpower, compliance and industri
 
 **Content and internal linking**
 - FAQs live on the page they answer: pricing and the agency question on the home page (`src/content/home.ts`, `src/content/agency-faq.ts`), two per landing (`src/content/service-pages.ts`) and four on each location page (`src/content/locations/<region>.ts`).
-- `/services` links the three landings and carries the sectors (`#sectors`, where `/industries` 308s) and the engagement steps; each landing links its next sibling; the footer carries every primary page.
+- `/services` links the three landings and carries the sectors (`#sectors`, where `/industries` 308s) and the engagement steps; each landing links its next sibling; the footer (docs/footer.md) carries every primary business page and every region, and a region or state page links its own areas or topics there.
+- State reference pages link the state's other topics and the same topic in nearby states under their questions (`src/content/registry/state-topics.ts`, checked by `tests/state-topics.spec.mjs`), so no state page is reached from its hub alone.
 - Visible headings use the language of relevant local and service searches.
 - Headings: one `h1` per page; `h2` for sections; sentence case.
 - Copy passes the slop lint (no banned claims, no invented metrics).

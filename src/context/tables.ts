@@ -4,7 +4,7 @@
  * them as JSON (boot.ts), with collectData for reading a page view.
  */
 import { builtPages, clusters, linkable, pageEntry } from "@/content/registry";
-import { WAGE_STATE_REGIONS, jobsHubPath, wageStatePath, type ClusterId, type WageStateSlug } from "@/content/registry/identifiers";
+import { REGION_STATE_SLUGS, WAGE_STATE_REGIONS, jobsHubPath, wageStatePath, type ClusterId, type WageStateSlug } from "@/content/registry/identifiers";
 import { MARKETS, MARKET_IDS, MARKET_STATES, NEARBY, PLACE_GROUPS, isMarketId, marketForRegion } from "@/markets/index";
 import { LANGUAGE_MARKET_HINTS, LANGUAGE_SETS, STATE_LANGUAGE_SETS } from "@/markets/languages";
 import { FALLBACK_LOCALE, allLocales, locales, localesOf, type Locale } from "@/lib/i18n";
@@ -37,17 +37,16 @@ const RATE_STATES: string[] = (Object.keys(WAGE_STATE_REGIONS) as WageStateSlug[
 
 /** Delhi NCR's states in the order tried when the visitor's own state is none of them; its estate pages name their own. */
 const NCR_STATES = ["HR", "UP", "DL"];
-const ESTATE_STATES: Record<string, string> = {
+const PAGE_STATES: Record<string, string> = {
   "/locations/delhi-ncr/gurugram-manesar": "HR",
   "/locations/delhi-ncr/noida-greater-noida": "UP",
   "/locations/delhi-ncr/delhi-industrial-areas": "DL",
+  "/professional-tax/karnataka": "KA",
 };
+const SLUG_REGIONS: Record<string, string> = Object.fromEntries(Object.entries(REGION_STATE_SLUGS).filter(([code]) => code !== "OR").map(([code, slug]) => [slug, code]));
 
 /** The state a page is about: a state's reference page, or an estate in a market of several states. */
-const pageState = (path: string, kind: string): string | undefined => {
-  const state = ESTATE_STATES[path] ?? (kind.endsWith("-state") ? WAGE_STATE_REGIONS[path.split("/").pop() as WageStateSlug] : undefined);
-  return state && RATE_STATES.includes(state) ? state : undefined;
-};
+const pageState = (path: string, kind: string): string | undefined => PAGE_STATES[path] ?? (kind.endsWith("-state") ? SLUG_REGIONS[path.split("/").pop()!] : undefined);
 
 let cached: ContextTables | undefined;
 

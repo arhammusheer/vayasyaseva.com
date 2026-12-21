@@ -22,12 +22,61 @@ import type { HolidayStateDetail } from "../types";
  * NI Act holiday of 15 Jan 2026 in the 29 municipal corporation areas then
  * voting (Sarvasu-1125/P.No.229/JPUK (29), 6 Jan 2026, as TeamLease
  * reports it), a local holiday. Every date
- * agrees with Keka and Angel One. No 2027 list was found on 9 Dec 2026. Left out: district local holidays (each Collector's own list).
+ * agrees with Keka and Angel One. Left out: district local holidays (each Collector's own list).
+ *
+ * The 2027 list (22 Dec 2026) is read from the General Administration
+ * Department's notification No. Sarvasu-1126/C.R.146/Japuk (29) of
+ * 21 Dec 2026 in the Maharashtra Government Gazette, Extraordinary, Part I
+ * Central Sub-division, No. 189 of 21 Dec 2026, in the Raigad Collector's
+ * copy (a text PDF; the English text read, every date checked against its
+ * printed weekday): 24 public holidays and 1 April for banks only. A second
+ * notification of the same number and date adds Bhaubeej, 31 October, for
+ * state offices, undertakings and local bodies; it cites the main one as
+ * "dated 16th December, 2027", a slip for 21 December 2026. Every date
+ * agrees with Pune Prime News and Pudhari (both 21 Dec 2026). The
+ * notification was not on the GR portal on 22 Dec 2026.
  */
 export const holidayState: HolidayStateDetail = {
   slug: "maharashtra",
   name: "Maharashtra",
   lists: {
+    2027: {
+      sourceId: "mh-hol-2027",
+      notified: "General Administration Department notification No. Sarvasu-1126/C.R.146/Japuk (29), 21 December 2026",
+      restrictedNote: "The state has no restricted holidays. A second notification of the same number and date adds Bhaubeej, 31 October, for state offices, state undertakings and local bodies. Each Collector also declares local holidays for the district.",
+      holidays: [
+        { date: "2027-01-26", name: "Republic Day", kind: "public" },
+        { date: "2027-02-19", name: "Chhatrapati Shivaji Maharaj Jayanti", kind: "public" },
+        { date: "2027-03-06", name: "Mahashivratri", kind: "public" },
+        { date: "2027-03-10", name: "Ramzan-Id (Id-ul-Fitr)", kind: "public" },
+        { date: "2027-03-22", name: "Holi (second day)", kind: "public" },
+        { date: "2027-03-26", name: "Good Friday", kind: "public" },
+        { date: "2027-04-01", name: "Closing of bank accounts for the year", kind: "bank" },
+        { date: "2027-04-07", name: "Gudhi Padwa", kind: "public" },
+        { date: "2027-04-14", name: "Dr Babasaheb Ambedkar Jayanti", kind: "public" },
+        { date: "2027-04-15", name: "Ram Navami", kind: "public" },
+        { date: "2027-04-19", name: "Mahavir Janmakalyanak", kind: "public" },
+        { date: "2027-05-01", name: "Maharashtra Din", kind: "public" },
+        { date: "2027-05-17", name: "Bakri Id (Id-uz-Zuha)", kind: "public" },
+        { date: "2027-05-20", name: "Buddha Pournima", kind: "public" },
+        { date: "2027-06-16", name: "Moharum", kind: "public" },
+        { date: "2027-08-15", name: "Independence Day", kind: "public" },
+        { date: "2027-08-15", name: "Parsi New Year (Shahenshahi)", kind: "public" },
+        { date: "2027-08-15", name: "Id-e-Milad", kind: "public" },
+        { date: "2027-09-04", name: "Ganesh Chaturthi", kind: "public" },
+        { date: "2027-10-02", name: "Mahatma Gandhi Jayanti", kind: "public" },
+        { date: "2027-10-09", name: "Dasara", kind: "public" },
+        { date: "2027-10-29", name: "Diwali Amavasya (Laxmi Pujan)", kind: "public" },
+        { date: "2027-10-30", name: "Diwali (Bali Pratipada)", kind: "public" },
+        { date: "2027-10-31", name: "Bhaubeej", kind: "public" },
+        { date: "2027-11-14", name: "Guru Nanak Jayanti", kind: "public" },
+        { date: "2027-12-25", name: "Christmas", kind: "public" },
+      ],
+      secondary: [
+        { publisher: "Pune Prime News", url: "https://puneprimenews.com/pune/pune-district/maharashtra-public-holidays-2027-government-of-maharashtra-announces-public-holidays-for-2027-see-the-complete-list/", date: "2026-12-21", agrees: "all 24 public holidays and 1 April for banks" },
+        { publisher: "Pudhari", url: "https://pudhari.news/maharashtra/marathwada/nanded/2027-public-holidays-calendar-announced-24-holidays-as80", date: "2026-12-21", agrees: "all 24 public holidays and 1 April for banks" },
+      ],
+    },
     2026: {
       sourceId: "mh-hol-2026",
       notified: "General Administration Department notification No. PHD-1125/C.R.199/Japuk (29), 5 December 2025",
@@ -66,10 +115,6 @@ export const holidayState: HolidayStateDetail = {
       ],
     },
   },
-  expected: {
-    lastNotified: "5 December 2025",
-    note: "Maharashtra notified its 2026 list on 5 December 2025. The 2027 list had not been notified on 19 December 2026.",
-  },
   factory: {
     act: "Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",
     national: 4,
@@ -82,14 +127,14 @@ export const holidayState: HolidayStateDetail = {
   description:
     "Maharashtra shops and establishments give 8 paid holidays a year: 26 Jan, 1 May, 15 Aug, 2 Oct and 4 agreed ones. Working one earns double pay and a day off.",
   heading: "Holidays in Maharashtra, 2027.",
-  lede: "Shops, offices and other establishments with 10 or more workers give 8 paid festival holidays a year: 4 fixed days and 4 agreed with the workers before the year starts. The state's 2027 list for its offices is not out yet; the 2026 list is below.",
+  lede: "Shops, offices and other establishments with 10 or more workers give 8 paid festival holidays a year: 4 fixed days and 4 agreed with the workers before the year starts. The state's 2027 list for its offices has 24 public holidays and Bhaubeej, notified on 21 December 2026.",
   glance: [
     { label: "Paid festival holidays", note: "a year, Shops Act", value: "8", key: true },
     { label: "Fixed days", note: "26 Jan, 1 May, 15 Aug, 2 Oct", value: "4" },
     { label: "Agreed with workers", note: "before the year starts", value: "4" },
     { label: "Working one", note: "and another day off", value: "Double pay" },
   ],
-  updatedFrom: "Maharashtra's 2026 notification and its Shops and Establishments Act",
+  updatedFrom: "Maharashtra's 2027 and 2026 notifications and its Shops and Establishments Act",
   rules: [
     {
       heading: "Shops and establishments",
@@ -129,10 +174,10 @@ export const holidayState: HolidayStateDetail = {
     },
     {
       question: "Is Maharashtra's 2027 holiday list out?",
-      answer: "Not on 19 December 2026. The 2026 list came on 5 December 2025, with 24 public holidays and Bhaubeej. The government's list is for its own offices; shops and establishments fix their four agreed holidays themselves before the year starts.",
+      answer: "Yes. The General Administration Department notified it on 21 December 2026: 24 public holidays, 1 April for banks only, and Bhaubeej on 31 October for state offices. The government's list is for its own offices; shops and establishments fix their four agreed holidays themselves before the year starts.",
     },
   ],
-  sourceIds: ["mh-hol-se-act-2017", "mh-hol-2026", "osh-code-2020"],
+  sourceIds: ["mh-hol-se-act-2017", "mh-hol-2027", "mh-hol-2026", "osh-code-2020"],
   sources: [
     {
       id: "mh-hol-se-act-2017",
@@ -143,6 +188,14 @@ export const holidayState: HolidayStateDetail = {
       url: "https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/202502111130271647.pdf",
     },
     {
+      id: "mh-hol-2027",
+      title: "Public Holidays, 2027, under section 25 of the Negotiable Instruments Act, 1881, with the additional holiday for Bhaubeej (Maharashtra Government Gazette, Extraordinary, Part I Central Sub-division, No. 189, 21 December 2026; the Raigad Collector's copy)",
+      number: "No. Sarvasu-1126/C.R.146/Japuk (29)",
+      date: "2026-12-21",
+      authority: "General Administration Department, Government of Maharashtra",
+      url: "https://cdn.s3waas.gov.in/s344c4c17332cace2124a1a836d9fc4b6f/uploads/2026/12/17978479067077.pdf",
+    },
+    {
       id: "mh-hol-2026",
       title: "Public Holidays, 2026, under section 25 of the Negotiable Instruments Act, 1881, with the additional holiday for Bhaubeej (Maharashtra Government Gazette, Extraordinary, Part I Central Sub-division, No. 184, 8 December 2025; the Raigad Collector's copy)",
       number: "No. PHD-1125/C.R.199/Japuk (29)",
@@ -151,6 +204,6 @@ export const holidayState: HolidayStateDetail = {
       url: "https://cdn.s3waas.gov.in/s344c4c17332cace2124a1a836d9fc4b6f/uploads/2025/12/17671002949025.pdf",
     },
   ],
-  hub: { list: "Expected December", factory: "Shops: 8 a year, 4 fixed, 4 agreed" },
-  checked: "2026-12-19",
+  hub: { list: "25 holidays, notified 21 Dec 2026", factory: "Shops: 8 a year, 4 fixed, 4 agreed" },
+  checked: "2026-12-22",
 };

@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // 75 is the default; 50 is for the home hero photo, which sits under a dark shade (its LCP).
+    qualities: [50, 75],
   },
   async headers() {
     return [

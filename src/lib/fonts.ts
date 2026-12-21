@@ -32,7 +32,9 @@ export const brandMono = localFont({
  *   body      Hind · Hind (Devanagari) · Hind Mysuru · Hind Jalandhar · Hind Guntur
  * Each file holds one script and declares its unicode-range, so browsers
  * download it only when that script renders: English pages fetch none of
- * them. Anek's Indic cuts are variable (500–600, every heading weight the CSS
+ * them. The ranges include the rupee sign, so the Latin cuts carry it too
+ * (scripts/build-web-fonts.py); a Latin cut without it sent every "₹"
+ * through to the Devanagari files. Anek's Indic cuts are variable (500–600, every heading weight the CSS
  * uses). For Hind, SemiBold covers 500 and 600, as on the Devanagari cut.
  * Font loader options must be literals, so each range is repeated here and
  * in the build script's RANGES. Stack order is in globals.css (--font-display,

@@ -816,49 +816,80 @@ a:hover > svg {
   margin-bottom: 45px;
 }
 
+/* The closing band. The heading runs the full width on a laptop; the
+   actions sit under it as one block, so nothing floats at the far edge. */
 .contact-invitation {
-  background: var(--gold-50);
-  padding-block: 90px;
-}
-.invitation-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
+  background: var(--gold-500);
+  color: var(--neutral-900);
+  padding-block: clamp(64px, 8vw, 112px);
 }
 .invitation-inner h2 {
-  font-size: clamp(46px, 6vw, 82px);
+  font-size: clamp(48px, 7.2vw, 102px);
   line-height: 1.03;
   font-weight: 500;
-  margin: 30px 0 20px;
 }
-/* The band's one action: an 8px button, dark on the gold band. */
+.invitation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: clamp(32px, 3.6vw, 52px);
+}
+/* Drawn to the proportions of the Vayasya product kit: the corner is a
+   quarter of the height (8px on its 32px button, 14px here), medium weight, a
+   light top edge, no shadow or lift, and a small give under a press. */
 .band-button {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   height: 56px;
-  padding: 0 24px 0 28px;
-  border-radius: 8px;
+  padding: 0 22px 0 26px;
+  border-radius: 14px;
   background: var(--neutral-900);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   color: var(--neutral-0);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
   white-space: nowrap;
-  flex-shrink: 0;
   transition:
-    background 160ms ease,
-    transform 160ms ease;
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .band-button svg {
-  order: 2;
   width: 20px;
   height: 20px;
   color: var(--gold-400);
 }
 .band-button:hover {
   background: var(--neutral-800);
-  transform: translateY(-1px);
+}
+.band-button:active {
+  scale: 0.985;
+}
+.band-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.band-phone svg {
+  width: 22px;
+  height: 22px;
+}
+.band-phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+@media (min-width: 768px) {
+  .invitation-inner h2 br {
+    display: none;
+  }
 }
 /* Two sections of one colour: one section's space, not two, and no line across the page. */
 .section-plain + .section-plain,
@@ -1091,21 +1122,6 @@ a:hover > svg {
   
   
   
-  .contact-invitation {
-    padding-block: 60px;
-  }
-  .invitation-inner {
-    align-items: start;
-    flex-direction: column;
-    gap: 28px;
-  }
-  .invitation-inner h2 {
-    font-size: 52px;
-  }
-  .band-button {
-    height: 52px;
-    font-size: 16px;
-  }
   .detail-list summary {
     font-size: 24px;
   }
@@ -1327,10 +1343,6 @@ a:hover > svg {
 }
 .compliance-inner .light-link {
   border-color: var(--gold-500);
-}
-.contact-invitation {
-  background: var(--gold-500);
-  color: var(--neutral-900);
 }
 /* Footer: one dark surface, two rows, one rule. */
 .site-footer {
@@ -8462,20 +8474,6 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   color: var(--foreground);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-.faq-call {
-  margin-top: 22px;
-  max-width: 30ch;
-  line-height: 1.6;
-  color: var(--muted-foreground);
-}
-.faq-call a {
-  color: var(--foreground);
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--gold-500);
-  text-underline-offset: 5px;
 }
 
 /* Services: a manday rate, line by line, on the dark band. */

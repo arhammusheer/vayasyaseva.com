@@ -112,7 +112,7 @@ Both words are search terms in their own right: keep "SIDCUL" and "Haridwar" tog
 ## 3. Visual rules not covered by `/brand`
 
 - Gold is the only accent; keep it under 20% of the visible surface. Use Gold 700 for text on light backgrounds.
-- Buttons use an 8px radius, never pills.
+- Buttons use an 8px radius, never pills. The large button on the closing gold strip uses 14px at 56px high, the same proportion as the product kit's 8px at 32px.
 - Prefer photography of real industrial sites. No stock handshakes.
 - Icons come from lucide-react. The only exceptions are third-party marks (such as LinkedIn), drawn inline.
 

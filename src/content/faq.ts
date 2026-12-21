@@ -23,6 +23,7 @@ export const WORKING_WITH_US: FaqItem[] = [
     question: "How is the manpower priced?",
     answer:
       "Usually per manday: one rate that covers wages, the EPF and ESIC that apply, and our service charge, billed monthly. If you prefer, we can contract per piece or per kg instead.",
+    link: { href: "/services#manday-rate", label: "How a manday rate is built" },
     category: "commercial",
   },
   {
@@ -56,19 +57,26 @@ export const WORKING_WITH_US: FaqItem[] = [
     category: "operations",
   },
   {
-    question: "How do we start?",
+    question: "How do we start, and how soon can workers join?",
     answer:
-      "Request manpower with the roles, headcount, shifts and start date. We aim to reply within one working day, and we visit the site before the workers start.",
-    link: { href: "/contact", label: "Request manpower" },
+      "Send the roles, headcount, shifts and start date. We aim to reply within one working day, visit the site, agree the headcount and the rate with you, and plan the deployment to your start date.",
+    link: { href: "/services#quotation", label: "What to send for a quotation" },
     category: "commercial",
   },
 ];
 
 export const COMPLIANCE_FAQS: FaqItem[] = [
   {
-    question: "Who is the employer of the workers?",
+    question: "Who is the employer, and who pays PF and ESIC?",
     answer:
       "We are. The workers are on our payroll: we pay their wages, deposit EPF and ESIC where they apply, and keep their records.",
+    category: "compliance",
+  },
+  {
+    question: "What is a principal employer?",
+    answer:
+      "The company whose site the contract workers work at. The contractor employs and pays them, but if a contractor does not pay their wages, EPF or ESIC, the principal employer has to, and can recover it from the contractor.",
+    link: { href: "/compliance#principal-employer", label: "What the law asks of you" },
     category: "compliance",
   },
   {
@@ -110,8 +118,22 @@ export const COMPLIANCE_FAQS: FaqItem[] = [
   },
 ];
 
-/** The four on the home page, in order; the agency question last (docs/brand-rules.md). */
-export const homeFaqs: FaqItem[] = WORKING_WITH_US.slice(0, 4);
+/**
+ * The five on the home page: what a buyer asks before calling. Where we
+ * supply is the section above them, so its question stays on /faq.
+ */
+const HOME_QUESTIONS = [
+  "How is the manpower priced?",
+  "How many workers, and for how long?",
+  "What happens when a worker is absent?",
+  AGENCY_FAQ.question,
+  "How do we start, and how soon can workers join?",
+];
+export const homeFaqs: FaqItem[] = HOME_QUESTIONS.map((q) => {
+  const item = WORKING_WITH_US.find((f) => f.question === q);
+  if (!item) throw new Error(`The home page asks a question /faq does not have: ${q}`);
+  return item;
+});
 
 export const faqGroups: FaqGroup[] = [
   { id: "working-with-us", title: "Working with us", items: WORKING_WITH_US },

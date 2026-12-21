@@ -1,6 +1,18 @@
 import type { FaqItem } from "./types";
 import type { JobRole } from "@/lib/talent-intake/rules";
 
+export interface ServiceGuide {
+  id: string;
+  heading: string;
+  intro: string;
+  head: string[];
+  /** The first cell of a row is its heading. */
+  rows: string[][];
+  /** Text cells stack under their headings on a phone; figures keep their columns. */
+  figures?: boolean;
+  note: string;
+}
+
 export interface ServiceLandingContent {
   slug: string;
   name: string;
@@ -16,6 +28,8 @@ export interface ServiceLandingContent {
   /** A ruled two-column set: the role, and one line of the work. */
   roles: { name: string; task: string }[];
   planning: string;
+  /** The page's own worked answer, after the roles: a table that says something only this service has to say. */
+  guide: ServiceGuide;
   faqs: FaqItem[];
 }
 
@@ -30,7 +44,7 @@ export const servicePages: ServiceLandingContent[] = [
     slug: "factory-labour",
     name: "Factory labour",
     summary: "Production helpers, packers, line feeders and material handlers.",
-    metaTitle: "Factory Labour & Production Helpers for Plants",
+    metaTitle: "Factory Labour Contractor: Helpers and Packers",
     description:
       "Production helpers, packers and material handlers for factories in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam, set to your shifts.",
     heading: "Factory labour for your plant.",
@@ -46,6 +60,22 @@ export const servicePages: ServiceLandingContent[] = [
     ],
     planning:
       "Share the line, the tasks, shift timings and your site induction and safety requirements. We plan onboarding and supervision to fit the way your plant works.",
+    // Arithmetic, not a claim: 60 posts a day; a seven-day site needs 7/6 of that for weekly offs;
+    // leave with wages is one day for every 20 worked (OSH Code, section 32), so 1 in 20 is away.
+    guide: {
+      id: "headcount",
+      heading: "How many workers does a line need?",
+      intro: "A line with 20 posts, running three shifts of 8 hours. The roll has to be longer than the posts, because workers take their weekly off and their leave.",
+      head: ["", "Six-day plant", "Seven-day plant"],
+      rows: [
+        ["Posts a day, 20 in each of three shifts", "60", "60"],
+        ["Cover for weekly offs", "0", "10"],
+        ["Cover for leave, one day for every 20 worked", "3", "4"],
+        ["Workers on the roll", "63", "74"],
+      ],
+      figures: true,
+      note: "You ask for the posts. Keeping them filled is our supervisor’s job, relievers included.",
+    },
     faqs: [
       {
         question: "Can workers follow our site induction and safety process?",
@@ -58,6 +88,13 @@ export const servicePages: ServiceLandingContent[] = [
         answer:
           "We plan added workers for new lines, projects and seasonal demand around your start date.",
         category: "commercial",
+      },
+      {
+        question: "Can contract workers work on the production line?",
+        answer:
+          "In some cases. The labour codes keep contract labour out of a company’s core activity, except where that work is ordinarily done through a contractor, does not need full-time workers for most of the day, or has to meet a sudden rise in volume. Loading, housekeeping and canteen work are not core unless they are the company’s business.",
+        link: { href: "/compliance#principal-employer", label: "What the law asks of you" },
+        category: "compliance",
       },
       {
         question: "Can the workers follow our shift pattern?",
@@ -100,7 +137,26 @@ export const servicePages: ServiceLandingContent[] = [
     ],
     planning:
       "Tell us how many vehicles you handle on a normal day and on a peak day, the hours your dock runs and how the goods are packed. We size the team and its supervision to that.",
+    guide: {
+      id: "rates",
+      heading: "Per manday, per piece or per kg.",
+      intro: "Three ways to pay for loading and unloading, or hamali work. Per manday is our standard; the other two are on request.",
+      head: ["Rate", "Suits", "Billed on"],
+      rows: [
+        ["Per manday", "Mixed loads and steady hours, or a dock that also needs picking and racking", "The muster roll"],
+        ["Per piece", "Cartons, bags or crates of one kind, in numbers that change every day", "Pieces counted at the dock"],
+        ["Per kg", "Bulk or bagged goods that are weighed in and out", "The weighment slip"],
+      ],
+      note: "Whichever you choose, the workers get at least the minimum wage, with EPF and ESIC where they apply.",
+    },
     faqs: [
+      {
+        question: "Can loading and unloading be given on contract?",
+        answer:
+          "Yes, for most companies. The labour codes list loading and unloading among the work that is not a company’s core activity, unless the company is in that business.",
+        link: { href: "/compliance#principal-employer", label: "What the law asks of you" },
+        category: "compliance",
+      },
       {
         question: "Can the workers cover night shifts and peak days?",
         answer:
@@ -135,7 +191,7 @@ export const servicePages: ServiceLandingContent[] = [
     slug: "housekeeping",
     name: "Housekeeping and grounds",
     summary: "Housekeeping, pantry, washroom and grounds staff.",
-    metaTitle: "Housekeeping Manpower for Plants and Offices",
+    metaTitle: "Housekeeping Services for Factories and Offices",
     description:
       "Housekeeping, pantry and grounds staff for plants, offices and campuses in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
     heading: "Housekeeping manpower for plants, offices and campuses.",
@@ -151,6 +207,21 @@ export const servicePages: ServiceLandingContent[] = [
     ],
     planning:
       "Share the premises, the areas to cover, timings and hygiene standards. We plan the team, its routines and supervision around them.",
+    guide: {
+      id: "checklist",
+      heading: "A housekeeping checklist to start from.",
+      intro: "What a factory or office routine usually covers. We set the final one with your facility team, area by area.",
+      head: ["Area", "Every shift", "Every week"],
+      rows: [
+        ["Shopfloor", "Aisles swept and mopped, scrap bins emptied", "Machine surrounds and floor markings cleaned"],
+        ["Offices and meeting rooms", "Desks dusted, floors mopped, bins emptied", "Glass, blinds and chairs cleaned"],
+        ["Washrooms", "Cleaned and restocked through the shift", "Tiles, drains and fittings scrubbed"],
+        ["Pantry and canteen", "Tables cleared, counters and sinks cleaned", "Shelves, fridge and exhaust cleaned"],
+        ["Stairs, lifts and reception", "Swept and mopped, handrails wiped", "Glass and signboards cleaned"],
+        ["Grounds", "Paths swept, beds watered", "Lawns mowed, hedges trimmed"],
+      ],
+      note: "Tell us the areas and their size, and we work out the headcount for each shift.",
+    },
     faqs: [
       {
         question: "Do you bring materials, equipment and consumables?",

@@ -34,6 +34,8 @@ export const haridwarPages: LocationCopy[] = [
     paragraph:
       "SIDCUL Haridwar is the State’s Integrated Industrial Estate in the city’s Ranipur and BHEL area, with FMCG, pharma and engineering plants and their warehouses. We also take requirements from units in {areas}.",
     areas: [{ name: "Bhagwanpur" }, { name: "Bahadrabad" }, { name: "Roorkee" }],
+    buyerFirst: true,
+    wageZones: { state: "uttarakhand", zones: ["uttarakhand"] },
     faqs: [
       {
         question: "Do you supply contract labour to SIDCUL units?",

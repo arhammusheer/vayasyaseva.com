@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 /**
  * Words people search with, and what the notifications call the same work.
@@ -37,13 +38,17 @@ const has = (text: string, word: string) => forms(word).some((f) => ` ${text.rep
  * can cover eighty (22 Dec 2026: "security" on Delhi's page said nothing
  * matched).
  */
-export function EmploymentFinder({ label, hint, noMatch, found, jobsOnly, children }: { label: string; hint: string; noMatch: string; found: string; jobsOnly: string; children: React.ReactNode }) {
+export function EmploymentFinder({ label, hint, noMatch, found, jobsOnly, first, showAll, children }: { label: string; hint: string; noMatch: string; found: string; jobsOnly: string; /** Rows on show before "Show all" (globals.css, .is-first-6). */ first?: 6; showAll?: string; children: React.ReactNode }) {
   const id = useId();
   const list = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState("");
+  // A search looks through every row, also the ones behind "Show all".
+  const [short, setShort] = useState(Boolean(first));
+  const [searching, setSearching] = useState(false);
 
   function filter(query: string) {
     const words = query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w && !SMALL_WORDS.has(w));
+    setSearching(words.length > 0);
     const items = [...(list.current?.querySelectorAll<HTMLElement>("[data-names]") ?? [])];
     const all = (text: string) => words.every((w) => has(text.toLowerCase(), w));
     const names = (el: HTMLElement) => (el.dataset.names ?? "").split("\n");
@@ -64,7 +69,14 @@ export function EmploymentFinder({ label, hint, noMatch, found, jobsOnly, childr
       <p className="wage-note" role="status" hidden={!status}>
         {status}
       </p>
-      <div ref={list}>{children}</div>
+      <div ref={list} className={short && !searching ? `is-first-${first}` : undefined}>
+        {children}
+      </div>
+      {short && !searching && (
+        <button type="button" className="wage-show-all" onClick={() => setShort(false)}>
+          {showAll} <ChevronDown size={18} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

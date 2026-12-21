@@ -69,6 +69,12 @@ export type LocationCopy = {
    * with Indian procurement terms (manday, deployment, relievers, muster roll).
    */
   trades?: { trade: string; roles: string; work: string }[];
+  /**
+   * The buyer's order on a region hub, English only (owner, 22 Dec 2026, on
+   * trial on SIDCUL Haridwar): what we supply, what a worker costs, how
+   * deployment starts. Needs `wageZones` for the cost.
+   */
+  buyerFirst?: boolean;
   /** When the page's facts were last checked against `sources` (ISO date), shown under the glance. */
   checked?: string;
   /** Where each fact comes from. Only `official` ones are shown, beside `checked`. */

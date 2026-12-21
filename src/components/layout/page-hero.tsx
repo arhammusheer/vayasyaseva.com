@@ -9,6 +9,8 @@ interface PageHeroProps {
   footnote?: React.ReactNode;
   /** The breadcrumb trail above the H1 (<Breadcrumbs>), on pages two levels down. */
   crumbs?: React.ReactNode;
+  /** A smaller H1 and tighter lede, for pages people open for a table: the table shares the first screen. */
+  compact?: boolean;
   className?: string;
 }
 
@@ -23,6 +25,7 @@ export function PageHero({
   aside,
   footnote,
   crumbs,
+  compact = false,
   className,
 }: PageHeroProps) {
   const dark = tone !== "light";
@@ -34,7 +37,8 @@ export function PageHero({
       {lede && (
         <p
           className={cn(
-            "rise rise-2 mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl",
+            "rise rise-2 max-w-2xl",
+            compact ? "mt-4 text-[17px] leading-[1.55] sm:text-lg" : "mt-6 text-lg leading-relaxed sm:text-xl",
             split && "xl:mt-0",
             dark ? "text-background/75" : "text-muted-foreground",
           )}
@@ -42,7 +46,7 @@ export function PageHero({
           {lede}
         </p>
       )}
-      {footnote && <div className={cn("rise rise-2 mt-4", split && !lede && "xl:mt-0")}>{footnote}</div>}
+      {footnote && <div className={cn("rise rise-2", compact ? "mt-3" : "mt-4", split && !lede && "xl:mt-0")}>{footnote}</div>}
     </>
   );
   return (
@@ -67,7 +71,14 @@ export function PageHero({
           )}
         >
           <div className={cn(aside && "lg:col-span-8")}>
-            <h1 className="rise rise-1 max-w-4xl text-balance text-[2.5rem] font-medium leading-[1.06] tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem]">
+            <h1
+              className={cn(
+                "rise rise-1 max-w-4xl text-balance font-medium tracking-[-0.03em]",
+                compact ? "text-[2rem] sm:text-5xl lg:text-[3.5rem]" : "text-[2.5rem] sm:text-6xl lg:text-[4.5rem]",
+                // After the size: cn() drops a line height that a later text size could reset.
+                "leading-[1.06]",
+              )}
+            >
               {title}
             </h1>
             {!split && body}

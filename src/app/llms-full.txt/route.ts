@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { servicePages } from "@/content/service-pages";
-import { ENGAGEMENT_STEPS, SECTORS } from "@/content/services";
+import { DEPLOYMENT_STEPS, QUOTATION_ITEMS, SITES } from "@/content/services";
 import { COMPLIANCE_RECORDS } from "@/content/compliance";
 import { siteConfig } from "@/content/site";
 import { linkable } from "@/content/registry";
@@ -31,7 +31,7 @@ function buildServicesSection(): string {
 }
 
 function buildEngagementSection(): string {
-  return ENGAGEMENT_STEPS.map((step, i) => `${i + 1}. ${step.title}: ${step.text}`).join("\n");
+  return DEPLOYMENT_STEPS.map((step, i) => `${i + 1}. ${step.title}: ${step.text}`).join("\n");
 }
 
 function buildComplianceSection(): string {
@@ -72,7 +72,7 @@ ${centralLine}${dayLines}The figures are entered by hand from each state's own n
 }
 
 /** The corpus text was last edited on this date; the wage sections follow each state's last check. */
-const CORPUS_EDITED = "2026-12-19";
+const CORPUS_EDITED = "2026-12-22";
 
 function lastUpdated(): string {
   return [CORPUS_EDITED, ...wageStates.map((s) => s.checked.on)].sort().at(-1)!;
@@ -117,7 +117,10 @@ MSME: ${siteConfig.msme}
 ${buildServicesSection()}
 
 ## Sectors
-${SECTORS}
+${toBullets(SITES.map((s) => `${s.title}: ${s.text}`))}
+
+## What to send for a quotation
+${toBullets(QUOTATION_ITEMS.map((q) => `${q.title}: ${q.text}`))}
 
 ## How an engagement runs
 ${buildEngagementSection()}

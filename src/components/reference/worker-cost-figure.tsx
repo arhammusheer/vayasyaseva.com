@@ -82,3 +82,31 @@ export function WorkerCostFigure({ slug, place }: { slug: WageStateSlug; place: 
     </Section>
   );
 }
+
+/** The same cost in three lines, beside the rates (rates-first pages): the figure, what is in it, the calculator and the crew request. */
+export function WorkerCostLine({ slug }: { slug: WageStateSlug }) {
+  const state = costStateOf(slug);
+  if (!state) return null;
+  const rate = startingRate(state);
+  const r = workerCost(minimumPay(rate.basic, rate.vda), rate.monthly, state.rules, defaultSettings(state.rules));
+  return (
+    <div className="wcost-line">
+      <h2>Cost to company (CTC) of an unskilled worker</h2>
+      <p className="wcost-line-figure">
+        {rupees(r.month)} <span>per month</span>
+      </p>
+      <p>
+        {rupees(r.gross)} minimum wage, plus employer EPF, ESIC, bonus, leave and paid holidays. {rupees(r.day)} per day (÷&nbsp;26).
+      </p>
+      <Link href={`/ctc-calculator?state=${slug}#calculator`} className="wage-inline-link">
+        CTC calculator<ArrowRight size={16} aria-hidden="true" />
+      </Link>
+      <p>
+        Or let us supply the workers, billed per manday.{" "}
+        <Link href="/contact" className="wage-inline-link">
+          Request manpower<ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </p>
+    </div>
+  );
+}

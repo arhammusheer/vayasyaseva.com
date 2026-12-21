@@ -192,10 +192,10 @@ The public pages below are the source of truth. They carry full text and JSON-LD
 
 ## Company
 - [Home](${baseUrl}/en-in): Labour contractor and manpower supply company: contract labour for factories, warehouses and facilities, with the workers on our payroll
-- [Services](${baseUrl}/en-in/services): The three kinds of manpower we supply, the sectors we staff and how an engagement runs, from site visit to monthly records
+- [Services](${baseUrl}/en-in/services): The three kinds of manpower we supply, the sites we staff, how a manday rate is built (a worked example), what to send for a quotation, and how a deployment starts
 - [Locations](${baseUrl}/en-in/locations): Every market where we supply manpower
 ${businessLines}
-- [Compliance](${baseUrl}/en-in/compliance): The records we keep for every worker (registers, wage slips, EPF and ESIC challans), checks to make with any contractor, and how to request documents
+- [Compliance](${baseUrl}/en-in/compliance): The records we keep for every worker (registers, wage slips, EPF and ESIC challans), what the law asks of the principal employer, what to check before clearing a contractor’s bill, and how to request documents
 - [About](${baseUrl}/en-in/about): Who Vayasya Seva is, with the CIN, GSTIN and Udyam numbers
 - [Vayasya Setu](${baseUrl}/en-in/vayasya-setu): Our workforce system for attendance, payroll inputs and compliance records, and the client login
 - [Request manpower](${baseUrl}/en-in/contact): The enquiry form for businesses that need workers (plus phone and email). Not for job applications

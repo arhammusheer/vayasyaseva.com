@@ -121,7 +121,7 @@ Collocations that mean nothing: robust framework, multifaceted approach, seamles
 | B3.8 | Alternating zig-zag timelines | Single column. |
 | B3.9 | The same section rendered on three pages | Once. |
 | B3.10 | "Values" grid with abstract nouns | Concrete commitments as prose. |
-| B3.11 | Footer with 4 link columns, orbs, and a tagline nobody reads | Contact, pages, legal, registration numbers. |
+| B3.11 | Footer with 4 link columns, orbs, and a tagline nobody reads | Contact, pages, legal, registration numbers; one plain line on who we are for that reader (docs/footer.md). |
 | B3.12 | Sidebar / nav with emoji icons | Icon set or none. |
 | B3.13 | Default shadcn tokens untouched (radius, ring, shadow) | Tuned tokens. |
 

@@ -19,7 +19,7 @@ export default function ReferenceLayout({ children }: { children: React.ReactNod
       <JsonLd data={businessGraphSchema()} />
       <Header door="reference" phone={phone} />
       <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-      <Footer door="reference" />
+      <Footer door="reference" phone={phone} />
     </div>
   );
 }

@@ -973,9 +973,9 @@ a:hover > svg {
   .home-hero {
     min-height: 570px;
   }
-  /* Keep the packer on the right of the line in a phone's tall crop. */
+  /* Keep the packing tables and their team in a phone's tall crop. */
   .hero-photo {
-    object-position: 84% 50%;
+    object-position: 62% 50%;
   }
   .hero-shade {
     background:

@@ -600,7 +600,7 @@ body {
 }
 .hero-photo {
   object-fit: cover;
-  object-position: center 66%;
+  object-position: 60% 50%;
 }
 .hero-shade {
   position: absolute;
@@ -973,8 +973,9 @@ a:hover > svg {
   .home-hero {
     min-height: 570px;
   }
+  /* Keep the packer on the right of the line in a phone's tall crop. */
   .hero-photo {
-    object-position: 55% 70%;
+    object-position: 84% 50%;
   }
   .hero-shade {
     background:

@@ -79,7 +79,7 @@ export default function HomePage() {
       <JsonLd data={faqSchema(homeFaqs)} />
       <section className="home-hero">
         <Image
-          src="/assets/images/warehouse.webp"
+          src="/assets/images/packing-line.webp"
           alt=""
           fill
           priority

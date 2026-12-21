@@ -133,7 +133,7 @@ export async function WageVdaPage() {
                     ) : (
                       <span className="wage-none">{v.table.none}</span>
                     )}
-                    <span className="wage-phone-note">From {formatShortDate(headlineTable(state).effectiveFrom)}</span>
+                    <span className="wage-phone-note">Rates from {formatShortDate(headlineTable(state).effectiveFrom)}</span>
                   </td>
                   <td className="col-since">
                     <span className="whitespace-nowrap">{formatShortDate(headlineTable(state).effectiveFrom)}</span>

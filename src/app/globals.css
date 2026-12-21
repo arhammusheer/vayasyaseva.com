@@ -2270,7 +2270,7 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
 .open-now-pay + .open-now-place::before {
   content: " · ";
 }
-/* Phone folds (/jobs): the summary row shows on a phone only. */
+/* Phone folds (/jobs, the jobs footer, a job's page): the summary row shows on a phone only; wider, the body always shows. */
 .phone-fold-summary {
   display: none;
 }
@@ -2386,24 +2386,30 @@ html:not([data-ctx-j1]):not([data-ctx-n1]) .open-now-list > li > ul {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     min-height: 60px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
     font-family: var(--stack-display);
     font-size: 20px;
     font-weight: 500;
-    list-style: none;
+    text-align: start;
     cursor: pointer;
-  }
-  .phone-fold-summary::-webkit-details-marker {
-    display: none;
   }
   .phone-fold-summary svg {
     color: var(--gold-700);
     transition: transform 0.15s ease;
   }
-  .phone-fold[open] .phone-fold-summary svg {
+  /* Closed in the HTML itself, so a phone paints it closed: no shift on load. */
+  .phone-fold:not([data-open]) > .phone-fold-body {
+    display: none;
+  }
+  .phone-fold[data-open] .phone-fold-summary svg {
     transform: rotate(180deg);
   }
-  .phone-fold[open] > :not(summary) {
+  .phone-fold[data-open] > .phone-fold-body {
     padding-block: 16px 24px;
   }
   .jobs-fold-section:last-of-type {
@@ -2972,6 +2978,9 @@ html:has(#apply) .ctx-apply .header-contact svg {
 @media (max-width: 640px) {
   .footer-jobs-fold {
     grid-column: 1 / -1;
+    width: 100%;
+  }
+  .footer-jobs-fold .phone-fold {
     width: 100%;
   }
   .site-footer .phone-fold-summary {

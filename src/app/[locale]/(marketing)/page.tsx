@@ -82,7 +82,14 @@ export default function HomePage() {
           src="/assets/images/factory-floor.webp"
           alt=""
           fill
-          priority
+          // The LCP on every screen size. Next 16 deprecated `priority`; the
+          // docs prefer fetchPriority over `preload` (Lighthouse, 21 Dec 2026:
+          // home mobile LCP 3.4 s with the preload alone). Quality 50 halves
+          // the bytes (factory floor: about 32 KB to 17 KB on a phone, 135 KB
+          // to 69 KB at 1920) with no visible loss, faces included.
+          loading="eager"
+          fetchPriority="high"
+          quality={50}
           sizes="100vw"
           className="hero-photo"
         />

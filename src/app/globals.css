@@ -832,34 +832,39 @@ a:hover > svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 36px;
+  gap: 16px 32px;
   margin-top: clamp(32px, 3.6vw, 52px);
 }
+/* Drawn to the proportions of the Vayasya product kit: the corner is a
+   quarter of the height (8px on its 32px button, 14px here), medium weight, a
+   light top edge, no shadow or lift, and a small give under a press. */
 .band-button {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 64px;
-  padding: 0 24px 0 28px;
-  border-radius: 8px;
+  gap: 12px;
+  height: 56px;
+  padding: 0 22px 0 26px;
+  border-radius: 14px;
   background: var(--neutral-900);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
   color: var(--neutral-0);
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
   white-space: nowrap;
   transition:
-    background 160ms ease,
-    transform 160ms ease;
+    background-color 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .band-button svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   color: var(--gold-400);
 }
 .band-button:hover {
   background: var(--neutral-800);
-  transform: translateY(-1px);
+}
+.band-button:active {
+  scale: 0.985;
 }
 .band-phone {
   display: inline-flex;
@@ -867,7 +872,7 @@ a:hover > svg {
   gap: 12px;
   min-height: 48px;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -884,12 +889,6 @@ a:hover > svg {
 @media (min-width: 768px) {
   .invitation-inner h2 br {
     display: none;
-  }
-}
-@media (max-width: 520px) {
-  .band-button {
-    width: 100%;
-    height: 60px;
   }
 }
 /* Two sections of one colour: one section's space, not two, and no line across the page. */

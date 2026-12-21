@@ -125,6 +125,27 @@ export function KarnatakaPtYear() {
   );
 }
 
+/**
+ * Steps on a ruled track: when, then what, then one line. Read across on wide
+ * screens, down on phones; the gold step is the one done most often.
+ */
+export function DatedSteps({ steps, keyStep, label }: { steps: { when: string; what: string; detail: string }[]; keyStep?: number; label: string }) {
+  return (
+    <ol className="ref-steps" aria-label={label}>
+      {steps.map((st, i) => (
+        <li key={st.what} className={i === keyStep ? "is-key" : undefined}>
+          <span className="n" aria-hidden="true">
+            {i + 1}
+          </span>
+          <p className="when">{st.when}</p>
+          <p className="what">{st.what}</p>
+          <p className="detail">{st.detail}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Haryana LWF: the worker's 0.2% rises to the ₹35 cap at ₹17,500; the employer pays twice. */
 export function HaryanaCurve({ minimumWage }: { minimumWage: number }) {
   const W = 720, H = 300, L = 48, R = 24, T = 16, B = 40;

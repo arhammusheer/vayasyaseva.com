@@ -1,6 +1,36 @@
 import type { TopicPage } from "./types";
 
 /**
+ * Karnataka's employer year as four steps, the page's answer to "due date"
+ * and "how to pay online" (owner, 21 Dec 2026: steps shown, not rows of
+ * prose). When first, then what; the portal's clicks fold into the monthly
+ * step. Act ss.5, 6, 6A, 10(2) and Act 22 of 2026 (PRS copy); the live
+ * ptax.karnataka.gov.in menus, checked 21 Dec 2026.
+ */
+export const karnatakaPtSteps: { when: string; what: string; detail: string }[] = [
+  {
+    when: "Within 30 days",
+    what: "Register",
+    detail: "From your first hire: a registration certificate (RC) for your workers' tax, and an enrolment certificate (EC) for the company's own. Late costs ₹1,000.",
+  },
+  {
+    when: "By the 20th",
+    what: "Pay each month",
+    detail: "Deduct it from salary, then on ptax.karnataka.gov.in: Employer Login, File Return, pay through Khajane-II, submit and print the Form 5-A receipt.",
+  },
+  {
+    when: "By 30 April",
+    what: "The company's ₹2,500",
+    detail: "Paid on the EC each year. Since 1 April 2026, paying it counts as filing that year's return.",
+  },
+  {
+    when: "By 30 May",
+    what: "The annual return",
+    detail: "Form 5, within 60 days of the year's end, for the workers' tax deducted from April to March.",
+  },
+];
+
+/**
  * /professional-tax and /professional-tax/karnataka. Read against the
  * documents on 18 Oct 2026:
  * - Karnataka: the Act of 1976 with its amending Acts (PRS copy: ss.2(j),
@@ -16,12 +46,15 @@ import type { TopicPage } from "./types";
  *
  * Left out, not verified from a primary source: the 2015 change of the
  * threshold to ₹15,000 (Act 14 of 2015, text not found).
+ * Re-read 21 Dec 2026 (Act 22 of 2026: EC payment counts as the return;
+ * no slab change for 2026-27) and restructured: the employer's duties are
+ * the steps above, not rule rows.
  */
 export const karnatakaPtTopic: TopicPage = {
   path: "/professional-tax/karnataka",
   title: "Professional Tax in Karnataka 2026: Slab, Due Date",
   description:
-    "Karnataka professional tax for employers: ₹200 a month on salaries of ₹25,000 or more, ₹300 in February, paid by the 20th with Form 5-A. Penalties and examples.",
+    "Karnataka professional tax: ₹200 a month on salaries of ₹25,000 or more, ₹300 in February. Due dates, RC and EC, paying online, penalties and who is exempt.",
   breadcrumb: "Karnataka",
   heading: "Professional Tax in Karnataka.",
   lede: "Every worker earning ₹25,000 or more in a month pays ₹200, and ₹300 in February. The employer deducts it from salary and pays it by the 20th of the next month.",
@@ -36,56 +69,50 @@ export const karnatakaPtTopic: TopicPage = {
     {
       heading: "Who pays",
       rows: [
-        { label: "Workers", text: "Anyone whose salary or wage for the month is ₹25,000 or more. Bonus and arrears count, spread over the months they relate to." },
-        { label: "Left out", text: "Anyone employed for 120 days or less in the year, and people aged 60 or more." },
-        { label: "The company itself", text: "A company also pays ₹2,500 a year for itself, before 30 April. Where several entries in the Schedule apply to a business, it pays under only one." },
-      ],
-    },
-    {
-      heading: "What the employer does",
-      rows: [
-        { label: "Register", text: "Apply for a registration certificate in Form 1 within 30 days of becoming an employer. Registering late carries a ₹1,000 penalty." },
-        { label: "Deduct and pay", text: "Deduct the tax from salary, pay it and file the Form 5-A statement with proof of payment within 20 days of the month's end. The employer owes it whether or not it was deducted." },
-        { label: "The year", text: "File the annual return within 60 days of the year's end. There has been no quarterly option since 1 April 2012." },
-        { label: "Where", text: "On the Commercial Taxes Department's portal, ptax.karnataka.gov.in, under Employer Login." },
+        { label: "Workers", text: "Anyone whose salary or wage for the month is ₹25,000 or more. Bonus is spread over the year, arrears over the months they relate to." },
+        { label: "Left out", text: "People aged 60 or more, anyone employed for 120 days or less in the year, people with a disability of 40% or more, and the armed forces and central armed police." },
       ],
     },
     {
       heading: "Paid late",
       rows: [
-        { label: "Interest", text: "1.5% of the unpaid tax for each month or part of a month." },
-        { label: "Penalty", text: "10% of the tax due after a notice of demand, on top of the interest; ₹250 for not filing the statement or not paying." },
-        { label: "Not registered", text: "The department assesses the tax on the information it has, and adds a penalty equal to that tax." },
+        { label: "Interest", text: "1.5% of the unpaid tax for each month or part of a month. The employer owes it whether or not it deducted the tax." },
+        { label: "Penalty", text: "10% of the tax after a notice of demand, on top of the interest; ₹250 for a missed monthly return." },
+        { label: "Not registered", text: "The department assesses the tax on what it knows and adds a penalty equal to it." },
       ],
     },
     {
       heading: "Contract workers",
       rows: [
-        { label: "Who deducts", text: "The contractor, for its own workers. Where workers are supplied as a manpower service, the Act also has the principal deduct their tax from what it pays the contractor, in any month the payment exceeds ₹3,000, unless the contractor produces a copy of its filed return." },
+        { label: "Who deducts", text: "The contractor, for its own workers. For workers supplied as a manpower service, the Act also lets the principal deduct their tax from its payment to the contractor, unless the contractor shows its filed return." },
       ],
     },
   ],
   faqs: [
     {
       question: "What is the professional tax slab in Karnataka?",
-      answer: "One slab for salaried workers: ₹200 a month, and ₹300 in February, on a salary or wage of ₹25,000 or more for the month. Below ₹25,000 there is no tax.",
+      answer: "One slab for salaried workers: ₹200 a month, and ₹300 in February, on a salary or wage of ₹25,000 or more for the month. Below ₹25,000 there is no tax. Nothing changed for 2026-27.",
     },
     {
       question: "When did it change?",
       answer: "The ₹25,000 threshold applies from 1 April 2023, when it rose from ₹15,000. The ₹300 February amount applies from 1 April 2025, taking the year from ₹2,400 to ₹2,500.",
     },
     {
+      question: "What is the difference between RC and EC?",
+      answer: "The registration certificate (RC) is for deducting and paying your workers' tax. The enrolment certificate (EC) is for the business's own ₹2,500 a year. A company with staff needs both, within 30 days of starting.",
+    },
+    {
       question: "Is professional tax deducted from contract workers?",
       answer: "Yes, from those earning ₹25,000 or more in the month and employed for more than 120 days in the year. The contractor deducts it; for workers supplied as a manpower service, the principal can be required to deduct it from the contractor's payment.",
     },
   ],
-  sources: ["ka-pt-act", "ka-pt-2025", "ka-pt-rules", "constitution-276"],
+  sources: ["ka-pt-act", "ka-pt-2025", "ka-pt-rules", "ka-pt-exempt-2023", "constitution-276"],
   links: [
     { href: "/professional-tax", label: "Professional Tax in other states" },
     { href: "/minimum-wages/karnataka", label: "Minimum wages in Karnataka" },
     { href: "/locations/bengaluru", label: "Contract labour in Bengaluru" },
   ],
-  checked: "2026-10-18",
+  checked: "2026-12-21",
 };
 
 export const professionalTaxTopic: TopicPage = {

@@ -1,5 +1,5 @@
 import type { FaqItem } from "../types";
-import type { LocaleTag, LocationCluster } from "@/content/registry/identifiers";
+import type { LocaleTag, LocationCluster, WageStateSlug } from "@/content/registry/identifiers";
 import type { PlaceId } from "@/markets/places";
 import type { JobsMarketId } from "@/markets/data";
 
@@ -44,6 +44,21 @@ export type LocationCopy = {
   areas?: { href?: string; name: string }[];
   /** Exactly four; one covers wages and the state's rules. */
   faqs: [FaqItem, FaqItem, FaqItem, FaqItem];
+  /**
+   * Estates, English: the place at a glance, beside the paragraph (owner,
+   * 21 Dec 2026: people looking up "<area> industrial area" scan for who
+   * runs it, how to get there and what a worker costs; they do not read
+   * a paragraph for it). At most three short facts; the cost a day is
+   * added from `wageZones`. Each backed by `sources`.
+   */
+  facts?: { label: string; value: string }[];
+  /**
+   * The minimum wage zone(s) of the place: the English wages answer then
+   * ends with what an unskilled worker costs a day there, from the CTC
+   * calculator's defaults (owner, 21 Dec 2026). Several zones where the
+   * address decides.
+   */
+  wageZones?: { state: WageStateSlug; zones: string[] };
   /** Where each fact comes from. Not rendered. */
   sources: { label: string; url: string }[];
   /**

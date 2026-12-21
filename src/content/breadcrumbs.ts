@@ -19,6 +19,7 @@ export const BREADCRUMB_NAMES: Readonly<Record<string, { "en-IN": string } & Par
   "/": { "en-IN": "Home" },
   "/services": { "en-IN": "Services" },
   "/services/housekeeping": { "en-IN": "Housekeeping" },
+  "/compliance": { "en-IN": "Compliance" },
   "/about": { "en-IN": "About" },
   "/locations": { "en-IN": "Locations" },
   "/locations/uttarakhand": { "en-IN": "Uttarakhand" },

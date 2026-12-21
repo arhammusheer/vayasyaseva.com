@@ -60,6 +60,8 @@ Last compiled: 16 October 2026, for the national phase 1 pull request; business 
 | A manday rate is the minimum wage plus the statutory dues (EPF, ESIC, bonus, leave, paid holidays, welfare fund), with our service charge agreed on top and GST on the bill; the day cost shown for each market | Home (where we supply), /services#manday-rate, SIDCUL Haridwar | C | Computed from the published wage tables by `src/content/manday-cost.ts`, the same arithmetic as /ctc-calculator; no service charge figure is shown | Pending: owner to confirm the rate covers each line | With each wage revision |
 | Headcount example (20 posts, three shifts: 63 on the roll at six days, 74 at seven) | /services/factory-labour | C | Arithmetic: 7/6 for weekly offs; one leave day for every 20 worked (OSH Code, section 32) | | On a change of law |
 | Per piece suits counted goods, per kg weighed goods; what each is billed on | /services/loading-unloading-labour | A | Follows the per piece and per kg contracts signed off above; owner to confirm the billing records | Pending | 22 Dec 2027 |
+| Daily office cleaning with a team at the site; no one-time deep cleaning or home cleaning | /services/housekeeping, /services/housekeeping/bengaluru, /services/facility-management | A | The housekeeping team's own work, at the 20-worker floor signed off above; the routine on the Bengaluru page is a starting point | Pending | 22 Dec 2027 |
+| Soft services only: no technical maintenance, no security (no PSARA licence) | /services/facility-management | C | The roles we supply; security guards on hold for PSARA | Pending | 22 Dec 2027 |
 | A sample cleaning routine by area | /services/housekeeping | A | A starting point, set with the client's facility team (signed off above) | Pending | 22 Dec 2027 |
 | What the law asks of a principal employer (wages, EPF and ESIC, core activity, welfare facilities, licence at 50 or more) | /compliance#principal-employer, /faq, factory and loading FAQs | C | OSH Code, 2020, sections 2(1)(p), 24, 45, 53, 55 and 57, read in the Gazette copy on 22 Dec 2026; /epf and /esic for the dues | Pending: legal read | On a change of law |
 | We staff manufacturing plants, warehouses and logistics hubs, FMCG and consumer goods lines, offices and campuses, and hospitality-linked sites | /services#sectors (moved from /industries) | A | Owner to confirm current work in each sector | | 16 Oct 2027 |
@@ -70,6 +72,7 @@ Last compiled: 16 October 2026, for the national phase 1 pull request; business 
 | Claim | Pages | Tier | Evidence or approval | Signed off | Review by |
 |---|---|---|---|---|---|
 | We work out what is due, guide employers to put it right, and connect them with the Vayasya Network of CAs, labour lawyers and compliance consultants | /compliance#help, wage state pages, /faq, /contact?type=compliance | A | Owner direction, 16 Oct 2026 | Owner, 16 Oct 2026 | 16 Oct 2027 |
+| The Vayasya Network serves companies in Bengaluru: PF and ESI registration, returns, arrears, licences, registers and notices | /compliance/pf-esi-consultants-bengaluru, linked from /compliance#help and Karnataka's reference pages | A | Owner, 22 Dec 2026: contacts who can serve Bengaluru. Nobody is named; no fee, time or result is stated | Owner, 22 Dec 2026 (coverage); the list of help pending | 22 Dec 2027 |
 
 ## Locations (owner direction, 16-17 October 2026)
 

@@ -88,40 +88,32 @@ export function EsicPeriods() {
 
 const FY_MONTHS = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar"];
 
-/** Karnataka PT: ₹200 a month and ₹300 in February, ₹2,500 a year, the Constitution's limit. */
-export function KarnatakaPtYear() {
+/** A monthly professional tax slab as a plain table: the salary, the tax each month, February and the year. */
+export function PtSlabTable({ caption, rows }: { caption: string; rows: { band: string; month: string; february: string; year: string }[] }) {
   return (
-    <figure className="ref-figure">
-      <div className="ref-months" style={{ alignItems: "end" }} role="img" aria-label="₹200 in each month from April to January and in March, ₹300 in February: ₹2,500 in the year.">
-        {FY_MONTHS.map((m) => {
-          const feb = m === "Feb";
-          return (
-            <div key={m}>
-              <span className="val">{feb ? "₹300" : "₹200"}</span>
-              <div className={`bar ${feb ? "is-gold" : "is-on"}`} style={{ height: feb ? 96 : 64 }} />
-              <span className="mon">{m}</span>
-            </div>
-          );
-        })}
-      </div>
-      <div className="ref-split-amount">
-        <div>
-          <strong>11 × ₹200</strong>
-          <span>April to January, and March</span>
-        </div>
-        <span className="op" aria-hidden="true">+</span>
-        <div>
-          <strong>₹300</strong>
-          <span>February</span>
-        </div>
-        <span className="op" aria-hidden="true">=</span>
-        <div className="is-gold">
-          <strong>₹2,500</strong>
-          <span>the most Article 276(2) allows a year</span>
-        </div>
-      </div>
-      <figcaption>For a worker earning ₹25,000 or more every month of the financial year. In a month below ₹25,000, nothing is due.</figcaption>
-    </figure>
+    <div className="wage-table-scroll">
+      <table className="wage-table pt-slab-table">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Monthly salary</th>
+            <th scope="col">Per month</th>
+            <th scope="col">February</th>
+            <th scope="col">Per year</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.band}>
+              <th scope="row">{r.band}</th>
+              <td data-label="Per month">{r.month}</td>
+              <td data-label="February">{r.february}</td>
+              <td data-label="Per year">{r.year}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

@@ -110,7 +110,17 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
               ))}
             </ul>
             <p className="mt-10 text-lg leading-relaxed text-muted-foreground">{page.planning}</p>
-            {page.slug === "housekeeping" && serviceMarketLinks("housekeeping").length > 0 && (
+            {page.slug === "housekeeping" && (
+              <Link href="/services/facility-management" className="text-link">
+                Facility management services <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            )}
+            {page.slug === "facility-management" && (
+              <Link href="/services/housekeeping#checklist" className="text-link">
+                A housekeeping checklist to start from <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            )}
+            {["housekeeping", "facility-management"].includes(page.slug) && serviceMarketLinks("housekeeping").length > 0 && (
               <nav aria-label="By city" className="mt-8">
                 <p className="text-sm text-muted-foreground">By city</p>
                 <ul className="link-row mt-2">
@@ -128,7 +138,7 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
         </div>
       </Section>
       <Guide guide={page.guide} />
-      <FaqSection items={page.faqs.slice(0, SHOWN)} open more={{ href: faqHref(page.slug), label: "More questions" }} />
+      <FaqSection items={page.faqs.slice(0, SHOWN)} open more={{ href: faqHref(page.slug === "facility-management" ? "housekeeping" : page.slug), label: "More questions" }} />
       <nav aria-label="Next service" className="service-next">
         <div className="site-shell">
           <Link href={`/services/${next.slug}`}>

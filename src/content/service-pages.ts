@@ -193,7 +193,7 @@ export const servicePages: ServiceLandingContent[] = [
     summary: "Housekeeping, pantry, washroom and grounds staff.",
     metaTitle: "Housekeeping Services for Factories and Offices",
     description:
-      "Housekeeping, pantry and grounds staff for plants, offices and campuses in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
+      "Housekeeping staff and daily office cleaning for plants, offices and campuses in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
     heading: "Housekeeping manpower for plants, offices and campuses.",
     lede: "Housekeeping and grounds teams on a routine set to your premises.",
     jobs: { role: "housekeeping", label: "Housekeeping jobs" },
@@ -236,8 +236,9 @@ export const servicePages: ServiceLandingContent[] = [
         category: "commercial",
       },
       {
-        question: "Do you staff offices and canteens as well as plants?",
-        answer: "Yes. Shopfloors, offices, canteens, washrooms and grounds, on one routine for the whole site.",
+        question: "Do you provide office cleaning services?",
+        answer:
+          "Yes, daily, with a housekeeping team at your site: offices, canteens, washrooms and grounds as well as shopfloors, on one routine. We are set up for teams of about 20 workers or more, so we don’t take one-time deep cleaning or home cleaning.",
         category: "operations",
       },
       {
@@ -254,6 +255,82 @@ export const servicePages: ServiceLandingContent[] = [
     ],
   },
 ];
+
+/**
+ * /services/facility-management (owner, 22 Dec 2026): buyers search "facility
+ * management services" more than any other service we staff. The people are
+ * the housekeeping landing's, so it is not a fourth service: it stays out of
+ * `servicePages` (home, /services, /faq). It says which half of facility
+ * management we take and names what we don't supply.
+ */
+export const facilityPage: ServiceLandingContent = {
+  slug: "facility-management",
+  name: "Facility management",
+  summary: "The soft services: housekeeping, washrooms, pantry and grounds.",
+  metaTitle: "Facility Management Services for Factories, Offices",
+  description:
+    "Facility management services for factories, offices and campuses: supervised housekeeping, washroom, pantry and grounds teams, billed per manday.",
+  heading: "Facility management services for factories and offices.",
+  lede: "We run the soft services: housekeeping, washroom, pantry and grounds teams, with our supervisor at your site.",
+  jobs: { role: "housekeeping", label: "Housekeeping jobs" },
+  rolesHeading: "What the team covers.",
+  roles: [
+    { name: "Housekeeping", task: "Shopfloors, offices, stairs and common areas." },
+    { name: "Washrooms", task: "Cleaned and restocked through the shift." },
+    { name: "Pantry and canteen", task: "Serving, clearing and cleaning the counters." },
+    { name: "Gardening and grounds", task: "Lawns, beds, paths and outdoor areas." },
+    { name: "Facility helpers", task: "Small upkeep jobs around the site." },
+  ],
+  planning:
+    "Your admin team deals with one supervisor and one monthly bill for all of it. Share the areas, the shifts and the hygiene standards, and we work out the headcount for each.",
+  guide: {
+    id: "soft-and-hard-services",
+    heading: "Soft services and hard services.",
+    intro: "Facility management has two halves. We supply the first, and work alongside the vendor who looks after the second.",
+    head: ["", "Soft services", "Hard services"],
+    rows: [
+      ["What it is", "People on a daily routine", "Technicians who look after equipment"],
+      ["Work", "Housekeeping, washrooms, pantry, gardening", "Electrical, HVAC, plumbing, lifts, DG sets"],
+      ["Usual billing", "Per manday, from the muster roll", "Annual maintenance contract"],
+      ["Who supplies it", "We do", "Your technical vendor"],
+    ],
+    note: "Security is often counted with soft services, but guards need a private security agency licence, which we don’t hold.",
+  },
+  faqs: [
+    {
+      question: "Do you provide integrated facility management?",
+      answer:
+        "No. Integrated facility management puts soft services, technical maintenance and often security with one company. We supply the soft services team, and coordinate with your technical and security vendors at the site.",
+      category: "operations",
+    },
+    {
+      question: "How do you charge for facility management services?",
+      answer:
+        "Per manday. The rate covers wages, the EPF and ESIC that apply, and our service charge, and is billed monthly on the muster roll. Materials and equipment can be included if you want us to arrange them.",
+      link: { href: "/services#manday-rate", label: "How a manday rate is built" },
+      category: "commercial",
+    },
+    {
+      question: "What is the minimum team size?",
+      answer:
+        "About 20 workers or more, on 8-hour shifts, for three months or longer. Housekeeping, pantry, washroom and grounds staff all count towards it.",
+      category: "commercial",
+    },
+    {
+      question: "Is office cleaning part of it?",
+      answer:
+        "Yes, as daily housekeeping with a team at your site. We don’t take one-time deep cleaning or home cleaning.",
+      category: "operations",
+    },
+    {
+      question: "Where do you provide facility management?",
+      answer:
+        "In Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam. For a site elsewhere in India, tell us where it is and we’ll tell you plainly whether we can staff it.",
+      link: { href: "/locations", label: "Locations" },
+      category: "commercial",
+    },
+  ],
+};
 
 export function getServicePage(slug: string) {
   const page = servicePages.find((p) => p.slug === slug);

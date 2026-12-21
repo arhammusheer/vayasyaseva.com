@@ -10,7 +10,7 @@ import { stateName, stateOfPath, stateTopicLinks } from "@/content/registry/stat
 import { statutorySources } from "@/content/statutory";
 import { formatDate } from "@/content/wages";
 import { EDITORIAL_HREF } from "@/content/editorial";
-import { COMPLIANCE_HELP } from "@/content/compliance";
+import { complianceHelpFor } from "@/content/compliance";
 
 /**
  * Building blocks of the reference topic pages (EPF, ESIC, Labour Welfare
@@ -113,7 +113,8 @@ export function RuleGroups({ groups }: { groups: RuleGroup[] }) {
 }
 
 /** The documents, folded as on the wage pages, with one line on compliance help. */
-export function Sources({ ids }: { ids: string[] }) {
+export function Sources({ ids, state }: { ids: string[]; /** The page's state, for its own compliance help page. */ state?: string }) {
+  const help = complianceHelpFor(state);
   const sources = ids.map((id) => {
     const s = statutorySources.find((x) => x.id === id);
     if (!s) throw new Error(`unknown source ${id}`);
@@ -149,8 +150,8 @@ export function Sources({ ids }: { ids: string[] }) {
       </details>
       <p className="wage-note">
         Behind on any of this? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.{" "}
-        <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
-          {COMPLIANCE_HELP.label}<ArrowRight size={16} aria-hidden="true" />
+        <Link href={help.href} className="wage-inline-link">
+          {help.label}<ArrowRight size={16} aria-hidden="true" />
         </Link>
       </p>
     </>
@@ -217,7 +218,7 @@ export function TopicEnd({ faqs, self, links, sources }: { faqs: { question: str
         <NearbyStates path={self} />
       </Faqs>
       <Section id="documents" className="pt-10 sm:pt-12 lg:pt-14">
-        <Sources ids={sources} />
+        <Sources ids={sources} state={at?.slug} />
       </Section>
     </>
   );

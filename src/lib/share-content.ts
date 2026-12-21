@@ -23,6 +23,8 @@ const COMMON: Record<string, { heading: string; description: string }> = {
   "/services": { heading: "Contract labour for factories,\nwarehouses and facilities.", description: "Factory, loading and unloading, and housekeeping workers, and how an engagement runs." },
   "/about": { heading: "People at the heart\nof work.", description: "Meet Vayasya Seva: a contract labour and industrial services company." },
   "/faq": { heading: "Questions,\nanswered.", description: "Pricing, manpower, payroll and compliance: what buyers ask us most." },
+  "/services/facility-management": { heading: "Facility management\nservices.", description: "Housekeeping, washroom, pantry and grounds teams for factories and offices." },
+  "/compliance/pf-esi-consultants-bengaluru": { heading: "PF and ESI consultants\nin Bengaluru.", description: "For companies: registration, returns, arrears and notices." },
   "/compliance": { heading: "Labour compliance:\nthe records we keep.", description: "Registers, payroll, EPF, ESIC, PT and LWF for every worker on your site." },
   "/vayasya-setu": { heading: "Vayasya Setu.", description: "Attendance, wage and challan records for your site, each month." },
   "/contact": { heading: "Let’s discuss\nyour requirement.", description: "Talk to our team about workforce, site services or a project." },

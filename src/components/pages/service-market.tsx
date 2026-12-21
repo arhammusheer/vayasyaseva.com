@@ -88,9 +88,14 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
               ))}
             </ul>
             <p className="mt-10 text-lg leading-relaxed">{page.paragraph}</p>
-            <Link href={`/services/${page.service}#${service.guide.id}`} className="text-link">
-              {service.guide.heading.replace(/\.$/, "")} <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <div className="link-row mt-6">
+              <Link href={`/services/${page.service}#${service.guide.id}`} className="text-link">
+                {service.guide.heading.replace(/\.$/, "")} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="/services/facility-management" className="text-link">
+                Facility management services <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
             <nav aria-label={`Contract labour in ${page.name}`} className="mt-8">
               <p className="text-sm text-muted-foreground">{page.name}</p>
               <ul className="link-row mt-2">
@@ -128,6 +133,35 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
           </div>
         </div>
       </Section>
+      {page.office && (
+        <section id="office-cleaning" className="service-guide">
+          <div className="site-shell biz-split">
+            <div>
+              <h2 className="text-4xl font-medium">{page.office.heading}</h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed">{page.office.intro}</p>
+            </div>
+            <div>
+              <table className="svc-table">
+                <thead>
+                  <tr>
+                    <th scope="col">When</th>
+                    <th scope="col">What gets done</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.office.rows.map(([when, work]) => (
+                    <tr key={when}>
+                      <th scope="row">{when}</th>
+                      <td data-label="What gets done">{work}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="svc-note">{page.office.note}</p>
+            </div>
+          </div>
+        </section>
+      )}
       <FaqSection variant="subtle" items={page.faqs} open more={{ href: faqHref(page.service), label: "More questions" }} />
       <CtaBlock href={crewHref} />
     </>

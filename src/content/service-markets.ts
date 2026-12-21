@@ -24,7 +24,9 @@ export type ServiceMarketCopy = {
   lede: string;
   /** One paragraph: where the teams work in this market. */
   paragraph: string;
-  faqs: [FaqItem, FaqItem, FaqItem, FaqItem];
+  /** Daily office cleaning, where the city searches for it: when, and what gets done. */
+  office?: { heading: string; intro: string; rows: [when: string, work: string][]; note: string };
+  faqs: FaqItem[];
 };
 
 export const SERVICE_MARKET_SERVICES = ["housekeeping"] as const;
@@ -76,18 +78,41 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     // in the cluster, Keyword Planner 21 Dec 2026); we offer its soft
     // services only, so the page says so and names what we don't do.
     metaTitle: "Housekeeping and Facility Management in Bangalore",
-    description: "Soft-services facility management in Bangalore: supervised housekeeping, pantry, washroom and grounds staff for plants, warehouses and tech campuses.",
+    description: "Housekeeping services in Bangalore for plants, offices and tech campuses: daily office cleaning, washroom, pantry and grounds staff, with our supervisor.",
     heading: "Housekeeping and facility management in Bengaluru.",
     lede: "The soft services of facility management: housekeeping, pantry, washroom and grounds teams for plants, warehouses and campuses, on a routine set to your premises.",
     paragraph:
-      "We supply housekeeping teams to industrial and commercial sites around Bengaluru: Peenya in the north-west, Bommasandra, Jigani and Attibele on Hosur Road, Electronic City and Whitefield, and Hoskote and Narasapura in the east. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
+      "We supply housekeeping teams to industrial and commercial sites around Bengaluru: Peenya and Nelamangala in the north-west, Devanahalli and Doddaballapur in the north, Hoskote and Narasapura in the east, Electronic City, Whitefield and the Hosur Road estates (Bommasandra, Jigani and Attibele), and Bidadi and Harohalli in the south-west. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
+    // Office cleaning (owner, 22 Dec 2026): searched in Bengaluru by offices
+    // and campuses. The 20-worker floor is ours everywhere, so the note says it.
+    office: {
+      heading: "Office cleaning in Bengaluru.",
+      intro: "For offices and tech campuses that need a cleaning team at the site every working day.",
+      rows: [
+        ["Before the office opens", "Floors mopped, desks dusted, bins emptied, meeting rooms set"],
+        ["Through the day", "Washrooms cleaned and restocked, pantry and reception kept clear"],
+        ["After office hours", "Cafeteria, corridors and common areas cleaned"],
+        ["Every week", "Glass, blinds and chairs cleaned"],
+      ],
+      note: "We are set up for teams of about 20 workers or more, on 8-hour shifts. We don’t take one-time deep cleaning or home cleaning.",
+    },
     faqs: [
       {
-        question: "Do you provide facility management in Bangalore?",
-        answer: "The soft services, yes: housekeeping, pantry, washroom and grounds teams for plants, warehouses, offices and campuses in Peenya, Bommasandra and Jigani, Electronic City and Whitefield, and Hoskote and Narasapura. Technical maintenance and security are not part of what we supply.",
+        question: "Do you supply housekeeping staff to companies in Bangalore?",
+        answer: "Yes. The staff are on our payroll, work at your site on a routine set with your admin team, and are supervised by us. When someone is absent, our supervisor puts a reliever in.",
         category: "operations",
       },
-      wagesFaq("Bengaluru", "Karnataka"),
+      {
+        question: "Do you provide facility management in Bangalore?",
+        answer: "The soft services, yes: housekeeping, pantry, washroom and grounds teams for plants, warehouses, offices and campuses across Bengaluru and its industrial areas. Technical maintenance and security are not part of what we supply.",
+        category: "operations",
+      },
+      {
+        question: "What do housekeeping staff cost in Bangalore?",
+        answer: "We charge per manday. The rate starts from Karnataka’s minimum wage for the worker’s skill and zone, then adds the statutory dues that apply to that wage, leave and our service charge.",
+        link: { href: "/minimum-wages/karnataka#worker-cost", label: "What one worker costs in Karnataka" },
+        category: "commercial",
+      },
       materialsFaq,
       shiftsFaq,
     ],

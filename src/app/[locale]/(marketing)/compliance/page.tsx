@@ -7,6 +7,7 @@ import { CtaBlock } from "@/components/sections/cta-block";
 import { JsonLd, webPageSchema, breadcrumbSchema } from "@/lib/structured-data";
 import { siteConfig } from "@/content/site";
 import { COMPLIANCE_HELP, COMPLIANCE_RECORDS, CONTRACTOR_CHECKS, PRINCIPAL_EMPLOYER } from "@/content/compliance";
+import { CONSULTANTS_PATH } from "@/content/compliance-consultants";
 import { guideSources } from "@/content/guides/sources";
 import { RuledRows } from "@/components/sections/ruled-rows";
 import { linkable } from "@/content/registry";
@@ -110,9 +111,14 @@ export default function CompliancePage() {
           <h2 className="text-4xl font-medium">{COMPLIANCE_HELP.heading}</h2>
           <div>
             <p className="text-lg leading-relaxed text-muted-foreground">{COMPLIANCE_HELP.text}</p>
-            <Link href={COMPLIANCE_HELP.href} className="text-link">
-              {COMPLIANCE_HELP.label} <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            <div className="link-row mt-6">
+              <Link href={COMPLIANCE_HELP.href} className="text-link">
+                {COMPLIANCE_HELP.label} <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href={CONSULTANTS_PATH} className="text-link">
+                PF and ESI consultants in Bengaluru <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </Section>

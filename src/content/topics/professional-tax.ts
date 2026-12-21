@@ -52,9 +52,9 @@ export const karnatakaPtSteps: { when: string; what: string; detail: string }[] 
  */
 export const karnatakaPtTopic: TopicPage = {
   path: "/professional-tax/karnataka",
-  title: "Professional Tax in Karnataka 2026: Slab, Due Date",
+  title: "Professional Tax Karnataka 2026: Slab, Due Date, Login",
   description:
-    "Karnataka professional tax: ₹200 a month on salaries of ₹25,000 or more, ₹300 in February. Due dates, RC and EC, paying online, penalties and who is exempt.",
+    "Professional tax slab in Karnataka for 2026-27: ₹200 a month on salaries of ₹25,000 or more, ₹300 in February. Due dates, registration, login and payment.",
   breadcrumb: "Karnataka",
   heading: "Professional Tax in Karnataka.",
   lede: "Every worker earning ₹25,000 or more in a month pays ₹200, and ₹300 in February. The employer deducts it from salary and pays it by the 20th of the next month.",
@@ -90,11 +90,27 @@ export const karnatakaPtTopic: TopicPage = {
   ],
   faqs: [
     {
+      question: "What is professional tax in Karnataka?",
+      answer: "A state tax on salaries, professions and trades, under Karnataka's Act of 1976. The employer deducts it from the salary and pays it to the Commercial Taxes Department. It comes to ₹2,500 a year at most, the Constitution's limit.",
+    },
+    {
       question: "What is the professional tax slab in Karnataka?",
       answer: "One slab for salaried workers: ₹200 a month, and ₹300 in February, on a salary or wage of ₹25,000 or more for the month. Below ₹25,000 there is no tax. Nothing changed for 2026-27.",
     },
     {
-      question: "When did it change?",
+      question: "What is the PT due date in Karnataka?",
+      answer: "The 20th of the next month for the tax deducted from salaries. The company's own ₹2,500 is due by 30 April, and the annual return in Form 5 by 30 May.",
+    },
+    {
+      question: "How do I log in and pay professional tax in Karnataka?",
+      answer: "On ptax.karnataka.gov.in, the Commercial Taxes Department's portal. Choose Employer Login, then File Return, pay through Khajane-II, submit, and print the Form 5-A receipt.",
+    },
+    {
+      question: "How do I register for professional tax in Karnataka?",
+      answer: "Apply on ptax.karnataka.gov.in within 30 days of your first hire. A company with staff takes two certificates: the RC for its employees' tax and the EC for its own.",
+    },
+    {
+      question: "When did the slab change?",
       answer: "The ₹25,000 threshold applies from 1 April 2023, when it rose from ₹15,000. The ₹300 February amount applies from 1 April 2025, taking the year from ₹2,400 to ₹2,500.",
     },
     {
@@ -110,6 +126,7 @@ export const karnatakaPtTopic: TopicPage = {
   links: [
     { href: "/professional-tax", label: "Professional Tax in other states" },
     { href: "/minimum-wages/karnataka", label: "Minimum wages in Karnataka" },
+    { href: "/compliance/pf-esi-consultants-bengaluru", label: "PF, ESI and PT consultants in Bengaluru" },
     { href: "/locations/bengaluru", label: "Contract labour in Bengaluru" },
   ],
   checked: "2026-12-21",

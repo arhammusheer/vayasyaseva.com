@@ -1,3 +1,5 @@
+import { CONSULTANTS_PATH } from "./compliance-consultants";
+
 /**
  * /compliance: the records we keep, what the law asks of the principal
  * employer, and the checks to make on any contractor's bill. llms-full.txt
@@ -24,6 +26,13 @@ export const COMPLIANCE_HELP = {
   href: "/contact?type=compliance",
   label: "Get compliance help",
 };
+
+/**
+ * Where a state page's "Behind on any of this?" line goes: the city's own
+ * page where there is one, else the enquiry form.
+ */
+export const complianceHelpFor = (state?: string): { href: string; label: string } =>
+  state === "karnataka" ? { href: CONSULTANTS_PATH, label: "PF and ESI consultants in Bengaluru" } : { href: COMPLIANCE_HELP.href, label: COMPLIANCE_HELP.label };
 
 /**
  * What the law asks of a company that takes workers through a contractor

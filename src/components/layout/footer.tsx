@@ -77,6 +77,7 @@ function businessPlan(locale: Locale): Plan {
                 { href: "/services/factory-labour", label: "Factory labour" },
                 { href: "/services/loading-unloading-labour", label: "Loading and unloading" },
                 { href: "/services/housekeeping", label: "Housekeeping and grounds" },
+                { href: "/services/facility-management", label: "Facility management" },
                 { href: "/faq", label: "Questions" },
               ],
             },

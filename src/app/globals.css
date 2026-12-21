@@ -8657,7 +8657,7 @@ a.talk-row:hover .talk-row-label, button.talk-row:hover .talk-row-label { color:
   }
 }
 /* Two across only where a name and its range fit side by side. */
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .location-costs.ctx-b {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

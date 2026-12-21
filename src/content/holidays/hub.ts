@@ -15,7 +15,7 @@ export const holidayHubTopic: TopicPage = {
   path: "/holidays",
   title: "Holiday List 2027 and 2026: Central and State Lists",
   description:
-    "Holiday list 2027 for the central government and 26 states and UTs: public holidays with date and day, gazette notification PDFs, and paid holidays for factories.",
+    "Holiday list 2027 for the central government and 26 states and UTs: public holidays with date and day, notification PDFs and paid holidays for factories.",
   breadcrumb: "Holidays",
   heading: "Holiday list 2027, state-wise.",
   lede: "Government holiday lists for 2027, central and state-wise, from the gazette notifications. Open your state for all the public holidays with date and day, restricted holidays and the notification PDF.",

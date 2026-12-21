@@ -207,6 +207,7 @@ export const holidayState: HolidayStateDetail = {
       date: "2026-12-04",
       authority: "General Administration (Group-6) Department, Government of Rajasthan",
       url: "https://gad.rajasthan.gov.in/writereaddata/OrdersCirculars/202612040240009977110Holidayorder-2027.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/rajasthan/rj-hol-2027-b79feaff.pdf",
     },
     {
       id: "rj-hol-2026",

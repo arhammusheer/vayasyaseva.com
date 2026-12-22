@@ -220,6 +220,7 @@ export const HOME_CITIES: Readonly<Record<string, string>> = {
   "tn:tiruppur": "Tiruppur", "tn:madurai": "Madurai", "tn:trichy": "Tiruchirappalli", "tn:salem": "Salem",
   "kl:kochi": "Kochi", "kl:thiruvananthapuram": "Thiruvananthapuram", "kl:kozhikode": "Kozhikode",
   "dh:silvassa": "Silvassa", "dh:daman": "Daman",
+  "ga:panaji": "Panaji", "py:puducherry": "Puducherry",
 };
 
 /** The state a home id lies in ("wb:kolkata" -> "wb"); the id itself for a state. */
@@ -233,6 +234,54 @@ const HOME_LABELS: Readonly<Record<string, string>> = {
   ...HOME_STATES,
   ...Object.fromEntries(Object.entries(HOME_CITIES).map(([id, name]) => [id, `${name}, ${HOME_STATES[homeStateOf(id)!]}`])),
 };
+
+/**
+ * Any other place in India: its state, then its name ("up:kanth",
+ * "gj:sanand-gidc"). The site offers every town and industrial area it lists
+ * (src/markets/home-places, thousands), and someone whose place is not
+ * listed writes its name (owner, 22 Dec 2026: a state alone says nothing
+ * about where a person can work). The id carries the name, so the list is
+ * not repeated here and staff still read the place.
+ */
+export const HOME_PLACE_PATTERN = new RegExp(
+  `^(?:${Object.keys(HOME_STATES).join("|")}):(?!.*\\p{N}{5})(?=.*\\p{L})[\\p{L}\\p{M}\\p{N}\\u200c\\u200d]+(?:-[\\p{L}\\p{M}\\p{N}\\u200c\\u200d]+)*$`,
+  "u",
+);
+export const MAX_HOME_LENGTH = 80;
+
+/** A place name as it stands in its id: "Sanand GIDC" -> "sanand-gidc"; any script. */
+export const homeSlug = (name: string) =>
+  name
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\u200c\u200d]+/gu, "-")
+    .slice(0, 60)
+    .replace(/^-+|-+$/g, "");
+
+/** Whether a `home` answer is a place: a listed one, or a state and a name. */
+export const isHomePlace = (id: string) => Object.hasOwn(HOME_LABELS, id) || (id.length <= MAX_HOME_LENGTH && HOME_PLACE_PATTERN.test(id));
+
+/** Words written in capitals in the names of industrial areas. */
+const CAPITALS = new Set(
+  ("midc riico gidc ia sidco sipcot sez kinfra ie iidc ida ii iii iv vi vii viii ix xi xii it epip sidc hsiidc imt ksidc iid iie yeida dlf msme mia sidcul emc " +
+    "gt sir igc apsez dsiidc bbn nh kmp nit kiadb seepz ttc jnpa omr hitec nimz bhel gida nsez upsidc upsida tgiic apiic pcc").split(" "),
+);
+/** The name in a place's id, without its state: "up:sikandra-rao" -> "Sikandra Rao". */
+export const homeName = (id: string) =>
+  Object.hasOwn(HOME_CITIES, id)
+    ? HOME_CITIES[id]
+    : id
+        .slice(id.indexOf(":") + 1)
+        .split("-")
+        .map((w) => (CAPITALS.has(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(" ");
+
+/** Staff's words for a `home` answer: "Kanth, Uttar Pradesh"; null when it is not one. */
+export function homeLabel(id: string): string | null {
+  if (Object.hasOwn(HOME_LABELS, id)) return HOME_LABELS[id];
+  const state = homeStateOf(id);
+  return state && isHomePlace(id) ? `${homeName(id)}, ${HOME_STATES[state]}` : null;
+}
 
 /**
  * The quick form's questions and answers: question -> answer id -> English
@@ -403,7 +452,15 @@ export const AREA_CLUSTERS: Record<keyof typeof QUICK_ANSWERS.area, IntakeCluste
  * Area answers kept for stored rows but no longer offered on any form. Their
  * ids and filing stay (AREA_CLUSTERS is append-only).
  */
-export const FORMLESS_AREAS: ReadonlySet<string> = new Set(["jalandhar:phagwara-goraya", "punjab:jalandhar-kapurthala"]);
+export const FORMLESS_AREAS: ReadonlySet<string> = new Set([
+  "jalandhar:phagwara-goraya", "punjab:jalandhar-kapurthala",
+  // "Elsewhere in <state>" (owner, 22 Dec 2026): it named no place. People pick or write their town
+  // instead, and that place still files under its state's market (src/markets/home.ts areaForPlace).
+  "uttarakhand:other", "punjab:other", "andhra-pradesh:other", "telangana:other",
+  "haridwar:rest-of-uttarakhand", "dehradun:rest-of-uttarakhand", "jalandhar:rest-of-punjab", "kapurthala:rest-of-punjab",
+  "visakhapatnam:rest-of-andhra-pradesh", "hyderabad:rest-of-telangana",
+  "market:uttarakhand", "market:punjab", "market:andhra-pradesh", "market:telangana",
+]);
 
 /**
  * The cluster a submission belongs to (PLAN pipelines, rules 1 to 3): the
@@ -436,7 +493,7 @@ export function cleanQuickAnswers(raw: unknown): QuickAnswers | null {
   for (const [question, options] of Object.entries(QUICK_ANSWERS) as [QuickQuestion, Record<string, string>][]) {
     const values = (raw as Record<string, unknown>)[question];
     if (!Array.isArray(values)) continue;
-    const kept = [...new Set(values.filter((v): v is string => typeof v === "string" && Object.hasOwn(options, v)))];
+    const kept = [...new Set(values.filter((v): v is string => typeof v === "string" && (question === "home" ? isHomePlace(v) : Object.hasOwn(options, v))))];
     if (kept.length) out[question] = kept;
   }
   return Object.keys(out).length ? out : null;

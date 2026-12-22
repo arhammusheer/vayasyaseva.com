@@ -9,10 +9,10 @@
  *
  * Layer 2: pure functions over ./india.ts and the area answers.
  */
-import { AREA_CLUSTERS, type HomeState } from "@/lib/talent-intake/rules";
+import { AREA_CLUSTERS, FORMLESS_AREAS, type HomeState } from "@/lib/talent-intake/rules";
 import { areaFilesUnder, type AreaId } from "./areas";
 import { isStateWide } from "./index";
-import { homeStateOf, isStateId, placeRow, type HomeId } from "./india";
+import { homeStateOf, isStateId, isWholeState, mainCity, placeRow, type HomeId } from "./india";
 
 /** A place offered on the area step, as a choice value ("place:wb:kolkata"). */
 const PLACE = "place:";
@@ -21,18 +21,20 @@ export const placeOfChoice = (value: string): HomeId | undefined => (value.start
 
 /** An answer that files under no market: "Outside Haridwar", "Somewhere else". */
 export const isOutside = (id: string) => areaFilesUnder(id) === null;
-/** An answer for the rest of a state or region ("Elsewhere in Punjab"), not a place. */
-const isGeneral = (id: string) => isOutside(id) || /:(other|rest-of-[a-z-]+)$/.test(id);
+/** An area answer that says roughly where someone lives: not "outside", nor "Elsewhere in <state>" (off the forms). */
+export const namesPlace = (id: string) => !isOutside(id) && !FORMLESS_AREAS.has(id);
 
 /**
  * The answer a place files under on this form (`intent`: the form's area
  * answers, areaOptions): the form's own answer for it when it has one, else
  * its market's answer (market:<id>, which files there from any page), else
  * the form's "outside" answer, or "Somewhere else" on a form without one.
+ * `as` is the form's own place a place from the full list files like
+ * (home-search.ts HomePlace).
  */
-export function areaForPlace(id: HomeId, intent: readonly string[]): AreaId {
+export function areaForPlace(id: HomeId, intent: readonly string[], as?: HomeId): AreaId {
   const state = homeStateOf(id);
-  const rows = [placeRow(id), state && state !== id ? placeRow(state) : undefined].filter((r) => r !== undefined);
+  const rows = [placeRow(as ?? id), state && state !== id ? placeRow(state) : undefined].filter((r) => r !== undefined);
   for (const row of rows) for (const a of row.areas ?? []) if (intent.includes(a)) return a;
   for (const row of rows) if (row.market && Object.hasOwn(AREA_CLUSTERS, `market:${row.market}`)) return `market:${row.market}` as AreaId;
   return (intent.find(isOutside) ?? "market:other") as AreaId;
@@ -71,15 +73,15 @@ export type HomeChoice = { value: string; why: HomeWhy };
 
 /**
  * The area step's choices, best first. Scores: the form's own places (50 down,
- * in its order), the rest of its state (30), other markets (20 down, the
- * context's first); the nearest IP place (60 when the IP's city named it,
- * else 52, so a visitor far from the page sees their own place first), a
- * second one when the city was not named (44), the IP state (38), a phone
- * language's state (15). A guess
- * the form already has an answer for raises that answer instead of adding a
- * second one. A page form keeps all its own answers and up to 3 guesses; the
- * others show 7. "Outside" answers are never listed: "Somewhere else" opens
- * the search, which can still file there.
+ * in its order), other markets (20 down, the context's first); the nearest IP
+ * place (60 when the IP's city named it, else 52, so a visitor far from the
+ * page sees their own place first), a second one when the city was not named
+ * (44), the main city of the IP's state when no place is near (38) and of a
+ * phone language's state (15). A guess the form already has an answer for
+ * raises that answer instead of adding a second one. A page form keeps all
+ * its own answers and up to 3 guesses; the others show 7. Every choice names
+ * a town or an area (owner, 22 Dec 2026): whole states and "outside" are
+ * never listed, and the search finds every other place.
  */
 export function rankHomeChoices(s: HomeSignals): HomeChoice[] {
   const score = new Map<string, number>();
@@ -95,20 +97,20 @@ export function rankHomeChoices(s: HomeSignals): HomeChoice[] {
     why.delete(value);
   };
 
-  const shown = s.intent.filter((id) => !isOutside(id));
+  const shown = s.intent.filter(namesPlace);
   const own = shown.filter((id) => !id.startsWith("market:"));
   const markets = shown.filter((id) => id.startsWith("market:"));
-  own.forEach((id, i) => offer(id, isGeneral(id) ? 30 - i / 100 : 50 - i, "page"));
+  own.forEach((id, i) => offer(id, 50 - i, "page"));
   markets.forEach((id, j) => {
     const k = (s.first ?? []).indexOf(areaFilesUnder(id) ?? "");
     offer(id, 20 - j / 2 + (k < 0 ? 0 : 20 - 3 * k), "market");
   });
 
-  const isOwnPlace = (area: string) => own.includes(area) && !isGeneral(area);
+  const isOwnPlace = (area: string) => own.includes(area);
   let guesses = 0;
   (s.near ?? []).slice(0, 3).forEach((id, k) => {
     const row = placeRow(id);
-    if (!row) return;
+    if (!row || isWholeState(id)) return;
     const area = areaForPlace(id, s.intent);
     // The form already names it (SIDCUL on the Haridwar page): raise that answer, the nearest most.
     if (isOwnPlace(area)) return raise(area, k === 0 ? 35 : 3);
@@ -122,17 +124,17 @@ export function rankHomeChoices(s: HomeSignals): HomeChoice[] {
     if (area.startsWith("market:") && !isStateWide(areaFilesUnder(area), homeStateOf(id)?.toUpperCase() ?? "")) drop(area);
   });
 
-  const state = s.state && isStateId(s.state) ? s.state : undefined;
-  if (state) {
-    const area = areaForPlace(state, s.intent);
-    if (shown.includes(area)) raise(area, 20);
-    else offer(placeChoice(state), 38, "state");
-  }
-  for (const st of languageStates(s.languages ?? [])) {
-    const area = areaForPlace(st, s.intent);
-    if (shown.includes(area)) raise(area, 5);
-    else offer(placeChoice(st), 15, "language");
-  }
+  // Only the state is known: its main city stands in, never the state itself.
+  const guessState = (st: HomeState, points: number, raised: number, reason: HomeWhy) => {
+    const id = mainCity(st);
+    if (!id) return;
+    const area = areaForPlace(id, s.intent);
+    const listed = isOwnPlace(area) || (shown.includes(area) && area.startsWith("market:"));
+    if (listed) raise(area, raised);
+    else if (!(placeRow(id)?.market && placeRow(id)?.market === s.market)) offer(placeChoice(id), points, reason);
+  };
+  if (s.state && isStateId(s.state) && !s.near?.length) guessState(s.state, 38, 20, "state");
+  for (const st of languageStates(s.languages ?? [])) guessState(st, 15, 5, "language");
 
   // Ties keep the order offered (sort is stable).
   const ranked = [...score.keys()].sort((a, b) => score.get(b)! - score.get(a)!);

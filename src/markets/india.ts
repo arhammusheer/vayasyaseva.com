@@ -1,6 +1,7 @@
 /**
- * Every place the jobs form can say a person lives in (the `home` answer):
- * states and union territories, major cities and industrial clusters. The
+ * The places the jobs form offers by itself (the `home` answer): major cities
+ * and industrial clusters, and the states they lie in. Its search covers every
+ * town and industrial area in India (./home-search.ts, ./home-places). The
  * ids and English names are stored values in the shared rules (HOME_STATES,
  * HOME_CITIES); this file adds what the site needs to guess and search them:
  * coordinates, a size weight, other spellings, and the market and form
@@ -8,7 +9,7 @@
  *
  * Layer 1: data and pure queries; no React, registry or page content.
  */
-import { HOME_CITIES, HOME_STATES, homeStateOf, type HomeState } from "@/lib/talent-intake/rules";
+import { HOME_STATES, homeName, homeStateOf, type HomeState } from "@/lib/talent-intake/rules";
 import type { AreaId } from "./areas";
 import type { MarketId } from "./data";
 
@@ -37,7 +38,7 @@ const TS_REST: readonly AreaId[] = ["telangana:other", "hyderabad:rest-of-telang
 
 export const STATE_ROWS: Readonly<Record<HomeState, PlaceRow>> = {
   an: { w: 1, aka: ["andaman", "port blair"] },
-  ap: { w: 3, market: "andhra-pradesh", areas: AP_REST, aka: ["andhra"] },
+  ap: { w: 3, market: "andhra-pradesh", areas: AP_REST, aka: ["andhra", "ap"] },
   ar: { w: 1, aka: ["arunachal"] },
   as: { w: 2, aka: ["assam"] },
   br: { w: 3 },
@@ -45,10 +46,10 @@ export const STATE_ROWS: Readonly<Record<HomeState, PlaceRow>> = {
   cg: { w: 2, aka: ["chattisgarh", "chhatisgarh"] },
   dh: { w: 1, aka: ["dadra", "nagar haveli", "dnh", "daman and diu", "diu"] },
   dl: at(28.644, 77.216, 3, { aka: ["new delhi", "dilli", "ncr"] }),
-  ga: at(15.4, 74.0, 1, { aka: ["panaji", "vasco", "verna"] }),
+  ga: { w: 1 },
   gj: { w: 3, aka: ["gujrat"] },
   hr: { w: 3 },
-  hp: { w: 1, aka: ["himachal"] },
+  hp: { w: 1, aka: ["himachal", "hp"] },
   jk: { w: 1, aka: ["j&k", "kashmir"] },
   jh: { w: 2 },
   ka: { w: 3 },
@@ -62,7 +63,7 @@ export const STATE_ROWS: Readonly<Record<HomeState, PlaceRow>> = {
   mz: { w: 1, aka: ["aizawl"] },
   nl: { w: 1, aka: ["kohima", "dimapur"] },
   od: { w: 2, aka: ["orissa"] },
-  py: at(11.94, 79.81, 1, { aka: ["pondicherry", "pondy"] }),
+  py: { w: 1, aka: ["pondicherry", "pondy"] },
   pb: { w: 3, market: "punjab", areas: PB_REST },
   rj: { w: 3 },
   sk: { w: 1, aka: ["gangtok"] },
@@ -71,7 +72,7 @@ export const STATE_ROWS: Readonly<Record<HomeState, PlaceRow>> = {
   tr: { w: 1 },
   up: { w: 3, aka: ["up"] },
   uk: { w: 2, market: "uttarakhand", areas: UK_REST, aka: ["uttaranchal"] },
-  wb: { w: 3, aka: ["bengal", "bangal"] },
+  wb: { w: 3, aka: ["bengal", "bangal", "wb"] },
 };
 
 export const CITY_ROWS: Readonly<Record<string, PlaceRow>> = {
@@ -269,6 +270,8 @@ export const CITY_ROWS: Readonly<Record<string, PlaceRow>> = {
 
   "dh:silvassa": at(20.27, 73.01, 1),
   "dh:daman": at(20.41, 72.83, 1),
+  "ga:panaji": at(15.49, 73.83, 2, { aka: ["panjim"] }),
+  "py:puducherry": at(11.94, 79.81, 2, { aka: ["pondicherry", "pondy"] }),
 };
 
 export const isStateId = (id: string): id is HomeState => Object.hasOwn(HOME_STATES, id);
@@ -276,13 +279,23 @@ export const placeRow = (id: HomeId): PlaceRow | undefined =>
   isStateId(id) ? STATE_ROWS[id] : Object.hasOwn(CITY_ROWS, id) ? CITY_ROWS[id] : undefined;
 export { homeStateOf };
 
-/** The English name: the city's or the state's. */
-export const englishName = (id: HomeId) => (isStateId(id) ? HOME_STATES[id] : HOME_CITIES[id]);
+/** The English name: the city's or the state's; a place outside this file reads from its id. */
+export const englishName = (id: HomeId): string => (isStateId(id) ? HOME_STATES[id] : homeName(id));
 
-/** Every place with a position: the cities and the city-states. */
+/** Delhi and Chandigarh are cities; every other state is too wide to be where someone lives. */
+export const isWholeState = (id: HomeId) => isStateId(id) && id !== "dl" && id !== "ch";
+/** A state's main city, for a phone language or an IP that names only the state. */
+export const mainCity = (state: HomeState): HomeId | undefined =>
+  isWholeState(state)
+    ? Object.keys(CITY_ROWS)
+        .filter((id) => homeStateOf(id) === state)
+        .sort((a, b) => CITY_ROWS[b].w - CITY_ROWS[a].w)[0]
+    : state;
+
+/** Places with a position: the cities, Delhi and Chandigarh. A whole state is never a guess. */
 const LOCATED = [...Object.entries(STATE_ROWS), ...Object.entries(CITY_ROWS)].filter(([, r]) => r.lat !== undefined) as [HomeId, Required<Pick<PlaceRow, "lat" | "lon">> & PlaceRow][];
 
-const km = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+export const distanceKm = (lat1: number, lon1: number, lat2: number, lon2: number) => {
   const rad = Math.PI / 180;
   const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(a));
@@ -294,7 +307,7 @@ const km = (lat1: number, lon1: number, lat2: number, lon2: number) => {
  * since an IP or a phone's position is often a few km off.
  */
 export function nearestPlaces(lat: number, lon: number, { limit = 3, withinKm = 120 } = {}): { id: HomeId; km: number }[] {
-  return LOCATED.map(([id, r]) => ({ id, km: km(lat, lon, r.lat, r.lon), w: r.w }))
+  return LOCATED.map(([id, r]) => ({ id, km: distanceKm(lat, lon, r.lat, r.lon), w: r.w }))
     .filter((p) => p.km <= withinKm)
     .sort((a, b) => a.km - 5 * a.w - (b.km - 5 * b.w))
     .slice(0, limit)
@@ -328,39 +341,3 @@ export function placeNamed(city: string | null | undefined, state?: HomeState): 
   return t ? Object.keys(CITY_ROWS).find((id) => (!state || homeStateOf(id) === state) && SEARCH_WORDS.get(id)!.includes(t)) : undefined;
 }
 
-const fold = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
-
-/**
- * Places for typed text, best first: a name that starts with it, then a word
- * in a name, then another spelling, then a city whose state starts with it
- * (typing "bihar" lists Bihar, then its cities). `names` adds the page's own
- * script (./place-names.ts), so हरिद्वार or ਲੁਧਿਆਣਾ find their place too.
- */
-export function searchPlaces(text: string, names: Readonly<Record<string, string>> = {}, limit = 6): HomeId[] {
-  const q = latin(text);
-  const qn = fold(text);
-  if (!q && !qn) return [];
-  const scored: [HomeId, number][] = [];
-  for (const [id, words] of SEARCH_WORDS) {
-    const row = placeRow(id)!;
-    const name = latin(englishName(id));
-    const own = names[id] ? fold(names[id]) : "";
-    let score = 0;
-    if (q && (name === q || words.includes(q))) score = 100;
-    else if ((q && name.startsWith(q)) || (qn && own.startsWith(qn))) score = 80;
-    else if (q && words.some((w) => w.startsWith(q) || w.split(" ").some((part) => part.startsWith(q)))) score = 60;
-    else if (qn && own.split(/[\s/]+/).some((part) => part.startsWith(qn))) score = 60;
-    else if (q.length >= 3 && words.some((w) => w.includes(q))) score = 30;
-    else if (!isStateId(id)) {
-      const state = homeStateOf(id)!;
-      const stateName = latin(HOME_STATES[state]);
-      const stateOwn = names[state] ? fold(names[state]) : "";
-      if ((q.length >= 3 && (stateName.startsWith(q) || stateName.split(" ").some((p) => p.startsWith(q)))) || (qn.length >= 2 && stateOwn.startsWith(qn))) score = 10;
-    }
-    if (score) scored.push([id, score + row.w * 3 + (isStateId(id) ? 2 : 0)]);
-  }
-  return scored
-    .sort((a, b) => b[1] - a[1] || englishName(a[0]).localeCompare(englishName(b[0])))
-    .slice(0, limit)
-    .map(([id]) => id);
-}

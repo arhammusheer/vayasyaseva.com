@@ -28,7 +28,9 @@ import { TURNSTILE_SCRIPT_URL } from "@/lib/turnstile";
 import { JobFilePicker, UploadFailed, declareFiles, uploadAll, useJobFiles } from "@/components/jobs/job-files";
 import { Pills } from "@/components/jobs/quick-pills";
 import { HomeStep, type HomePick } from "@/components/jobs/home-step";
-import { homeStateOf } from "@/markets/india";
+import { homeStateOf, isWholeState } from "@/markets/india";
+import { areaForPlace, namesPlace } from "@/markets/home";
+import { placeName, placeNames } from "@/markets/place-names";
 
 /**
  * The page's cluster: the hub's own (/jobs/haridwar), or ?cluster=<id> on
@@ -49,11 +51,23 @@ type Saved = { answers: Answers; confirmed: string[]; name: string; phone: strin
 function decodeSaved(raw: unknown): Saved | null {
   if (!raw || typeof raw !== "object") return null;
   const saved = raw as Partial<Saved>;
-  const answers = cleanQuickAnswers(saved.answers) as Answers | null;
+  const cleaned = cleanQuickAnswers(saved.answers) as Answers | null;
+  const answers = cleaned && withNamedPlace(cleaned);
   const name = typeof saved.name === "string" ? saved.name.slice(0, MAX_APPLICANT_NAME_LENGTH) : "";
   const phone = typeof saved.phone === "string" ? saved.phone.slice(0, 20) : "";
   if (!answers && !name && !phone && !saved.hadFiles) return null;
   return { answers: answers ?? {}, confirmed: Array.isArray(saved.confirmed) ? saved.confirmed.filter((id) => typeof id === "string" && STEP_DEFS.some((s) => s.id === id)) : [], name, phone, hadFiles: saved.hadFiles === true };
+}
+
+/**
+ * A link's or a draft's answers, asking "Where do you live?" again when they
+ * name only a state or "outside" (owner, 22 Dec 2026: every answer names a place).
+ */
+function withNamedPlace(answers: Answers): Answers {
+  const { area, home, ...rest } = answers;
+  const place = home?.[0] && !isWholeState(home[0]) ? home : undefined;
+  if (!area?.[0] || !(place || namesPlace(area[0]))) return rest;
+  return { ...rest, area, ...(place && { home: place }) };
 }
 
 /** Trade pages answer the ITI question and its trade follow-up. */
@@ -215,7 +229,10 @@ export function QuickApply({
       raw.work = [trade ?? role];
       if (trade) raw.trade = [role];
     }
-    const preset = cleanQuickAnswers(raw);
+    // A link may name the place alone (?home=up:moradabad): it files where that place does.
+    if (raw.home?.[0] && !raw.area) raw.area = [areaForPlace(raw.home[0], [])];
+    const given = withNamedPlace((cleanQuickAnswers(raw) ?? {}) as Answers);
+    const preset = Object.keys(given).length ? given : null;
     linkAnswers.current = (preset ?? {}) as Answers;
     const hash = readPrefill(["name", "phone"] as const);
     // Public landing-page defaults and explicit query answers take priority
@@ -333,7 +350,7 @@ export function QuickApply({
       if (step.id === "area") {
         Object.assign(params, { area_source: areaSource, decided: areaMarket ?? "none", band: ctx?.region.band ?? "unknown", v: CONTEXT_VERSION });
         // The pick's outcome, only where the context chose the options (or the form asked).
-        // "Somewhere else" names no market: "other" (after a decision, a correction).
+        // A place in no market of ours is "other" (after a decision, a correction).
         if (areaSource === "decision" || areaSource === "ask") {
           const market = (Object.hasOwn(AREA_CLUSTERS, value) && AREA_CLUSTERS[value as keyof typeof AREA_CLUSTERS]) || "other";
           Object.assign(params, { market, outcome: pickOutcome(market, areaSource === "decision" && areaMarket ? [areaMarket] : []) });
@@ -581,7 +598,7 @@ export function QuickApply({
                 <span className="quick-answered-q">{t.answered.short[step.id]}:</span>{" "}
                 <span className="quick-answered-a is-selected">
                   <Check size={16} aria-hidden="true" />
-                  {values.map((v) => t.labels[v] ?? v).join(", ")}
+                  {step.id === "area" && answers.home?.[0] ? placeName(answers.home[0], placeNames(locale)) : values.map((v) => t.labels[v] ?? v).join(", ")}
                 </span>
                 <span className="quick-answered-dot" aria-hidden="true">·</span>
                 <button type="button" className="quick-answered-change" disabled={locked || waiting} aria-label={`${t.answered.change}: ${q.question}`} onClick={() => reopen(step)}>

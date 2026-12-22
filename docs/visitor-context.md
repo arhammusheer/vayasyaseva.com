@@ -250,13 +250,23 @@ guesses about where the visitor lives, anywhere in India:
 - A guess the form already has an answer for raises that answer (Roorkee on
   the Haridwar page). Otherwise it is listed by name ("Kolkata"), never as
   "we detected". The holdout gets no guesses.
-- "Somewhere else" searches every state, city and industrial cluster
-  (`src/markets/india.ts`, names per script in `place-names.ts`). It can also
-  use the phone's location when tapped; that is matched in the browser and
-  not sent.
-- The place is stored as the `home` answer. `area` holds the answer it files
-  under: the form's own, else the place's market (`market:<id>`), else the
-  form's "outside". The page stays in `page_cluster`, so staff see both
+- No choice is a whole state: "Elsewhere in <state>" and bare states went on
+  22 Dec 2026 (owner: they say nothing about where a person can work). The
+  old answers stay readable (rules.ts `FORMLESS_AREAS`). When the IP names
+  only a state, that state's main city is offered.
+- "Search any other town or area" replaces the list with a search of about
+  12,000 towns and industrial areas in every state (`src/markets/home-places`,
+  built by `scripts/build-home-places.mjs`; the search is `home-search.ts`),
+  fetched when it opens. Before typing it lists the towns nearest the guess.
+  A state's name lists its towns. Hindi, Punjabi and Kannada spellings work
+  on every page. It can also use the phone's location when tapped; that is
+  matched in the browser and not sent.
+- "My place is not in the list" takes the typed name and its state, so
+  nobody is stopped here (analytics `pick=typed`).
+- The place is stored as the `home` answer, a state and a name
+  ("up:kanth"; rules.ts `HOME_PLACE_PATTERN`). `area` holds the answer it
+  files under: the form's own, else the place's market (`market:<id>`), else
+  the form's "outside". The page stays in `page_cluster`, so staff see both
   where someone lives and which page they applied on.
 
 ## Before paint

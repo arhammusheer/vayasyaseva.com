@@ -3088,12 +3088,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   margin-top: 20px;
   font-weight: 600;
 }
-/* "Somewhere else" and its search (src/components/jobs/home-step.tsx). */
+/* The search for any other place (src/components/jobs/home-step.tsx). */
 .quick-pills.is-more {
   margin-top: 10px;
 }
-.quick-more[aria-expanded="true"] {
-  border-color: var(--gold-500);
+.quick-more svg {
+  color: var(--gold-700);
 }
 .quick-search .quick-hint:empty {
   display: none;
@@ -3109,6 +3109,7 @@ html:has(#apply) .ctx-apply .header-contact svg {
   text-underline-offset: 4px;
 }
 .quick-locate {
+  display: flex;
   margin-top: 8px;
   color: var(--foreground);
 }
@@ -3123,6 +3124,31 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .quick-locate:hover:not(:disabled),
 .quick-skip:hover:not(:disabled) {
   text-decoration-color: var(--gold-500);
+}
+/* A place that is not in the list: its state, then the button. */
+.quick-own-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.quick-own-row select {
+  min-width: 0;
+  flex: 1 1 200px;
+  max-width: 24rem;
+  min-height: 48px;
+  padding-left: 16px;
+  border: 1px solid var(--input);
+  border-radius: var(--corner-l);
+  background-color: var(--background);
+  font-size: 16px;
+}
+.quick-own-row select:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+.quick-own-row .quick-pill:disabled {
+  opacity: 0.55;
 }
 .quick-optional {
   font-weight: 400;

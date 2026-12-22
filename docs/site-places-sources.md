@@ -2,6 +2,16 @@
 
 Where the industrial areas and cities in `src/markets/site-places/*.json` come from (researched 24 Nov 2026). `scale` and `sectors` are judgement from public knowledge, not measured data.
 
+## Towns (`src/markets/india-towns.json`)
+
+The jobs form's towns, with their positions, districts and Hindi, Punjabi and
+Kannada names, come from Wikidata (CC0), read on 22 Dec 2026: every Indian
+city, town, census town, municipality and tehsil or mandal seat it lists, and
+settlements of 5,000 people or more. A row is `[name, lat, lon, size,
+district, other spellings, Hindi, Punjabi, Kannada]`; size is 3 for a metro,
+2 for a district seat or a town of a lakh or more, else 1. Edit it by hand to
+add or correct a town, then run `node scripts/build-home-places.mjs`.
+
 ## north-a
 
 

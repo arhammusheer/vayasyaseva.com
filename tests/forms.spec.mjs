@@ -256,6 +256,32 @@ try {
   }
   console.log('Jalandhar, Kapurthala and Punjabi: own areas on each hub, market answers on /jobs/apply, pa-IN locale');
   console.log('Role prefills override conflicting saved choices; multilingual drafts restore');
+  // Where someone lives is always a place (owner, 22 Dec 2026): a town from the full list, or one typed with its state.
+  {
+    const asked='?work=packing&experience=fresher&education=12th&shift=day&start=now';
+    const saved=()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('vayasya-quick-apply'))?.answers);
+    // A link that names only a state asks the question again.
+    await page.evaluate(()=>sessionStorage.clear());await open('/en-in/jobs/apply'+asked+'&area=market:punjab');
+    const step=page.locator('[data-step=area]');await step.locator('.quick-more').waitFor();
+    assert.doesNotMatch(await step.textContent(),/Elsewhere|Somewhere|Outside/);
+    await step.locator('.quick-more').click();
+    // A state lists its towns and is not itself an answer.
+    await page.locator('#quick-home-input').fill('bihar');await step.getByText('Araria, Bihar').waitFor();
+    assert.equal(await step.locator('.quick-pill').filter({hasText:/^Bihar$/}).count(),0);
+    await page.locator('#quick-home-input').fill('kanth');await step.getByText('Kanth, Moradabad, Uttar Pradesh').click();
+    await page.locator('#quick-name').waitFor();await tick();
+    assert.deepEqual((await saved()).home,['up:kanth']);
+    // Not in the list: the typed name and its state.
+    await page.evaluate(()=>sessionStorage.clear());await open('/en-in/jobs/haridwar'+asked);
+    await step.locator('.quick-more').click();await page.locator('#quick-home-input').fill('Chak Fazalpur');
+    await page.locator('#quick-home-state').selectOption('up');await step.locator('.quick-own .quick-pill').click();
+    await page.locator('#quick-name').waitFor();await tick();
+    assert.deepEqual([(await saved()).area,(await saved()).home],[['outside'],['up:chak-fazalpur']]);
+    // A link may name the place.
+    await page.evaluate(()=>sessionStorage.clear());await open('/en-in/jobs/apply'+asked+'&home=pb:ludhiana');
+    await page.locator('[data-step=area].quick-answered').getByText('Ludhiana').waitFor();
+  }
+  console.log('Where do you live: every town in India by search, a state lists its towns, an unlisted place takes its name and state');
   await page.evaluate(()=>sessionStorage.clear());
   // Request a crew: step 1 the requirement, step 2 who to talk to.
   const pill=(group,label)=>page.locator(`[aria-labelledby=${group}-q] button`,{hasText:label});

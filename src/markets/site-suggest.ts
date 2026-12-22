@@ -80,7 +80,7 @@ export const SUGGEST_LIMIT = { typing: 5, idle: 3 } as const;
 const words = (s: string) => s.split(" ").filter(Boolean);
 
 /** One-letter slips in longer words ("pithampur" for "pitampur"). */
-function near(a: string, b: string) {
+export function near(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1 || a.length < 4) return false;
   let i = 0;
   let j = 0;

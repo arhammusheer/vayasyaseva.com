@@ -691,7 +691,9 @@
     "kl:thiruvananthapuram",
     "kl:kozhikode",
     "dh:silvassa",
-    "dh:daman"
+    "dh:daman",
+    "ga:panaji",
+    "py:puducherry"
   ],
   "crm.ANSWER_OPTIONS.experience": [
     "fresher=FRESHER",

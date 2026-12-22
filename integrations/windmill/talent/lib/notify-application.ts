@@ -10,7 +10,7 @@
  * the hub clears once it is sent.
  */
 import type { EmitInput } from "../../notify/lib/emit.ts";
-import { JOB_ROLES, QUICK_ANSWERS } from "../../../../packages/contracts/src/rules.ts";
+import { JOB_ROLES, QUICK_ANSWERS, homeLabel } from "../../../../packages/contracts/src/rules.ts";
 import type { SyncCandidate } from "./crm.ts";
 
 export const TWENTY_APP_URL = "https://crm.vayasyaseva.com";
@@ -57,10 +57,11 @@ export function roleLabel(c: SyncCandidate): string {
   return "any work";
 }
 
-/** Where the person lives, from fixed lists: the place they picked ("lives in Kolkata, West Bengal"), else the area answer's label, or null. */
+/** Where the person lives, from fixed lists (or the town they named, letters and digits only): the place they picked ("lives in Kolkata, West Bengal"), else the area answer's label, or null. */
 export function areaLabel(c: SyncCandidate): string | null {
   const home = firstAnswer(c, "home");
-  if (has(QUICK_ANSWERS.home, home)) return `lives in ${QUICK_ANSWERS.home[home]}`;
+  const place = home && homeLabel(home);
+  if (place) return `lives in ${place}`;
   const area = firstAnswer(c, "area");
   return has(QUICK_ANSWERS.area, area) ? QUICK_ANSWERS.area[area] : null;
 }

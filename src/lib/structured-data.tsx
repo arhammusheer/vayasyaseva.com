@@ -79,7 +79,7 @@ const applyAction = {
     },
     {
       "@type": "EntryPoint",
-      urlTemplate: `${BASE_URL}/en-in/jobs/apply?work={work}&experience={experience}&education={education}&shift={shift}&start={start}&area={area}#name={name}&phone={phone}`,
+      urlTemplate: `${BASE_URL}/en-in/jobs/apply?work={work}&experience={experience}&education={education}&shift={shift}&start={start}&home={home}#name={name}&phone={phone}`,
       inLanguage: ["en-IN", "hi-IN", "hi-Latn-IN"],
     },
   ],

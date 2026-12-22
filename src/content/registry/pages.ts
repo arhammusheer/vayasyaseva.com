@@ -7,11 +7,11 @@
  * Order is sitemap order. `updated` is the date of the page's last real
  * content change and becomes the sitemap lastmod: never set it to today by
  * default, because search engines ignore a lastmod that is always "now".
+ * content:check (C17) fails when a page's copy changes and its date does not.
  *
  * Public repo: publishable facts only (content:check enforces part of this).
  */
 import { JOB_HUB_SLUGS, JOB_ROLE_SLUGS } from "@/lib/talent-intake/rules";
-import { STATUTORY_CHECKED } from "@/content/statutory";
 import {
   LOCATIONS_PATH,
   LOCATION_CLUSTERS,
@@ -119,8 +119,14 @@ const CONTACT_CREW_FORM = "2026-10-16";
 const RESTRUCTURE = "2026-10-16";
 /** Home, the services pages, /compliance and /faq: rates, quotation, headcount and principal employer answers. */
 const BUYER_ANSWERS = "2026-12-22";
-/** The jobs pages rebuilt in the restructure, and the new applicant notice. */
-const JOBS_RESTRUCTURE = "2026-10-16";
+/** Bengaluru search pages: office cleaning, facility management, PF and ESI consultants (owner, 22 Dec 2026). */
+const BENGALURU_SEARCH = "2026-12-22";
+/** The role and city jobs pages: pay added to each (29 Nov 2026). */
+const JOBS_PAY = "2026-11-29";
+/** /jobs and /jobs/privacy: the wording pass of 10 Dec 2026. */
+const JOBS_WORDING = "2026-12-10";
+/** PT, LWF and Shops state pages: titles, slab and contribution wording (22 Dec 2026). */
+const REFERENCE_WORDING = "2026-12-22";
 const TERMS_PHONE_FREE = PHONE_FREE_JOBS;
 /** The privacy notice's usage events now come only from what a visitor does, and counts say how a visit began (before: the minimum wage alerts paragraph, 10 Nov 2026). */
 const TRACKING_NOTICE = "2026-11-28";
@@ -249,7 +255,7 @@ const WAGE_STATE_STATUS: Partial<Record<WageStateSlug, PageStatus>> = {
  * `review` is filled in (src/content/guides). content:check fails a
  * published guide without a reviewer. The CLRA guide is Phase 3.
  */
-const GUIDES_WRITTEN = "2026-10-16";
+const GUIDES_WRITTEN = "2026-12-19";
 const GUIDE_STATUS: Partial<Record<GuideSlug, { audience: Audience; status: PageStatus }>> = {
   "new-labour-codes": { audience: "mixed", status: "review" },
   // Never public (review, noindex): retired with no redirect, so it 404s. It
@@ -289,8 +295,8 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
   "madhya-pradesh",
   "tripura",
 ]);
-/** Holiday pages changed after 2 Dec 2026 (every page was re-read then), by the date of the change. */
-const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: "2026-12-19", telangana: "2026-12-19", uttarakhand: "2026-12-08", "west-bengal": "2026-12-10", rajasthan: "2026-12-10", puducherry: "2026-12-10", nagaland: "2026-12-22", gujarat: "2026-12-19", jharkhand: "2026-12-22", central: "2026-12-19", "andhra-pradesh": "2026-12-19", assam: "2026-12-22", bihar: "2026-12-19", delhi: "2026-12-22", haryana: "2026-12-19", "jammu-and-kashmir": "2026-12-22", kerala: "2026-12-19", maharashtra: "2026-12-22", manipur: "2026-12-19", meghalaya: "2026-12-22", odisha: "2026-12-19", punjab: "2026-12-19", sikkim: "2026-12-22", "tamil-nadu": "2026-12-19", tripura: "2026-12-19", "himachal-pradesh": "2026-12-22" };
+/** Every holiday page and the hub: the list first (owner, 22 Dec 2026). */
+const HOLIDAYS_REBUILT = "2026-12-22";
 
 /**
  * Location pages (owner direction, 16 Oct 2026, publish as normal): drafts
@@ -299,9 +305,19 @@ const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { karnataka: 
  * copy carries reviewed translations (LOCATION_HUB_LOCALES).
  */
 const LOCATIONS_STATUS: PageStatus = "published";
-const LOCATIONS_UPDATED = "2026-10-16";
-/** Regions added after the first set, by the day they went up. */
-const LOCATION_ADDED: Partial<Record<LocationCluster, string>> = { jalandhar: "2026-10-17", dehradun: "2026-10-18", uttarakhand: "2026-10-18", visakhapatnam: "2026-10-22", hyderabad: "2026-10-27" };
+/** The index: its wording pass, 10 Dec 2026. */
+const LOCATIONS_UPDATED = "2026-12-10";
+/** The day each region's pages (hub and industrial areas) last changed what they say. */
+const LOCATION_UPDATED: Record<LocationCluster, string> = {
+  haridwar: "2026-12-22",
+  uttarakhand: "2026-12-22",
+  bengaluru: "2026-12-22",
+  "delhi-ncr": "2026-12-19",
+  jalandhar: "2026-12-10",
+  dehradun: "2026-12-10",
+  visakhapatnam: "2026-12-10",
+  hyderabad: "2026-12-10",
+};
 
 /** The three languages of every multi-language page (Punjabi and Kannada are per page: WITH_*). */
 const ALL = { "en-IN": "published", "hi-IN": "published", "hi-Latn-IN": "published" } as const satisfies Partial<Record<LocaleTag, PageStatus>>;
@@ -347,9 +363,6 @@ const locationRetiredTo = (cluster: LocationCluster, path: string): PageEntry["r
   const retired = Object.entries(LOCATION_LOCALES[cluster] ?? {}).filter(([, s]) => s === "retired");
   return retired.length ? Object.fromEntries(retired.map(([l]) => [l, path])) : undefined;
 };
-/** The day each region's translations went up (its sitemap lastmod). */
-const LOCATION_TRANSLATED: Partial<Record<LocationCluster, string>> = { uttarakhand: "2026-11-24", dehradun: "2026-11-24", "delhi-ncr": "2026-11-24", jalandhar: "2026-11-24", visakhapatnam: "2026-11-24", hyderabad: "2026-11-24" };
-
 /**
  * A jobs page. Its neutral URL (/jobs/packing) 308s to the English page in
  * one hop, like every other page (owner direction, 29 Nov 2026): until then
@@ -364,7 +377,7 @@ const jobsPage = (path: string, kind: PageKind, priority: number, changeFrequenc
     audience: "jobs",
     locales: ALL,
     parent: path === "/jobs" ? "/" : "/jobs",
-    updated: JOBS_RESTRUCTURE,
+    updated: JOBS_PAY,
     changeFrequency,
     priority,
   }) satisfies PageEntry;
@@ -392,12 +405,14 @@ export const pageEntries: readonly PageEntry[] = [
         priority: 0.8,
       }) satisfies PageEntry,
   ),
+  // The soft half of facility management, on the housekeeping teams (src/content/service-pages.ts facilityPage).
+  { path: "/services/facility-management", kind: "service", audience: "business", locales: EN, parent: "/services", updated: BENGALURU_SEARCH, changeFrequency: "monthly", priority: 0.8 },
   // Housekeeping by market (owner direction, 24 Nov 2026): the one service with city-level search demand (src/content/service-markets.ts).
   ...["delhi-ncr", "bengaluru", "hyderabad", "dehradun"].map(
     (market) =>
-      ({ path: `/services/housekeeping/${market}`, kind: "service", audience: "business", locales: EN, parent: "/services/housekeeping", updated: "2026-11-24", changeFrequency: "monthly", priority: 0.7 }) satisfies PageEntry,
+      ({ path: `/services/housekeeping/${market}`, kind: "service", audience: "business", locales: EN, parent: "/services/housekeeping", updated: BENGALURU_SEARCH, changeFrequency: "monthly", priority: 0.7 }) satisfies PageEntry,
   ),
-  { ...jobsPage("/jobs", "jobs-index", 0.8), locales: WITH_REGIONAL },
+  { ...jobsPage("/jobs", "jobs-index", 0.8), locales: WITH_REGIONAL, updated: JOBS_WORDING },
   // Focused guided application, also used by ads and direct application links.
   // A form, not a search landing page: the role and cluster pages rank instead.
   { ...jobsPage("/jobs/apply", "jobs-apply", 0.8), locales: WITH_REGIONAL, noindex: true },
@@ -405,7 +420,7 @@ export const pageEntries: readonly PageEntry[] = [
   // away from the form. The no-fee line stays in the form's footer.
   { ...jobsPage("/jobs/fees-and-fraud", "static", 0.5, "yearly"), locales: RETIRED_REGIONAL, retiredTo: "/jobs" },
   // What happens to an applicant's details, in plain words; the form's consent line above Send links here.
-  { ...jobsPage("/jobs/privacy", "static", 0.4, "yearly"), locales: WITH_REGIONAL },
+  { ...jobsPage("/jobs/privacy", "static", 0.4, "yearly"), locales: WITH_REGIONAL, updated: JOBS_WORDING },
   ...JOB_ROLE_SLUGS.map((slug) => jobsPage(`/jobs/${slug}`, "job-role", 0.8)),
   // Candidate categories (freshers, 10th, 12th pass), linked from the jobs overview.
   ...JOB_HUB_SLUGS.map((slug) => jobsPage(`/jobs/${slug}`, "job-hub", 0.7)),
@@ -414,21 +429,21 @@ export const pageEntries: readonly PageEntry[] = [
   // Jobs only: a worker list, no buyer hub yet (clusters.ts).
   { ...jobsPage(jobsHubPath("bengaluru"), "jobs-city", 0.7), locales: WITH_KANNADA, cluster: "bengaluru" },
   // A worker list since Kapurthala's own hub took the open packing work (20 Oct 2026).
-  { ...jobsPage(jobsHubPath("jalandhar"), "jobs-city", 0.7), locales: WITH_PUNJABI, cluster: "jalandhar", updated: "2026-10-20" },
+  { ...jobsPage(jobsHubPath("jalandhar"), "jobs-city", 0.7), locales: WITH_PUNJABI, cluster: "jalandhar" },
   // Open work (Kapurthala packing), so priced like Haridwar's. Its own market since 20 Oct 2026.
-  { ...jobsPage(jobsHubPath("kapurthala"), "jobs-city", 0.8), locales: WITH_PUNJABI, cluster: "kapurthala", updated: "2026-10-20" },
+  { ...jobsPage(jobsHubPath("kapurthala"), "jobs-city", 0.8), locales: WITH_PUNJABI, cluster: "kapurthala" },
   // A worker list (no open requirement named), its own market since 18 Oct 2026.
-  { ...jobsPage(jobsHubPath("dehradun"), "jobs-city", 0.7), cluster: "dehradun", updated: "2026-10-18" },
+  { ...jobsPage(jobsHubPath("dehradun"), "jobs-city", 0.7), cluster: "dehradun" },
   // Worker lists for the rest of each state (owner direction, 17 Oct 2026).
   { ...jobsPage(jobsHubPath("uttarakhand"), "jobs-city", 0.7), cluster: "uttarakhand" },
   { ...jobsPage(jobsHubPath("punjab"), "jobs-city", 0.7), locales: WITH_PUNJABI, cluster: "punjab" },
   // Visakhapatnam and the rest of Andhra Pradesh (owner direction, 22 Oct 2026):
   // worker lists, no open requirement named; up before any ads run.
-  { ...jobsPage(jobsHubPath("visakhapatnam"), "jobs-city", 0.7), cluster: "visakhapatnam", updated: "2026-10-22" },
-  { ...jobsPage(jobsHubPath("andhra-pradesh"), "jobs-city", 0.7), cluster: "andhra-pradesh", updated: "2026-10-22" },
+  { ...jobsPage(jobsHubPath("visakhapatnam"), "jobs-city", 0.7), cluster: "visakhapatnam" },
+  { ...jobsPage(jobsHubPath("andhra-pradesh"), "jobs-city", 0.7), cluster: "andhra-pradesh" },
   // Hyderabad and Telangana outside it (owner direction, 27 Oct 2026): worker lists, like Visakhapatnam and Andhra Pradesh.
-  { ...jobsPage(jobsHubPath("hyderabad"), "jobs-city", 0.7), cluster: "hyderabad", updated: "2026-10-27" },
-  { ...jobsPage(jobsHubPath("telangana"), "jobs-city", 0.7), cluster: "telangana", updated: "2026-10-27" },
+  { ...jobsPage(jobsHubPath("hyderabad"), "jobs-city", 0.7), cluster: "hyderabad" },
+  { ...jobsPage(jobsHubPath("telangana"), "jobs-city", 0.7), cluster: "telangana" },
   // Haridwar's buyer page moved under /locations like every other market's
   // (owner direction, 17 Oct 2026); each language keeps its own on the hop.
   { path: "/haridwar-sidcul", kind: "cluster-hub", audience: "business", locales: RETIRED_ALL, parent: LOCATIONS_PATH, retiredTo: locationPath("haridwar"), updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
@@ -437,19 +452,21 @@ export const pageEntries: readonly PageEntry[] = [
   // (locations) layout shows the business phone (owner decision, 29 Nov 2026).
   { path: LOCATIONS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": LOCATIONS_STATUS }, parent: "/", updated: LOCATIONS_UPDATED, changeFrequency: "monthly", priority: 0.6 },
   ...LOCATION_CLUSTERS.flatMap((cluster) => [
-    { path: locationPath(cluster), kind: "cluster-hub", audience: "mixed", locales: LOCATION_LOCALES[cluster] ?? { "en-IN": LOCATIONS_STATUS }, retiredTo: locationRetiredTo(cluster, locationPath(cluster)), parent: LOCATIONS_PATH, cluster, updated: LOCATION_TRANSLATED[cluster] ?? LOCATION_ADDED[cluster] ?? LOCATIONS_UPDATED, changeFrequency: "monthly", priority: 0.8 } satisfies PageEntry,
+    { path: locationPath(cluster), kind: "cluster-hub", audience: "mixed", locales: LOCATION_LOCALES[cluster] ?? { "en-IN": LOCATIONS_STATUS }, retiredTo: locationRetiredTo(cluster, locationPath(cluster)), parent: LOCATIONS_PATH, cluster, updated: LOCATION_UPDATED[cluster], changeFrequency: "monthly", priority: 0.8 } satisfies PageEntry,
     ...LOCATION_ESTATES[cluster].map((estate): PageEntry => {
       const path = estatePath(cluster, estate);
       // Moved to another region's hub: retired here, one 308 to the new page.
       const movedTo = MOVED_ESTATES[path];
       if (movedTo) return { path, kind: "estate", audience: "mixed", locales: RETIRED_EN, parent: locationPath(cluster), retiredTo: movedTo, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.7 };
-      return { path, kind: "estate", audience: "mixed", locales: LOCATION_LOCALES[cluster] ?? { "en-IN": LOCATIONS_STATUS }, retiredTo: locationRetiredTo(cluster, path), parent: locationPath(cluster), cluster, updated: LOCATION_TRANSLATED[cluster] ?? LOCATION_ADDED[cluster] ?? LOCATIONS_UPDATED, changeFrequency: "monthly", priority: 0.7 };
+      return { path, kind: "estate", audience: "mixed", locales: LOCATION_LOCALES[cluster] ?? { "en-IN": LOCATIONS_STATUS }, retiredTo: locationRetiredTo(cluster, path), parent: locationPath(cluster), cluster, updated: LOCATION_UPDATED[cluster], changeFrequency: "monthly", priority: 0.7 };
     }),
   ]),
   // Sectors and engagement steps now live on /services.
   { path: "/industries", kind: "static", audience: "business", locales: RETIRED_EN, parent: "/", retiredTo: "/services#sectors", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
   { path: "/how-we-operate", kind: "static", audience: "business", locales: RETIRED_EN, parent: "/", retiredTo: "/services", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.8 },
   { path: "/compliance", kind: "static", audience: "business", locales: EN, parent: "/", updated: BUYER_ANSWERS, changeFrequency: "monthly", priority: 0.8 },
+  // Compliance help for companies in Bengaluru (src/content/compliance-consultants.ts).
+  { path: "/compliance/pf-esi-consultants-bengaluru", kind: "service", audience: "business", locales: EN, parent: "/compliance", updated: BENGALURU_SEARCH, changeFrequency: "monthly", priority: 0.7 },
   { path: "/vayasya-setu", kind: "static", audience: "business", locales: EN, parent: "/about", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", kind: "static", audience: "business", locales: EN, parent: "/", updated: RESTRUCTURE, changeFrequency: "monthly", priority: 0.7 },
   // Every buyer question, grouped; home, the service landings and the
@@ -482,13 +499,13 @@ export const pageEntries: readonly PageEntry[] = [
   // pages' employer dues): "labour welfare fund" ~12,100 searches a month,
   // Haryana 2,900, Delhi 1,600 (Keyword Planner, 18 Oct 2026). Reference
   // layout; its trail runs from home, like the wage hub.
-  { path: LWF_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: STATUTORY_CHECKED, changeFrequency: "monthly", priority: 0.6 },
+  { path: LWF_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.6 },
   // Haryana ("labour welfare fund haryana" ~2,900 a month) and Delhi (~1,600)
   // get pages of their own with what the hub has no room for: a worked
   // example, how to pay, late payment and penalties (src/content/lwf-states.ts).
   ...LWF_STATE_SLUGS.map(
     (state) =>
-      ({ path: lwfStatePath(state), kind: "lwf-state", audience: "mixed", locales: { "en-IN": "published" }, parent: LWF_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: lwfStatePath(state), kind: "lwf-state", audience: "mixed", locales: { "en-IN": "published" }, parent: LWF_PATH, updated: REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   // EPF, ESIC and Professional Tax for employers (18 Oct 2026, src/content/topics):
   // employer-side searches ~25,000 (EPF), ~15,000 (ESIC) and ~12,100
@@ -496,20 +513,20 @@ export const pageEntries: readonly PageEntry[] = [
   { path: "/epf", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
   // Statutory bonus (18 Oct 2026): "bonus calculation" peaks at 18,100 a month in
   // October, "payment of bonus act" at 14,800 (Keyword Planner).
-  { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/bonus", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-11-29", changeFrequency: "monthly", priority: 0.6 },
   // What one worker costs (10 Dec 2026): the minimum wage, the dues and the
   // cost a day; the bridge from the wage pages to a crew enquiry.
   { path: "/ctc-calculator", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-14", changeFrequency: "monthly", priority: 0.7 },
   { path: "/gratuity", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
-  { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.5 },
-  { path: "/professional-tax/karnataka", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/professional-tax", updated: "2026-10-18", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/esic", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-14", changeFrequency: "monthly", priority: 0.6 },
+  { path: PT_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.5 },
+  { path: "/professional-tax/karnataka", kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/professional-tax", updated: BENGALURU_SEARCH, changeFrequency: "monthly", priority: 0.6 },
   // Every other state that levies it (1 Dec 2026, src/content/pt): "professional
   // tax west bengal" and "… karnataka" ~12,100 a month, Maharashtra 9,900,
   // Andhra Pradesh 5,400, Telangana 4,400, Kerala 2,400 (Keyword Planner).
   ...PT_STATE_SLUGS.map(
     (state) =>
-      ({ path: ptStatePath(state), kind: "pt-state", audience: "mixed", locales: { "en-IN": "published" }, parent: PT_PATH, updated: "2026-12-01", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: ptStatePath(state), kind: "pt-state", audience: "mixed", locales: { "en-IN": "published" }, parent: PT_PATH, updated: REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   // Shops and Establishments (10 Dec 2026, src/content/se): "shop act licence"
   // 14,800 a month, "gumasta licence" 12,100, "shop and establishment
@@ -521,18 +538,18 @@ export const pageEntries: readonly PageEntry[] = [
   { path: SE_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
   ...SE_STATE_SLUGS.map(
     (state) =>
-      ({ path: seStatePath(state), kind: "se-state", audience: "mixed", locales: { "en-IN": SE_REVIEW.has(state) ? "review" : "published" }, parent: SE_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: seStatePath(state), kind: "se-state", audience: "mixed", locales: { "en-IN": SE_REVIEW.has(state) ? "review" : "published" }, parent: SE_PATH, updated: REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   // Holiday lists and the factory and shop holidays law (1 Dec 2026, src/content/holidays):
   // "holiday list 2026" peaked at 110,000 a month in October 2025, "holiday list
   // 2027" is rising (2,400 → 12,100); one page per government, the year in the title.
-  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-19", changeFrequency: "monthly", priority: 0.6 },
+  { path: HOLIDAYS_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: HOLIDAYS_REBUILT, changeFrequency: "monthly", priority: 0.6 },
   // Every state and UT researched (2 Dec 2026); a page is published only where
   // its sources are stable and the monitor can watch for the next list. The
   // rest stay in review (built, noindex, unlinked) until they are.
   ...HOLIDAY_STATE_SLUGS.map(
     (state) =>
-      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": HOLIDAY_REVIEW.has(state) ? "review" : "published" }, parent: HOLIDAYS_PATH, updated: HOLIDAY_UPDATED[state] ?? "2026-12-02", changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": HOLIDAY_REVIEW.has(state) ? "review" : "published" }, parent: HOLIDAYS_PATH, updated: HOLIDAYS_REBUILT, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   { path: WAGE_METHOD_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: WAGE_HUB_PATH, updated: EDITORIAL_POLICY, changeFrequency: "yearly", priority: 0.5 },
   // Guides sit in the reference section beside the wage pages (its header),

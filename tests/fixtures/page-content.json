@@ -1,0 +1,590 @@
+{
+  "/bonus": {
+    "updated": "2026-11-29",
+    "copy": "83a000e770bb"
+  },
+  "/compliance/pf-esi-consultants-bengaluru": {
+    "updated": "2026-12-22",
+    "copy": "4e89d681ffc1"
+  },
+  "/epf": {
+    "updated": "2026-10-18",
+    "copy": "16da07d86925"
+  },
+  "/esic": {
+    "updated": "2026-12-14",
+    "copy": "a5611bef74ae"
+  },
+  "/gratuity": {
+    "updated": "2026-10-18",
+    "copy": "5a905f042e64"
+  },
+  "/holidays": {
+    "updated": "2026-12-22",
+    "copy": "01ab9eaa0bd6"
+  },
+  "/holidays/andhra-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "c7fa63b25bd3"
+  },
+  "/holidays/assam": {
+    "updated": "2026-12-22",
+    "copy": "57e390a08b95"
+  },
+  "/holidays/bihar": {
+    "updated": "2026-12-22",
+    "copy": "343772fbe8ae"
+  },
+  "/holidays/central": {
+    "updated": "2026-12-22",
+    "copy": "5e5f47086786"
+  },
+  "/holidays/delhi": {
+    "updated": "2026-12-22",
+    "copy": "fc6d7b051539"
+  },
+  "/holidays/goa": {
+    "updated": "2026-12-22",
+    "copy": "c5f2aef17dbb"
+  },
+  "/holidays/gujarat": {
+    "updated": "2026-12-22",
+    "copy": "ebbad8db3b17"
+  },
+  "/holidays/haryana": {
+    "updated": "2026-12-22",
+    "copy": "933a4cb96985"
+  },
+  "/holidays/himachal-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "b491bd24a31e"
+  },
+  "/holidays/jammu-and-kashmir": {
+    "updated": "2026-12-22",
+    "copy": "9427b7838bf5"
+  },
+  "/holidays/jharkhand": {
+    "updated": "2026-12-22",
+    "copy": "9c7c7b5b9523"
+  },
+  "/holidays/karnataka": {
+    "updated": "2026-12-22",
+    "copy": "adf6e129a793"
+  },
+  "/holidays/kerala": {
+    "updated": "2026-12-22",
+    "copy": "352c97a9b56b"
+  },
+  "/holidays/madhya-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "8a53826e68bf"
+  },
+  "/holidays/maharashtra": {
+    "updated": "2026-12-22",
+    "copy": "79665ba9d1e5"
+  },
+  "/holidays/manipur": {
+    "updated": "2026-12-22",
+    "copy": "b212b0603ffb"
+  },
+  "/holidays/meghalaya": {
+    "updated": "2026-12-22",
+    "copy": "d0ef2da27115"
+  },
+  "/holidays/nagaland": {
+    "updated": "2026-12-22",
+    "copy": "a9920f4dbc8f"
+  },
+  "/holidays/odisha": {
+    "updated": "2026-12-22",
+    "copy": "0e3c136404dc"
+  },
+  "/holidays/puducherry": {
+    "updated": "2026-12-22",
+    "copy": "9ba778673d2b"
+  },
+  "/holidays/punjab": {
+    "updated": "2026-12-22",
+    "copy": "117bc60ab144"
+  },
+  "/holidays/rajasthan": {
+    "updated": "2026-12-22",
+    "copy": "e8a04c0c8c3e"
+  },
+  "/holidays/sikkim": {
+    "updated": "2026-12-22",
+    "copy": "2b0551b7028b"
+  },
+  "/holidays/tamil-nadu": {
+    "updated": "2026-12-22",
+    "copy": "e402ffbd8728"
+  },
+  "/holidays/telangana": {
+    "updated": "2026-12-22",
+    "copy": "98902f1531f6"
+  },
+  "/holidays/tripura": {
+    "updated": "2026-12-22",
+    "copy": "5b99386b07ec"
+  },
+  "/holidays/uttar-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "f167073b67f8"
+  },
+  "/holidays/uttarakhand": {
+    "updated": "2026-12-22",
+    "copy": "f8dc8266d24d"
+  },
+  "/holidays/west-bengal": {
+    "updated": "2026-12-22",
+    "copy": "61f76ac339b7"
+  },
+  "/jobs/10th-pass": {
+    "updated": "2026-11-29",
+    "copy": "8158ceb0d456"
+  },
+  "/jobs/12th-pass": {
+    "updated": "2026-11-29",
+    "copy": "3e1e1f8a0af6"
+  },
+  "/jobs/andhra-pradesh": {
+    "updated": "2026-11-29",
+    "copy": "e212df88fba9"
+  },
+  "/jobs/bengaluru": {
+    "updated": "2026-11-29",
+    "copy": "5694848e4cb1"
+  },
+  "/jobs/data-entry-operator": {
+    "updated": "2026-11-29",
+    "copy": "ef69d4371dd1"
+  },
+  "/jobs/dehradun": {
+    "updated": "2026-11-29",
+    "copy": "3df620a230f9"
+  },
+  "/jobs/electrician": {
+    "updated": "2026-11-29",
+    "copy": "522b1926fea0"
+  },
+  "/jobs/factory-helper": {
+    "updated": "2026-11-29",
+    "copy": "e626c088bf8e"
+  },
+  "/jobs/fitter": {
+    "updated": "2026-11-29",
+    "copy": "b8d2f84be9f3"
+  },
+  "/jobs/forklift-operator": {
+    "updated": "2026-11-29",
+    "copy": "fc5ce6bb3848"
+  },
+  "/jobs/freshers": {
+    "updated": "2026-11-29",
+    "copy": "fdae843125e6"
+  },
+  "/jobs/haridwar": {
+    "updated": "2026-11-29",
+    "copy": "ecf4102f0b02"
+  },
+  "/jobs/housekeeping": {
+    "updated": "2026-11-29",
+    "copy": "e5a530ea9073"
+  },
+  "/jobs/hyderabad": {
+    "updated": "2026-11-29",
+    "copy": "5eb07cbe0623"
+  },
+  "/jobs/iti-trades": {
+    "updated": "2026-11-29",
+    "copy": "c66da6fb3394"
+  },
+  "/jobs/jalandhar": {
+    "updated": "2026-11-29",
+    "copy": "48194aac4a4b"
+  },
+  "/jobs/kapurthala": {
+    "updated": "2026-11-29",
+    "copy": "23ae6475e00f"
+  },
+  "/jobs/machine-operator": {
+    "updated": "2026-11-29",
+    "copy": "9c1777b6fe30"
+  },
+  "/jobs/packing": {
+    "updated": "2026-11-29",
+    "copy": "ceeb1d9102ab"
+  },
+  "/jobs/punjab": {
+    "updated": "2026-11-29",
+    "copy": "192e24a24c05"
+  },
+  "/jobs/telangana": {
+    "updated": "2026-11-29",
+    "copy": "f983ebc09ae2"
+  },
+  "/jobs/uttarakhand": {
+    "updated": "2026-11-29",
+    "copy": "e70bc77c68d4"
+  },
+  "/jobs/visakhapatnam": {
+    "updated": "2026-11-29",
+    "copy": "f8ec42442a38"
+  },
+  "/jobs/warehouse": {
+    "updated": "2026-11-29",
+    "copy": "dbfaaa55319c"
+  },
+  "/jobs/welder": {
+    "updated": "2026-11-29",
+    "copy": "98cc43d4cb09"
+  },
+  "/labour-welfare-fund/andhra-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "f70891953957"
+  },
+  "/labour-welfare-fund/chandigarh": {
+    "updated": "2026-12-22",
+    "copy": "c89d7aef2bb8"
+  },
+  "/labour-welfare-fund/delhi": {
+    "updated": "2026-12-22",
+    "copy": "a106afc5c751"
+  },
+  "/labour-welfare-fund/goa": {
+    "updated": "2026-12-22",
+    "copy": "ecc1db6d68db"
+  },
+  "/labour-welfare-fund/gujarat": {
+    "updated": "2026-12-22",
+    "copy": "8b3ffd50e56a"
+  },
+  "/labour-welfare-fund/haryana": {
+    "updated": "2026-12-22",
+    "copy": "8a1ed0093a5c"
+  },
+  "/labour-welfare-fund/karnataka": {
+    "updated": "2026-12-22",
+    "copy": "c884784488d3"
+  },
+  "/labour-welfare-fund/kerala": {
+    "updated": "2026-12-22",
+    "copy": "843c28e3391f"
+  },
+  "/labour-welfare-fund/madhya-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "3d988dc792b5"
+  },
+  "/labour-welfare-fund/maharashtra": {
+    "updated": "2026-12-22",
+    "copy": "e250452912e0"
+  },
+  "/labour-welfare-fund/odisha": {
+    "updated": "2026-12-22",
+    "copy": "a8707ed0005b"
+  },
+  "/labour-welfare-fund/punjab": {
+    "updated": "2026-12-22",
+    "copy": "f94da4ace7f0"
+  },
+  "/labour-welfare-fund/tamil-nadu": {
+    "updated": "2026-12-22",
+    "copy": "a651f9bc1850"
+  },
+  "/labour-welfare-fund/telangana": {
+    "updated": "2026-12-22",
+    "copy": "773ba7e07ff6"
+  },
+  "/labour-welfare-fund/west-bengal": {
+    "updated": "2026-12-22",
+    "copy": "eaf4f1a28f65"
+  },
+  "/locations/bengaluru": {
+    "updated": "2026-12-22",
+    "copy": "92bd47ca5f14"
+  },
+  "/locations/bengaluru/bommasandra-jigani-attibele": {
+    "updated": "2026-12-22",
+    "copy": "87209904c46a"
+  },
+  "/locations/bengaluru/devanahalli-doddaballapur": {
+    "updated": "2026-12-22",
+    "copy": "052c9f630e82"
+  },
+  "/locations/bengaluru/electronic-city-whitefield": {
+    "updated": "2026-12-22",
+    "copy": "854dda1493ec"
+  },
+  "/locations/bengaluru/hoskote-narasapura": {
+    "updated": "2026-12-22",
+    "copy": "aef8da111072"
+  },
+  "/locations/bengaluru/kumbalgodu-bidadi-harohalli": {
+    "updated": "2026-12-22",
+    "copy": "0025e737ac5c"
+  },
+  "/locations/bengaluru/nelamangala-dabaspet-sompura": {
+    "updated": "2026-12-22",
+    "copy": "ce36c463dd36"
+  },
+  "/locations/bengaluru/peenya": {
+    "updated": "2026-12-22",
+    "copy": "23419eca604c"
+  },
+  "/locations/dehradun": {
+    "updated": "2026-12-10",
+    "copy": "f92fbb433308"
+  },
+  "/locations/dehradun/selaqui": {
+    "updated": "2026-12-10",
+    "copy": "a7654990c157"
+  },
+  "/locations/delhi-ncr": {
+    "updated": "2026-12-19",
+    "copy": "c1ea84808171"
+  },
+  "/locations/delhi-ncr/delhi-industrial-areas": {
+    "updated": "2026-12-19",
+    "copy": "9458abb7b714"
+  },
+  "/locations/delhi-ncr/faridabad-ghaziabad": {
+    "updated": "2026-12-19",
+    "copy": "0cfd2cd00ba5"
+  },
+  "/locations/delhi-ncr/gurugram-manesar": {
+    "updated": "2026-12-19",
+    "copy": "a3e46db90246"
+  },
+  "/locations/delhi-ncr/noida-greater-noida": {
+    "updated": "2026-12-19",
+    "copy": "95d00b79eccd"
+  },
+  "/locations/haridwar": {
+    "updated": "2026-12-22",
+    "copy": "0dbe799943af"
+  },
+  "/locations/hyderabad": {
+    "updated": "2026-12-10",
+    "copy": "cca4715feef8"
+  },
+  "/locations/hyderabad/cherlapally-nacharam": {
+    "updated": "2026-12-10",
+    "copy": "4f49ae12860d"
+  },
+  "/locations/hyderabad/genome-valley": {
+    "updated": "2026-12-10",
+    "copy": "77481be9781f"
+  },
+  "/locations/hyderabad/jeedimetla-medchal": {
+    "updated": "2026-12-10",
+    "copy": "7a87804872a1"
+  },
+  "/locations/hyderabad/patancheru-pashamylaram": {
+    "updated": "2026-12-10",
+    "copy": "958c2f91d445"
+  },
+  "/locations/hyderabad/shamshabad-kothur": {
+    "updated": "2026-12-10",
+    "copy": "1e24a0e778de"
+  },
+  "/locations/jalandhar": {
+    "updated": "2026-12-10",
+    "copy": "bdc8436cf745"
+  },
+  "/locations/jalandhar/jalandhar-focal-point": {
+    "updated": "2026-12-10",
+    "copy": "00aeaadecf99"
+  },
+  "/locations/jalandhar/kapurthala": {
+    "updated": "2026-12-10",
+    "copy": "c64845c597ac"
+  },
+  "/locations/jalandhar/phagwara-goraya": {
+    "updated": "2026-12-10",
+    "copy": "ebc5d750c8bf"
+  },
+  "/locations/uttarakhand": {
+    "updated": "2026-12-22",
+    "copy": "5e2647e703e9"
+  },
+  "/locations/visakhapatnam": {
+    "updated": "2026-12-10",
+    "copy": "2217d65193ca"
+  },
+  "/locations/visakhapatnam/atchutapuram-rambilli": {
+    "updated": "2026-12-10",
+    "copy": "b61d3ab296cb"
+  },
+  "/locations/visakhapatnam/duvvada-vsez": {
+    "updated": "2026-12-10",
+    "copy": "f3cf27c50bcc"
+  },
+  "/locations/visakhapatnam/gajuwaka": {
+    "updated": "2026-12-10",
+    "copy": "6dc97fe6f693"
+  },
+  "/locations/visakhapatnam/parawada-pharma-city": {
+    "updated": "2026-12-10",
+    "copy": "4bcb804536a0"
+  },
+  "/professional-tax": {
+    "updated": "2026-12-22",
+    "copy": "3ad31c851beb"
+  },
+  "/professional-tax/andhra-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "6ae2142e88c2"
+  },
+  "/professional-tax/assam": {
+    "updated": "2026-12-22",
+    "copy": "9abd35c88e8e"
+  },
+  "/professional-tax/gujarat": {
+    "updated": "2026-12-22",
+    "copy": "1a6e2de1b006"
+  },
+  "/professional-tax/jharkhand": {
+    "updated": "2026-12-22",
+    "copy": "af32b197e5f9"
+  },
+  "/professional-tax/karnataka": {
+    "updated": "2026-12-22",
+    "copy": "e2d22ab15816"
+  },
+  "/professional-tax/kerala": {
+    "updated": "2026-12-22",
+    "copy": "b46ba63b8f2b"
+  },
+  "/professional-tax/madhya-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "5e1f1f1bc1bd"
+  },
+  "/professional-tax/maharashtra": {
+    "updated": "2026-12-22",
+    "copy": "dfa7b9de13a0"
+  },
+  "/professional-tax/manipur": {
+    "updated": "2026-12-22",
+    "copy": "cea2807a6a36"
+  },
+  "/professional-tax/mizoram": {
+    "updated": "2026-12-22",
+    "copy": "fef0f1893fbc"
+  },
+  "/professional-tax/punjab": {
+    "updated": "2026-12-22",
+    "copy": "9b492be0859e"
+  },
+  "/professional-tax/tamil-nadu": {
+    "updated": "2026-12-22",
+    "copy": "82f2f056bafe"
+  },
+  "/professional-tax/telangana": {
+    "updated": "2026-12-22",
+    "copy": "75705c6fe3a4"
+  },
+  "/professional-tax/tripura": {
+    "updated": "2026-12-22",
+    "copy": "3ff5f88115e4"
+  },
+  "/professional-tax/west-bengal": {
+    "updated": "2026-12-22",
+    "copy": "7db84c7993d4"
+  },
+  "/services/facility-management": {
+    "updated": "2026-12-22",
+    "copy": "e4f0b3ff4921"
+  },
+  "/services/factory-labour": {
+    "updated": "2026-12-22",
+    "copy": "83bfa3d21980"
+  },
+  "/services/housekeeping": {
+    "updated": "2026-12-22",
+    "copy": "340b31c639f3"
+  },
+  "/services/housekeeping/bengaluru": {
+    "updated": "2026-12-22",
+    "copy": "f5174c2a6a7e"
+  },
+  "/services/housekeeping/dehradun": {
+    "updated": "2026-12-22",
+    "copy": "25676553866c"
+  },
+  "/services/housekeeping/delhi-ncr": {
+    "updated": "2026-12-22",
+    "copy": "ac6646900d9e"
+  },
+  "/services/housekeeping/hyderabad": {
+    "updated": "2026-12-22",
+    "copy": "859974018ef8"
+  },
+  "/services/loading-unloading-labour": {
+    "updated": "2026-12-22",
+    "copy": "573b48ebbdbd"
+  },
+  "/shops-and-establishments": {
+    "updated": "2026-12-10",
+    "copy": "dc259ea90c49"
+  },
+  "/shops-and-establishments/andhra-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "98de8ce3d417"
+  },
+  "/shops-and-establishments/delhi": {
+    "updated": "2026-12-22",
+    "copy": "23fe98f71973"
+  },
+  "/shops-and-establishments/gujarat": {
+    "updated": "2026-12-22",
+    "copy": "5ba43aaf8cfd"
+  },
+  "/shops-and-establishments/haryana": {
+    "updated": "2026-12-22",
+    "copy": "04915de64c6b"
+  },
+  "/shops-and-establishments/karnataka": {
+    "updated": "2026-12-22",
+    "copy": "49b2bb56554a"
+  },
+  "/shops-and-establishments/kerala": {
+    "updated": "2026-12-22",
+    "copy": "3b74d9a30944"
+  },
+  "/shops-and-establishments/madhya-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "cbde5a606ef4"
+  },
+  "/shops-and-establishments/maharashtra": {
+    "updated": "2026-12-22",
+    "copy": "446663619a74"
+  },
+  "/shops-and-establishments/punjab": {
+    "updated": "2026-12-22",
+    "copy": "f0d665589148"
+  },
+  "/shops-and-establishments/rajasthan": {
+    "updated": "2026-12-22",
+    "copy": "578ff2d33e95"
+  },
+  "/shops-and-establishments/tamil-nadu": {
+    "updated": "2026-12-22",
+    "copy": "50877a9a224d"
+  },
+  "/shops-and-establishments/telangana": {
+    "updated": "2026-12-22",
+    "copy": "fb0bc1dcf1e8"
+  },
+  "/shops-and-establishments/uttar-pradesh": {
+    "updated": "2026-12-22",
+    "copy": "7e63c38d6f51"
+  },
+  "/shops-and-establishments/uttarakhand": {
+    "updated": "2026-12-22",
+    "copy": "9976a1ababd2"
+  },
+  "/shops-and-establishments/west-bengal": {
+    "updated": "2026-12-22",
+    "copy": "cd893468029b"
+  }
+}

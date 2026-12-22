@@ -11,7 +11,7 @@ export const SITES = [
   { title: "FMCG and consumer goods lines", text: "Packers and labellers on the line, and loading teams for dispatch." },
   { title: "Warehouses and logistics hubs", text: "Loading, picking, packing, racking and dispatch workers, and certified forklift operators." },
   { title: "Offices and campuses", text: "Housekeeping staff, pantry assistants, washroom attendants and gardeners." },
-  { title: "Hospitality-linked sites", text: "Housekeeping, canteen and grounds staff." },
+  { title: "Hospitality-linked sites", text: "Housekeeping, canteen and gardening staff." },
 ];
 
 /**

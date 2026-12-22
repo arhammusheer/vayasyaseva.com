@@ -28,6 +28,8 @@
 //       (PLAN §6.6). Its key lines name places and units by hand, so it also
 //       records a hash of each state's tables and zones (HUB_HI_SOURCE_HASH):
 //       a changed district list or category fails until the Hindi is checked.
+//   C17 a page's sitemap date (`updated` in the registry) moves when its copy
+//       does: scripts/lib/page-content.mjs, tests/fixtures/page-content.json.
 //   C14 every retention period in the privacy notice matches the retention
 //       registry (src/lib/measurement/retention.ts, check-privacy-retention.mjs).
 // Claim expiry is a warning, not a failure: an expired claim hides itself
@@ -44,6 +46,22 @@ if (process.argv.includes("--write-sitemap-snapshot")) {
   const { default: sitemap } = await importTs("src/app/sitemap.ts");
   writeFileSync(join(root, "tests/fixtures/sitemap.snapshot.json"), `${JSON.stringify(sitemap(), null, 2)}\n`);
   console.log("Wrote tests/fixtures/sitemap.snapshot.json");
+  process.exit(0);
+}
+
+// --write-page-content: record each page's copy and sitemap date (C17). It
+// refuses a page whose copy changed under its old date; --minor accepts that
+// for a change readers would not notice (a typo, a link label).
+if (process.argv.includes("--write-page-content")) {
+  const { currentPageContent, recordedPageContent, writePageContent, staleDates, PAGE_CONTENT_PATH } = await import("./lib/page-content.mjs");
+  const current = await currentPageContent();
+  const stale = existsSync(PAGE_CONTENT_PATH) && !process.argv.includes("--minor") ? staleDates(recordedPageContent(), current, new Date().toISOString().slice(0, 10)) : [];
+  if (stale.length) {
+    console.error(`Not recorded: set \`updated\` in src/content/registry/pages.ts for these first (or add --minor).\n- ${stale.join("\n- ")}`);
+    process.exit(1);
+  }
+  writePageContent(current);
+  console.log(`Wrote ${relative(root, PAGE_CONTENT_PATH)}`);
   process.exit(0);
 }
 
@@ -325,6 +343,17 @@ for (const slug of WAGE_STATE_SLUGS) {
 {
   const { referencePages, referenceDue } = await import("./lib/reference-freshness.mjs");
   for (const d of referenceDue(await referencePages(), new Date().toISOString().slice(0, 10))) (d.kind === "no-date" ? fail : warn)(`C15 ${d.path}: ${d.text}`);
+}
+
+// ── C17: sitemap dates move with the copy (22 Dec 2026) ───────────────────
+{
+  const { currentPageContent, recordedPageContent, staleDates, unrecorded } = await import("./lib/page-content.mjs");
+  const recorded = recordedPageContent();
+  const current = await currentPageContent();
+  const stale = new Set(staleDates(recorded, current, new Date().toISOString().slice(0, 10)));
+  for (const path of stale) fail(`C17 ${path}: its copy changed but its sitemap date is still ${current[path].updated}; set \`updated\` in src/content/registry/pages.ts, then run node scripts/content-check.mjs --write-page-content`);
+  const rest = unrecorded(recorded, current).filter((path) => !stale.has(path));
+  if (rest.length) fail(`C17 ${rest.length} pages differ from tests/fixtures/page-content.json (${rest.slice(0, 5).join(", ")}${rest.length > 5 ? ", …" : ""}); run node scripts/content-check.mjs --write-page-content and commit it with the change`);
 }
 
 // ── C16: holiday lists (2 Dec 2026) ────────────────────────────────────────

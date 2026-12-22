@@ -67,6 +67,8 @@ const WESTERN = [
   "take-home", "take home", "paycheck", "pay stub", "paystub", "pay raise", "a raise", "résumé",
   "zip code", "cell phone", "cellphone", "vacation", "time off", "sick days", "cafeteria",
   "labor", "federal", "gas station", "checking account", "bucks",
+  // Phrases that reached a pull request on 22 Dec 2026 (owner: "western slang path again").
+  "behind on", "restock", "put it right", "putting it right", "first hire", "takes it up", "want these", "on a routine",
 ];
 const COPY_ONLY_SKIP = /src\/content\/brand\.ts$/;
 const TIER2 = [
@@ -186,7 +188,7 @@ console.log(`Scanned ${files.length} files.`);
 console.log(`Em dashes: ${totalDashes} (1 per ${totalDashes ? Math.round(totalChars / totalDashes) : "∞"} chars of copy; registry threshold 1 per 220)`);
 
 section("Place-name errors (fail)", hits.place, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
-section("Western words (use the Indian word: in-hand, salary slip, biodata, leave, PIN code, mobile, canteen…)", hits.western, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
+section("Western words (fail; use the Indian word: in-hand, salary slip, biodata, leave, PIN code, mobile, canteen…)", hits.western, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Tier 1 / claim words (review: does the claim hold?)", [...hits.tier1, ...hits.prohibited], (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Tier 2 (review)", hits.tier2, (h) => `${h.loc}  [${h.word}]  ${trunc(h.text)}`);
 section("Constructions (review)", hits.constructions, (h) => `${h.loc}  [${h.id}]  ${trunc(h.text)}`);
@@ -202,6 +204,6 @@ if (top.length) {
   for (const [w, n] of top) console.log(`  ${String(n).padStart(4)}  ${w}`);
 }
 
-const fail = hits.place.length;
+const fail = hits.place.length + hits.western.length;
 console.log(fail ? `\n${fail} hard failure(s).` : "\nNo hard failures.");
 process.exit(fail ? 1 : 0);

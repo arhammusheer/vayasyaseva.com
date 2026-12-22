@@ -52,16 +52,24 @@ const setuCopy: BandCopy = {
   link: "Ask about Setu",
 };
 
+/** The PF and ESI consultants page: its reader wants compliance help, not workers. */
+const complianceCopy: BandCopy = {
+  heading: ["PF or ESI dues", "pending?"],
+  aria: "Get compliance help from Vayasya Seva",
+  link: "Get compliance help",
+};
+
 /**
  * `href` lets a location page keep its prefill, e.g. "/contact#location=peenya".
- * `variant="setu"` swaps the crew request for the Setu enquiry (English only).
+ * `variant="setu"` swaps the crew request for the Setu enquiry, and
+ * `variant="compliance"` for compliance help (both English only).
  */
 export function CtaBlock({
   locale = "en-IN",
   href = "/contact",
   variant = "crew",
-}: { locale?: Locale; href?: string; variant?: "crew" | "setu" }) {
-  const t: BandCopy = variant === "setu" ? setuCopy : copy[locale];
+}: { locale?: Locale; href?: string; variant?: "crew" | "setu" | "compliance" }) {
+  const t: BandCopy = variant === "setu" ? setuCopy : variant === "compliance" ? complianceCopy : copy[locale];
   return (
     <section className="contact-invitation">
       <div className="site-shell invitation-inner">

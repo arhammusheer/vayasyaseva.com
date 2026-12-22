@@ -49,7 +49,7 @@ import { SKILLS_HI, WAGE_HUB_HI, formatDateHi, wageHubHi } from "@/content/pages
 import { localePath, type Locale } from "@/lib/i18n";
 import { duesNote, duesSources, employerDues } from "@/content/statutory";
 import { referenceHref, topicParts } from "@/content/reference-links";
-import { COMPLIANCE_HELP } from "@/content/compliance";
+import { complianceHelpFor } from "@/content/compliance";
 import { EmploymentFinder } from "@/components/pages/employment-finder";
 import { checkedWageStates } from "@/lib/wage-listing-checks";
 import type { Citation } from "@/lib/wage-citation";
@@ -915,8 +915,8 @@ function Dues({ slug, name, fold = false }: { slug: WageStateSlug; name: string;
       </p>
       <p className="wage-note">
         {x.dues.help}{" "}
-        <Link href={COMPLIANCE_HELP.href} className="wage-inline-link">
-          {COMPLIANCE_HELP.label}<ArrowRight size={16} aria-hidden="true" />
+        <Link href={complianceHelpFor(slug).href} className="wage-inline-link">
+          {complianceHelpFor(slug).label}<ArrowRight size={16} aria-hidden="true" />
         </Link>
       </p>
     </Section>

@@ -2,7 +2,7 @@ import Link from "@/components/i18n/link";
 import { Section } from "@/components/layout/section";
 import { Doors } from "@/components/pages/minimum-wages";
 import { BonusCalculator, EpfCalculator, EsicCalculator, GratuityCalculator, KarnatakaPtCalculator, type BonusPlace } from "@/components/reference/calculators";
-import { BonusCalendar, DatedSteps, EpfSplit, EsicPeriods, GratuityStairs, KarnatakaPtYear } from "@/components/reference/figures";
+import { BonusCalendar, DatedSteps, EpfSplit, EsicPeriods, GratuityStairs, PtSlabTable } from "@/components/reference/figures";
 import { Phrase, RefSection, RefWide, RuleGroups, TopicEnd, TopicHero, wordy } from "@/components/reference/primitives";
 import { stateBusinessDoor, wageDoors } from "@/content/pages/minimum-wages";
 import { linkable } from "@/content/registry";
@@ -118,20 +118,26 @@ export function EsicPage() {
   );
 }
 
-/** Karnataka PT: the year in twelve months, a calculator, what the employer does. */
+/** Karnataka PT: the slab, a calculator, what the employer does. */
 export function KarnatakaPtPage() {
   const t = karnatakaPtTopic;
   return (
     <>
       <Schema topic={t} />
       <Hero topic={t} />
-      <RefWide id="year" heading="₹2,500 a year, in twelve parts." intro="The financial year from April: the same ₹200 each month, and ₹300 in February to reach the Constitution's limit.">
-        <KarnatakaPtYear />
+      <RefWide id="slab" heading="Professional tax slab in Karnataka, 2026-27." intro="As per salary or wages of the month. ₹200 for 11 months plus ₹300 in February, total ₹2,500 per year.">
+        <PtSlabTable
+          caption="Professional tax slab in Karnataka, 2026-27"
+          rows={[
+            { band: "Below ₹25,000", month: "Nil", february: "Nil", year: "Nil" },
+            { band: "₹25,000 or more", month: "₹200", february: "₹300", year: "₹2,500" },
+          ]}
+        />
       </RefWide>
-      <RefWide id="steps" heading="Four dates in the employer's year." intro="Register once; then the same three dates every year, all on the Commercial Taxes Department's portal.">
+      <RefWide id="steps" heading="Professional tax payment, registration and due dates." intro="Registration is one time. The other three due dates come every year. Everything is filed on ptax.karnataka.gov.in, the Commercial Taxes Department portal.">
         <DatedSteps steps={karnatakaPtSteps} keyStep={1} label="Professional Tax in Karnataka, step by step" />
       </RefWide>
-      <RefSection id="calculator" heading="Professional tax calculator for Karnataka." intro="For one worker's salary in a month." subtle>
+      <RefSection id="calculator" heading="Professional tax calculator for Karnataka." intro="For one employee, on the salary of the month." subtle>
         <KarnatakaPtCalculator />
       </RefSection>
       <RefSection id="rules" heading="Professional tax rules in Karnataka.">

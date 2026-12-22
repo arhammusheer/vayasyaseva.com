@@ -741,7 +741,7 @@ export const wageUi = {
     employer: "Employer",
     /** The line a due's working details open from (rates-first pages). */
     more: (due: string) => `More on the ${due}`,
-    help: "Behind on any of this? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.",
+    help: "Any compliance pending? The Vayasya Network of CAs, labour lawyers and compliance consultants can help.",
   },
   inLanguage: { hi: "In Hindi", kn: "In Kannada", te: "In English and Telugu", gu: "In Gujarati" } as Record<"hi" | "kn" | "te" | "gu", string>,
   notice: {

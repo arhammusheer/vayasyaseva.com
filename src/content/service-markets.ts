@@ -24,7 +24,9 @@ export type ServiceMarketCopy = {
   lede: string;
   /** One paragraph: where the teams work in this market. */
   paragraph: string;
-  faqs: [FaqItem, FaqItem, FaqItem, FaqItem];
+  /** Daily office cleaning, where the city searches for it: when, and what gets done. */
+  office?: { heading: string; intro: string; rows: [when: string, work: string][]; note: string };
+  faqs: FaqItem[];
 };
 
 export const SERVICE_MARKET_SERVICES = ["housekeeping"] as const;
@@ -36,13 +38,13 @@ const wagesFaq = (place: string, states: string): FaqItem => ({
   category: "compliance",
 });
 const materialsFaq: FaqItem = {
-  question: "Do you bring materials, equipment and consumables?",
-  answer: "They can be included in the engagement. Tell us what your site provides and what you need us to arrange.",
+  question: "Do you provide cleaning materials and machines?",
+  answer: "Yes, these can be included in the rate, if required. Otherwise your company provides them and we deploy only the staff.",
   category: "commercial",
 };
 const shiftsFaq: FaqItem = {
-  question: "Can housekeeping cover every shift?",
-  answer: "Yes. Teams work full 8-hour shifts set to your site’s timings and cleaning schedule, with our supervisor checking the routine through the shift.",
+  question: "Can you provide housekeeping staff in all shifts?",
+  answer: "Yes. Staff are deployed in 8-hour shifts as per your site timings and cleaning schedule, and our supervisor checks the work during the shift.",
   category: "operations",
 };
 
@@ -52,11 +54,11 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     market: "delhi-ncr",
     name: "Delhi NCR",
     metaTitle: "Housekeeping Services in Delhi NCR: Plants and Offices",
-    description: "Housekeeping, pantry, washroom and grounds staff for plants, warehouses and offices in Gurugram, Manesar, Noida, Faridabad, Ghaziabad and Delhi.",
+    description: "Housekeeping, pantry, washroom and gardening staff for plants, warehouses and offices in Gurugram, Manesar, Noida, Faridabad, Ghaziabad and Delhi.",
     heading: "Housekeeping services in Delhi NCR.",
-    lede: "Housekeeping, pantry, washroom and grounds teams for plants, warehouses and offices, on a routine set to your premises.",
+    lede: "Housekeeping, pantry, washroom and gardening staff for plants, warehouses and offices, as per your site’s cleaning schedule.",
     paragraph:
-      "We supply housekeeping teams to industrial and commercial sites across Delhi NCR: IMT Manesar and Gurugram, Noida and Greater Noida, Faridabad and Ghaziabad, and Delhi's own industrial areas. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
+      "We deploy housekeeping staff at factories, warehouses and offices across Delhi NCR: IMT Manesar and Gurugram, Noida and Greater Noida, Faridabad and Ghaziabad, and Delhi's own industrial areas. The same team can take care of the shopfloor, offices, canteen, washrooms and garden.",
     faqs: [
       {
         question: "Do you supply housekeeping staff across Delhi NCR?",
@@ -75,19 +77,42 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     // Facility management is Bengaluru's largest buyer search (~5,900 a month
     // in the cluster, Keyword Planner 21 Dec 2026); we offer its soft
     // services only, so the page says so and names what we don't do.
-    metaTitle: "Housekeeping and Facility Management in Bangalore",
-    description: "Soft-services facility management in Bangalore: supervised housekeeping, pantry, washroom and grounds staff for plants, warehouses and tech campuses.",
-    heading: "Housekeeping and facility management in Bengaluru.",
-    lede: "The soft services of facility management: housekeeping, pantry, washroom and grounds teams for plants, warehouses and campuses, on a routine set to your premises.",
+    metaTitle: "Housekeeping, Facility Management Services in Bangalore",
+    description: "Housekeeping services in Bangalore for factories, offices and tech parks: daily office cleaning, pantry, washroom and gardening staff with our supervisor.",
+    heading: "Housekeeping and facility management services in Bengaluru.",
+    lede: "Housekeeping, pantry, washroom and gardening staff for factories, warehouses, offices and tech parks, deployed with our supervisor.",
     paragraph:
-      "We supply housekeeping teams to industrial and commercial sites around Bengaluru: Peenya in the north-west, Bommasandra, Jigani and Attibele on Hosur Road, Electronic City and Whitefield, and Hoskote and Narasapura in the east. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
+      "We deploy housekeeping staff at factories, warehouses and offices across Bengaluru: Peenya, Nelamangala, Devanahalli, Doddaballapur, Hoskote, Narasapura, Whitefield, Electronic City, Bommasandra, Jigani, Attibele, Bidadi and Harohalli. The same team can take care of the shopfloor, offices, canteen, washrooms and garden.",
+    // Office cleaning (owner, 22 Dec 2026): searched in Bengaluru by offices
+    // and campuses. The 20-worker floor is ours everywhere, so the note says it.
+    office: {
+      heading: "Office cleaning services in Bengaluru.",
+      intro: "For offices and tech parks that need housekeeping staff at the premises on all working days.",
+      rows: [
+        ["Before office hours", "Sweeping and mopping, dusting of desks, emptying of dustbins, meeting rooms kept ready"],
+        ["During office hours", "Washroom cleaning and refilling, upkeep of pantry and reception"],
+        ["After office hours", "Cleaning of canteen, corridors and common areas"],
+        ["Weekly", "Cleaning of glass, blinds and chairs"],
+      ],
+      note: "The minimum requirement is around 20 workers in 8-hour shifts. We do not take one-time deep cleaning or home cleaning.",
+    },
     faqs: [
       {
-        question: "Do you provide facility management in Bangalore?",
-        answer: "The soft services, yes: housekeeping, pantry, washroom and grounds teams for plants, warehouses, offices and campuses in Peenya, Bommasandra and Jigani, Electronic City and Whitefield, and Hoskote and Narasapura. Technical maintenance and security are not part of what we supply.",
+        question: "Do you provide housekeeping services in Bangalore for companies?",
+        answer: "Yes. The staff are on our payroll and are deployed at your premises with our supervisor. If anyone is absent, the supervisor arranges a reliever.",
         category: "operations",
       },
-      wagesFaq("Bengaluru", "Karnataka"),
+      {
+        question: "Do you provide facility management in Bangalore?",
+        answer: "Yes, soft services: housekeeping, pantry, washroom upkeep and gardening. We do not provide technical maintenance or security guards.",
+        category: "operations",
+      },
+      {
+        question: "What is the cost of housekeeping staff in Bangalore?",
+        answer: "We charge on manday basis. The rate is Karnataka minimum wages as per skill category and zone, plus applicable statutory dues, leave wages and our service charge. GST is extra.",
+        link: { href: "/minimum-wages/karnataka#worker-cost", label: "Cost of one worker in Karnataka" },
+        category: "commercial",
+      },
       materialsFaq,
       shiftsFaq,
     ],
@@ -97,11 +122,11 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     market: "hyderabad",
     name: "Hyderabad",
     metaTitle: "Housekeeping Services in Hyderabad: Plants and Offices",
-    description: "Housekeeping, pantry, washroom and grounds staff for plants, pharma units and offices in Hyderabad: Patancheru, Jeedimetla, Cherlapally, Genome Valley.",
+    description: "Housekeeping, pantry, washroom and gardening staff for plants, pharma units and offices in Hyderabad: Patancheru, Jeedimetla, Cherlapally, Genome Valley.",
     heading: "Housekeeping services in Hyderabad.",
-    lede: "Housekeeping, pantry, washroom and grounds teams for plants, pharma units and offices, on a routine set to your premises.",
+    lede: "Housekeeping, pantry, washroom and gardening staff for plants, pharma units and offices, as per your site’s cleaning schedule.",
     paragraph:
-      "We supply housekeeping teams to industrial and commercial sites around Hyderabad: Patancheru and Pashamylaram, Jeedimetla and Medchal, Cherlapally and Nacharam, Genome Valley, and Shamshabad and Kothur. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
+      "We deploy housekeeping staff at factories, warehouses and offices around Hyderabad: Patancheru and Pashamylaram, Jeedimetla and Medchal, Cherlapally and Nacharam, Genome Valley, and Shamshabad and Kothur. The same team can take care of the shopfloor, offices, canteen, washrooms and garden.",
     faqs: [
       {
         question: "Do you supply housekeeping staff in Hyderabad?",
@@ -118,11 +143,11 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     market: "dehradun",
     name: "Dehradun",
     metaTitle: "Housekeeping Services in Dehradun: Plants and Offices",
-    description: "Housekeeping, pantry, washroom and grounds staff for plants, pharma units and offices in Dehradun, SIDCUL Selaqui and Langha Road, on your site’s routine.",
+    description: "Housekeeping, pantry, washroom and gardening staff for plants, pharma units and offices in Dehradun, SIDCUL Selaqui and Langha Road, on your site’s routine.",
     heading: "Housekeeping services in Dehradun.",
-    lede: "Housekeeping, pantry, washroom and grounds teams for plants, pharma units and offices, on a routine set to your premises.",
+    lede: "Housekeeping, pantry, washroom and gardening staff for plants, pharma units and offices, as per your site’s cleaning schedule.",
     paragraph:
-      "We supply housekeeping teams to industrial and commercial sites in and around Dehradun: SIDCUL Selaqui, Langha Road, Mohabbewala and Laltappar. One team can cover the shopfloor, offices, canteen, washrooms and grounds of a site.",
+      "We deploy housekeeping staff at factories, warehouses and offices in and around Dehradun: SIDCUL Selaqui, Langha Road, Mohabbewala and Laltappar. The same team can take care of the shopfloor, offices, canteen, washrooms and garden.",
     faqs: [
       {
         question: "Do you supply housekeeping staff in Dehradun?",

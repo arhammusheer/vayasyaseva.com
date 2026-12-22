@@ -6974,6 +6974,22 @@ html:has(#apply) .ctx-apply .header-contact svg {
   line-height: 1.5;
   color: var(--muted-foreground);
 }
+/* The quote ask: a line and its button, set apart by space alone. */
+.wcost-quote {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding-block: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.wcost-quote strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--stack-display);
+  font-size: 22px;
+  font-weight: 500;
+}
 .wcost-links {
   display: grid;
   gap: 12px;
@@ -6984,6 +7000,12 @@ html:has(#apply) .ctx-apply .header-contact svg {
   .wcost {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     gap: 16px 64px;
+  }
+  .wcost-quote {
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
   }
   .wcost-links {
     grid-column: 2;

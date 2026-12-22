@@ -189,71 +189,148 @@ export const servicePages: ServiceLandingContent[] = [
   },
   {
     slug: "housekeeping",
-    name: "Housekeeping and grounds",
-    summary: "Housekeeping, pantry, washroom and grounds staff.",
+    name: "Housekeeping and gardening",
+    summary: "Housekeeping, pantry, washroom and gardening staff.",
     metaTitle: "Housekeeping Services for Factories and Offices",
     description:
-      "Housekeeping, pantry and grounds staff for plants, offices and campuses in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
-    heading: "Housekeeping manpower for plants, offices and campuses.",
-    lede: "Housekeeping and grounds teams on a routine set to your premises.",
+      "Housekeeping staff and daily office cleaning for plants, offices and campuses in Bengaluru, Delhi NCR, Hyderabad, Punjab, Uttarakhand and Visakhapatnam.",
+    heading: "Housekeeping services for factories, offices and campuses.",
+    lede: "Industrial and commercial housekeeping: we provide housekeeping manpower with our supervisor, as per your site’s cleaning schedule.",
     jobs: { role: "housekeeping", label: "Housekeeping jobs" },
-    rolesHeading: "Roles we staff.",
+    rolesHeading: "Housekeeping staff we provide.",
     roles: [
-      { name: "Housekeeping staff", task: "Shopfloors, offices and common areas." },
-      { name: "Pantry and canteen assistants", task: "Serve and clear the canteen." },
-      { name: "Washroom attendants", task: "Washrooms kept clean through the shift." },
-      { name: "Facility helpers", task: "Small upkeep jobs around the site." },
-      { name: "Gardeners and grounds staff", task: "Lawns, beds and outdoor areas." },
+      { name: "Housekeeping staff", task: "Sweeping, mopping and dusting of shopfloor, offices and common areas." },
+      { name: "Pantry and canteen staff", task: "Serving, table clearing and cleaning of counters." },
+      { name: "Washroom attendants", task: "Washroom cleaning in every shift." },
+      { name: "Facility helpers", task: "Small upkeep work inside the premises." },
+      { name: "Gardeners", task: "Watering, trimming and upkeep of lawns and outdoor areas." },
     ],
     planning:
-      "Share the premises, the areas to cover, timings and hygiene standards. We plan the team, its routines and supervision around them.",
+      "Share the areas to be covered, shift timings and hygiene standards. We plan the headcount, cleaning schedule and supervision accordingly.",
     guide: {
       id: "checklist",
-      heading: "A housekeeping checklist to start from.",
-      intro: "What a factory or office routine usually covers. We set the final one with your facility team, area by area.",
+      heading: "Housekeeping checklist for factories and offices.",
+      intro: "The usual cleaning schedule for a factory or office. We finalise it area-wise with your admin team.",
       head: ["Area", "Every shift", "Every week"],
       rows: [
         ["Shopfloor", "Aisles swept and mopped, scrap bins emptied", "Machine surrounds and floor markings cleaned"],
         ["Offices and meeting rooms", "Desks dusted, floors mopped, bins emptied", "Glass, blinds and chairs cleaned"],
-        ["Washrooms", "Cleaned and restocked through the shift", "Tiles, drains and fittings scrubbed"],
+        ["Washrooms", "Cleaned and refilled during the shift", "Tiles, drains and fittings scrubbed"],
         ["Pantry and canteen", "Tables cleared, counters and sinks cleaned", "Shelves, fridge and exhaust cleaned"],
         ["Stairs, lifts and reception", "Swept and mopped, handrails wiped", "Glass and signboards cleaned"],
-        ["Grounds", "Paths swept, beds watered", "Lawns mowed, hedges trimmed"],
+        ["Garden and outdoor areas", "Paths swept, plants watered", "Lawns mowed, hedges trimmed"],
       ],
-      note: "Tell us the areas and their size, and we work out the headcount for each shift.",
+      note: "Share the area-wise size in sq ft, and we will suggest the headcount for each shift.",
     },
     faqs: [
       {
-        question: "Do you bring materials, equipment and consumables?",
+        question: "Do you provide cleaning materials and machines?",
         answer:
-          "They can be included in the engagement. Tell us what your site provides and what you need us to arrange.",
+          "Yes, these can be included in the rate, if required. Otherwise your company provides them and we deploy only the staff.",
         category: "commercial",
       },
       {
-        question: "Can housekeeping be combined with shopfloor support?",
+        question: "Can we take housekeeping and production manpower together?",
         answer:
-          "Yes. A site can combine housekeeping with production, warehouse or grounds support under one arrangement, with one point of coordination.",
+          "Yes. Housekeeping, production and warehouse manpower can be deployed under one contract, with a single point of contact.",
         category: "commercial",
       },
       {
-        question: "Do you staff offices and canteens as well as plants?",
-        answer: "Yes. Shopfloors, offices, canteens, washrooms and grounds, on one routine for the whole site.",
-        category: "operations",
-      },
-      {
-        question: "Can housekeeping cover every shift?",
-        answer: "Yes. Teams work full 8-hour shifts set to your site’s timings and cleaning schedule.",
-        category: "operations",
-      },
-      {
-        question: "How is the cleaning checked?",
+        question: "Do you provide office cleaning services?",
         answer:
-          "We agree a routine for each area with your facility team, and our supervisor checks it through the shift.",
+          "Yes, daily office cleaning by staff deployed at your premises, including canteen, washrooms and outdoor areas. The minimum requirement is around 20 workers. We do not take one-time deep cleaning or home cleaning.",
+        category: "operations",
+      },
+      {
+        question: "Can you provide housekeeping staff in all shifts?",
+        answer: "Yes. Staff are deployed in 8-hour shifts, as per your site timings and cleaning schedule.",
+        category: "operations",
+      },
+      {
+        question: "Who checks the quality of cleaning?",
+        answer:
+          "Our supervisor, during the shift, as per the area-wise checklist finalised with your admin team.",
         category: "operations",
       },
     ],
   },
 ];
+
+/**
+ * /services/facility-management (owner, 22 Dec 2026): buyers search "facility
+ * management services" more than any other service we staff. The people are
+ * the housekeeping landing's, so it is not a fourth service: it stays out of
+ * `servicePages` (home, /services, /faq). It says which half of facility
+ * management we take and names what we don't supply.
+ */
+export const facilityPage: ServiceLandingContent = {
+  slug: "facility-management",
+  name: "Facility management",
+  summary: "Soft services: housekeeping, washroom upkeep, pantry and gardening.",
+  metaTitle: "Facility Management Services for Factories, Offices",
+  description:
+    "Facility management services for factories, offices and campuses: housekeeping, pantry, washroom and gardening staff with supervisor, billed on manday basis.",
+  heading: "Facility management services for factories and offices.",
+  lede: "We deploy housekeeping, pantry, washroom and gardening staff at factories, corporate offices and campuses, along with our supervisor.",
+  jobs: { role: "housekeeping", label: "Housekeeping jobs" },
+  rolesHeading: "Scope of work.",
+  roles: [
+    { name: "Housekeeping services", task: "Daily sweeping, mopping and dusting of shopfloor, offices, staircases and common areas." },
+    { name: "Washroom upkeep", task: "Cleaning in every shift, and refilling of consumables." },
+    { name: "Pantry and canteen", task: "Serving, table clearing and cleaning of counters." },
+    { name: "Gardening", task: "Watering, trimming and upkeep of lawns and outdoor areas." },
+    { name: "Facility helpers", task: "Small upkeep work inside the premises." },
+  ],
+  planning:
+    "Your admin team gets one supervisor as the single point of contact, and one monthly bill for all staff. Share the area in sq ft, shift timings and hygiene standards, and we will suggest the headcount for each shift.",
+  guide: {
+    id: "soft-and-hard-services",
+    heading: "Difference between soft services and hard services.",
+    intro: "A facility management company may provide soft services, hard services or both. We provide soft services, and coordinate with your vendor for hard services.",
+    head: ["", "Soft services", "Hard services"],
+    rows: [
+      ["Meaning", "Cleaning and upkeep of the premises", "Technical maintenance of equipment"],
+      ["Scope", "Housekeeping, washrooms, pantry, gardening", "Electrical, HVAC, plumbing, lifts, DG sets"],
+      ["Billing", "Manday rate, as per attendance", "Annual Maintenance Contract (AMC)"],
+      ["Provided by", "Vayasya Seva", "Your technical vendor"],
+    ],
+    note: "Many companies count security guards under soft services. Guards can be supplied only by an agency with a PSARA licence, which we do not have.",
+  },
+  faqs: [
+    {
+      question: "Do you provide integrated facility management services?",
+      answer:
+        "No, we provide only soft services. Technical maintenance and security have to be given to separate vendors, and our supervisor coordinates with them at the site.",
+      category: "operations",
+    },
+    {
+      question: "How are facility management charges calculated?",
+      answer:
+        "On manday basis. The rate includes wages, EPF and ESIC as applicable, and our service charge. The bill is raised every month as per attendance, with GST extra. Cleaning materials and machines can be included, if required.",
+      link: { href: "/services#manday-rate", label: "Manday rate calculation" },
+      category: "commercial",
+    },
+    {
+      question: "What is the minimum manpower requirement?",
+      answer:
+        "Around 20 workers in 8-hour shifts, for three months or more. Housekeeping, pantry, washroom and gardening staff are all counted in this.",
+      category: "commercial",
+    },
+    {
+      question: "Is office cleaning included?",
+      answer:
+        "Yes, daily office cleaning is done by the staff deployed at your premises. We do not take one-time deep cleaning or home cleaning.",
+      category: "operations",
+    },
+    {
+      question: "In which cities do you provide facility management services?",
+      answer:
+        "Bengaluru, Delhi NCR, Hyderabad and Visakhapatnam, and across Punjab and Uttarakhand. For any other location, share the site address and we will confirm whether we can deploy staff there.",
+      link: { href: "/locations", label: "Locations" },
+      category: "commercial",
+    },
+  ],
+};
 
 export function getServicePage(slug: string) {
   const page = servicePages.find((p) => p.slug === slug);

@@ -112,7 +112,7 @@ export const COMPLIANCE_FAQS: FaqItem[] = [
   {
     question: "Can you help us get our own workforce compliant?",
     answer:
-      "Yes. We work out what is due on EPF, ESIC, PT, LWF, licences and registers, guide you through putting it right, and connect you with the CAs, labour lawyers and compliance consultants in the Vayasya Network.",
+      "Yes. We calculate the pending dues for EPF, ESIC, PT and LWF, check the licences and registers, guide you on regularising them, and connect you with the CAs, labour lawyers and compliance consultants in the Vayasya Network.",
     link: { href: "/contact?type=compliance", label: "Get compliance help" },
     category: "compliance",
   },

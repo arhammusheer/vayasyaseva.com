@@ -196,6 +196,7 @@ The public pages below are the source of truth. They carry full text and JSON-LD
 - [Locations](${baseUrl}/en-in/locations): Every market where we supply manpower
 ${businessLines}
 - [Compliance](${baseUrl}/en-in/compliance): The records we keep for every worker (registers, wage slips, EPF and ESIC challans), what the law asks of the principal employer, what to check before clearing a contractor’s bill, and how to request documents
+- [PF and ESI consultants in Bengaluru](${baseUrl}/en-in/compliance/pf-esi-consultants-bengaluru): Compliance help for companies in Bengaluru through the Vayasya Network, with the PF, ESI, Professional Tax and LWF due dates in Karnataka. For employers, not for personal PF withdrawal
 - [About](${baseUrl}/en-in/about): Who Vayasya Seva is, with the CIN, GSTIN and Udyam numbers
 - [Vayasya Setu](${baseUrl}/en-in/vayasya-setu): Our workforce system for attendance, payroll inputs and compliance records, and the client login
 - [Request manpower](${baseUrl}/en-in/contact): The enquiry form for businesses that need workers (plus phone and email). Not for job applications
@@ -203,7 +204,8 @@ ${businessLines}
 ## Services
 - [Factory labour](${baseUrl}/en-in/services/factory-labour): Production helpers, packers, line feeders and material handlers
 - [Loading and unloading labour](${baseUrl}/en-in/services/loading-unloading-labour): Loading, unloading, container, picking, packing, racking and dispatch workers for warehouses and factory stores
-- [Housekeeping manpower](${baseUrl}/en-in/services/housekeeping): Housekeeping, pantry, washroom and grounds staff for plants, offices and campuses
+- [Housekeeping manpower](${baseUrl}/en-in/services/housekeeping): Housekeeping, pantry, washroom and gardening staff, and daily office cleaning, for plants, offices and campuses
+- [Facility management services](${baseUrl}/en-in/services/facility-management): Soft services (housekeeping, washrooms, pantry, gardening) for factories, offices and campuses; no technical maintenance or security
 
 ${referenceSection}${citingSection}
 ## Jobs

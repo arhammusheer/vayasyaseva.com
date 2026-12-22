@@ -534,7 +534,7 @@ export const pageEntries: readonly PageEntry[] = [
   // reports/2026-12-10 compliance search demand.md).
   // The reference index (owner, 10 Dec 2026): every topic hub's parent, and
   // the business bar's Resources. Pick a state, then a topic.
-  { path: RESOURCES_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-14", changeFrequency: "monthly", priority: 0.8 },
+  { path: RESOURCES_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: "/", updated: "2026-12-22", changeFrequency: "monthly", priority: 0.8 },
   { path: SE_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: RESOURCES_PATH, updated: "2026-12-10", changeFrequency: "monthly", priority: 0.6 },
   ...SE_STATE_SLUGS.map(
     (state) =>

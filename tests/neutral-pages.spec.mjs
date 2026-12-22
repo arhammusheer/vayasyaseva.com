@@ -29,12 +29,13 @@ test("their descriptions name no market", () => {
 test("the jobs form's area answers: markets alphabetically when asking; another market, never 'other', after a decision", async () => {
   const { areaOptions } = await importTs("src/content/pages/quick-apply.ts");
   const { AREA_CLUSTERS } = await importTs("src/lib/talent-intake/rules.ts");
-  assert.deepEqual(areaOptions(null), ["market:andhra-pradesh", "market:bengaluru", "market:dehradun", "market:haridwar", "market:hyderabad", "market:jalandhar", "market:kapurthala", "market:punjab", "market:telangana", "market:uttarakhand", "market:visakhapatnam", "market:other"]);
+  assert.deepEqual(areaOptions(null), ["market:bengaluru", "market:dehradun", "market:haridwar", "market:hyderabad", "market:jalandhar", "market:kapurthala", "market:visakhapatnam", "market:other"]);
   // Decided Haridwar on a neutral page: Haridwar's areas, then every other market; no "Outside Haridwar".
   const decided = areaOptions("haridwar", "decision");
   assert.ok(!decided.includes("outside"));
-  assert.ok(decided.includes("haridwar:rest-of-uttarakhand") && !decided.includes("market:uttarakhand"));
-  assert.ok(["market:bengaluru", "market:jalandhar", "market:punjab", "market:other"].every((id) => decided.includes(id)));
+  // "Elsewhere in Uttarakhand" is off every form (22 Dec 2026): a town is picked or typed instead.
+  assert.ok(!decided.includes("haridwar:rest-of-uttarakhand") && !decided.includes("market:uttarakhand"));
+  assert.ok(["market:bengaluru", "market:jalandhar", "market:other"].every((id) => decided.includes(id)));
   // On a market's own page every answer that names a market files there, and the rest of the state files under the state.
   assert.equal(AREA_CLUSTERS["haridwar:rest-of-uttarakhand"], "uttarakhand");
   assert.equal(AREA_CLUSTERS["jalandhar:rest-of-punjab"], "punjab");
@@ -46,7 +47,7 @@ test("the jobs form's area answers: markets alphabetically when asking; another 
   assert.equal(AREA_CLUSTERS["jalandhar:kapurthala"], "kapurthala");
   assert.equal(AREA_CLUSTERS["punjab:kapurthala"], "kapurthala");
   assert.equal(AREA_CLUSTERS["kapurthala:rest-of-punjab"], "punjab");
-  assert.deepEqual(areaOptions("kapurthala"), ["kapurthala:city", "kapurthala:phagwara", "kapurthala:sultanpur-lodhi", "kapurthala:jalandhar", "kapurthala:rest-of-punjab", "kapurthala:outside"]);
+  assert.deepEqual(areaOptions("kapurthala"), ["kapurthala:city", "kapurthala:phagwara", "kapurthala:sultanpur-lodhi", "kapurthala:jalandhar", "kapurthala:outside"]);
   for (const market of [null, "jalandhar", "punjab", "kapurthala"]) {
     for (const source of ["page", "decision", "ask"]) {
       const offered = areaOptions(market, source);
@@ -57,12 +58,12 @@ test("the jobs form's area answers: markets alphabetically when asking; another 
   // and the rest of the state on Visakhapatnam's form under Andhra Pradesh.
   assert.equal(AREA_CLUSTERS["andhra-pradesh:visakhapatnam"], "visakhapatnam");
   assert.equal(AREA_CLUSTERS["visakhapatnam:rest-of-andhra-pradesh"], "andhra-pradesh");
-  assert.deepEqual(areaOptions("visakhapatnam"), ["visakhapatnam:city", "visakhapatnam:gajuwaka", "visakhapatnam:pendurthi", "visakhapatnam:anakapalli", "visakhapatnam:rest-of-andhra-pradesh", "visakhapatnam:outside"]);
+  assert.deepEqual(areaOptions("visakhapatnam"), ["visakhapatnam:city", "visakhapatnam:gajuwaka", "visakhapatnam:pendurthi", "visakhapatnam:anakapalli", "visakhapatnam:outside"]);
   // Hyderabad's answer on the Telangana form files under Hyderabad (27 Oct 2026),
   // and the rest of the state on Hyderabad's form under Telangana.
   assert.equal(AREA_CLUSTERS["telangana:hyderabad"], "hyderabad");
   assert.equal(AREA_CLUSTERS["hyderabad:rest-of-telangana"], "telangana");
-  assert.deepEqual(areaOptions("hyderabad"), ["hyderabad:city", "hyderabad:patancheru", "hyderabad:jeedimetla-medchal", "hyderabad:uppal-cherlapally", "hyderabad:shamshabad-kothur", "hyderabad:rest-of-telangana", "hyderabad:outside"]);
+  assert.deepEqual(areaOptions("hyderabad"), ["hyderabad:city", "hyderabad:patancheru", "hyderabad:jeedimetla-medchal", "hyderabad:uppal-cherlapally", "hyderabad:shamshabad-kothur", "hyderabad:outside"]);
   for (const market of ["haridwar", "uttarakhand", "jalandhar", "punjab", "bengaluru", "dehradun", "kapurthala", "visakhapatnam", "andhra-pradesh", "hyderabad", "telangana"]) {
     for (const id of areaOptions(market, "decision")) assert.ok(Object.hasOwn(AREA_CLUSTERS, id), id);
   }

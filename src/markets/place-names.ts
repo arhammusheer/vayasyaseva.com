@@ -217,6 +217,8 @@ const ROWS: readonly (readonly [HomeId, string, string, string])[] = [
   ["kl:kozhikode", "कोझिकोड", "ਕੋਜ਼ੀਕੋਡ", "ಕೋಳಿಕ್ಕೋಡ್"],
   ["dh:silvassa", "सिलवासा", "ਸਿਲਵਾਸਾ", "ಸಿಲ್ವಾಸಾ"],
   ["dh:daman", "दमन", "ਦਮਨ", "ದಮನ್"],
+  ["ga:panaji", "पणजी", "ਪਣਜੀ", "ಪಣಜಿ"],
+  ["py:puducherry", "पुडुचेरी", "ਪੁਡੂਚੇਰੀ", "ಪುದುಚೇರಿ"],
 ];
 
 const COLUMN: Partial<Record<Locale, 1 | 2 | 3>> = { "hi-IN": 1, "pa-IN": 2, "kn-IN": 3 };

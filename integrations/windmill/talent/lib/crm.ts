@@ -5,7 +5,7 @@
  * Twenty client so the tests can drive every path.
  */
 import { eq, type Twenty, type TwentyRecord } from "./twenty.ts";
-import { QUICK_ANSWERS } from "../../../../packages/contracts/src/rules.ts";
+import { QUICK_ANSWERS, homeLabel } from "../../../../packages/contracts/src/rules.ts";
 import { codeOfPagePath, openingReference } from "../../../../packages/contracts/src/openings.ts";
 
 /** One submission joined with its people row, SMS acknowledgement and sync state (SYNC_CANDIDATES). */
@@ -134,9 +134,8 @@ export function clusters(c: SyncCandidate): string[] {
  * Older rows hold an area id; anything else is shown as stored.
  */
 export function homeAreaText(id: string): string {
-  const home: Record<string, string> = QUICK_ANSWERS.home;
   const area: Record<string, string> = QUICK_ANSWERS.area;
-  return Object.hasOwn(home, id) ? home[id] : Object.hasOwn(area, id) ? area[id] : id;
+  return homeLabel(id) ?? (Object.hasOwn(area, id) ? area[id] : id);
 }
 
 /** The worker fields, merged into what Twenty already has (lists union; staff's status kept). */

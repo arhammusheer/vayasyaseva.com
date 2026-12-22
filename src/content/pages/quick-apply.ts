@@ -32,12 +32,13 @@ const picked = (a: Answers, step: string, value: string) => a[step]?.includes(va
 /**
  * "Where do you live?" answers (no market is the default, owner direction
  * 17 Oct 2026), by where the form's market came from (AreaSource):
- * - "page" or "link": the market's own areas, ending with the rest of its
- *   state where that is another market, and "outside", which files under
- *   the page's market (rules.ts submissionCluster).
+ * - "page" or "link": the market's own areas, then "outside", which files
+ *   under the page's market (rules.ts submissionCluster).
  * - "decision": the decided market's areas, then every other market in
  *   place of "outside", so a wrong guess never files the person as "other".
  * - "ask": which market, in MARKET_ORDER, "Somewhere else" last.
+ * "Outside" and "Somewhere else" are never shown (src/markets/home.ts): they
+ * are what a place in no market of ours files under, beside its name (`home`).
  * `first`: markets to list first among the market answers, in order (the
  * visitor context's markets when torn between two, then nearby markets).
  */
@@ -132,8 +133,9 @@ export interface QuickApplyCopy {
   errors: { name: string };
   /**
    * "Where do you live?" beyond the listed answers (src/components/jobs/home-step.tsx):
-   * `more` opens a search over every state, city and industrial cluster;
-   * `elsewhereIn` names a state listed beside one of its cities.
+   * `more` opens a search of every town and industrial area in India. A place
+   * that is not listed (`skip`) is typed and given its state (`inState`), so
+   * every answer names a place (owner, 22 Dec 2026).
    */
   home: {
     more: string;
@@ -144,7 +146,16 @@ export interface QuickApplyCopy {
     denied: string;
     none: string;
     skip: string;
-    elsewhereIn: (state: string) => string;
+    /** When only a state is typed. */
+    town: string;
+    /** After `skip` with nothing typed yet. */
+    typeName: string;
+    /** The state question for a typed place. */
+    inState: (place: string) => string;
+    pickState: string;
+    /** Closes the search and shows the first choices again. */
+    back: string;
+    use: string;
   };
   /** The form's footer: the page's one no-fee line. */
   noFee: string;
@@ -249,15 +260,20 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
     },
     errors: { name: "Write your full name (at least 2 letters)." },
     home: {
-      more: "Somewhere else",
-      search: "Your town, city or state",
-      placeholder: "Type a place, like Kolkata or Bihar",
+      more: "Search any other town or area",
+      search: "Your town, city or industrial area",
+      placeholder: "Type a place, like Kanth or Manesar",
       near: "Use my location",
       locating: "Finding where you are…",
       denied: "Your location isn't available. Type your place instead.",
-      none: "No place found. Try another spelling, or type your state.",
-      skip: "My place isn't listed",
-      elsewhereIn: (state) => `Elsewhere in ${state}`,
+      none: "Not in our list. Select its state and we will add it.",
+      skip: "My place is not in the list",
+      town: "Select your town below, or type its name.",
+      typeName: "Type the name of your place above.",
+      inState: (place) => `Which state is ${place} in?`,
+      back: "Back to the list",
+      pickState: "Select state",
+      use: "Use this place",
     },
     noFee: NO_FEE["en-IN"],
   },
@@ -358,15 +374,20 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
     },
     errors: { name: "पूरा नाम लिखिए (कम से कम 2 अक्षर)।" },
     home: {
-      more: "कहीं और",
-      search: "आपका शहर, कस्बा या राज्य",
-      placeholder: "जगह लिखें, जैसे कोलकाता या बिहार",
+      more: "कोई और शहर या इलाका ढूँढें",
+      search: "आपका शहर, कस्बा या इंडस्ट्रियल एरिया",
+      placeholder: "जगह लिखें, जैसे कांठ या मानेसर",
       near: "मेरी लोकेशन से ढूँढें",
       locating: "आपकी जगह ढूँढ रहे हैं…",
       denied: "लोकेशन नहीं मिली। अपनी जगह लिखें।",
-      none: "कोई जगह नहीं मिली। दूसरी स्पेलिंग या अपना राज्य लिखें।",
+      none: "यह जगह सूची में नहीं है। राज्य चुनें, हम इसे जोड़ लेंगे।",
       skip: "मेरी जगह सूची में नहीं है",
-      elsewhereIn: (state) => `${state} में कहीं और`,
+      town: "नीचे अपना शहर चुनें, या उसका नाम लिखें।",
+      typeName: "ऊपर अपनी जगह का नाम लिखें।",
+      inState: (place) => `${place} किस राज्य में है?`,
+      back: "वापस सूची पर जाएँ",
+      pickState: "राज्य चुनें",
+      use: "यही जगह है",
     },
     noFee: NO_FEE["hi-IN"],
   },
@@ -467,15 +488,20 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
     },
     errors: { name: "Poora naam likhiye (kam se kam 2 letter)." },
     home: {
-      more: "Kahin aur",
-      search: "Aapka shehar, kasba ya state",
-      placeholder: "Jagah likhiye, jaise Kolkata ya Bihar",
+      more: "Koi aur shehar ya area dhoondhein",
+      search: "Aapka shehar, kasba ya industrial area",
+      placeholder: "Jagah likhiye, jaise Kanth ya Manesar",
       near: "Meri location se dhoondhein",
       locating: "Aapki jagah dhoondh rahe hain…",
       denied: "Location nahi mili. Apni jagah likhiye.",
-      none: "Koi jagah nahi mili. Doosri spelling try karein, ya apna state likhiye.",
+      none: "Yeh jagah list mein nahi hai. State chuniye, hum ise jod lenge.",
       skip: "Meri jagah list mein nahi hai",
-      elsewhereIn: (state) => `${state} mein kahin aur`,
+      town: "Neeche apna shehar chuniye, ya uska naam likhiye.",
+      typeName: "Upar apni jagah ka naam likhiye.",
+      inState: (place) => `${place} kis state mein hai?`,
+      back: "Wapas list par jayein",
+      pickState: "State chuniye",
+      use: "Yahi jagah hai",
     },
     noFee: NO_FEE["hi-Latn-IN"],
   },
@@ -576,15 +602,20 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
     },
     errors: { name: "ਪੂਰਾ ਨਾਮ ਲਿਖੋ (ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ)।" },
     home: {
-      more: "ਕਿਤੇ ਹੋਰ",
-      search: "ਤੁਹਾਡਾ ਸ਼ਹਿਰ, ਕਸਬਾ ਜਾਂ ਸੂਬਾ",
-      placeholder: "ਥਾਂ ਲਿਖੋ, ਜਿਵੇਂ ਲੁਧਿਆਣਾ ਜਾਂ ਬਿਹਾਰ",
+      more: "ਕੋਈ ਹੋਰ ਸ਼ਹਿਰ ਜਾਂ ਇਲਾਕਾ ਲੱਭੋ",
+      search: "ਤੁਹਾਡਾ ਸ਼ਹਿਰ, ਕਸਬਾ ਜਾਂ ਇੰਡਸਟਰੀਅਲ ਏਰੀਆ",
+      placeholder: "ਥਾਂ ਲਿਖੋ, ਜਿਵੇਂ ਖੰਨਾ ਜਾਂ ਮਾਨੇਸਰ",
       near: "ਮੇਰੀ ਲੋਕੇਸ਼ਨ ਨਾਲ ਲੱਭੋ",
       locating: "ਤੁਹਾਡੀ ਥਾਂ ਲੱਭ ਰਹੇ ਹਾਂ…",
       denied: "ਲੋਕੇਸ਼ਨ ਨਹੀਂ ਮਿਲੀ। ਆਪਣੀ ਥਾਂ ਲਿਖੋ।",
-      none: "ਕੋਈ ਥਾਂ ਨਹੀਂ ਮਿਲੀ। ਸਪੈਲਿੰਗ ਬਦਲ ਕੇ ਵੇਖੋ ਜਾਂ ਆਪਣੇ ਸੂਬੇ ਦਾ ਨਾਮ ਲਿਖੋ।",
+      none: "ਇਹ ਥਾਂ ਲਿਸਟ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਸੂਬਾ ਚੁਣੋ, ਅਸੀਂ ਇਹਨੂੰ ਜੋੜ ਲਵਾਂਗੇ।",
       skip: "ਮੇਰੀ ਥਾਂ ਲਿਸਟ ਵਿੱਚ ਨਹੀਂ ਹੈ",
-      elsewhereIn: (state) => `${state} ਵਿੱਚ ਕਿਤੇ ਹੋਰ`,
+      town: "ਹੇਠਾਂ ਆਪਣਾ ਸ਼ਹਿਰ ਚੁਣੋ, ਜਾਂ ਉਸਦਾ ਨਾਮ ਲਿਖੋ।",
+      typeName: "ਉੱਪਰ ਆਪਣੀ ਥਾਂ ਦਾ ਨਾਮ ਲਿਖੋ।",
+      inState: (place) => `${place} ਕਿਹੜੇ ਸੂਬੇ ਵਿੱਚ ਹੈ?`,
+      back: "ਵਾਪਸ ਲਿਸਟ ’ਤੇ ਜਾਓ",
+      pickState: "ਸੂਬਾ ਚੁਣੋ",
+      use: "ਇਹੀ ਥਾਂ ਹੈ",
     },
     noFee: NO_FEE["pa-IN"],
   },
@@ -685,15 +716,20 @@ export const quickApplyCopy: Record<JobsLocale, QuickApplyCopy> = {
     },
     errors: { name: "ಪೂರ್ಣ ಹೆಸರು ಬರೆಯಿರಿ (ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳು)." },
     home: {
-      more: "ಬೇರೆಲ್ಲೋ",
-      search: "ನಿಮ್ಮ ಊರು, ನಗರ ಅಥವಾ ರಾಜ್ಯ",
-      placeholder: "ಸ್ಥಳ ಬರೆಯಿರಿ, ಉದಾ. ಮೈಸೂರು ಅಥವಾ ಬಿಹಾರ",
+      more: "ಬೇರೆ ಊರು ಅಥವಾ ಏರಿಯಾ ಹುಡುಕಿ",
+      search: "ನಿಮ್ಮ ಊರು, ನಗರ ಅಥವಾ ಇಂಡಸ್ಟ್ರಿಯಲ್ ಏರಿಯಾ",
+      placeholder: "ಊರಿನ ಹೆಸರು ಬರೆಯಿರಿ, ಉದಾ. ಮಾಲೂರು ಅಥವಾ ಪೀಣ್ಯ",
       near: "ನನ್ನ ಲೊಕೇಶನ್ ಬಳಸಿ",
       locating: "ನಿಮ್ಮ ಸ್ಥಳ ಹುಡುಕುತ್ತಿದ್ದೇವೆ…",
       denied: "ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ನಿಮ್ಮ ಊರನ್ನು ಬರೆಯಿರಿ.",
-      none: "ಯಾವುದೇ ಸ್ಥಳ ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಸ್ಪೆಲ್ಲಿಂಗ್ ಅಥವಾ ನಿಮ್ಮ ರಾಜ್ಯ ಬರೆಯಿರಿ.",
-      skip: "ನನ್ನ ಸ್ಥಳ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ",
-      elsewhereIn: (state) => `${state} – ಬೇರೆ ಊರು`,
+      none: "ಈ ಊರು ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. ರಾಜ್ಯ ಆರಿಸಿ, ನಾವು ಸೇರಿಸಿಕೊಳ್ಳುತ್ತೇವೆ.",
+      skip: "ನನ್ನ ಊರು ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ",
+      town: "ಕೆಳಗೆ ನಿಮ್ಮ ಊರು ಆರಿಸಿ, ಅಥವಾ ಹೆಸರು ಬರೆಯಿರಿ.",
+      typeName: "ಮೇಲೆ ನಿಮ್ಮ ಊರಿನ ಹೆಸರು ಬರೆಯಿರಿ.",
+      inState: (place) => `${place} ಯಾವ ರಾಜ್ಯದಲ್ಲಿದೆ?`,
+      back: "ಪಟ್ಟಿಗೆ ಹಿಂತಿರುಗಿ",
+      pickState: "ರಾಜ್ಯ ಆರಿಸಿ",
+      use: "ಇದೇ ಊರು",
     },
     noFee: NO_FEE["kn-IN"],
   },

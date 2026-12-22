@@ -28,6 +28,8 @@ import {
   WHATSAPP_SOURCE,
   JOB_HUB_SLUGS,
   MAX_APPLICANT_NAME_LENGTH,
+  HOME_PLACE_PATTERN,
+  MAX_HOME_LENGTH,
   QUICK_ANSWERS,
   cleanQuickAnswers,
   JOB_ROLE_SLUGS,
@@ -64,7 +66,7 @@ const pagePathSchema = z.string().max(MAX_PAGE_PATH_LENGTH).regex(PAGE_PATH_PATT
 
 /** Quick form answers: unknown questions and answer ids are dropped, empty becomes null. */
 const quickAnswersSchema = z
-  .record(z.string(), z.array(z.string().max(40)).max(12))
+  .record(z.string(), z.array(z.string().max(MAX_HOME_LENGTH)).max(12))
   .transform((value) => cleanQuickAnswers(value));
 
 /**
@@ -145,6 +147,9 @@ const canonicalAttachment = (kind: (typeof ATTACHMENT_KINDS)[number]) =>
     })
     .strict();
 
+/** Where the person lives: a listed place, or any other in India as its state and name (rules.ts). */
+const homeSchema = z.union([z.enum(Object.keys(QUICK_ANSWERS.home) as [string, ...string[]]), z.string().max(MAX_HOME_LENGTH).regex(HOME_PLACE_PATTERN)]);
+
 /** Cleaned answers: known questions, known ids, each once (rules.ts cleanQuickAnswers). */
 const canonicalAnswers = z
   .object(
@@ -152,7 +157,7 @@ const canonicalAnswers = z
       (Object.entries(QUICK_ANSWERS) as [QuickQuestion, Record<string, string>][]).map(([question, options]) => [
         question,
         z
-          .array(z.enum(Object.keys(options) as [string, ...string[]]))
+          .array(question === "home" ? homeSchema : z.enum(Object.keys(options) as [string, ...string[]]))
           .min(1)
           .refine((list) => new Set(list).size === list.length, "Each value once")
           .meta({ uniqueItems: true })

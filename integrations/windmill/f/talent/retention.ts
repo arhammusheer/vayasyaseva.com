@@ -601,7 +601,7 @@ async function twentyFilesFromConfig() {
 })();
 
 // packages/contracts/src/rules.ts
-const { REF_PATTERN, INTAKE_SOURCES, WEB_SOURCE, WHATSAPP_SOURCE, isSubmissionSource, INTAKE_LOCALES, isIntakeLocale, LEGACY_SOURCE_LOCALES, INTAKE_CLUSTERS, isIntakeCluster, PAGE_PATH_PATTERN, MAX_PAGE_PATH_LENGTH, isPagePath, INTAKE_CHANNELS, AGENT_LANGUAGE_SOURCES, MAX_AGENT_NAME_LENGTH, JOB_ROLES, JOB_ROLE_SLUGS, isJobRole, JOB_HUBS, JOB_HUB_SLUGS, isJobHub, INTAKE_FORMS, INTAKE_FORM_KEYS, MAX_APPLICANT_NAME_LENGTH, HOME_STATES, HOME_CITIES, homeStateOf, QUICK_ANSWERS, AREA_CLUSTERS, FORMLESS_AREAS, submissionCluster, QUICK_QUESTIONS, cleanQuickAnswers, ATTACHMENT_KINDS, ATTACHMENT_MIME, INTAKE_LIMITS, attachmentKeyPrefix, isAttachmentKeyFor, normaliseIndianMobile } = (() => {
+const { REF_PATTERN, INTAKE_SOURCES, WEB_SOURCE, WHATSAPP_SOURCE, isSubmissionSource, INTAKE_LOCALES, isIntakeLocale, LEGACY_SOURCE_LOCALES, INTAKE_CLUSTERS, isIntakeCluster, PAGE_PATH_PATTERN, MAX_PAGE_PATH_LENGTH, isPagePath, INTAKE_CHANNELS, AGENT_LANGUAGE_SOURCES, MAX_AGENT_NAME_LENGTH, JOB_ROLES, JOB_ROLE_SLUGS, isJobRole, JOB_HUBS, JOB_HUB_SLUGS, isJobHub, INTAKE_FORMS, INTAKE_FORM_KEYS, MAX_APPLICANT_NAME_LENGTH, HOME_STATES, HOME_CITIES, homeStateOf, HOME_PLACE_PATTERN, MAX_HOME_LENGTH, homeSlug, isHomePlace, homeName, homeLabel, QUICK_ANSWERS, AREA_CLUSTERS, FORMLESS_AREAS, submissionCluster, QUICK_QUESTIONS, cleanQuickAnswers, ATTACHMENT_KINDS, ATTACHMENT_MIME, INTAKE_LIMITS, attachmentKeyPrefix, isAttachmentKeyFor, normaliseIndianMobile } = (() => {
 const REF_PATTERN = /^VS-J-[A-Z0-9]{6}$/;
 const INTAKE_SOURCES = {
     web_en: "en",
@@ -717,6 +717,7 @@ const HOME_CITIES = {
     "tn:tiruppur": "Tiruppur", "tn:madurai": "Madurai", "tn:trichy": "Tiruchirappalli", "tn:salem": "Salem",
     "kl:kochi": "Kochi", "kl:thiruvananthapuram": "Thiruvananthapuram", "kl:kozhikode": "Kozhikode",
     "dh:silvassa": "Silvassa", "dh:daman": "Daman",
+    "ga:panaji": "Panaji", "py:puducherry": "Puducherry",
 };
 const homeStateOf = (id) => {
     const state = id.split(":")[0];
@@ -726,6 +727,30 @@ const HOME_LABELS = {
     ...HOME_STATES,
     ...Object.fromEntries(Object.entries(HOME_CITIES).map(([id, name]) => [id, `${name}, ${HOME_STATES[homeStateOf(id)]}`])),
 };
+const HOME_PLACE_PATTERN = new RegExp(`^(?:${Object.keys(HOME_STATES).join("|")}):(?!.*\\p{N}{5})(?=.*\\p{L})[\\p{L}\\p{M}\\p{N}\\u200c\\u200d]+(?:-[\\p{L}\\p{M}\\p{N}\\u200c\\u200d]+)*$`, "u");
+const MAX_HOME_LENGTH = 80;
+const homeSlug = (name) => name
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\u200c\u200d]+/gu, "-")
+    .slice(0, 60)
+    .replace(/^-+|-+$/g, "");
+const isHomePlace = (id) => Object.hasOwn(HOME_LABELS, id) || (id.length <= MAX_HOME_LENGTH && HOME_PLACE_PATTERN.test(id));
+const CAPITALS = new Set(("midc riico gidc ia sidco sipcot sez kinfra ie iidc ida ii iii iv vi vii viii ix xi xii it epip sidc hsiidc imt ksidc iid iie yeida dlf msme mia sidcul emc " +
+    "gt sir igc apsez dsiidc bbn nh kmp nit kiadb seepz ttc jnpa omr hitec nimz bhel gida nsez upsidc upsida tgiic apiic pcc").split(" "));
+const homeName = (id) => Object.hasOwn(HOME_CITIES, id)
+    ? HOME_CITIES[id]
+    : id
+        .slice(id.indexOf(":") + 1)
+        .split("-")
+        .map((w) => (CAPITALS.has(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+        .join(" ");
+function homeLabel(id) {
+    if (Object.hasOwn(HOME_LABELS, id))
+        return HOME_LABELS[id];
+    const state = homeStateOf(id);
+    return state && isHomePlace(id) ? `${homeName(id)}, ${HOME_STATES[state]}` : null;
+}
 const QUICK_ANSWERS = {
     work: {
         "factory-helper": "Factory helper", packing: "Packing", warehouse: "Warehouse / loading", "machine-operator": "Machine operator",
@@ -869,7 +894,13 @@ const AREA_CLUSTERS = {
     "visakhapatnam:rest-of-andhra-pradesh": "andhra-pradesh",
     "hyderabad:rest-of-telangana": "telangana",
 };
-const FORMLESS_AREAS = new Set(["jalandhar:phagwara-goraya", "punjab:jalandhar-kapurthala"]);
+const FORMLESS_AREAS = new Set([
+    "jalandhar:phagwara-goraya", "punjab:jalandhar-kapurthala",
+    "uttarakhand:other", "punjab:other", "andhra-pradesh:other", "telangana:other",
+    "haridwar:rest-of-uttarakhand", "dehradun:rest-of-uttarakhand", "jalandhar:rest-of-punjab", "kapurthala:rest-of-punjab",
+    "visakhapatnam:rest-of-andhra-pradesh", "hyderabad:rest-of-telangana",
+    "market:uttarakhand", "market:punjab", "market:andhra-pradesh", "market:telangana",
+]);
 function submissionCluster(pageCluster, answers) {
     const area = answers?.area?.[0];
     const fromArea = area && Object.hasOwn(AREA_CLUSTERS, area) ? AREA_CLUSTERS[area] : null;
@@ -887,7 +918,7 @@ function cleanQuickAnswers(raw) {
         const values = raw[question];
         if (!Array.isArray(values))
             continue;
-        const kept = [...new Set(values.filter((v) => typeof v === "string" && Object.hasOwn(options, v)))];
+        const kept = [...new Set(values.filter((v) => typeof v === "string" && (question === "home" ? isHomePlace(v) : Object.hasOwn(options, v))))];
         if (kept.length)
             out[question] = kept;
     }
@@ -921,7 +952,7 @@ function normaliseIndianMobile(input) {
         return `+91${digits.slice(1)}`;
     return null;
 }
-  return { REF_PATTERN, INTAKE_SOURCES, WEB_SOURCE, WHATSAPP_SOURCE, isSubmissionSource, INTAKE_LOCALES, isIntakeLocale, LEGACY_SOURCE_LOCALES, INTAKE_CLUSTERS, isIntakeCluster, PAGE_PATH_PATTERN, MAX_PAGE_PATH_LENGTH, isPagePath, INTAKE_CHANNELS, AGENT_LANGUAGE_SOURCES, MAX_AGENT_NAME_LENGTH, JOB_ROLES, JOB_ROLE_SLUGS, isJobRole, JOB_HUBS, JOB_HUB_SLUGS, isJobHub, INTAKE_FORMS, INTAKE_FORM_KEYS, MAX_APPLICANT_NAME_LENGTH, HOME_STATES, HOME_CITIES, homeStateOf, QUICK_ANSWERS, AREA_CLUSTERS, FORMLESS_AREAS, submissionCluster, QUICK_QUESTIONS, cleanQuickAnswers, ATTACHMENT_KINDS, ATTACHMENT_MIME, INTAKE_LIMITS, attachmentKeyPrefix, isAttachmentKeyFor, normaliseIndianMobile };
+  return { REF_PATTERN, INTAKE_SOURCES, WEB_SOURCE, WHATSAPP_SOURCE, isSubmissionSource, INTAKE_LOCALES, isIntakeLocale, LEGACY_SOURCE_LOCALES, INTAKE_CLUSTERS, isIntakeCluster, PAGE_PATH_PATTERN, MAX_PAGE_PATH_LENGTH, isPagePath, INTAKE_CHANNELS, AGENT_LANGUAGE_SOURCES, MAX_AGENT_NAME_LENGTH, JOB_ROLES, JOB_ROLE_SLUGS, isJobRole, JOB_HUBS, JOB_HUB_SLUGS, isJobHub, INTAKE_FORMS, INTAKE_FORM_KEYS, MAX_APPLICANT_NAME_LENGTH, HOME_STATES, HOME_CITIES, homeStateOf, HOME_PLACE_PATTERN, MAX_HOME_LENGTH, homeSlug, isHomePlace, homeName, homeLabel, QUICK_ANSWERS, AREA_CLUSTERS, FORMLESS_AREAS, submissionCluster, QUICK_QUESTIONS, cleanQuickAnswers, ATTACHMENT_KINDS, ATTACHMENT_MIME, INTAKE_LIMITS, attachmentKeyPrefix, isAttachmentKeyFor, normaliseIndianMobile };
 })();
 
 // packages/contracts/src/openings.ts
@@ -1151,9 +1182,8 @@ function clusters(c) {
     return unique([...(c.person_clusters ?? []), c.cluster].map(clusterValue));
 }
 function homeAreaText(id) {
-    const home = QUICK_ANSWERS.home;
     const area = QUICK_ANSWERS.area;
-    return Object.hasOwn(home, id) ? home[id] : Object.hasOwn(area, id) ? area[id] : id;
+    return homeLabel(id) ?? (Object.hasOwn(area, id) ? area[id] : id);
 }
 function personFields(c, existing) {
     const has = (field) => existing && existing[field] !== null && existing[field] !== undefined && existing[field] !== "";

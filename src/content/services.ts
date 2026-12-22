@@ -1,5 +1,5 @@
 /**
- * The /services hub beyond its three service rows (src/content/service-pages.ts):
+ * The /services hub beyond its service rows (src/content/service-pages.ts):
  * the sites we staff, what to send for a quotation and how a deployment
  * starts. llms-full.txt reads them too. The worked manday rate comes from
  * src/content/manday-cost.ts.

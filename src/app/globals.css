@@ -797,6 +797,23 @@ a:hover > svg {
 .capability-row:hover {
   color: var(--gold-700);
 }
+/* /services: city pages under the service rows, on the rows' two columns. */
+.svc-cities {
+  display: grid;
+  gap: 24px 40px;
+  margin-top: 48px;
+}
+@media (min-width: 701px) {
+  .svc-cities {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    column-gap: 70px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .svc-cities {
+    column-gap: 35px;
+  }
+}
 .capability-row h2,
 .capability-row h3 {
   font-size: clamp(25px, 2.3vw, 34px);

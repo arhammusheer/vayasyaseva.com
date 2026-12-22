@@ -116,7 +116,7 @@ export function ServiceMarketPage({ page }: { page: ServiceMarketCopy }) {
               </ul>
             </nav>
             {others.length > 0 && (
-              <nav aria-label={`$Housekeeping services in other cities`} className="mt-8">
+              <nav aria-label="Housekeeping services in other cities" className="mt-8">
                 <p className="text-sm text-muted-foreground">Housekeeping services in other cities</p>
                 <ul className="link-row mt-2">
                   {others.map((m) => (

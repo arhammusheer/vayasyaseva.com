@@ -112,7 +112,7 @@ Business pages were cut to one job each. These claims left the site, or now live
 - "Registration documents available for your review", the EPF, ESIC, GST and MSME "Registered" rows (home band, /about, /compliance) and the contact page's three assurances: cut. /about shows the numbers; /compliance has one EPF and ESIC line.
 - Onboarding ("we put each worker on our payroll with identity documents…") and "Your reviews and audits" on /compliance: folded into the four record rows.
 - The payroll paragraph on /about, /compliance, /haridwar-sidcul and the service landings, and the agency FAQ on those pages: cut (home only).
-- Data entry and ERP operators, civil works, fabrication, machinery maintenance, equipment and tools, and seasonal ramp-up as services: cut from /services, with the unlinked rows. Seasonal peaks stay a factory-landing FAQ; materials and equipment a housekeeping FAQ.
+- Data entry and ERP operators, civil works, fabrication, machinery maintenance, equipment and tools, and seasonal ramp-up as services: cut from /services, with the unlinked rows. Out of the organisation's structured data (`knowsAbout`) too since 22 December 2026. Seasonal peaks stay a factory-landing FAQ; materials and equipment a housekeeping FAQ.
 - "Not legal advice" on /minimum-wages/how-we-check: cut (Terms 2.2 covers it).
 - "Every shift is 8 hours" hint on the crew form: cut (the form's shift question remains).
 - Retired with their pages: /industries (sector blurbs, staffing patterns, FAQ), /how-we-operate (four stages), /services/contract-labour in three languages and /services/warehouse-labour, and the Hinglish service landings. Each 308s to its successor.

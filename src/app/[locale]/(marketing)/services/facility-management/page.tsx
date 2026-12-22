@@ -1,11 +1,13 @@
 import { ServiceLanding, serviceLandingMetadata } from "@/components/layout/service-landing";
-import { facilityPage } from "@/content/service-pages";
+import { getServicePage } from "@/content/service-pages";
 import { localeParams } from "@/lib/i18n";
+
+const page = getServicePage("facility-management");
 
 export const dynamicParams = false;
 export const generateStaticParams = localeParams("/services/facility-management");
-export const metadata = serviceLandingMetadata(facilityPage);
+export const metadata = serviceLandingMetadata(page);
 
 export default function FacilityManagementPage() {
-  return <ServiceLanding page={facilityPage} />;
+  return <ServiceLanding page={page} />;
 }

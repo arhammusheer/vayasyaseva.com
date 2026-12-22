@@ -15,7 +15,7 @@ const fingerprint = (copy) => createHash("sha256").update(JSON.stringify(copy)).
 export async function currentPageContent() {
   const { pageEntries } = await importTs("src/content/registry/index.ts");
   const { locationPages } = await importTs("src/content/locations/index.ts");
-  const { servicePages, facilityPage } = await importTs("src/content/service-pages.ts");
+  const { servicePages } = await importTs("src/content/service-pages.ts");
   const { serviceMarketPages, serviceMarketPath } = await importTs("src/content/service-markets.ts");
   const { pfEsiConsultants } = await importTs("src/content/compliance-consultants.ts");
   const { ptStates } = await importTs("src/content/pt/index.ts");
@@ -35,7 +35,7 @@ export async function currentPageContent() {
 
   const copy = new Map([
     ...locationPages,
-    ...[...servicePages, facilityPage].map((p) => [`/services/${p.slug}`, p]),
+    ...servicePages.map((p) => [`/services/${p.slug}`, p]),
     ...serviceMarketPages.map((p) => [serviceMarketPath(p.service, p.market), p]),
     [pfEsiConsultants.path, pfEsiConsultants],
     ...Object.values(ptStates).map((d) => [`/professional-tax/${d.slug}`, d]),

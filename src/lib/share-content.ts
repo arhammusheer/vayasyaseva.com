@@ -20,10 +20,9 @@ export const shareKey = (path: string, locale: Locale, variant = "") => `${local
 
 const COMMON: Record<string, { heading: string; description: string }> = {
   "/": { heading: "Workforce.\nWith care.", description: "Contract labour and industrial services, with the workers on our payroll." },
-  "/services": { heading: "Contract labour for factories,\nwarehouses and facilities.", description: "Factory, loading and unloading, and housekeeping workers, and how an engagement runs." },
+  "/services": { heading: "Contract labour for factories,\nwarehouses and facilities.", description: "Factory, loading, housekeeping and facility management staff, and how the rate is built." },
   "/about": { heading: "People at the heart\nof work.", description: "Meet Vayasya Seva: a contract labour and industrial services company." },
   "/faq": { heading: "Questions,\nanswered.", description: "Pricing, manpower, payroll and compliance: what buyers ask us most." },
-  "/services/facility-management": { heading: "Facility management\nservices.", description: "Housekeeping, washroom, pantry and gardening staff for factories and offices." },
   "/compliance/pf-esi-consultants-bengaluru": { heading: "PF and ESI consultants\nin Bengaluru.", description: "For companies: registration, monthly returns, pending dues and notices." },
   "/compliance": { heading: "Labour compliance:\nthe records we keep.", description: "Registers, payroll, EPF, ESIC, PT and LWF for every worker on your site." },
   "/vayasya-setu": { heading: "Vayasya Setu.", description: "Attendance, wage and challan records for your site, each month." },

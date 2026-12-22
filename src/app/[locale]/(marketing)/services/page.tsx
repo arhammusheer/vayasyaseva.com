@@ -7,6 +7,9 @@ import { RuledRows } from "@/components/sections/ruled-rows";
 import { CtaBlock } from "@/components/sections/cta-block";
 import { JsonLd, webPageSchema, breadcrumbSchema, servicePageSchema } from "@/lib/structured-data";
 import { servicePages } from "@/content/service-pages";
+import { COMPLIANCE_SERVICE } from "@/content/compliance";
+import { CONSULTANTS_PATH } from "@/content/compliance-consultants";
+import { serviceMarketLinks } from "@/components/pages/service-market";
 import { DEPLOYMENT_STEPS, QUOTATION_ITEMS, SITES } from "@/content/services";
 import { rateStates } from "@/content/manday-cost";
 import { RateState } from "@/components/sections/rate-state";
@@ -19,7 +22,7 @@ export const generateStaticParams = localeParams("/services");
 
 const TITLE = "Contract Labour Services: Roles, Rates, Quotation";
 const DESCRIPTION =
-  "Factory, loading and housekeeping workers on contract: the roles, how a manday rate is built, line by line, and what to send for a manpower supply quotation.";
+  "Factory, loading, housekeeping and facility management staff on contract: how a manday rate is built, and what to send for a manpower supply quotation.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -34,6 +37,11 @@ export const metadata = pageMetadata({
  * visitor context, .ctx-rate in src/context/css.ts), and can change it.
  */
 const FIXED_RATE = "HR";
+
+const CITY_PAGES = [
+  { label: "Housekeeping and facility management in", links: serviceMarketLinks("housekeeping") },
+  { label: "PF and ESI consultants in", links: [{ href: CONSULTANTS_PATH, name: "Bengaluru" }] },
+];
 
 /** The services hub: what we supply, the sites, how the rate is built, what to send for a quotation, and how deployment starts. */
 export default function ServicesPage() {
@@ -74,6 +82,28 @@ export default function ServicesPage() {
                 <p>{s.summary}</p>
                 <ArrowUpRight size={24} aria-hidden="true" />
               </Link>
+            ))}
+            <Link className="capability-row" href={COMPLIANCE_SERVICE.href}>
+              <h2>{COMPLIANCE_SERVICE.name}</h2>
+              <p>{COMPLIANCE_SERVICE.summary}</p>
+              <ArrowUpRight size={24} aria-hidden="true" />
+            </Link>
+          </div>
+          {/* The services with a page of their own for a city. */}
+          <div className="svc-cities">
+            {CITY_PAGES.map((s) => (
+              <nav key={s.label} aria-label={`${s.label} by city`}>
+                <p className="text-sm text-muted-foreground">{s.label}</p>
+                <ul className="link-row mt-2">
+                  {s.links.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="text-link">
+                        {l.name} <ArrowRight size={18} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             ))}
           </div>
         </div>

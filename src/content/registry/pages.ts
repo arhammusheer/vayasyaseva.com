@@ -405,7 +405,7 @@ export const pageEntries: readonly PageEntry[] = [
         priority: 0.8,
       }) satisfies PageEntry,
   ),
-  // The soft half of facility management, on the housekeeping teams (src/content/service-pages.ts facilityPage).
+  // The soft half of facility management, on the housekeeping teams (src/content/service-pages.ts).
   { path: "/services/facility-management", kind: "service", audience: "business", locales: EN, parent: "/services", updated: BENGALURU_SEARCH, changeFrequency: "monthly", priority: 0.8 },
   // Housekeeping by market (owner direction, 24 Nov 2026): the one service with city-level search demand (src/content/service-markets.ts).
   ...["delhi-ncr", "bengaluru", "hyderabad", "dehradun"].map(

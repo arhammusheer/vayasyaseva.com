@@ -138,7 +138,7 @@ export function ServiceLanding({ page }: { page: ServiceLandingContent }) {
         </div>
       </Section>
       <Guide guide={page.guide} />
-      <FaqSection items={page.faqs.slice(0, SHOWN)} open more={{ href: faqHref(page.slug === "facility-management" ? "housekeeping" : page.slug), label: "More questions" }} />
+      <FaqSection items={page.faqs.slice(0, SHOWN)} open more={{ href: faqHref(page.slug), label: "More questions" }} />
       <nav aria-label="Next service" className="service-next">
         <div className="site-shell">
           <Link href={`/services/${next.slug}`}>

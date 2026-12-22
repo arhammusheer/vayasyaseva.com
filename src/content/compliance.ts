@@ -27,6 +27,13 @@ export const COMPLIANCE_HELP = {
   label: "Get compliance help",
 };
 
+/** The same service as a row on /services, for the company's own employees. */
+export const COMPLIANCE_SERVICE = {
+  name: "Statutory compliance",
+  summary: "PF, ESI, PT and LWF help for your own employees.",
+  href: "/compliance#help",
+};
+
 /**
  * Where a state page's "Any compliance pending?" line goes: the city's own
  * page where there is one, else the enquiry form.

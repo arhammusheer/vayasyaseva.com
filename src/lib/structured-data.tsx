@@ -53,11 +53,9 @@ export const knowsAbout = [
   "Contract labour for factories",
   "Industrial manpower supply",
   "Warehouse and logistics labour",
-  "Housekeeping and facility services",
-  "Data entry operators (DEO) for ERP and SAP",
-  "Civil works for industrial sites",
-  "Fabrication and installation",
-  "Machinery maintenance",
+  "Loading and unloading labour",
+  "Housekeeping services for factories and offices",
+  "Facility management soft services",
   "EPF and ESIC compliance for contract workers",
 ];
 

@@ -34,7 +34,7 @@ export interface ServiceLandingContent {
 }
 
 /**
- * The three service landings, English only, in sibling order: each page's
+ * The four service landings, English only, in sibling order: each page's
  * "Next" link is the one after it (the last wraps to the first). Each page
  * says what is particular to it; the engagement steps live on /services, the
  * records on /compliance and the contractor line on home.
@@ -254,83 +254,78 @@ export const servicePages: ServiceLandingContent[] = [
       },
     ],
   },
-];
-
-/**
- * /services/facility-management (owner, 22 Dec 2026): buyers search "facility
- * management services" more than any other service we staff. The people are
- * the housekeeping landing's, so it is not a fourth service: it stays out of
- * `servicePages` (home, /services, /faq). It says which half of facility
- * management we take and names what we don't supply.
- */
-export const facilityPage: ServiceLandingContent = {
-  slug: "facility-management",
-  name: "Facility management",
-  summary: "Soft services: housekeeping, washroom upkeep, pantry and gardening.",
-  metaTitle: "Facility Management Services for Factories, Offices",
-  description:
-    "Facility management services for factories, offices and campuses: housekeeping, pantry, washroom and gardening staff with supervisor, billed on manday basis.",
-  heading: "Facility management services for factories and offices.",
-  lede: "We deploy housekeeping, pantry, washroom and gardening staff at factories, corporate offices and campuses, along with our supervisor.",
-  jobs: { role: "housekeeping", label: "Housekeeping jobs" },
-  rolesHeading: "Scope of work.",
-  roles: [
-    { name: "Housekeeping services", task: "Daily sweeping, mopping and dusting of shopfloor, offices, staircases and common areas." },
-    { name: "Washroom upkeep", task: "Cleaning in every shift, and refilling of consumables." },
-    { name: "Pantry and canteen", task: "Serving, table clearing and cleaning of counters." },
-    { name: "Gardening", task: "Watering, trimming and upkeep of lawns and outdoor areas." },
-    { name: "Facility helpers", task: "Small upkeep work inside the premises." },
-  ],
-  planning:
-    "Your admin team gets one supervisor as the single point of contact, and one monthly bill for all staff. Share the area in sq ft, shift timings and hygiene standards, and we will suggest the headcount for each shift.",
-  guide: {
-    id: "soft-and-hard-services",
-    heading: "Difference between soft services and hard services.",
-    intro: "A facility management company may provide soft services, hard services or both. We provide soft services, and coordinate with your vendor for hard services.",
-    head: ["", "Soft services", "Hard services"],
-    rows: [
-      ["Meaning", "Cleaning and upkeep of the premises", "Technical maintenance of equipment"],
-      ["Scope", "Housekeeping, washrooms, pantry, gardening", "Electrical, HVAC, plumbing, lifts, DG sets"],
-      ["Billing", "Manday rate, as per attendance", "Annual Maintenance Contract (AMC)"],
-      ["Provided by", "Vayasya Seva", "Your technical vendor"],
+  // Facility management (owner, 22 Dec 2026): buyers search it more than any
+  // other service we staff. The people are the housekeeping landing's; this
+  // page says which half of facility management we take and what we don't.
+  {
+    slug: "facility-management",
+    name: "Facility management",
+    summary: "Soft services: housekeeping, washroom upkeep, pantry and gardening.",
+    metaTitle: "Facility Management Services for Factories, Offices",
+    description:
+      "Facility management services for factories, offices and campuses: housekeeping, pantry, washroom and gardening staff with supervisor, billed on manday basis.",
+    heading: "Facility management services for factories and offices.",
+    lede: "We deploy housekeeping, pantry, washroom and gardening staff at factories, corporate offices and campuses, along with our supervisor.",
+    jobs: { role: "housekeeping", label: "Housekeeping jobs" },
+    rolesHeading: "Scope of work.",
+    roles: [
+      { name: "Housekeeping services", task: "Daily sweeping, mopping and dusting of shopfloor, offices, staircases and common areas." },
+      { name: "Washroom upkeep", task: "Cleaning in every shift, and refilling of consumables." },
+      { name: "Pantry and canteen", task: "Serving, table clearing and cleaning of counters." },
+      { name: "Gardening", task: "Watering, trimming and upkeep of lawns and outdoor areas." },
+      { name: "Facility helpers", task: "Small upkeep work inside the premises." },
     ],
-    note: "Many companies count security guards under soft services. Guards can be supplied only by an agency with a PSARA licence, which we do not have.",
+    planning:
+      "Your admin team gets one supervisor as the single point of contact, and one monthly bill for all staff. Share the area in sq ft, shift timings and hygiene standards, and we will suggest the headcount for each shift.",
+    guide: {
+      id: "soft-and-hard-services",
+      heading: "Difference between soft services and hard services.",
+      intro: "A facility management company may provide soft services, hard services or both. We provide soft services, and coordinate with your vendor for hard services.",
+      head: ["", "Soft services", "Hard services"],
+      rows: [
+        ["Meaning", "Cleaning and upkeep of the premises", "Technical maintenance of equipment"],
+        ["Scope", "Housekeeping, washrooms, pantry, gardening", "Electrical, HVAC, plumbing, lifts, DG sets"],
+        ["Billing", "Manday rate, as per attendance", "Annual Maintenance Contract (AMC)"],
+        ["Provided by", "Vayasya Seva", "Your technical vendor"],
+      ],
+      note: "Many companies count security guards under soft services. Guards can be supplied only by an agency with a PSARA licence, which we do not have.",
+    },
+    faqs: [
+      {
+        question: "Do you provide integrated facility management services?",
+        answer:
+          "No, we provide only soft services. Technical maintenance and security have to be given to separate vendors, and our supervisor coordinates with them at the site.",
+        category: "operations",
+      },
+      {
+        question: "How are facility management charges calculated?",
+        answer:
+          "On manday basis. The rate includes wages, EPF and ESIC as applicable, and our service charge. The bill is raised every month as per attendance, with GST extra. Cleaning materials and machines can be included, if required.",
+        link: { href: "/services#manday-rate", label: "Manday rate calculation" },
+        category: "commercial",
+      },
+      {
+        question: "What is the minimum manpower requirement?",
+        answer:
+          "Around 20 workers in 8-hour shifts, for three months or more. Housekeeping, pantry, washroom and gardening staff are all counted in this.",
+        category: "commercial",
+      },
+      {
+        question: "Is office cleaning included?",
+        answer:
+          "Yes, daily office cleaning is done by the staff deployed at your premises. We do not take one-time deep cleaning or home cleaning.",
+        category: "operations",
+      },
+      {
+        question: "In which cities do you provide facility management services?",
+        answer:
+          "Bengaluru, Delhi NCR, Hyderabad and Visakhapatnam, and across Punjab and Uttarakhand. For any other location, share the site address and we will confirm whether we can deploy staff there.",
+        link: { href: "/locations", label: "Locations" },
+        category: "commercial",
+      },
+    ],
   },
-  faqs: [
-    {
-      question: "Do you provide integrated facility management services?",
-      answer:
-        "No, we provide only soft services. Technical maintenance and security have to be given to separate vendors, and our supervisor coordinates with them at the site.",
-      category: "operations",
-    },
-    {
-      question: "How are facility management charges calculated?",
-      answer:
-        "On manday basis. The rate includes wages, EPF and ESIC as applicable, and our service charge. The bill is raised every month as per attendance, with GST extra. Cleaning materials and machines can be included, if required.",
-      link: { href: "/services#manday-rate", label: "Manday rate calculation" },
-      category: "commercial",
-    },
-    {
-      question: "What is the minimum manpower requirement?",
-      answer:
-        "Around 20 workers in 8-hour shifts, for three months or more. Housekeeping, pantry, washroom and gardening staff are all counted in this.",
-      category: "commercial",
-    },
-    {
-      question: "Is office cleaning included?",
-      answer:
-        "Yes, daily office cleaning is done by the staff deployed at your premises. We do not take one-time deep cleaning or home cleaning.",
-      category: "operations",
-    },
-    {
-      question: "In which cities do you provide facility management services?",
-      answer:
-        "Bengaluru, Delhi NCR, Hyderabad and Visakhapatnam, and across Punjab and Uttarakhand. For any other location, share the site address and we will confirm whether we can deploy staff there.",
-      link: { href: "/locations", label: "Locations" },
-      category: "commercial",
-    },
-  ],
-};
+];
 
 export function getServicePage(slug: string) {
   const page = servicePages.find((p) => p.slug === slug);

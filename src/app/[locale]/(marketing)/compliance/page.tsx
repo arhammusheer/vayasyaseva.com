@@ -106,7 +106,7 @@ export default function CompliancePage() {
           </div>
         </div>
       </Section>
-      <Section id="help" variant="subtle">
+      <Section id="help" variant="subtle" className="scroll-mt-20">
         <div className="biz-split">
           <h2 className="text-4xl font-medium">{COMPLIANCE_HELP.heading}</h2>
           <div>

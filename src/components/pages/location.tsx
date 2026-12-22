@@ -25,22 +25,23 @@ import { businessPhone, businessPhoneHref } from "@/content/business-contact";
 import { rupees, unskilledCost } from "@/content/manday-cost";
 import { DEPLOYMENT_STEPS } from "@/content/services";
 import { servicePages } from "@/content/service-pages";
+import { CONSULTANTS_PATH } from "@/content/compliance-consultants";
 import { formatDate } from "@/content/wages";
 
 const pathOf = (p: LocationCopy) => (p.estate ? estatePath(p.cluster, p.estate) : locationPath(p.cluster));
 
-const SERVICE_HREFS = ["/services/factory-labour", "/services/loading-unloading-labour", "/services/housekeeping"] as const;
+const SERVICE_HREFS = ["/services/factory-labour", "/services/loading-unloading-labour", "/services/housekeeping", "/services/facility-management"] as const;
 
 /**
  * The page's own words in each language a location page can have. The
  * service landings and /faq are English, so their links say so elsewhere.
  */
-const UI: Partial<Record<Locale, { crew: string; seeker: string; clients: string; servicesLabel: string; services: readonly [string, string, string]; faqHeading: string; moreFaqs: string; and: string; areasLabel: string }>> = {
-  "en-IN": { areasLabel: "Areas we cover", crew: "Request manpower", seeker: "Looking for work?", clients: "Our experience includes work with", servicesLabel: "What we supply", services: ["Factory labour", "Loading and unloading", "Housekeeping and gardening"], faqHeading: "Questions.", moreFaqs: "More questions", and: "and" },
-  "hi-IN": { areasLabel: "इलाके जहाँ हम काम करते हैं", crew: "कामगार माँगें", seeker: "काम चाहिए?", clients: "इनके साथ काम का अनुभव", servicesLabel: "हमारी टीमें (अंग्रेज़ी में)", services: ["फ़ैक्टरी लेबर", "लोडिंग और अनलोडिंग", "हाउसकीपिंग और गार्डनिंग"], faqHeading: "सवाल।", moreFaqs: "और सवाल (अंग्रेज़ी में)", and: "और" },
-  "hi-Latn-IN": { areasLabel: "Ilaake jahan hum kaam karte hain", crew: "Workers maangein", seeker: "Kaam chahiye?", clients: "Hamare experience mein inke saath kaam", servicesLabel: "Hamari teams (English mein)", services: ["Factory labour", "Loading aur unloading", "Housekeeping aur grounds"], faqHeading: "Sawaal.", moreFaqs: "Aur sawaal (English)", and: "aur" },
-  "pa-IN": { areasLabel: "ਇਲਾਕੇ ਜਿੱਥੇ ਅਸੀਂ ਕੰਮ ਕਰਦੇ ਹਾਂ", crew: "ਕਾਮੇ ਮੰਗੋ", seeker: "ਕੰਮ ਚਾਹੀਦਾ ਹੈ?", clients: "ਸਾਡੇ ਤਜਰਬੇ ਵਿੱਚ ਇਨ੍ਹਾਂ ਨਾਲ ਕੰਮ ਸ਼ਾਮਲ ਹੈ", servicesLabel: "ਸਾਡੀਆਂ ਟੀਮਾਂ (ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ)", services: ["ਫ਼ੈਕਟਰੀ ਲੇਬਰ", "ਲੋਡਿੰਗ ਅਤੇ ਅਨਲੋਡਿੰਗ", "ਹਾਊਸਕੀਪਿੰਗ ਅਤੇ ਗਰਾਊਂਡ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ"], faqHeading: "ਸਵਾਲ।", moreFaqs: "ਹੋਰ ਸਵਾਲ (English)", and: "ਅਤੇ" },
-  "te-IN": { areasLabel: "మేము పనిచేసే ప్రాంతాలు", crew: "వర్కర్ల కోసం అడగండి", seeker: "పని కావాలా?", clients: "వీరితో పనిచేసిన అనుభవం మాకు ఉంది", servicesLabel: "మేము ఇచ్చే టీమ్‌లు (English)", services: ["ఫ్యాక్టరీ లేబర్", "లోడింగ్, అన్‌లోడింగ్", "హౌస్‌కీపింగ్, గార్డెనింగ్"], faqHeading: "ప్రశ్నలు.", moreFaqs: "మరిన్ని ప్రశ్నలు (English)", and: "మరియు" },
+const UI: Partial<Record<Locale, { crew: string; seeker: string; clients: string; servicesLabel: string; services: readonly [string, string, string, string]; faqHeading: string; moreFaqs: string; and: string; areasLabel: string }>> = {
+  "en-IN": { areasLabel: "Areas we cover", crew: "Request manpower", seeker: "Looking for work?", clients: "Our experience includes work with", servicesLabel: "Our services", services: ["Factory labour", "Loading and unloading", "Housekeeping and gardening", "Facility management"], faqHeading: "Questions.", moreFaqs: "More questions", and: "and" },
+  "hi-IN": { areasLabel: "इलाके जहाँ हम काम करते हैं", crew: "कामगार माँगें", seeker: "काम चाहिए?", clients: "इनके साथ काम का अनुभव", servicesLabel: "हमारी टीमें (अंग्रेज़ी में)", services: ["फ़ैक्टरी लेबर", "लोडिंग और अनलोडिंग", "हाउसकीपिंग और गार्डनिंग", "फ़ैसिलिटी मैनेजमेंट"], faqHeading: "सवाल।", moreFaqs: "और सवाल (अंग्रेज़ी में)", and: "और" },
+  "hi-Latn-IN": { areasLabel: "Ilaake jahan hum kaam karte hain", crew: "Workers maangein", seeker: "Kaam chahiye?", clients: "Hamare experience mein inke saath kaam", servicesLabel: "Hamari teams (English mein)", services: ["Factory labour", "Loading aur unloading", "Housekeeping aur grounds", "Facility management"], faqHeading: "Sawaal.", moreFaqs: "Aur sawaal (English)", and: "aur" },
+  "pa-IN": { areasLabel: "ਇਲਾਕੇ ਜਿੱਥੇ ਅਸੀਂ ਕੰਮ ਕਰਦੇ ਹਾਂ", crew: "ਕਾਮੇ ਮੰਗੋ", seeker: "ਕੰਮ ਚਾਹੀਦਾ ਹੈ?", clients: "ਸਾਡੇ ਤਜਰਬੇ ਵਿੱਚ ਇਨ੍ਹਾਂ ਨਾਲ ਕੰਮ ਸ਼ਾਮਲ ਹੈ", servicesLabel: "ਸਾਡੀਆਂ ਟੀਮਾਂ (ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ)", services: ["ਫ਼ੈਕਟਰੀ ਲੇਬਰ", "ਲੋਡਿੰਗ ਅਤੇ ਅਨਲੋਡਿੰਗ", "ਹਾਊਸਕੀਪਿੰਗ ਅਤੇ ਗਰਾਊਂਡ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ", "ਫ਼ੈਸਿਲਿਟੀ ਮੈਨੇਜਮੈਂਟ"], faqHeading: "ਸਵਾਲ।", moreFaqs: "ਹੋਰ ਸਵਾਲ (English)", and: "ਅਤੇ" },
+  "te-IN": { areasLabel: "మేము పనిచేసే ప్రాంతాలు", crew: "వర్కర్ల కోసం అడగండి", seeker: "పని కావాలా?", clients: "వీరితో పనిచేసిన అనుభవం మాకు ఉంది", servicesLabel: "మేము ఇచ్చే టీమ్‌లు (English)", services: ["ఫ్యాక్టరీ లేబర్", "లోడింగ్, అన్‌లోడింగ్", "హౌస్‌కీపింగ్, గార్డెనింగ్", "ఫెసిలిటీ మేనేజ్‌మెంట్"], faqHeading: "ప్రశ్నలు.", moreFaqs: "మరిన్ని ప్రశ్నలు (English)", and: "మరియు" },
 };
 const uiIn = (locale: Locale) => UI[locale] ?? UI["en-IN"]!;
 
@@ -384,6 +385,14 @@ export function LocationPage({ page: source, locale = "en-IN" }: { page: Locatio
                   </li>
                   );
                 })}
+                {/* The city's own compliance page. */}
+                {locale === "en-IN" && page.cluster === "bengaluru" && (
+                  <li>
+                    <Link href={CONSULTANTS_PATH} className="text-link">
+                      PF and ESI consultants <ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
+                  </li>
+                )}
               </ul>
             </nav>
             <StateReference market={jobsMarket} locale={locale} />

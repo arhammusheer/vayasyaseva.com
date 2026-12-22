@@ -74,8 +74,8 @@ export const serviceMarketPages: ServiceMarketCopy[] = [
     service: "housekeeping",
     market: "bengaluru",
     name: "Bengaluru",
-    // Facility management is Bengaluru's largest buyer search (~5,900 a month
-    // in the cluster, Keyword Planner 21 Dec 2026); we offer its soft
+    // Facility management is Bengaluru's largest buyer search
+    // (Keyword Planner, 21 Dec 2026); we offer its soft
     // services only, so the page says so and names what we don't do.
     metaTitle: "Housekeeping, Facility Management Services in Bangalore",
     description: "Housekeeping services in Bangalore for factories, offices and tech parks: daily office cleaning, pantry, washroom and gardening staff with our supervisor.",

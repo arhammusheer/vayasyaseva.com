@@ -54,6 +54,13 @@ export type HolidayList = {
   restrictedCount?: number;
   /** The notification's own remarks (how many restricted holidays may be taken, days left out for falling on a Sunday), each sentence one point under the list. */
   restrictedNote?: string;
+  /**
+   * Where the list carries the courts' own days (kind "court"): the court's
+   * calendar they are read from, and who is credited for them, linked in
+   * the small line under the list (owner, 25 Dec 2026: the one publisher these
+   * pages name, since they gave us the idea).
+   */
+  courts?: { sourceId: string; credit: { name: string; href: string } };
   /** At least two, each agreeing date for date with `holidays` (content:check C16). */
   secondary: HolidaySecondary[];
 };
@@ -61,13 +68,15 @@ export type HolidayList = {
 /**
  * One day in the list. `kind`: a public (gazetted or general) holiday, a
  * restricted or optional one, or a Negotiable Instruments Act holiday that
- * closes banks only. `only`: the province, district or group it is for,
+ * closes banks only, or a day only the courts close (Delhi, 25 Dec 2026),
+ * which stays out of every count like a bank's. `to`: the last day, for a
+ * court vacation. `only`: the province, district or group it is for,
  * where not the whole state ("Jammu Province"), shown as "Jammu Province
  * only" and left out of the count. `note`: any other small print.
  * `undeclared`: a festival the notification names but does not count, since
  * the day is already off (Kerala's Sundays and second Saturdays).
  */
-export type HolidayEntry = { date: string; name: string; only?: string; note?: string; undeclared?: true; kind: "public" | "restricted" | "bank" };
+export type HolidayEntry = { date: string; to?: string; name: string; only?: string; note?: string; undeclared?: true; kind: "public" | "restricted" | "bank" | "court" };
 
 export type HolidayStateDetail = {
   slug: string;

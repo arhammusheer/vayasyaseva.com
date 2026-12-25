@@ -258,6 +258,9 @@ export function reduceDocument({ body, ...res }) {
 
 const PDF_URL = /\.pdf(?:$|[?#])/i;
 
+/** The title of a firewall's or server's error page sent with a 200 (labour.rajasthan.gov.in, 25 Dec 2026: 730 bytes titled "Error"). */
+const ERROR_PAGE = /<title>\s*(?:error|request rejected|access denied|forbidden|not found|service unavailable|attention required|(?:403|404|50[0-4])\b)[^<]{0,40}<\/title>/i;
+
 /**
  * A 200 response that is not the source: a firewall, captcha or maintenance
  * page. It counts as a failed fetch (towards the 3-day alert), not a change,
@@ -268,6 +271,7 @@ function implausible(target, res, prev, links, allCount) {
     const wasPdf = prev?.sha256 ? (prev.pdf ?? prev.pages != null) : PDF_URL.test(target.url);
     const isPdf = (res.head ?? res.body).subarray(0, 1024).includes("%PDF-");
     if (wasPdf && !isPdf) return /text\/html/i.test(res.contentType ?? "") ? "an HTML page instead of the PDF" : "not a PDF any more";
+    if (!isPdf && ERROR_PAGE.test((res.head ?? res.body).subarray(0, 1024).toString("utf8"))) return "an error page instead of the source";
     return null;
   }
   const before = prev?.allCount ?? (prev?.links && !target.match ? prev.links.length : null);

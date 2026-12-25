@@ -530,7 +530,9 @@ documents of states with no wage dataset. Those sit under the registry's
   new one is here, and it must be https);
 - `listings` and `pages`: where a NEW notification would first appear: each
   state's tax or welfare board notifications page, and each government's
-  holiday orders page. A new matching link or line alerts like a wage
+  holiday orders page. A web page is watched as a `page` by its own lines,
+  not as a `document`: its form tokens change its hash on every request. An
+  error page sent with a 200 counts as a failed load. A new matching link or line alerts like a wage
   listing. Wage states keep their own PT and LWF watchers under
   `states.<slug>`.
 

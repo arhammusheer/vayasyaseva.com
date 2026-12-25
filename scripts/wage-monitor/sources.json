@@ -496,11 +496,6 @@
           "url": "https://gst.karnataka.gov.in/Othertaxlaws/PTRULES27012020ason31032019.pdf",
           "name": "Karnataka Tax on Professions Rules, 1976",
           "topic": "pt"
-        },
-        {
-          "url": "https://www.teamleaseregtech.com/updates/article/24991/karnataka-govt-exempted-certain-taxes-payable-under-the-karnataka-tax/",
-          "name": "Karnataka PT exemptions, notification FD 09 CPT 2023 (TeamLease RegTech summary)",
-          "topic": "pt"
         }
       ],
       "pages": [
@@ -523,6 +518,12 @@
           "topic": "lwf",
           "match": "gazet|notification|contribut|amend|commence|ಅಧಿಸೂಚನೆ|ವಂತಿಗೆ",
           "ignore": "\\bago\\b"
+        },
+        {
+          "url": "https://www.teamleaseregtech.com/updates/article/24991/karnataka-govt-exempted-certain-taxes-payable-under-the-karnataka-tax/",
+          "name": "Karnataka PT exemptions, notification FD 09 CPT 2023 (TeamLease RegTech summary)",
+          "topic": "pt",
+          "match": "exempt|FD 09 CPT|notification"
         }
       ]
     },
@@ -1618,8 +1619,8 @@
         "topic": "lwf"
       },
       {
-        "url": "https://klwb.karnataka.gov.in/uploads/Contribution%202025%20Press%20Note%20&%20Gazette%20Copy_1765191206.pdf",
-        "name": "Press note: contribution for calendar year 2025, ₹50 worker and ₹100 employer, last date 15 January 2026, online only, 12% and 18% interest",
+        "url": "https://klwb.karnataka.gov.in/uploads/Whatsapp%20Scan%2017%20December%202026%20at%2016_1797508158.pdf",
+        "name": "Press note: contribution for calendar year 2026, ₹50 worker and ₹100 employer, last date 15 January 2027, online only, 12% and 18% interest",
         "topic": "lwf"
       },
       {
@@ -1991,7 +1992,8 @@
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=42/GAZETTE/2010-02/06/2010%20&etype=SPECIAL",
         "name": "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Act, 2010 (H.P. Act No. 13 of 2010), Rajpatra (Extraordinary) of 2 June 2010",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://himachal.nic.in/law/ControlsAsync/ViewFTPFile?qs=KI3gZ53zz1xcHARKd%2FYiMZcuH4f4%2Fj6vN0mnDImosqHRH6iml7oZt2PKZg77UXXRuP94ZmS6I44rzmZhrCtjzDrawDa8QUjh",
@@ -2199,6 +2201,16 @@
         "topic": "holidays"
       },
       {
+        "url": "https://delhihighcourt.nic.in/files/2026-12/calender/calendar_2027.pdf",
+        "name": "High Court of Delhi, calendar for 2027 (High Court and district court holidays and vacations; an image)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://ascent-hr.com/wp-content/uploads/2026/12/Telangana-Rangareddy-Labour-Department_List-of-Holidays-2027.pdf",
+        "name": "Telangana, Rangareddy zone: paid holidays for shops and factories in 2027, Proc. No. F/NFHA-2027(RRZ)/2026 of 17 December 2026 (as AscentHR published it)",
+        "topic": "holidays"
+      },
+      {
         "url": "https://gad.delhi.gov.in/sites/default/files/gad/circulars-orders/holidays_2027_gnctd_1.pdf",
         "name": "Delhi holidays for 2027, GAD F. No. 53/866/GAD/CN/2026/7021-7064 of 11 December 2026 (scan)",
         "topic": "holidays"
@@ -2371,16 +2383,6 @@
       {
         "url": "https://prsindia.org/files/bills_acts/acts_states/rajasthan/1958/Act31of1958RJ.pdf",
         "name": "Rajasthan Shops and Commercial Establishments Act, 1958 with Act 5 of 2026 (PRS)",
-        "topic": "shops"
-      },
-      {
-        "url": "https://labour.rajasthan.gov.in/Notification.aspx",
-        "name": "Rajasthan Labour Department notifications (2019 Amendment Rules, 0 to 10 exemption 2025, women at night 2025)",
-        "topic": "shops"
-      },
-      {
-        "url": "https://labour.rajasthan.gov.in/FeeShop.aspx",
-        "name": "Rajasthan Labour Department: fee for registration under the Shops Act",
         "topic": "shops"
       },
       {
@@ -2772,7 +2774,8 @@
         "url": "https://himachal.gov.in/Content/HtmlPage?qs=LdEF%2BAuYkB4aag6pMJcXvw%3D%3D",
         "name": "HP Government holidays: the General Administration Department's gazetted, restricted and women employees' holidays for 2027 and 2026, on the State Portal",
         "topic": "holidays",
-        "match": "holiday's list of 20\\d\\d|\\d{1,2}\\s*(st|nd|rd|th)\\s*(january|february|march|april|may|june|july|august|september|october|november|december)"
+        "match": "holiday's list of 20\\d\\d|\\d{1,2}\\s*(st|nd|rd|th)\\s*(january|february|march|april|may|june|july|august|september|october|november|december)",
+        "ignore": "^last updated on"
       },
       {
         "url": "https://tripura.gov.in/holidays-list-2026",
@@ -2897,12 +2900,6 @@
         "match": "shops?.*establishment"
       },
       {
-        "url": "https://labour.wb.gov.in/labour_main_api/api/notice-list",
-        "name": "WB Labour Department notice list (JSON API)",
-        "topic": "shops",
-        "match": "Shops ?(&|and) ?Establishment"
-      },
-      {
         "url": "https://labour.delhi.gov.in/labour/delhi-shops-establishments-rules-1954-0",
         "name": "Delhi Shops and Establishments Rules, 1954 (rule 14: registers in Forms G, H and I, notice in Form K, records kept to the end of the following year; rule 15: appointment letters)",
         "topic": "shops",
@@ -2961,6 +2958,18 @@
         "name": "General Administration Department, J&K: order search (cited for Government Order No. 1894-JK(GAD) of 2025, the 2026 holiday list, which opens from its results; watched for whether the search page still loads)",
         "topic": "holidays",
         "match": "search by order subject"
+      },
+      {
+        "url": "https://labour.rajasthan.gov.in/Notification.aspx",
+        "name": "Rajasthan Labour Department notifications (2019 Amendment Rules, 0 to 10 exemption 2025, women at night 2025)",
+        "topic": "shops",
+        "match": "shops?.*commercial|दुकान|^\\d{2}/\\d{2}/20\\d\\d$"
+      },
+      {
+        "url": "https://labour.rajasthan.gov.in/FeeShop.aspx",
+        "name": "Rajasthan Labour Department: fee for registration under the Shops Act",
+        "topic": "shops",
+        "match": "employees?$|life time|\\d{4,6}\\s*/-|penalty|new reg fees"
       }
     ],
     "listings": [
@@ -3145,6 +3154,12 @@
         "match": "^calendar ?- ?20\\d\\d$"
       },
       {
+        "url": "https://delhihighcourt.nic.in/web/calender-list",
+        "name": "High Court of Delhi: calendar list (a new edition of the year's calendar, or the next year's, appears here)",
+        "topic": "holidays",
+        "match": "calend[ae]r_?20(2[6-9]|3\\d)"
+      },
+      {
         "url": "https://raigad.gov.in/en/service/public-holidays-2024/",
         "name": "Collector, Raigad: Public Holidays page (re-posts the GAD notification and the district's local holidays each year)",
         "topic": "holidays",
@@ -3263,6 +3278,14 @@
         "name": "Labour Department, Uttarakhand: site search for 'shop' (the Shops and Establishments Act, 2017 has moved to page 2 of the paginated Acts and Rules list; the search finds it, the 24x7 order and the 2026 notification wherever they are filed)",
         "topic": "shops",
         "match": "shops?\\b.{0,40}establish|दुकान"
+      },
+      {
+        "url": "https://labour.wb.gov.in/labour_main_api/api/notice-list",
+        "name": "WB Labour Department notice list (JSON API)",
+        "topic": "shops",
+        "match": "Shops ?(&|and) ?Establishment",
+        "format": "wb-wages",
+        "publicBase": "https://labour.wb.gov.in/labour_main_api/"
       }
     ]
   }

@@ -297,6 +297,9 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
 ]);
 /** Every holiday page and the hub: the list first (owner, 22 Dec 2026). */
 const HOLIDAYS_REBUILT = "2026-12-22";
+/** Holiday and LWF pages changed since: Delhi's court days, the Rangareddy zone's 2027 orders, Karnataka's press note for 2026. */
+const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { delhi: "2026-12-25", telangana: "2026-12-25" };
+const LWF_UPDATED: Partial<Record<(typeof LWF_STATE_SLUGS)[number], string>> = { karnataka: "2026-12-25" };
 
 /**
  * Location pages (owner direction, 16 Oct 2026, publish as normal): drafts
@@ -505,7 +508,7 @@ export const pageEntries: readonly PageEntry[] = [
   // example, how to pay, late payment and penalties (src/content/lwf-states.ts).
   ...LWF_STATE_SLUGS.map(
     (state) =>
-      ({ path: lwfStatePath(state), kind: "lwf-state", audience: "mixed", locales: { "en-IN": "published" }, parent: LWF_PATH, updated: REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: lwfStatePath(state), kind: "lwf-state", audience: "mixed", locales: { "en-IN": "published" }, parent: LWF_PATH, updated: LWF_UPDATED[state] ?? REFERENCE_WORDING, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   // EPF, ESIC and Professional Tax for employers (18 Oct 2026, src/content/topics):
   // employer-side searches ~25,000 (EPF), ~15,000 (ESIC) and ~12,100
@@ -549,7 +552,7 @@ export const pageEntries: readonly PageEntry[] = [
   // rest stay in review (built, noindex, unlinked) until they are.
   ...HOLIDAY_STATE_SLUGS.map(
     (state) =>
-      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": HOLIDAY_REVIEW.has(state) ? "review" : "published" }, parent: HOLIDAYS_PATH, updated: HOLIDAYS_REBUILT, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
+      ({ path: holidayStatePath(state), kind: "holiday-state", audience: "mixed", locales: { "en-IN": HOLIDAY_REVIEW.has(state) ? "review" : "published" }, parent: HOLIDAYS_PATH, updated: HOLIDAY_UPDATED[state] ?? HOLIDAYS_REBUILT, changeFrequency: "monthly", priority: 0.6 }) satisfies PageEntry,
   ),
   { path: WAGE_METHOD_PATH, kind: "static", audience: "mixed", locales: { "en-IN": "published" }, parent: WAGE_HUB_PATH, updated: EDITORIAL_POLICY, changeFrequency: "yearly", priority: 0.5 },
   // Guides sit in the reference section beside the wage pages (its header),

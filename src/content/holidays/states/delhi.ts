@@ -21,6 +21,14 @@ import type { HolidayStateDetail } from "../types";
  * upuklive print that 15-day list, which matches the offices list date for
  * date less Ram Navami, Janmashtami and Maharishi Valmiki's Birthday; no
  * publisher found prints all 18 as text.
+ * The courts' days (25 Dec 2026, owner) are the days the High Court and the
+ * district courts close that the offices list does not have as a holiday,
+ * read by eye from the High Court's calendar for 2027 (a one-page image) and
+ * matched with the text of its first edition (27 Oct 2026) and Notifications
+ * 102 to 106 of that day: 31 closing days for the High Court, 26 for the
+ * district courts, and the vacations. Suggested by email by Advocate Kanisth
+ * Manuja, whose page has the same dates. The High Court adds holidays during
+ * the year at short notice (14 December 2026, announced the day before).
  * The 2026 list, read on 2 Dec 2026, is the GAD notification of 4 Dec 2025 in
  * the Directorate of Education's copy (18 holidays, 33 restricted; read
  * from the scan's text layer). Later GAD notifications, named
@@ -93,8 +101,30 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-11-24", name: "Guru Teg Bahadur's Martyrdom Day", kind: "restricted" },
         { date: "2027-12-12", name: "Hazarat Ali's Birthday", kind: "restricted" },
         { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
+        { date: "2027-01-01", name: "New Year's Day", kind: "court" },
+        { date: "2027-01-15", name: "Guru Gobind Singh's Birthday", kind: "court" },
+        { date: "2027-03-06", name: "Maha Shivratri", kind: "court" },
+        { date: "2027-03-24", name: "Local holiday", kind: "court" },
+        { date: "2027-03-25", name: "Local holiday", only: "High Court", kind: "court" },
+        { date: "2027-04-16", name: "Local holiday", kind: "court" },
+        { date: "2027-04-17", name: "Local holiday", kind: "court" },
+        { date: "2027-08-16", name: "Local holiday", kind: "court" },
+        { date: "2027-08-17", name: "Raksha Bandhan", kind: "court" },
+        { date: "2027-10-05", name: "Local holiday", only: "High Court", kind: "court" },
+        { date: "2027-10-06", name: "Local holiday", kind: "court" },
+        { date: "2027-10-07", name: "Dussehra (Mahashtami)", kind: "court" },
+        { date: "2027-10-08", name: "Dussehra (Mahanavmi)", kind: "court" },
+        { date: "2027-10-25", name: "Local holiday", only: "High Court", kind: "court" },
+        { date: "2027-10-26", name: "Local holiday", only: "High Court", kind: "court" },
+        { date: "2027-10-27", name: "Local holiday", only: "High Court", kind: "court" },
+        { date: "2027-10-28", name: "Local holiday", kind: "court" },
+        { date: "2027-10-30", name: "Govardhan Puja", kind: "court" },
+        { date: "2027-05-31", to: "2027-06-29", name: "Summer vacation", only: "High Court", kind: "court" },
+        { date: "2027-06-14", to: "2027-06-29", name: "Summer vacation (magistrates' courts to 23 June)", only: "District courts", kind: "court" },
+        { date: "2027-12-27", to: "2027-12-31", name: "Winter vacation (not magistrates' courts)", kind: "court" },
       ],
       restrictedNote: "Each employee can take any two of the 31 restricted holidays.",
+      courts: { sourceId: "dl-hol-courts-2027", credit: { name: "Kanisth Manuja, Manuja Law Partners", href: "https://manujalawpartners.com/delhi-court-holidays/" } },
       secondary: [
         { publisher: "ETV Bharat", url: "https://www.etvbharat.com/hi/state/delhi-holiday-list-2027-government-releases-notification-diwali-on-friday-many-holidays-coinciding-with-weekend-dls26121104798", date: "2026-12-11", agrees: "15 of the 18 holidays, date for date (it leaves out Ram Navami, Janmashtami and Maharishi Valmiki's Birthday)" },
         { publisher: "upuklive", url: "https://upuklive.com/national/delhi-holidays-list-2027-15-chhuttiyan-diwali-long-weekend-191747.html", date: "2026-12-12", agrees: "the same 15 holidays, date for date, as the Negotiable Instruments Act list" },
@@ -216,7 +246,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "The worker chooses: twice the average daily wage, or that wage and a paid substitute holiday within 90 days.",
     },
   ],
-  sourceIds: ["dl-hol-2027", "dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
+  sourceIds: ["dl-hol-2027", "dl-hol-courts-2027", "dl-hol-2026", "dl-hol-2026-ambedkar", "dl-hol-2026-bakrid", "dl-hol-act-1965", "pb-hol-act-1965", "pb-hol-rules-1966", "dl-hol-shops-act-1954", "dl-hol-shops-exemption-2025", "osh-code-2020"],
   sources: [
     {
       id: "dl-hol-act-1965",
@@ -251,6 +281,14 @@ export const holidayState: HolidayStateDetail = {
       url: "https://gad.delhi.gov.in/sites/default/files/gad/circulars-orders/holidays_2027_gnctd_1.pdf",
     },
     {
+      id: "dl-hol-courts-2027",
+      title: "High Court of Delhi, calendar for 2027: holidays and vacations of the High Court and the courts subordinate to it",
+      number: "Calendar for the year 2027, with Notifications 102 to 106",
+      date: "2026-10-27",
+      authority: "High Court of Delhi",
+      url: "https://delhihighcourt.nic.in/files/2026-12/calender/calendar_2027.pdf",
+    },
+    {
       id: "dl-hol-2026",
       title: "Declaration of holidays in the National Capital Territory of Delhi during 2026 (the General Administration Department's notification, forwarded by the Directorate of Education)",
       number: "F.53/812/GAD/CN/2025/4540-4576",
@@ -276,5 +314,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { factory: "7 a year: 3 national, 4 festival" },
-  checked: "2026-12-22",
+  checked: "2026-12-25",
 };

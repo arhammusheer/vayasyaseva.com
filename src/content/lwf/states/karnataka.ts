@@ -1,11 +1,12 @@
 import type { LwfStateDetail } from "@/content/lwf-states";
 
 /**
- * Karnataka, read against the documents on 14 Dec 2026: the Karnataka Labour
+ * Karnataka, read against the documents on 14 Dec 2026
+ * (the press note for 2026 on 25 Dec 2026): the Karnataka Labour
  * Welfare Fund Act, 1965 (PRS copy: s.2(2), s.2(4), s.7A, s.7B, s.17); the
  * amending Act of 2024 (Karnataka Act 5 of 2025, Gazette Part IVA No. 19,
  * 10 Jan 2025: ₹50, ₹100 and ₹50 in s.7A(2)); the Board's press note of
- * 5 Dec 2025 (who pays, 1 to 15 January, online only, 12% and 18%); and the
+ * 14 Dec 2026 (who pays, 1 to 15 January, online only, 12% and 18%); and the
  * Karnataka Labour Welfare Fund (Amendment) Act, 2025 (Karnataka Act 5 of
  * 2026, notification DPAL 82 Shasana 2025, Gazette Extraordinary Part IVA
  * No. 12, 7 Jan 2026, in force at once): s.2(4)(iii) "ten or more persons"
@@ -85,15 +86,16 @@ export const lwfState: LwfStateDetail = {
       answer: "Yes, when the shop employed ten or more persons on any working day in the last twelve months. Karnataka Act 5 of 2026 lowered the threshold from more than fifty, from 7 January 2026.",
     },
   ],
-  sources: ["ka-lwf-2025", "ka-lwf-amendment-2026", "ka-lwf-press-2025", "ka-lwf-act"],
+  sources: ["ka-lwf-2025", "ka-lwf-amendment-2026", "ka-lwf-press-2026", "ka-lwf-act"],
   documents: [
     {
-      id: "ka-lwf-press-2025",
-      title: "Press note: contribution for calendar year 2025, ₹50 worker and ₹100 employer, last date 15 January 2026, online only, 12% and 18% interest",
-      number: "Press note dated 5 December 2025",
-      date: "2025-12-05",
+      id: "ka-lwf-press-2026",
+      title: "Press note: contribution for calendar year 2026, ₹50 worker and ₹100 employer, last date 15 January 2027, online only, 12% and 18% interest",
+      number: "Press note dated 14 December 2026",
+      date: "2026-12-14",
       authority: "Karnataka Labour Welfare Board",
-      url: "https://klwb.karnataka.gov.in/uploads/Contribution%202025%20Press%20Note%20&%20Gazette%20Copy_1765191206.pdf",
+      url: "https://klwb.karnataka.gov.in/uploads/Whatsapp%20Scan%2017%20December%202026%20at%2016_1797508158.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/lwf/karnataka/ka-lwf-press-2026-ad162bed.pdf",
     },
     {
       id: "ka-lwf-act",
@@ -113,5 +115,5 @@ export const lwfState: LwfStateDetail = {
       copy: "https://cdn.vayasyaseva.com/sources/lwf/karnataka/ka-lwf-act-2026-9e16ff34.pdf",
     },
   ],
-  checked: "2026-12-14",
+  checked: "2026-12-25",
 };

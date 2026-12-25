@@ -38,7 +38,14 @@ import type { HolidayStateDetail } from "../types";
  * found, so the list carries no bank-only days. Replace the source with
  * the government's copy once the e-Gazette or the portal posts it.
  *
- * Left out: 2027 zone orders for factories and shops (none found).
+ * The Rangareddy zone's 2027 orders for shops (s.31(1) of the Shops Act, nine
+ * days) and factories (s.3 of the 1974 Act, eight), both Proc. No.
+ * F/NFHA-2027(RRZ)/2026 of 17 Dec 2026, are read on 25 Dec 2026 from the
+ * signed and stamped scan AscentHR published (2 pages); TeamLease RegTech
+ * (22 Dec 2026) prints the same dates. They cover 16 districts; Hyderabad
+ * is not one of them. Neither was in the e-Gazette on 25 Dec 2026.
+ *
+ * Left out: the other zones' 2027 orders (none found).
  */
 export const holidayState: HolidayStateDetail = {
   slug: "telangana",
@@ -176,13 +183,13 @@ export const holidayState: HolidayStateDetail = {
   },
   terms: { main: "general", extra: "optional" },
   applies: [
-    { who: "Factories", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays notified for each zone by the Joint Commissioner of Labour by 10 December. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days before or after." },
-    { who: "Shops and offices", days: "As per the zone's order", text: "The Joint Commissioner of Labour of each zone notifies the paid holidays every year under the Shops Act. For 2021 it was 9." },
+    { who: "Factories", days: "8 paid holidays per year", text: "26 January, 1 May, 15 August, 2 October and 4 festival holidays notified for each zone by the Joint Commissioner of Labour. For 2027 the Rangareddy zone has 15 January (Sankranti), 10 March (Ramzan), 7 April (Ugadi) and 25 December. Work on a holiday: double wages, or normal wages and a compensatory off within 3 days before or after." },
+    { who: "Shops and offices", days: "9 paid holidays in 2027 in the Rangareddy zone", text: "15 January, 26 January, 10 March, 7 April, 1 May, 2 June (Telangana Formation Day), 15 August, 2 October and 25 December. The zone has 16 districts, including Rangareddy, Medchal-Malkajgiri and Sangareddy. Hyderabad district is not in this order; each zone issues its own." },
   ],
   factory: { act: "Telangana Factories and Establishments (National, Festival and Other Holidays) Act, 1974", total: 8 },
   title: "Telangana Holiday List 2027: 27 Public Holidays, PDF",
   description: "Telangana holiday list 2027: 27 general holidays and 25 optional holidays with date and day, gazette notification PDF and paid holidays for factories and shops.",
-  updatedFrom: "Telangana's 2027 and 2026 holiday G.O.s and its Holidays Act and Rules",
+  updatedFrom: "Telangana's 2027 and 2026 holiday G.O.s, the Rangareddy zone's 2027 orders and its Holidays Act and Rules",
   rules: [
     {
       heading: "Factories",
@@ -195,7 +202,8 @@ export const holidayState: HolidayStateDetail = {
     {
       heading: "Shops and establishments",
       rows: [
-        { label: "Shops Act", text: "Under section 31(1) of the Telangana Shops and Establishments Act, 1988, the Joint Commissioner of Labour for each zone notifies the paid national and festival holidays for shops and establishments every year. For 2021 the zones notified nine." },
+        { label: "Shops Act", text: "Under section 31(1) of the Telangana Shops and Establishments Act, 1988, the Joint Commissioner of Labour for each zone notifies the paid national and festival holidays for shops and establishments every year." },
+        { label: "Rangareddy zone, 2027", text: "Nine paid holidays by the order of 17 December 2026, in Rangareddy, Medchal-Malkajgiri, Vikarabad, Medak, Siddipet, Sangareddy, Nizamabad, Kamareddy, Nalgonda, Yadadri-Bhongir, Suryapet, Mahabubnagar, Nagarkurnool, Wanaparthy, Jogulamba-Gadwal and Narayanpet. Factories in these districts have the same days except 2 June." },
       ],
     },
     {
@@ -222,7 +230,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "With 24 hours' notice the employer can ask them to work. The worker then chooses twice the day's wages, or the day's wages and a substitute paid holiday within three days either side.",
     },
   ],
-  sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-shops-2021", "tg-hol-2027", "tg-hol-2026", "tg-hol-bank-2026", "tg-hol-2026-bakrid", "osh-code-2020"],
+  sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-zone-rr-2027", "tg-hol-shops-2021", "tg-hol-2027", "tg-hol-2026", "tg-hol-bank-2026", "tg-hol-2026-bakrid", "osh-code-2020"],
   sources: [
     {
       id: "tg-hol-act-1974",
@@ -239,6 +247,15 @@ export const holidayState: HolidayStateDetail = {
       date: "1974-12-16",
       authority: "Labour Department, Government of Telangana",
       url: "https://labour.telangana.gov.in/content/ActsRules/TS_National_Festivals_other_holidays_rules_1974.pdf",
+    },
+    {
+      id: "tg-hol-zone-rr-2027",
+      title: "National, festival and other holidays with wages for 2027 in the Rangareddy zone: nine for shops and establishments, eight for factories (the signed orders, as AscentHR published them)",
+      number: "Proc. No. F/NFHA-2027(RRZ)/2026",
+      date: "2026-12-17",
+      authority: "Joint Commissioner of Labour, Rangareddy Zone, Hyderabad",
+      url: "https://ascent-hr.com/wp-content/uploads/2026/12/Telangana-Rangareddy-Labour-Department_List-of-Holidays-2027.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/telangana/tg-hol-zone-rr-2027-f6462015.pdf",
     },
     {
       id: "tg-hol-shops-2021",
@@ -282,5 +299,5 @@ export const holidayState: HolidayStateDetail = {
     },
   ],
   hub: { factory: "8 a year: 4 national, 4 festival" },
-  checked: "2026-12-19",
+  checked: "2026-12-25",
 };

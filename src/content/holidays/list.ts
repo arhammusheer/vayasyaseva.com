@@ -11,7 +11,7 @@ import { formatDate } from "@/content/wages";
 const isSunday = (iso: string) => new Date(`${iso}T00:00:00Z`).getUTCDay() === 0;
 const nextDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
-/** The holidays for the whole state: not a district's or a group's, not the banks', not one already off. */
+/** The holidays for the whole state: not a district's or a group's, not the banks' or the courts', not one already off. */
 const statewide = (list: HolidayList) => list.holidays.filter((h) => h.kind === "public" && !h.only && !h.undeclared);
 
 /** How many holidays the list has, as the government numbers them (`count`), else its statewide rows. */
@@ -96,20 +96,20 @@ export type HolidayRow = { from: string; to: string; names: string[]; note?: str
  * running under one name are one row ("23 to 31 Dec, Christmas").
  */
 export function holidayRows(entries: HolidayEntry[]): HolidayRow[] {
-  const order = { public: 0, restricted: 1, bank: 2 } as const;
+  const order = { public: 0, restricted: 1, bank: 2, court: 3 } as const;
   const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date) || Number(Boolean(a.only)) - Number(Boolean(b.only)) || order[a.kind] - order[b.kind]);
   const rows: (HolidayRow & { key: string })[] = [];
   for (const h of sorted) {
-    const note = h.only ? `${h.only} only` : (h.note ?? (h.kind === "bank" ? "Banks only" : undefined));
+    const note = h.only ? `${h.only} only` : (h.note ?? (h.kind === "bank" ? "Banks only" : h.kind === "court" ? "Courts only" : undefined));
     const key = `${h.kind}|${note ?? ""}`;
     const same = rows.find((r) => r.from === h.date && r.key === key);
     if (same) same.names.push(h.name);
-    else rows.push({ key, from: h.date, to: h.date, names: [h.name], note, sunday: isSunday(h.date), minor: Boolean(h.only) || Boolean(h.undeclared) || h.kind === "bank" });
+    else rows.push({ key, from: h.date, to: h.to ?? h.date, names: [h.name], note, sunday: isSunday(h.date), minor: Boolean(h.only) || Boolean(h.undeclared) || h.kind === "bank" || h.kind === "court" });
   }
   const out: (HolidayRow & { key: string })[] = [];
   for (let i = 0; i < rows.length; ) {
     let j = i;
-    while (rows[j + 1] && rows[j + 1].key === rows[i].key && rows[j + 1].names.join() === rows[i].names.join() && rows[j + 1].from === nextDay(rows[j].from)) j++;
+    while (rows[j + 1] && rows[j + 1].key === rows[i].key && rows[j + 1].names.join() === rows[i].names.join() && rows[j + 1].from === nextDay(rows[j].to)) j++;
     if (j - i >= 2) out.push({ ...rows[i], to: rows[j].to, sunday: false });
     else out.push(...rows.slice(i, j + 1));
     i = j + 1;

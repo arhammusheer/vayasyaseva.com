@@ -1618,8 +1618,8 @@
         "topic": "lwf"
       },
       {
-        "url": "https://klwb.karnataka.gov.in/uploads/Contribution%202025%20Press%20Note%20&%20Gazette%20Copy_1765191206.pdf",
-        "name": "Press note: contribution for calendar year 2025, ₹50 worker and ₹100 employer, last date 15 January 2026, online only, 12% and 18% interest",
+        "url": "https://klwb.karnataka.gov.in/uploads/Whatsapp%20Scan%2017%20December%202026%20at%2016_1797508158.pdf",
+        "name": "Press note: contribution for calendar year 2026, ₹50 worker and ₹100 employer, last date 15 January 2027, online only, 12% and 18% interest",
         "topic": "lwf"
       },
       {
@@ -2196,6 +2196,16 @@
       {
         "url": "https://gad.assam.gov.in/sites/default/files/public_utility/Holiday%20List%202027%20Assam_0.pdf",
         "name": "Assam list of holidays for 2027, GAD e-file No. 221561/445 of 15 December 2026",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://delhihighcourt.nic.in/files/2026-12/calender/calendar_2027.pdf",
+        "name": "High Court of Delhi, calendar for 2027 (High Court and district court holidays and vacations; an image)",
+        "topic": "holidays"
+      },
+      {
+        "url": "https://ascent-hr.com/wp-content/uploads/2026/12/Telangana-Rangareddy-Labour-Department_List-of-Holidays-2027.pdf",
+        "name": "Telangana, Rangareddy zone: paid holidays for shops and factories in 2027, Proc. No. F/NFHA-2027(RRZ)/2026 of 17 December 2026 (as AscentHR published it)",
         "topic": "holidays"
       },
       {
@@ -3143,6 +3153,12 @@
         "name": "Telangana State Portal: downloads (one 'Calendar - YYYY' post a year)",
         "topic": "holidays",
         "match": "^calendar ?- ?20\\d\\d$"
+      },
+      {
+        "url": "https://delhihighcourt.nic.in/web/calender-list",
+        "name": "High Court of Delhi: calendar list (a new edition of the year's calendar, or the next year's, appears here)",
+        "topic": "holidays",
+        "match": "calend[ae]r_?20(2[6-9]|3\\d)"
       },
       {
         "url": "https://raigad.gov.in/en/service/public-holidays-2024/",

@@ -36,6 +36,7 @@ import { BARE_USER_AGENT, BROWSER_USER_AGENT, LOCATION_CHECK_DAYS, RELAY_FETCH, 
 import { r2FromEnv } from "./r2.mjs";
 import { githubClient, monitorFailedEvent, renderSummary, reportEvents, reportToHub } from "./report.mjs";
 import { hubFromEnv, parseNotify } from "../lib/notify-hub.mjs";
+import { runWatches, watchProblems } from "./watches.mjs";
 
 const DESTINATIONS = ["github", "hub"];
 import { coverageProblems } from "./monitor.mjs";
@@ -91,7 +92,8 @@ async function main() {
   const { statutorySources } = await importTs("src/content/statutory.ts");
   const { guideSources } = await importTs("src/content/guides/sources.ts");
   const cited = [...statutorySources.map((s) => s.url), ...guideSources.map((s) => s.watchedAs ?? s.url).filter(Boolean)];
-  const problems = [...registryProblems(wageStates, registry), ...coverageProblems(wageStates, registry, cited)];
+  const watchRegistry = JSON.parse(readFileSync(resolve(root, "scripts/wage-monitor/watches.json"), "utf8"));
+  const problems = [...registryProblems(wageStates, registry), ...coverageProblems(wageStates, registry, cited), ...watchProblems(watchRegistry)];
   if (problems.length) throw new Error(`Source registry problems:\n- ${problems.join("\n- ")}`);
 
   const states = values.only ? wageStates.filter((s) => s.state === values.only) : wageStates;
@@ -153,6 +155,20 @@ async function main() {
     }
   }
   if (notify.includes("github")) actions.push(...(await reportEvents(run.events, { github, today })));
+  // Pages watched for other people (watches.mjs): their emails go through the hub only.
+  nextState.watches = previous?.watches ?? {};
+  if (notify.includes("hub") && !values.only) {
+    try {
+      const watched = await runWatches(watchRegistry.watches, { previous: nextState.watches, fetcher: plainFetcher, today });
+      if (hub && watched.events.length) await hub.send(watched.events);
+      nextState.watches = watched.state;
+      notes.push(...watched.notes);
+      for (const e of watched.events) actions.push({ state: "watch", stateName: "Watch", action: hub ? "hub" : "hub (dry run)", title: e.title, ...(hub ? {} : { body: e.body ?? e.summary }) });
+    } catch (error) {
+      // The snapshot keeps the last one, so the next run reports the same changes; ours are not held back by it.
+      notes.push(`Watches not reported, tried again next run: ${error?.message ?? error}.`);
+    }
+  }
   const save = !dryRun || values["save-state"];
   if (save) writeState(statePath, nextState);
   notes.push(checksNote(nextState.checks, today, await publishChecks(nextState.checks, { r2: dryRun ? null : r2, now })));

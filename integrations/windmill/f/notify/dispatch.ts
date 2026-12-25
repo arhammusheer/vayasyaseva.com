@@ -16,6 +16,7 @@ const NOTIFY_VARIABLES = {
     email_from: { secret: false },
     email_to: { secret: true },
     policy: { secret: false },
+    watch_recipients: { secret: true },
 };
 const notifyVariablePath = (name) => `f/notify/${name}`;
 let notifyOverride = null;
@@ -380,6 +381,131 @@ function telUrl(phone) {
   return { EVENT_SOURCES, SEVERITIES, STATUSES, TITLE_MAX, SUMMARY_MAX, BODY_MAX, scrubText, validateEvent, maskPhone, telUrl };
 })();
 
+// integrations/windmill/notify/lib/watch.ts
+const { WATCH_EVENT, isWatchEvent, parseWatchChange, parseWatchRecipients, renderWatchEmail, renderWatchFailure } = (() => {
+const WATCH_EVENT = "watch.source_changed";
+const isWatchEvent = (event) => event.type === WATCH_EVENT;
+const WATCH_FROM = "Vayasya Seva <alerts@notify.vayasyaseva.com>";
+const WATCH_REPLY_TO = "help@vayasyaseva.com";
+const SITE = "https://www.vayasyaseva.com";
+const MARK = `${SITE}/brand/email/vayasya-seva-mark-96.png`;
+const isRecord = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+const text = (v) => (typeof v === "string" && v.trim() ? v.trim() : null);
+const httpsUrl = (v) => (typeof v === "string" && /^https:\/\/[^\s"<>]+$/.test(v) ? v : null);
+function parseWatchChange(body) {
+    let raw;
+    try {
+        raw = JSON.parse(body ?? "");
+    }
+    catch {
+        return null;
+    }
+    if (!isRecord(raw) || !text(raw.watch) || !text(raw.name) || !Array.isArray(raw.items) || !Array.isArray(raw.pages))
+        return null;
+    const items = raw.items.flatMap((i) => {
+        const title = isRecord(i) ? text(i.title) : null;
+        const url = isRecord(i) ? httpsUrl(i.url) : null;
+        if (!isRecord(i) || !title || !url)
+            return [];
+        return [{ page: text(i.page) ?? "", kind: i.kind === "updated" ? "updated" : "new", title, date: text(i.date), size: text(i.size), url }];
+    });
+    const pages = raw.pages.flatMap((p) => {
+        const name = isRecord(p) ? text(p.name) : null;
+        const url = isRecord(p) ? httpsUrl(p.url) : null;
+        return isRecord(p) && name && url ? [{ id: text(p.id) ?? "", name, url }] : [];
+    });
+    if (!items.length)
+        return null;
+    return { watch: text(raw.watch), name: text(raw.name), items, more: typeof raw.more === "number" && raw.more > 0 ? raw.more : 0, pages };
+}
+const ADDRESS = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
+function parseWatchRecipients(value) {
+    if (!value?.trim())
+        return {};
+    let raw;
+    try {
+        raw = JSON.parse(value);
+    }
+    catch {
+        throw new Error("watch_recipients is not valid JSON");
+    }
+    if (!isRecord(raw))
+        throw new Error("watch_recipients must be an object by watch id");
+    const out = {};
+    for (const [id, entry] of Object.entries(raw)) {
+        const list = (key) => {
+            const values = isRecord(entry) ? (entry[key] ?? []) : null;
+            if (!Array.isArray(values) || values.some((a) => typeof a !== "string" || !ADDRESS.test(a)))
+                throw new Error(`watch_recipients.${id}.${key} must be a list of email addresses`);
+            return values;
+        };
+        const recipients = { to: list("to"), cc: list("cc") };
+        if (!recipients.to.length)
+            throw new Error(`watch_recipients.${id}.to is empty`);
+        out[id] = recipients;
+    }
+    return out;
+}
+const escapeHtml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+function subjectOf(change) {
+    const calendar = change.items.some((i) => i.page === "calendar");
+    const notices = change.items.filter((i) => i.page !== "calendar").length + change.more;
+    const parts = [calendar ? "calendar changed" : "", notices ? count(notices, "holiday or vacation notice") : ""].filter(Boolean);
+    return `${change.name}: ${parts.join(", ")}`;
+}
+const detail = (item) => [item.kind === "updated" ? "Updated" : "", item.date ? `Dated ${item.date}` : "", item.size ? `PDF, ${item.size}` : ""].filter(Boolean).join(" · ");
+function renderWatchEmail(change, recipients) {
+    const subject = subjectOf(change);
+    const checked = `We check the ${change.name}'s ${change.pages.map((p) => p.name.replace(/ page$/, "")).join(" and ")} pages every morning, and email you only when the calendar changes or a notice is about holidays, vacations or sitting days.`;
+    const caution = "Titles and dates are as the website lists them. Please read the document before you rely on it.";
+    const why = `You get this email because you asked us to watch these pages. To stop it, or to add a page, reply to this email.`;
+    const groups = [
+        { heading: "Calendar", items: change.items.filter((i) => i.page === "calendar") },
+        { heading: "Holidays and vacations", items: change.items.filter((i) => i.page !== "calendar") },
+    ].filter((g) => g.items.length);
+    const more = change.more ? `And ${change.more} more on the website.` : "";
+    const plain = [
+        subject,
+        checked,
+        ...groups.map((g) => [g.heading, ...g.items.map((i) => `- ${i.title}\n  ${[detail(i), i.url].filter(Boolean).join("\n  ")}`)].join("\n\n")),
+        more,
+        change.pages.map((p) => `${p.name}: ${p.url}`).join("\n"),
+        caution,
+        why,
+        `Vayasya Seva Private Limited · ${SITE}`,
+    ].filter(Boolean);
+    const quiet = "margin:0 0 12px;font-size:14px;line-height:1.5;color:#4B5563";
+    const itemHtml = (i) => {
+        const facts = [i.kind === "updated" ? "Updated" : "", i.date ? `Dated ${i.date}` : ""].filter(Boolean).map((f) => `${escapeHtml(f)} · `).join("");
+        const url = escapeHtml(i.url);
+        return `<p style="margin:0 0 18px"><a href="${url}" style="color:#111111;text-decoration:none">${escapeHtml(i.title)}</a><br><span style="font-size:14px;color:#4B5563">${facts}<a href="${url}" style="color:#8F6818">Open PDF</a>${i.size ? ` (${escapeHtml(i.size)})` : ""}</span></p>`;
+    };
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(subject)}</title></head>` +
+        `<body style="margin:0;padding:0;background:#FFFFFF;color:#111111;font-family:Hind,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.5">` +
+        `<div style="max-width:600px;margin:0 auto;padding:28px 20px">` +
+        `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px"><tr><td style="padding:0 10px 0 0"><img src="${MARK}" width="36" height="36" alt="" style="display:block"></td><td style="font-size:18px;font-weight:600">Vayasya Seva</td></tr></table>` +
+        `<h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:600">${escapeHtml(subject)}</h1>` +
+        `<p style="margin:0 0 28px;color:#4B5563">${escapeHtml(checked)}</p>` +
+        groups.map((g) => `<h2 style="margin:0 0 12px;font-size:16px;line-height:1.4;font-weight:600;color:#111111">${escapeHtml(g.heading)}</h2>${g.items.map(itemHtml).join("")}<div style="height:12px"></div>`).join("") +
+        (more ? `<p style="margin:0 0 28px">${escapeHtml(more)}</p>` : "") +
+        `<p style="margin:0 0 28px">${change.pages.map((p) => `<a href="${escapeHtml(p.url)}" style="color:#8F6818">Open the ${escapeHtml(p.name)}</a>`).join("<br>")}</p>` +
+        `<p style="${quiet}">${escapeHtml(caution)}</p><p style="${quiet}">${escapeHtml(why)}</p>` +
+        `<p style="${quiet}">Vayasya Seva Private Limited · <a href="${SITE}" style="color:#4B5563">vayasyaseva.com</a></p>` +
+        `</div></body></html>`;
+    return { subject, text: `${plain.join("\n\n")}\n`, html, from: WATCH_FROM, replyTo: WATCH_REPLY_TO, to: recipients.to, ...(recipients.cc.length ? { cc: recipients.cc } : {}) };
+}
+function renderWatchFailure(event) {
+    const change = parseWatchChange(event.body);
+    const items = change ? change.items.map((i) => `- ${i.title}\n  ${i.url}`).join("\n") : event.summary;
+    return {
+        subject: `Watch email not sent: ${change?.name ?? event.title}`,
+        text: `The email to the people who follow this watch did not go out. Check f/notify/watch_recipients and the f/notify/dispatch log, then forward these by hand:\n\n${items}\n`,
+    };
+}
+  return { WATCH_EVENT, isWatchEvent, parseWatchChange, parseWatchRecipients, renderWatchEmail, renderWatchFailure };
+})();
+
 // integrations/windmill/notify/lib/policy.ts
 const { PUSH_MODES, EMAIL_MODES, PII_LEVELS, DEFAULT_PRIORITY, RESOLVED_PRIORITY, DEFAULT_POLICY, policyErrors, parsePolicy, resolveRoute, freshState, decide, sweepDecision } = (() => {
 const PUSH_MODES = ["instant", "one_line", "firing_daily", "collapsed_hourly", "none"];
@@ -507,7 +633,10 @@ function typeMatches(pattern, type) {
     return pattern === type;
 }
 const NO_RULE = { name: "(no rule matched)", match: {}, push: { mode: "none" }, email: "digest" };
+const WATCH_ROUTE = { rule: "Watch for someone outside: its own email", push: "none", pii: "none", call: false, email: "instant" };
 function resolveRoute(policy, event) {
+    if (isWatchEvent(event))
+        return { ...WATCH_ROUTE, topic: policy.topic, priority: DEFAULT_PRIORITY[event.severity] };
     const rule = policy.rules.find((r) => {
         const types = r.match.type === undefined ? null : Array.isArray(r.match.type) ? r.match.type : [r.match.type];
         if (types && !types.some((t) => typeMatches(t, event.type)))
@@ -771,7 +900,9 @@ async function send(deps, d, now, result) {
     const route = resolveRoute(policy, d.event);
     const outcome = d.channel === "push"
         ? await deps.ntfy.publish(renderPush(d.event, route, d))
-        : await deps.resend.send(renderEmail(d.event, d.kind), `vspl-notify-delivery-${d.id}`);
+        : isWatchEvent(d.event)
+            ? await sendWatch(deps, d)
+            : await deps.resend.send(renderEmail(d.event, d.kind), `vspl-notify-delivery-${d.id}`);
     if (outcome.ok) {
         await store.finishDelivery(d.id, { status: "sent" }, now);
         if (d.channel === "push")
@@ -789,6 +920,10 @@ async function send(deps, d, now, result) {
     await store.finishDelivery(d.id, { status: "failed", error }, now);
     result.failed++;
     console.error(`notify: delivery ${d.id} (${d.channel}, event ${d.event.id}, ${d.event.type}) failed after ${d.attempts} tries: ${error}`);
+    if (isWatchEvent(d.event) && d.kind !== "fallback") {
+        await store.addDelivery(d.event.id, "email", "fallback", 1, now);
+        result.fallbacks++;
+    }
     if (d.channel !== "push")
         return;
     await store.releasePii(d.event.id);
@@ -797,6 +932,24 @@ async function send(deps, d, now, result) {
         await store.addDelivery(d.event.id, "email", "fallback", d.count, now);
         result.fallbacks++;
     }
+}
+async function sendWatch(deps, d) {
+    const key = `vspl-notify-delivery-${d.id}`;
+    if (d.kind === "fallback")
+        return deps.resend.send(renderWatchFailure(d.event), key);
+    const change = parseWatchChange(d.event.body);
+    if (!change)
+        return { ok: false, retryable: false, error: "watch event has no readable body" };
+    let recipients;
+    try {
+        recipients = (await deps.watchRecipients?.())?.[change.watch];
+    }
+    catch (err) {
+        return { ok: false, retryable: true, error: err instanceof Error ? err.message : "watch_recipients not read" };
+    }
+    if (!recipients)
+        return { ok: false, retryable: false, error: `no recipients for watch ${change.watch}` };
+    return deps.resend.send(renderWatchEmail(change, recipients), key);
 }
 const DIGEST_LIMIT = 2000;
 async function runDigest(deps) {
@@ -867,7 +1020,7 @@ function resendClient(apiKey, from, to, fetchImpl = fetch) {
                 const res = await fetchImpl(RESEND_API, {
                     method: "POST",
                     headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", "idempotency-key": idempotencyKey },
-                    body: JSON.stringify({ from, to: [to], subject: email.subject, text: email.text }),
+                    body: JSON.stringify({ from: email.from ?? from, to: email.to ?? [to], cc: email.cc, reply_to: email.replyTo, subject: email.subject, text: email.text, html: email.html }),
                     signal: AbortSignal.timeout(20_000),
                 });
                 if (res.ok)
@@ -906,6 +1059,12 @@ export async function main() {
         throw new Error("NTFY_TOKEN or RESEND_NOTIFY_API_KEY is still the placeholder: set it in windmill-notify, then pnpm windmill:deploy");
     }
     const policy = await readPolicy();
-    return withNotifyDb((sql) => runDispatch({ store: pgNotifyStore(sql), policy, ntfy: ntfyClient(ntfyBase, ntfyToken), resend: resendClient(resendKey, from, to) }));
+    return withNotifyDb((sql) => runDispatch({
+        store: pgNotifyStore(sql),
+        policy,
+        ntfy: ntfyClient(ntfyBase, ntfyToken),
+        resend: resendClient(resendKey, from, to),
+        watchRecipients: async () => parseWatchRecipients(await notifyConfig("watch_recipients")),
+    }));
 }
 

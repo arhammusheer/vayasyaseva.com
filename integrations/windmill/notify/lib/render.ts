@@ -26,9 +26,15 @@ export interface NtfyMessage {
   actions?: NtfyAction[];
 }
 
+/** The hub's own emails are subject and text; a watch email (watch.ts) also carries its HTML, sender and recipients. */
 export interface EmailMessage {
   subject: string;
   text: string;
+  html?: string;
+  from?: string;
+  replyTo?: string;
+  to?: string[];
+  cc?: string[];
 }
 
 const SEVERITY_TAG: Record<Severity, string> = { info: "information_source", notice: "bell", warning: "warning", critical: "rotating_light" };

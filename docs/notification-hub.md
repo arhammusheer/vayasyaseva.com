@@ -21,6 +21,7 @@ Alertmanager ── webhook v4 ───────────────► 
 |---|---|
 | Event schema, validation, scrubbing | `integrations/windmill/notify/lib/event.ts` |
 | Policy, routing, dedupe and firing/resolved decisions | `notify/lib/policy.ts` |
+| Watch emails to people outside: recipients and the branded email | `notify/lib/watch.ts` |
 | Push, email and digest text | `notify/lib/render.ts` |
 | Run logic (dispatch, digest) | `notify/lib/dispatch.ts`, with storage behind `notify/lib/store.ts` (`db.ts` for Postgres, `memory-store.ts` for tests) |
 | ntfy and Resend clients | `notify/lib/ntfy.ts`, `notify/lib/resend.ts` |
@@ -103,6 +104,12 @@ Each rule is `{ name, match: { type?, source?, severity? }, push: { mode, pii?, 
 - **ntfy** is published in the cluster (`http://ntfy.growth.svc.cluster.local`) by the ntfy user `windmill` with its token. With `upstream-base-url: https://ntfy.sh`, our server sends ntfy.sh only a poll request (the message id and a hash of the topic), so the iPhone app wakes up. The name and number never leave our server except to your phone.
 - **Resend** sends from `VSPL notifications <notify@notify.vayasyaseva.com>` to the address in `NOTIFY_EMAIL_TO`, which is kept in the cluster Secret and not in this public repo. Every delivery sends an `Idempotency-Key`, so a retry never mails twice.
 - **digest** (08:00 IST) sends one email with every event whose rule says `digest`, grouped by source and then type, with the most severe source first. If there is nothing to send, no email goes. If Resend refuses, the job fails and the next run sends the same events. The digest also deletes events older than 90 days (only titles and summaries are left by then).
+
+### Emails to people outside
+
+`watch.source_changed` is the one event that goes to people outside the company: those who follow a watch (`docs/wage-monitor.md`, "Watches for other people"). It skips the policy. It is always its own email, never a push or a digest line, and it is sent as a light branded HTML email with a text part (`notify/lib/watch.ts`) from `Vayasya Seva <alerts@notify.vayasyaseva.com>`, with replies to the shared inbox.
+
+Who gets it is the secret variable `f/notify/watch_recipients`, by watch id, never the event and never this repo: `{ "<watch id>": { "to": ["…"], "cc": ["…"] } }`. If the email cannot be sent, or the watch has no recipients, the hub emails us ("Watch email not sent") with the links, so they can be forwarded by hand.
 
 ## Emitting
 

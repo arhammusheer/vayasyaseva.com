@@ -16,6 +16,7 @@ import { renderDigest, renderEmail, renderPush } from "./render.ts";
 import type { NtfyClient } from "./ntfy.ts";
 import type { ResendClient } from "./resend.ts";
 import type { ClaimedDelivery, NotifyStore } from "./store.ts";
+import { isWatchEvent, parseWatchChange, renderWatchEmail, renderWatchFailure, type WatchRecipients } from "./watch.ts";
 
 /** The first try and three retries. */
 export const MAX_ATTEMPTS = 4;
@@ -33,6 +34,8 @@ export interface DispatchDeps {
   policy: Policy;
   ntfy: NtfyClient;
   resend: ResendClient;
+  /** Who follows each watch (f/notify/watch_recipients), read only when a watch email is due. */
+  watchRecipients?: () => Promise<Record<string, WatchRecipients>>;
   now?: () => Date;
   /** Stop claiming more deliveries after this long (the schedule runs every minute). */
   budgetMs?: number;
@@ -100,7 +103,9 @@ async function send(deps: DispatchDeps, d: ClaimedDelivery, now: Date, result: D
   const outcome =
     d.channel === "push"
       ? await deps.ntfy.publish(renderPush(d.event, route, d))
-      : await deps.resend.send(renderEmail(d.event, d.kind), `vspl-notify-delivery-${d.id}`);
+      : isWatchEvent(d.event)
+        ? await sendWatch(deps, d)
+        : await deps.resend.send(renderEmail(d.event, d.kind), `vspl-notify-delivery-${d.id}`);
 
   if (outcome.ok) {
     await store.finishDelivery(d.id, { status: "sent" }, now);
@@ -119,6 +124,11 @@ async function send(deps: DispatchDeps, d: ClaimedDelivery, now: Date, result: D
   result.failed++;
   // Logs carry the delivery and event ids and the service's answer only.
   console.error(`notify: delivery ${d.id} (${d.channel}, event ${d.event.id}, ${d.event.type}) failed after ${d.attempts} tries: ${error}`);
+  // Someone outside is waiting for a watch email, so its failure comes to us.
+  if (isWatchEvent(d.event) && d.kind !== "fallback") {
+    await store.addDelivery(d.event.id, "email", "fallback", 1, now);
+    result.fallbacks++;
+  }
   if (d.channel !== "push") return;
   await store.releasePii(d.event.id);
   const alreadyEmailed = route.email === "instant" && (d.kind === "event" || d.kind === "resolved");
@@ -126,6 +136,21 @@ async function send(deps: DispatchDeps, d: ClaimedDelivery, now: Date, result: D
     await store.addDelivery(d.event.id, "email", "fallback", d.count, now);
     result.fallbacks++;
   }
+}
+
+async function sendWatch(deps: DispatchDeps, d: ClaimedDelivery) {
+  const key = `vspl-notify-delivery-${d.id}`;
+  if (d.kind === "fallback") return deps.resend.send(renderWatchFailure(d.event), key);
+  const change = parseWatchChange(d.event.body);
+  if (!change) return { ok: false, retryable: false, error: "watch event has no readable body" };
+  let recipients: WatchRecipients | undefined;
+  try {
+    recipients = (await deps.watchRecipients?.())?.[change.watch];
+  } catch (err) {
+    return { ok: false, retryable: true, error: err instanceof Error ? err.message : "watch_recipients not read" };
+  }
+  if (!recipients) return { ok: false, retryable: false, error: `no recipients for watch ${change.watch}` };
+  return deps.resend.send(renderWatchEmail(change, recipients), key);
 }
 
 // --- Digest -----------------------------------------------------------------------------

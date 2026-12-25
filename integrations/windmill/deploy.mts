@@ -69,6 +69,7 @@ import { FOLDER, FOLDERS, SCRIPTS, TIMEZONE, WORKSPACE, specPath, type ScriptSpe
 import { VARIABLES, isKept, variablePath, type ConfigName } from "./talent/lib/config.ts";
 import { NOTIFY_VARIABLES, OWNER_PLACEHOLDER, notifyVariablePath, type NotifyConfigName } from "./notify/lib/config.ts";
 import { DEFAULT_POLICY } from "./notify/lib/policy.ts";
+import { parseWatchRecipients } from "./notify/lib/watch.ts";
 import { metadata } from "./build.mts";
 
 const here = dirname(new URL(import.meta.url).pathname);
@@ -82,6 +83,8 @@ const ENABLE_CREW = args.includes("--enable-crew");
 /** f/jobs/publish puts job postings on the website and tells Google: on only when asked for by name (docs/job-postings.md). */
 const ENABLE_JOBS = args.includes("--enable-jobs");
 const RESET_NOTIFY_POLICY = args.includes("--reset-notify-policy");
+/** A JSON file of who follows each watch (notify/lib/watch.ts), kept outside this public repo. Without it the variable is left alone. */
+const WATCH_RECIPIENTS_FILE = args.find((a) => a.startsWith("--watch-recipients="))?.split("=")[1];
 const SECRETS_FROM = args.find((a) => a.startsWith("--secrets-from="))?.split("=")[1] ?? "windmill-talent";
 const BASE_URL_ARG = args.find((a) => a.startsWith("--base-url="))?.split("=")[1];
 
@@ -196,7 +199,7 @@ function signingSecret(): string {
 }
 
 /** The hub's variables, except the policy (deploy creates it once; see step 3). */
-function readNotifyValues(): Record<Exclude<NotifyConfigName, "policy">, string> {
+function readNotifyValues(): Record<Exclude<NotifyConfigName, "policy" | "watch_recipients">, string> {
   step(`reading the notification hub's secrets (data/pg-main-notify, growth/${NOTIFY_SECRET})`);
   const fromNotify = (key: string) => secretValue("growth", NOTIFY_SECRET, key);
   const values = {
@@ -376,6 +379,16 @@ async function main() {
         if (!present) await w.write("/w/{ws}/variables/create", { path, value, is_secret: false, description }, `creating variable ${path} (default policy)`);
         else if (RESET_NOTIFY_POLICY) await w.write(`/w/{ws}/variables/update/${path}`, { value, is_secret: false, description }, `resetting variable ${path} to the default policy`);
         else step(`variable ${path} kept (hand edits stay; --reset-notify-policy replaces it)`);
+        continue;
+      }
+      if (name === "watch_recipients") {
+        // Set only from a file named on the command line; the log says which watches, never who.
+        const description = "Who follows each watch, JSON (integrations/windmill/notify/lib/watch.ts, docs/wage-monitor.md). Set by deploy.mts --watch-recipients=<file>; secret.";
+        const value = WATCH_RECIPIENTS_FILE ? readFileSync(resolve(WATCH_RECIPIENTS_FILE), "utf8") : null;
+        const watches = value ? Object.keys(parseWatchRecipients(value)).join(", ") : "nobody yet";
+        if (!present) await w.write("/w/{ws}/variables/create", { path, value: value ?? "{}", is_secret: secret, description }, `creating variable ${path} (${watches})`);
+        else if (value) await w.write(`/w/{ws}/variables/update/${path}`, { value, is_secret: secret, description }, `updating variable ${path} (${watches})`);
+        else step(`variable ${path} kept (--watch-recipients=<file> replaces it)`);
         continue;
       }
       const value = notifyValues[name];

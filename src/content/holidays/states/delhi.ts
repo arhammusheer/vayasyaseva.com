@@ -95,7 +95,6 @@ export const holidayState: HolidayStateDetail = {
         { date: "2027-12-24", name: "Christmas Eve", kind: "restricted" },
       ],
       restrictedNote: "Each employee can take any two of the 31 restricted holidays.",
-      related: { title: "Delhi High Court and district court holidays 2027", href: "https://manujalawpartners.com/delhi-court-holidays/", by: "Kanisth Manuja, Manuja Law Partners" },
       secondary: [
         { publisher: "ETV Bharat", url: "https://www.etvbharat.com/hi/state/delhi-holiday-list-2027-government-releases-notification-diwali-on-friday-many-holidays-coinciding-with-weekend-dls26121104798", date: "2026-12-11", agrees: "15 of the 18 holidays, date for date (it leaves out Ram Navami, Janmashtami and Maharishi Valmiki's Birthday)" },
         { publisher: "upuklive", url: "https://upuklive.com/national/delhi-holidays-list-2027-15-chhuttiyan-diwali-long-weekend-191747.html", date: "2026-12-12", agrees: "the same 15 holidays, date for date, as the Negotiable Instruments Act list" },

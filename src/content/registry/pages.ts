@@ -297,7 +297,7 @@ const HOLIDAY_REVIEW: ReadonlySet<HolidayStateSlug> = new Set<HolidayStateSlug>(
 ]);
 /** Every holiday page and the hub: the list first (owner, 22 Dec 2026). */
 const HOLIDAYS_REBUILT = "2026-12-22";
-/** Holiday and LWF pages changed since: Delhi's link to the court holidays, the Rangareddy zone's 2027 orders, Karnataka's press note for 2026. */
+/** Holiday and LWF pages changed since: Delhi (court days added and removed), the Rangareddy zone's 2027 orders, Karnataka's press note for 2026. */
 const HOLIDAY_UPDATED: Partial<Record<HolidayStateSlug, string>> = { delhi: "2026-12-25", telangana: "2026-12-25" };
 const LWF_UPDATED: Partial<Record<(typeof LWF_STATE_SLUGS)[number], string>> = { karnataka: "2026-12-25" };
 

@@ -112,14 +112,6 @@ function ListBody({ d, year, list }: { d: HolidayStateDetail; year: number; list
           ))}
         </ul>
       )}
-      {list.related && (
-        <p className="hol-related">
-          <a href={list.related.href} className="wage-inline-link" rel="noopener">
-            {list.related.title}
-          </a>
-          <small>By {list.related.by}</small>
-        </p>
-      )}
     </>
   );
 }

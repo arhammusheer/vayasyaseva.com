@@ -54,12 +54,6 @@ export type HolidayList = {
   restrictedCount?: number;
   /** The notification's own remarks (how many restricted holidays may be taken, days left out for falling on a Sunday), each sentence one point under the list. */
   restrictedNote?: string;
-  /**
-   * Someone else's list a reader may want next, linked under ours with its
-   * author's name. Link it, never copy its dates here: the page is theirs
-   * (owner, 25 Dec 2026).
-   */
-  related?: { title: string; href: string; by: string };
   /** At least two, each agreeing date for date with `holidays` (content:check C16). */
   secondary: HolidaySecondary[];
 };

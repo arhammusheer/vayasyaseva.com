@@ -8,7 +8,9 @@
 // A watched page is a table with a document link in each row. A row is known
 // by its link: a link never seen before is new; the same link with another
 // title, date or size (or, for `hash` links, another file) is updated. Rows
-// that move to a later page or drop off are not news.
+// that move to a later page or drop off are not news. With `match` (and
+// `ignore`) only the rows whose title fits are reported; the rest are
+// recorded, so changing the pattern later does not dig up old rows.
 import { sha256, decodeEntities } from "./extract.mjs";
 
 export const WATCH_FAIL_DAYS = 3;
@@ -61,7 +63,7 @@ export function watchProblems(registry) {
 }
 
 /** Reads one page (all its URLs) against its snapshot. `error` when it could not be read; the snapshot then keeps what it had. */
-async function checkPage(watch, page, prev, fetcher) {
+async function checkPage(page, prev, fetcher) {
   const urls = [page.url, ...(page.more ?? [])];
   const items = [];
   for (const url of urls) {
@@ -73,7 +75,8 @@ async function checkPage(watch, page, prev, fetcher) {
     for (const row of rows) if (!items.some((i) => i.url === row.url)) items.push(row);
   }
   const hashed = page.hash ? new RegExp(page.hash, "i") : null;
-  const highlight = watch.highlight ? new RegExp(watch.highlight, "i") : null;
+  const match = page.match ? new RegExp(page.match, "i") : null;
+  const ignore = page.ignore ? new RegExp(page.ignore, "i") : null;
   const seen = { ...prev?.seen };
   const changes = [];
   for (const item of items) {
@@ -88,7 +91,8 @@ async function checkPage(watch, page, prev, fetcher) {
     if (!prev?.seen) continue;
     const replaced = before?.sha256 && next.sha256 && before.sha256 !== next.sha256;
     if (before && before.sig === next.sig && !replaced) continue;
-    changes.push({ page: page.id, kind: before ? "updated" : "new", ...item, highlight: Boolean(page.highlightAll || highlight?.test(item.title)), version: next.sha256 ?? next.sig });
+    if ((match && !match.test(item.title)) || ignore?.test(item.title)) continue;
+    changes.push({ page: page.id, kind: before ? "updated" : "new", ...item, version: next.sha256 ?? next.sig });
   }
   return { seen, changes, count: items.length };
 }
@@ -108,7 +112,7 @@ export async function runWatches(watches, { previous = {}, fetcher, today }) {
     const changes = [];
     for (const page of watch.pages) {
       const prev = pages[page.id];
-      const result = await checkPage(watch, page, prev, fetcher);
+      const result = await checkPage(page, prev, fetcher);
       const at = `${watch.name}, ${page.name}`;
       if (result.error) {
         const failing = { since: today, days: 0, lastDay: null, ...prev?.failing };
@@ -128,10 +132,9 @@ export async function runWatches(watches, { previous = {}, fetcher, today }) {
   return { state, events, notes };
 }
 
-/** The hub event for one watch's changes: holiday items first. The body is JSON, read by the hub's notify/lib/watch.ts. */
+/** The hub event for one watch's changes. The body is JSON, read by the hub's notify/lib/watch.ts. */
 export function watchEvent(watch, changes) {
-  const ordered = [...changes.filter((c) => c.highlight), ...changes.filter((c) => !c.highlight)];
-  const items = ordered.slice(0, MAX_ITEMS).map((c) => ({ page: c.page, kind: c.kind, title: c.title, date: c.date, size: c.size, url: c.url, highlight: c.highlight }));
+  const items = changes.slice(0, MAX_ITEMS).map((c) => ({ page: c.page, kind: c.kind, title: c.title, date: c.date, size: c.size, url: c.url }));
   const pages = watch.pages.map((p) => ({ id: p.id, name: p.name, url: p.url }));
   const body = () => JSON.stringify({ watch: watch.id, name: watch.name, items, more: changes.length - items.length, pages });
   while (items.length > 1 && body().length > BODY_BUDGET) items.pop();

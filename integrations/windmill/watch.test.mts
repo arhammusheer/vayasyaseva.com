@@ -14,9 +14,9 @@ const change = {
   watch: "court",
   name: "Example Court",
   items: [
-    { page: "calendar", kind: "updated", title: "2027 Year Calendar", date: null, size: "1.33 MB", url: "https://court.example/calendar_2027.pdf", highlight: true },
-    { page: "notices", kind: "new", title: "Monday declared as a holiday <b>& more</b>", date: "13-12-2026", size: "112 KB", url: "https://court.example/hol.pdf?a=1&b=2", highlight: true },
-    { page: "notices", kind: "new", title: "Tender for chairs", date: "12-12-2026", size: null, url: "https://court.example/tender.pdf", highlight: false },
+    { page: "calendar", kind: "updated", title: "2027 Year Calendar", date: null, size: "1.33 MB", url: "https://court.example/calendar_2027.pdf" },
+    { page: "notices", kind: "new", title: "Monday declared as a holiday <b>& more</b>", date: "13-12-2026", size: "112 KB", url: "https://court.example/hol.pdf?a=1&b=2" },
+    { page: "notices", kind: "new", title: "Vacation bench", date: "12-12-2026", size: null, url: "https://court.example/bench.pdf" },
   ],
   more: 0,
   pages: [{ id: "calendar", name: "Calendar page", url: "https://court.example/calendars" }, { id: "notices", name: "Notices page", url: "https://court.example/notices" }],
@@ -54,8 +54,8 @@ test("a watch change goes to its own recipients with us in cc, branded, with rep
   const [mail] = h.mails;
   assert.deepEqual([mail.to, mail.cc, mail.reply_to], [["reader@example.com"], ["owner@example.org"], "help@vayasyaseva.com"]);
   assert.match(String(mail.from), /^Vayasya Seva </);
-  assert.equal(mail.subject, "Example Court: calendar changed, 1 holiday or vacation notice, 1 other notice");
-  assert.ok(String(mail.html).includes("vayasya-seva-mark-96.png") && String(mail.text).includes("https://court.example/tender.pdf"));
+  assert.equal(mail.subject, "Example Court: calendar changed, 2 holiday or vacation notices");
+  assert.ok(String(mail.html).includes("vayasya-seva-mark-96.png") && String(mail.text).includes("https://court.example/bench.pdf"));
   assert.equal(h.pushes(), 0);
 });
 
@@ -63,7 +63,7 @@ test("text from the watched page cannot put markup or another kind of link in th
   const { html } = renderWatchEmail(parseWatchChange(JSON.stringify(change))!, { to: ["a@example.com"], cc: [] });
   assert.ok(html!.includes("&lt;b&gt;&amp; more&lt;/b&gt;") && !html!.includes("<b>"));
   const bad = { ...change, items: [{ ...change.items[0], url: "javascript:alert(1)" }, change.items[2]] };
-  assert.deepEqual(parseWatchChange(JSON.stringify(bad))!.items.map((i) => i.title), ["Tender for chairs"]);
+  assert.deepEqual(parseWatchChange(JSON.stringify(bad))!.items.map((i) => i.title), ["Vacation bench"]);
   assert.equal(parseWatchChange("not json"), null);
 });
 

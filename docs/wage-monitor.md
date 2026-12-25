@@ -365,7 +365,7 @@ new.
 
 - A page is a table with a document link in each row. A link not seen before is new. The same link with another title, date or size is updated. `hash` also downloads the matching files, so a calendar replaced at the same address is caught.
 - `more` lists the next pages of a long list, so a few missed runs lose nothing. Rows that move to a later page or drop off are not reported.
-- `highlight` (watch) and `highlightAll` (page) put entries such as holidays first. Everything else on the page is still listed below them.
+- `match` and `ignore` (title patterns) keep a busy page to what the reader needs; without them every entry is reported. For the Delhi High Court that is holidays, vacations and sitting days: tried on the 239 notices of 16 January to 24 December 2026, 19 fit, on 15 days, so one or two emails a month and none of the exam results, vacancies and transfers.
 - The first run records and sends nothing. A page that fails, or lists no documents, keeps its snapshot, and after three days it is a line in our own digest.
 
 **To add one:** add it to `watches.json` (page addresses only, no names or email addresses: this repo is public). Then add its recipients to a JSON file outside the repo and run `pnpm windmill:deploy --enable-notify --watch-recipients=<file>`. The file replaces the whole list, so keep every watch in it. Delete it afterwards. **To stop one,** remove it from both.

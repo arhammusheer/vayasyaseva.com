@@ -26,7 +26,6 @@ export interface WatchItem {
   date: string | null;
   size: string | null;
   url: string;
-  highlight: boolean;
 }
 
 export interface WatchChange {
@@ -60,7 +59,7 @@ export function parseWatchChange(body: string | undefined): WatchChange | null {
     const title = isRecord(i) ? text(i.title) : null;
     const url = isRecord(i) ? httpsUrl(i.url) : null;
     if (!isRecord(i) || !title || !url) return [];
-    return [{ page: text(i.page) ?? "", kind: i.kind === "updated" ? "updated" : "new", title, date: text(i.date), size: text(i.size), url, highlight: i.highlight === true }];
+    return [{ page: text(i.page) ?? "", kind: i.kind === "updated" ? "updated" : "new", title, date: text(i.date), size: text(i.size), url }];
   });
   const pages = raw.pages.flatMap((p) => {
     const name = isRecord(p) ? text(p.name) : null;
@@ -102,9 +101,8 @@ const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? on
 
 function subjectOf(change: WatchChange): string {
   const calendar = change.items.some((i) => i.page === "calendar");
-  const holidays = change.items.filter((i) => i.highlight && i.page !== "calendar").length;
-  const others = change.items.length - holidays - change.items.filter((i) => i.page === "calendar").length + change.more;
-  const parts = [calendar ? "calendar changed" : "", holidays ? count(holidays, "holiday or vacation notice") : "", others ? count(others, calendar || holidays ? "other notice" : "new notice") : ""].filter(Boolean);
+  const notices = change.items.filter((i) => i.page !== "calendar").length + change.more;
+  const parts = [calendar ? "calendar changed" : "", notices ? count(notices, "holiday or vacation notice") : ""].filter(Boolean);
   return `${change.name}: ${parts.join(", ")}`;
 }
 
@@ -112,13 +110,12 @@ const detail = (item: WatchItem) => [item.kind === "updated" ? "Updated" : "", i
 
 export function renderWatchEmail(change: WatchChange, recipients: WatchRecipients): EmailMessage {
   const subject = subjectOf(change);
-  const checked = `We check the ${change.name}'s ${change.pages.map((p) => p.name.replace(/ page$/, "")).join(" and ")} pages every morning. These entries are new or changed since the last check.`;
+  const checked = `We check the ${change.name}'s ${change.pages.map((p) => p.name.replace(/ page$/, "")).join(" and ")} pages every morning, and email you only when the calendar changes or a notice is about holidays, vacations or sitting days.`;
   const caution = "Titles and dates are as the website lists them. Please read the document before you rely on it.";
   const why = `You get this email because you asked us to watch these pages. To stop it, or to add a page, reply to this email.`;
   const groups = [
     { heading: "Calendar", items: change.items.filter((i) => i.page === "calendar") },
-    { heading: "Holidays and vacations", items: change.items.filter((i) => i.page !== "calendar" && i.highlight) },
-    { heading: "Other notices", items: change.items.filter((i) => i.page !== "calendar" && !i.highlight) },
+    { heading: "Holidays and vacations", items: change.items.filter((i) => i.page !== "calendar") },
   ].filter((g) => g.items.length);
   const more = change.more ? `And ${change.more} more on the website.` : "";
 

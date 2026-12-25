@@ -9,10 +9,10 @@ const registry = JSON.parse(readFileSync(`${root}/scripts/wage-monitor/watches.j
 const CALENDAR = 'https://court.example/calendars';
 const NOTICES = 'https://court.example/notices';
 const watch = {
-  id: 'court', name: 'Example Court', highlight: 'holiday|vacation',
+  id: 'court', name: 'Example Court',
   pages: [
-    { id: 'calendar', name: 'Calendar page', url: CALENDAR, highlightAll: true, hash: 'calendar_2027' },
-    { id: 'notices', name: 'Notices page', url: NOTICES, more: [`${NOTICES}?page=1`] },
+    { id: 'calendar', name: 'Calendar page', url: CALENDAR, hash: 'calendar_2027' },
+    { id: 'notices', name: 'Notices page', url: NOTICES, more: [`${NOTICES}?page=1`], match: 'holiday|vacation', ignore: 'creche' },
   ],
 };
 const row = (n, title, date, file, size = '10 KB') =>
@@ -47,6 +47,24 @@ test('a row gives its title, date, size and https link', () => {
   assert.deepEqual(tableDocuments(table('<tr><td>1</td><td>Bad</td><td><a href="javascript:void(0)">x</a></td></tr>'), NOTICES), []);
 });
 
+test('the Delhi High Court pattern keeps closures and sitting days, and leaves out the rest', () => {
+  const page = registry.watches.find((w) => w.id === 'delhi-high-court').pages.find((p) => p.id === 'notices');
+  const kept = (title) => new RegExp(page.match, 'i').test(title) && !new RegExp(page.ignore, 'i').test(title);
+  for (const title of [
+    'Monday, the 16th November, 2026 has been declared as a holiday for this Court and the Courts subordinate to this Court',
+    'High Court of Delhi shall remain closed for Summer Vacation from Monday, 31st May 2027',
+    'on Saturday, the 10th October,2026 all Delhi District Courts Shall remain open and functional.',
+    'the Court sitting day scheduled for Saturday, the 19th September, 2026, in this Court has been shifted',
+    'ORDER REGARDING CLOSURE OF NEW DELHI COURTS AT PATIALA COURTS COMPLEX ON ACCOUNT OF REPUBLIC DAY',
+  ]) assert.ok(kept(title), title);
+  for (const title of [
+    'Circular regarding Creche Facility of Delhi High Court in Winter Vacation',
+    'Result of Stage-I: English Typing Test of Senior Personal Assistant (Open) Examination',
+    'Order regarding extension of suspension of an officer of Delhi Judicial Service.',
+    'Applications are invited from eligible candidates, who are working in the High Courts',
+  ]) assert.ok(!kept(title), title);
+});
+
 test('the first run is a baseline and an unchanged page is quiet', async () => {
   const first = await run(base(), {});
   assert.deepEqual(first.events, []);
@@ -54,16 +72,16 @@ test('the first run is a baseline and an unchanged page is quiet', async () => {
   assert.deepEqual(second.events, []);
 });
 
-test('a new notice is one event, holidays first; rows that move page or drop off are not news', async () => {
+test('only a matching new notice is reported; rows that move page or drop off are not news', async () => {
   const { state } = await run(base(), {});
   const pages = base();
-  pages[NOTICES] = table(row(1, 'Shortlisted candidates', '25-12-2026', 'list.pdf'), row(2, 'Monday declared as a Holiday', '25-12-2026', 'hol.pdf'));
+  pages[NOTICES] = table(row(1, 'Shortlisted candidates', '25-12-2026', 'list.pdf'), row(2, 'Monday declared as a Holiday', '25-12-2026', 'hol.pdf'), row(3, 'Creche in the vacation', '25-12-2026', 'creche.pdf'));
   pages[`${NOTICES}?page=1`] = table(row(3, 'Result of the typing test &amp; interview', '20-12-2026', 'result.pdf'));
   const { events } = await run(pages, state);
   assert.equal(events.length, 1);
   assert.equal(events[0].type, 'watch.source_changed');
   const body = JSON.parse(events[0].body);
-  assert.deepEqual(body.items.map((i) => [i.title, i.kind, i.highlight]), [['Monday declared as a Holiday', 'new', true], ['Shortlisted candidates', 'new', false]]);
+  assert.deepEqual(body.items.map((i) => [i.title, i.kind]), [['Monday declared as a Holiday', 'new']]);
   assert.equal((await run(pages, state)).events[0].dedupeKey, events[0].dedupeKey, 'a repeated run is the same notification');
 });
 
@@ -97,7 +115,7 @@ test('a page that fails or comes back empty keeps its snapshot, and tells us, no
 });
 
 test('a very long list is capped and counted', () => {
-  const changes = Array.from({ length: 60 }, (_, i) => ({ page: 'notices', kind: 'new', title: 'T'.repeat(300), date: null, size: null, url: `https://court.example/files/${'u'.repeat(200)}${i}.pdf`, highlight: false, version: `${i}` }));
+  const changes = Array.from({ length: 60 }, (_, i) => ({ page: 'notices', kind: 'new', title: 'T'.repeat(300), date: null, size: null, url: `https://court.example/files/${'u'.repeat(200)}${i}.pdf`, version: `${i}` }));
   const event = watchEvent(watch, changes);
   const body = JSON.parse(event.body);
   assert.ok(event.body.length <= 20_000 && body.items.length <= MAX_ITEMS);

@@ -94,8 +94,6 @@ function ListBody({ d, year, list }: { d: HolidayStateDetail; year: number; list
   const restricted = restrictedHolidays(list);
   const extra = `${d.terms.extra === "optional" ? "Optional" : "Restricted"} holidays`;
   const notes = holidayNotes(list);
-  const courts = list.courts;
-  const court = courts && d.sources.find((s) => s.id === courts.sourceId);
   return (
     <>
       <HolidayDays what={`holidays in ${d.name}`} year={year} entries={list.holidays.filter((h) => h.kind !== "restricted")} />
@@ -114,17 +112,12 @@ function ListBody({ d, year, list }: { d: HolidayStateDetail; year: number; list
           ))}
         </ul>
       )}
-      {courts && court && (
-        <p className="hol-foot">
-          Days marked for courts are from the{" "}
-          <a href={court.copy ?? court.url} className="wage-inline-link" rel="noopener">
-            High Court&apos;s {year} calendar
+      {list.related && (
+        <p className="hol-related">
+          <a href={list.related.href} className="wage-inline-link" rel="noopener">
+            {list.related.title}
           </a>
-          . Courts also close on Sundays and second Saturdays. Credit:{" "}
-          <a href={courts.credit.href} className="wage-inline-link" rel="noopener">
-            {courts.credit.name}
-          </a>
-          .
+          <small>By {list.related.by}</small>
         </p>
       )}
     </>

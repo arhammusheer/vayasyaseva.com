@@ -70,8 +70,6 @@ const WESTERN = [
   // Phrases that reached a pull request on 22 Dec 2026 (owner: "western slang path again").
   "behind on", "restock", "put it right", "putting it right", "first hire", "takes it up", "want these", "on a routine",
 ];
-// The courts' own word for their long closing ("Summer Vacation", High Court of Delhi): fine on a court's line.
-const COURT_VACATION = /kind: "court"|High Court/;
 const COPY_ONLY_SKIP = /src\/content\/brand\.ts$/;
 const TIER2 = [
   "robust", "comprehensive", "cutting-edge", "innovative", "streamline",
@@ -166,7 +164,7 @@ for (const file of files) {
     check(TIER1, "tier1");
     check(PROHIBITED, "prohibited");
     if (!/^(\/\/|\*|\/\*)/.test(text) && !/\bError\(/.test(text) && !COPY_ONLY_SKIP.test(rel)) check(COPY_ONLY, "prohibited");
-    if (!/^(\/\/|\*|\/\*)/.test(text)) check(COURT_VACATION.test(text) ? WESTERN.filter((w) => w !== "vacation") : WESTERN, "western");
+    if (!/^(\/\/|\*|\/\*)/.test(text)) check(WESTERN, "western");
     check(TIER2, "tier2");
     if (showAll) {
       check(TIER3, "tier3");

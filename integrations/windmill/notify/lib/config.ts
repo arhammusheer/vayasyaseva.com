@@ -25,6 +25,8 @@ export const NOTIFY_VARIABLES = {
   email_to: { secret: true },
   /** The routing policy, JSON (lib/policy.ts). Created once by deploy; edited by hand after. */
   policy: { secret: false },
+  /** Who follows each watch, JSON (lib/watch.ts). Addresses of people outside, so secret; set with deploy's --watch-recipients=<file>. */
+  watch_recipients: { secret: true },
 } as const;
 
 export type NotifyConfigName = keyof typeof NOTIFY_VARIABLES;

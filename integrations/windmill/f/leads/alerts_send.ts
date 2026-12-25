@@ -102,6 +102,7 @@ const NOTIFY_VARIABLES = {
     email_from: { secret: false },
     email_to: { secret: true },
     policy: { secret: false },
+    watch_recipients: { secret: true },
 };
 const notifyVariablePath = (name) => `f/notify/${name}`;
 let notifyOverride = null;

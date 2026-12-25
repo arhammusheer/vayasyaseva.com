@@ -10,6 +10,7 @@
  * reminders and collapsed summaries that are due without a new event.
  */
 import { SEVERITIES, type EventStatus, type NotifyEvent, type Severity } from "./event.ts";
+import { isWatchEvent } from "./watch.ts";
 
 /**
  * instant          push every new event
@@ -194,7 +195,14 @@ export interface Route {
 
 const NO_RULE: Rule = { name: "(no rule matched)", match: {}, push: { mode: "none" }, email: "digest" };
 
+/**
+ * Emails to people outside the company (watch.ts) are not a matter of policy:
+ * always their own email, never a push or the digest, whatever the variable says.
+ */
+const WATCH_ROUTE = { rule: "Watch for someone outside: its own email", push: "none", pii: "none", call: false, email: "instant" } as const;
+
 export function resolveRoute(policy: Policy, event: RoutedEvent): Route {
+  if (isWatchEvent(event)) return { ...WATCH_ROUTE, topic: policy.topic, priority: DEFAULT_PRIORITY[event.severity] };
   const rule =
     policy.rules.find((r) => {
       const types = r.match.type === undefined ? null : Array.isArray(r.match.type) ? r.match.type : [r.match.type];

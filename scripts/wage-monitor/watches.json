@@ -1,0 +1,24 @@
+{
+  "watches": [
+    {
+      "id": "delhi-high-court",
+      "name": "Delhi High Court",
+      "highlight": "holiday|vacation|non[- ]?working|working (day|saturday)|court sitting day",
+      "pages": [
+        {
+          "id": "calendar",
+          "name": "Calendar page",
+          "url": "https://delhihighcourt.nic.in/web/calender-list",
+          "highlightAll": true,
+          "hash": "calendar_?20(2[6-9]|3\\d)"
+        },
+        {
+          "id": "notices",
+          "name": "General Notices page",
+          "url": "https://delhihighcourt.nic.in/web/public-notice",
+          "more": ["https://delhihighcourt.nic.in/web/public-notice?page=1"]
+        }
+      ]
+    }
+  ]
+}

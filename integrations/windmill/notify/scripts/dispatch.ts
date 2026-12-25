@@ -10,6 +10,7 @@ import { runDispatch } from "../lib/dispatch.ts";
 import { ntfyClient } from "../lib/ntfy.ts";
 import { parsePolicy } from "../lib/policy.ts";
 import { resendClient } from "../lib/resend.ts";
+import { parseWatchRecipients } from "../lib/watch.ts";
 
 export async function readPolicy() {
   let text: string | null = null;
@@ -35,6 +36,12 @@ export async function main() {
   }
   const policy = await readPolicy();
   return withNotifyDb((sql) =>
-    runDispatch({ store: pgNotifyStore(sql), policy, ntfy: ntfyClient(ntfyBase, ntfyToken), resend: resendClient(resendKey, from, to) }),
+    runDispatch({
+      store: pgNotifyStore(sql),
+      policy,
+      ntfy: ntfyClient(ntfyBase, ntfyToken),
+      resend: resendClient(resendKey, from, to),
+      watchRecipients: async () => parseWatchRecipients(await notifyConfig("watch_recipients")),
+    }),
   );
 }

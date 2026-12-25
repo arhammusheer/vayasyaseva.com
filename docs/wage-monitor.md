@@ -359,6 +359,19 @@ page with no text at all (even a lead page, which may otherwise be empty). So a
 bad day on a government site does not report everything as removed and then
 new.
 
+## Watches for other people
+
+`scripts/wage-monitor/watches.json` lists pages we watch for someone outside the company (`watches.mjs`). They are read in the same daily run but stay apart from everything else: a change is never a compliance alert or a GitHub issue, and no page of ours depends on it. Each watch that changed sends one branded email that day to the people who follow it.
+
+- A page is a table with a document link in each row. A link not seen before is new. The same link with another title, date or size is updated. `hash` also downloads the matching files, so a calendar replaced at the same address is caught.
+- `more` lists the next pages of a long list, so a few missed runs lose nothing. Rows that move to a later page or drop off are not reported.
+- `highlight` (watch) and `highlightAll` (page) put entries such as holidays first. Everything else on the page is still listed below them.
+- The first run records and sends nothing. A page that fails, or lists no documents, keeps its snapshot, and after three days it is a line in our own digest.
+
+**To add one:** add it to `watches.json` (page addresses only, no names or email addresses: this repo is public). Then add its recipients to a JSON file outside the repo and run `pnpm windmill:deploy --enable-notify --watch-recipients=<file>`. The file replaces the whole list, so keep every watch in it. Delete it afterwards. **To stop one,** remove it from both.
+
+For the Delhi High Court, holidays declared at short notice are on General Notices (`/web/public-notice`). Its Announcements page carries only the daily judgment lists.
+
 ## Listing checks: keeping a quiet page current
 
 A wage page goes stale 14 days after the later of its expected revision and

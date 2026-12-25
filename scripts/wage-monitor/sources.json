@@ -2201,11 +2201,6 @@
         "topic": "holidays"
       },
       {
-        "url": "https://delhihighcourt.nic.in/files/2026-12/calender/calendar_2027.pdf",
-        "name": "High Court of Delhi, calendar for 2027 (High Court and district court holidays and vacations; an image)",
-        "topic": "holidays"
-      },
-      {
         "url": "https://ascent-hr.com/wp-content/uploads/2026/12/Telangana-Rangareddy-Labour-Department_List-of-Holidays-2027.pdf",
         "name": "Telangana, Rangareddy zone: paid holidays for shops and factories in 2027, Proc. No. F/NFHA-2027(RRZ)/2026 of 17 December 2026 (as AscentHR published it)",
         "topic": "holidays"
@@ -3152,12 +3147,6 @@
         "name": "Telangana State Portal: downloads (one 'Calendar - YYYY' post a year)",
         "topic": "holidays",
         "match": "^calendar ?- ?20\\d\\d$"
-      },
-      {
-        "url": "https://delhihighcourt.nic.in/web/calender-list",
-        "name": "High Court of Delhi: calendar list (a new edition of the year's calendar, or the next year's, appears here)",
-        "topic": "holidays",
-        "match": "calend[ae]r_?20(2[6-9]|3\\d)"
       },
       {
         "url": "https://raigad.gov.in/en/service/public-holidays-2024/",

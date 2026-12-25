@@ -6341,14 +6341,6 @@ html:has(#apply) .ctx-apply .header-contact svg {
 .hol-notes li + li {
   margin-top: 6px;
 }
-/* Where the courts' days come from, and who suggested them (Delhi). */
-.hol-foot {
-  margin-top: 20px;
-  max-width: 76ch;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted-foreground);
-}
 /* What private employers give: who, how many, which days. */
 .hol-applies > div {
   padding-block: 18px;

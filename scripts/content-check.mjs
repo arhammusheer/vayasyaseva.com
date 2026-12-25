@@ -380,10 +380,8 @@ for (const slug of WAGE_STATE_SLUGS) {
         const t = Date.parse(`${h.date}T00:00:00Z`);
         if (!/^\d{4}-\d{2}-\d{2}$/.test(h.date) || Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== h.date) fail(`${where}: ${h.date} (${h.name}) is not a real date`);
         else if (!h.date.startsWith(`${y}-`)) fail(`${where}: ${h.date} (${h.name}) is in the ${y} list`);
-        if (!["public", "restricted", "bank", "court"].includes(h.kind)) fail(`${where}: ${h.date} has kind "${h.kind}"`);
-        if (h.to && !(h.to > h.date && h.to.startsWith(`${y}-`))) fail(`${where}: ${h.date} (${h.name}) ends on ${h.to}`);
-        if (h.kind === "court" && !d.sourceIds.includes(list.courts?.sourceId)) fail(`${where}: ${h.date} is a court day, but the ${y} list has no courts source in sourceIds`);
-        const key = `${h.date} ${h.name} ${h.only ?? ""}${h.kind === "court" ? " (courts)" : ""}`;
+        if (!["public", "restricted", "bank"].includes(h.kind)) fail(`${where}: ${h.date} has kind "${h.kind}"`);
+        const key = `${h.date} ${h.name} ${h.only ?? ""}`;
         if (seen.has(key)) fail(`${where}: ${key} is listed twice in ${y}`);
         seen.add(key);
       }

@@ -230,7 +230,7 @@ export const holidayState: HolidayStateDetail = {
       answer: "With 24 hours' notice the employer can ask them to work. The worker then chooses twice the day's wages, or the day's wages and a substitute paid holiday within three days either side.",
     },
   ],
-  sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-zone-rr-2027", "tg-hol-shops-2021", "tg-hol-2027", "tg-hol-2026", "tg-hol-bank-2026", "tg-hol-2026-bakrid", "osh-code-2020"],
+  sourceIds: ["tg-hol-act-1974", "tg-hol-rules-1974", "tg-hol-rr-2027", "tg-hol-shops-2021", "tg-hol-2027", "tg-hol-2026", "tg-hol-bank-2026", "tg-hol-2026-bakrid", "osh-code-2020"],
   sources: [
     {
       id: "tg-hol-act-1974",
@@ -249,13 +249,13 @@ export const holidayState: HolidayStateDetail = {
       url: "https://labour.telangana.gov.in/content/ActsRules/TS_National_Festivals_other_holidays_rules_1974.pdf",
     },
     {
-      id: "tg-hol-zone-rr-2027",
+      id: "tg-hol-rr-2027",
       title: "National, festival and other holidays with wages for 2027 in the Rangareddy zone: nine for shops and establishments, eight for factories (the signed orders, as AscentHR published them)",
       number: "Proc. No. F/NFHA-2027(RRZ)/2026",
       date: "2026-12-17",
       authority: "Joint Commissioner of Labour, Rangareddy Zone, Hyderabad",
       url: "https://ascent-hr.com/wp-content/uploads/2026/12/Telangana-Rangareddy-Labour-Department_List-of-Holidays-2027.pdf",
-      copy: "https://cdn.vayasyaseva.com/sources/holidays/telangana/tg-hol-zone-rr-2027-f6462015.pdf",
+      copy: "https://cdn.vayasyaseva.com/sources/holidays/telangana/tg-hol-rr-2027-f6462015.pdf",
     },
     {
       id: "tg-hol-shops-2021",

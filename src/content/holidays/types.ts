@@ -56,11 +56,11 @@ export type HolidayList = {
   restrictedNote?: string;
   /**
    * Where the list carries the courts' own days (kind "court"): the court's
-   * calendar they are read from, and who suggested them, named with a link in
+   * calendar they are read from, and who is credited for them, linked in
    * the small line under the list (owner, 25 Dec 2026: the one publisher these
    * pages name, since they gave us the idea).
    */
-  courts?: { sourceId: string; suggestedBy: { name: string; href: string } };
+  courts?: { sourceId: string; credit: { name: string; href: string } };
   /** At least two, each agreeing date for date with `holidays` (content:check C16). */
   secondary: HolidaySecondary[];
 };

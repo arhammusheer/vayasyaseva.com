@@ -120,9 +120,9 @@ function ListBody({ d, year, list }: { d: HolidayStateDetail; year: number; list
           <a href={court.copy ?? court.url} className="wage-inline-link" rel="noopener">
             High Court&apos;s {year} calendar
           </a>
-          . Courts also close on Sundays and second Saturdays. Suggested by {courts.suggestedBy.name}, who{" "}
-          <a href={courts.suggestedBy.href} className="wage-inline-link" rel="noopener">
-            lists both court calendars
+          . Courts also close on Sundays and second Saturdays. Credit:{" "}
+          <a href={courts.credit.href} className="wage-inline-link" rel="noopener">
+            {courts.credit.name}
           </a>
           .
         </p>

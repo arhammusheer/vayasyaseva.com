@@ -1060,6 +1060,20 @@ test('follow: a file behind a viewer page is fetched through the link the viewer
   assert.match(day3.results[0].detail, /links no document/);
 });
 
+test('an error page sent with a 200 is a failed load of a cited web page, not a change', async () => {
+  const URL_ = 'https://labour.example.in/Fee.aspx';
+  const target = { kind: 'document', url: URL_, name: 'Fee page', topic: 'shops', sourceIds: [], listings: [], state: 'reference', stateName: 'Reference pages' };
+  const html = (title, body) => async () => ({ ok: true, status: 200, contentType: 'text/html', body: Buffer.from(`<html><head><title>${title}</title></head><body>${body}</body></html>`) });
+  const day1 = await runMonitor({ targets: [target], previous: null, fetcher: html('Labour Department', 'Fee 20000/-') });
+  const blocked = await runMonitor({ targets: [target], previous: day1.state, fetcher: html('Error', "This page can't be displayed.") });
+  assert.deepEqual(blocked.events, []);
+  assert.match(blocked.results[0].detail, /an error page instead of the source/);
+  const back = await runMonitor({ targets: [target], previous: blocked.state, fetcher: html('Labour Department', 'Fee 20000/-') });
+  assert.deepEqual(back.events, []);
+  const changed = await runMonitor({ targets: [target], previous: back.state, fetcher: html('Labour Department', 'Fee 30000/-') });
+  assert.equal(changed.events[0].type, 'document-changed');
+});
+
 test('registryProblems checks follow patterns and knows only compare "text"', () => {
   const bad = { reference: { documents: [{ url: 'https://x.gov.in/a', name: 'A', topic: 'pt', follow: '(' }, { url: 'https://x.gov.in/b', name: 'B', topic: 'pt', compare: 'bytes' }] } };
   const problems = registryProblems([], bad);

@@ -496,11 +496,6 @@
           "url": "https://gst.karnataka.gov.in/Othertaxlaws/PTRULES27012020ason31032019.pdf",
           "name": "Karnataka Tax on Professions Rules, 1976",
           "topic": "pt"
-        },
-        {
-          "url": "https://www.teamleaseregtech.com/updates/article/24991/karnataka-govt-exempted-certain-taxes-payable-under-the-karnataka-tax/",
-          "name": "Karnataka PT exemptions, notification FD 09 CPT 2023 (TeamLease RegTech summary)",
-          "topic": "pt"
         }
       ],
       "pages": [
@@ -523,6 +518,12 @@
           "topic": "lwf",
           "match": "gazet|notification|contribut|amend|commence|ಅಧಿಸೂಚನೆ|ವಂತಿಗೆ",
           "ignore": "\\bago\\b"
+        },
+        {
+          "url": "https://www.teamleaseregtech.com/updates/article/24991/karnataka-govt-exempted-certain-taxes-payable-under-the-karnataka-tax/",
+          "name": "Karnataka PT exemptions, notification FD 09 CPT 2023 (TeamLease RegTech summary)",
+          "topic": "pt",
+          "match": "exempt|FD 09 CPT|notification"
         }
       ]
     },
@@ -1991,7 +1992,8 @@
       {
         "url": "https://rajpatra.hp.gov.in/OPENFILE1.aspx?ID=42/GAZETTE/2010-02/06/2010%20&etype=SPECIAL",
         "name": "Himachal Pradesh Industrial Establishments (National and Festival Holidays and Casual and Sick Leave) Amendment Act, 2010 (H.P. Act No. 13 of 2010), Rajpatra (Extraordinary) of 2 June 2010",
-        "topic": "holidays"
+        "topic": "holidays",
+        "compare": "text"
       },
       {
         "url": "https://himachal.nic.in/law/ControlsAsync/ViewFTPFile?qs=KI3gZ53zz1xcHARKd%2FYiMZcuH4f4%2Fj6vN0mnDImosqHRH6iml7oZt2PKZg77UXXRuP94ZmS6I44rzmZhrCtjzDrawDa8QUjh",
@@ -2384,16 +2386,6 @@
         "topic": "shops"
       },
       {
-        "url": "https://labour.rajasthan.gov.in/Notification.aspx",
-        "name": "Rajasthan Labour Department notifications (2019 Amendment Rules, 0 to 10 exemption 2025, women at night 2025)",
-        "topic": "shops"
-      },
-      {
-        "url": "https://labour.rajasthan.gov.in/FeeShop.aspx",
-        "name": "Rajasthan Labour Department: fee for registration under the Shops Act",
-        "topic": "shops"
-      },
-      {
         "url": "https://prsindia.org/files/bills_acts/acts_states/tamil-nadu/1947/1947TN36.pdf",
         "name": "Tamil Nadu Shops and Establishments Act 1947 with amendments (PRS)",
         "topic": "shops"
@@ -2782,7 +2774,8 @@
         "url": "https://himachal.gov.in/Content/HtmlPage?qs=LdEF%2BAuYkB4aag6pMJcXvw%3D%3D",
         "name": "HP Government holidays: the General Administration Department's gazetted, restricted and women employees' holidays for 2027 and 2026, on the State Portal",
         "topic": "holidays",
-        "match": "holiday's list of 20\\d\\d|\\d{1,2}\\s*(st|nd|rd|th)\\s*(january|february|march|april|may|june|july|august|september|october|november|december)"
+        "match": "holiday's list of 20\\d\\d|\\d{1,2}\\s*(st|nd|rd|th)\\s*(january|february|march|april|may|june|july|august|september|october|november|december)",
+        "ignore": "^last updated on"
       },
       {
         "url": "https://tripura.gov.in/holidays-list-2026",
@@ -2907,12 +2900,6 @@
         "match": "shops?.*establishment"
       },
       {
-        "url": "https://labour.wb.gov.in/labour_main_api/api/notice-list",
-        "name": "WB Labour Department notice list (JSON API)",
-        "topic": "shops",
-        "match": "Shops ?(&|and) ?Establishment"
-      },
-      {
         "url": "https://labour.delhi.gov.in/labour/delhi-shops-establishments-rules-1954-0",
         "name": "Delhi Shops and Establishments Rules, 1954 (rule 14: registers in Forms G, H and I, notice in Form K, records kept to the end of the following year; rule 15: appointment letters)",
         "topic": "shops",
@@ -2971,6 +2958,18 @@
         "name": "General Administration Department, J&K: order search (cited for Government Order No. 1894-JK(GAD) of 2025, the 2026 holiday list, which opens from its results; watched for whether the search page still loads)",
         "topic": "holidays",
         "match": "search by order subject"
+      },
+      {
+        "url": "https://labour.rajasthan.gov.in/Notification.aspx",
+        "name": "Rajasthan Labour Department notifications (2019 Amendment Rules, 0 to 10 exemption 2025, women at night 2025)",
+        "topic": "shops",
+        "match": "shops?.*commercial|दुकान|^\\d{2}/\\d{2}/20\\d\\d$"
+      },
+      {
+        "url": "https://labour.rajasthan.gov.in/FeeShop.aspx",
+        "name": "Rajasthan Labour Department: fee for registration under the Shops Act",
+        "topic": "shops",
+        "match": "employees?$|life time|\\d{4,6}\\s*/-|penalty|new reg fees"
       }
     ],
     "listings": [
@@ -3279,6 +3278,14 @@
         "name": "Labour Department, Uttarakhand: site search for 'shop' (the Shops and Establishments Act, 2017 has moved to page 2 of the paginated Acts and Rules list; the search finds it, the 24x7 order and the 2026 notification wherever they are filed)",
         "topic": "shops",
         "match": "shops?\\b.{0,40}establish|दुकान"
+      },
+      {
+        "url": "https://labour.wb.gov.in/labour_main_api/api/notice-list",
+        "name": "WB Labour Department notice list (JSON API)",
+        "topic": "shops",
+        "match": "Shops ?(&|and) ?Establishment",
+        "format": "wb-wages",
+        "publicBase": "https://labour.wb.gov.in/labour_main_api/"
       }
     ]
   }

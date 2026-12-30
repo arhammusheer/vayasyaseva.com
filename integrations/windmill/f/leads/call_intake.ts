@@ -1201,6 +1201,7 @@ async function removePhoneCalls(crm, by, keepCrewRequests = false) {
         for (const call of await findAll(crm, "phoneCalls", filter)) {
             if (keepCrewRequests && (call.opportunityId || call.caseId))
                 continue;
+            await removeAttachments(crm, "targetPhoneCallId", call.id);
             if (await crm.remove("phoneCalls", call.id))
                 removed++;
         }

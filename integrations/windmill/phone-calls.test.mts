@@ -6,13 +6,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { LEADS_SCHEMA, testDb } from "./test-db.mts";
 import { callName, checkCall, type PhoneCall } from "./leads/lib/call.ts";
+import { phoneAgent, RECORDINGS_BATCH, runCallRecordings, type Recordings } from "./leads/lib/call-recordings.ts";
 import { runLeadErasure } from "./leads/lib/erase.ts";
 import { CALLS_BATCH, LINK_TRIES, runCallsSync, saveCall } from "./leads/lib/run-calls.ts";
 import { main, preprocessor } from "./leads/scripts/call_intake.ts";
 import { runHealth } from "./platform/lib/run-health.ts";
 import { setConfigForTests } from "./talent/lib/config.ts";
 import { erasePerson } from "./talent/lib/crm.ts";
-import type { Twenty, TwentyRecord } from "./talent/lib/twenty.ts";
+import type { Twenty, TwentyFiles, TwentyRecord } from "./talent/lib/twenty.ts";
 import type { Query } from "./talent/lib/db.ts";
 
 const sent = (over: Partial<PhoneCall> = {}): PhoneCall => ({
@@ -220,4 +221,86 @@ test("the route: a wrong secret is refused and its body dropped; an invalid call
   const invalid = await main(true, sent({ phone: "98765 43210" }));
   assert.equal(invalid.wm_status_code, 400);
   assert.deepEqual(invalid.result, { ok: false, error: "Invalid call: phone" });
+});
+
+function fakeAgent(sounds: Record<string, Blob | null>) {
+  const taken: string[] = [];
+  const forgotten: string[] = [];
+  const agent: Recordings = {
+    waiting: async () => Object.keys(sounds).filter((id) => !taken.includes(id)),
+    fetch: async (id) => sounds[id],
+    taken: async (id) => void taken.push(id),
+    forget: async (phone) => void forgotten.push(phone),
+  };
+  return { agent, taken, forgotten };
+}
+
+function fakeFiles() {
+  const put: number[] = [];
+  const state = { failing: false };
+  const files: TwentyFiles = {
+    attachmentFileFieldId: async () => "field",
+    createFileUpload: async (_name: string, _size: number, fieldId: string) => {
+      assert.equal(fieldId, "field");
+      if (state.failing) throw new Error("Twenty createFileUpload: HTTP 503");
+      return { fileId: `file-${put.length + 1}`, uploadUrl: "https://twenty.example/upload" };
+    },
+    put: async (_url: string, body: Blob) => void put.push(body.size),
+    completeFileUpload: async () => undefined,
+  } as unknown as TwentyFiles;
+  return { files, put, state };
+}
+
+test("a call's recording is attached to it once, and only then let go by the assistant", async () => {
+  const t = fakeTwenty({ phoneCalls: [{ id: "call-1", callId: "a" }] });
+  const f = fakeFiles();
+  const a = fakeAgent({ a: new Blob(["sound"]), "not-in-twenty-yet": new Blob(["sound"]) });
+
+  f.state.failing = true;
+  assert.match((await runCallRecordings({ crm: t.crm, files: f.files, agent: a.agent })).error!, /503/);
+  assert.deepEqual([a.taken, t.store.attachments], [[], []], "a failed upload loses nothing");
+
+  f.state.failing = false;
+  assert.deepEqual(await runCallRecordings({ crm: t.crm, files: f.files, agent: a.agent }), { attached: 1, waiting: 1 });
+  assert.deepEqual(a.taken, ["a"]);
+  assert.partialDeepStrictEqual(t.store.attachments, [{ name: "call-a.mp3", fileCategory: "AUDIO", targetPhoneCallId: "call-1", file: [{ fileId: "file-1", label: "call-a.mp3" }] }]);
+
+  // The assistant was not told: the second run finds the file and only tells it.
+  a.taken.length = 0;
+  assert.equal((await runCallRecordings({ crm: t.crm, files: f.files, agent: a.agent })).attached, 0);
+  assert.deepEqual([a.taken, f.put.length, t.store.attachments.length], [["a"], 1, 1]);
+});
+
+test("a recording that is gone stops nothing, and one run takes only a few", async () => {
+  const ids = Array.from({ length: RECORDINGS_BATCH + 2 }, (_, i) => `r${i}`);
+  const t = fakeTwenty({ phoneCalls: ids.map((id) => ({ id: `call-${id}`, callId: id })) });
+  const a = fakeAgent({ ...Object.fromEntries(ids.map((id) => [id, new Blob(["x"])])), r0: null });
+  assert.deepEqual(await runCallRecordings({ crm: t.crm, files: fakeFiles().files, agent: a.agent }), { attached: RECORDINGS_BATCH - 1, waiting: 2 });
+});
+
+test("the assistant is asked with the shared secret", async () => {
+  const asked: string[] = [];
+  const agent = phoneAgent("made-up", (async (url: string, init: RequestInit) => {
+    assert.equal((init.headers as Record<string, string>)["x-vspl-call-secret"], "made-up");
+    asked.push(`${init.method} ${new URL(url).pathname}`);
+    return url.endsWith("/recordings") ? Response.json({ waiting: ["a"] }) : new Response(null, { status: url.endsWith("/gone") ? 404 : 200 });
+  }) as typeof fetch);
+  assert.deepEqual(await agent.waiting(), ["a"]);
+  assert.equal(await agent.fetch("gone"), null);
+  await agent.taken("a");
+  await agent.forget("+91 98765 43210");
+  assert.deepEqual(asked, ["GET /recordings", "GET /recordings/gone", "DELETE /recordings/a", "DELETE /callers/919876543210"]);
+});
+
+test("erasing a caller takes the recordings and what the assistant remembers too", async () => {
+  const { query } = await testDb(LEADS_SCHEMA);
+  const t = fakeTwenty({
+    phoneCalls: [{ id: "call-1", callId: "a", phone: { primaryPhoneNumber: "9876543210" } }],
+    attachments: [{ id: "sound-1", targetPhoneCallId: "call-1" }, { id: "sound-2", targetPhoneCallId: "call-2" }],
+  });
+  const a = fakeAgent({});
+  await query(`INSERT INTO erasure_requests (phone) VALUES ('+919876543210')`);
+  assert.equal((await runLeadErasure({ query, crm: t.crm, agent: a.agent })).erased?.phoneCalls, 1);
+  assert.deepEqual(t.store.attachments.map((x) => x.id), ["sound-2"]);
+  assert.deepEqual(a.forgotten, ["+919876543210"]);
 });

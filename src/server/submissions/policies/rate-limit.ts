@@ -69,10 +69,14 @@ export const contactFormLimits = {
   duplicate: memoryRateLimiter({ windowMs: 5 * 60_000, max: 1 }),
 };
 
-/** /api/agent/contact: 5 per IP and 1 per sender (email+phone) in ten minutes. */
+/**
+ * /api/agent/contact: 20 per IP in ten minutes and 1 per sender (email+phone) a minute.
+ * Our phone assistant sends every caller's request from one IP, and somebody
+ * may ring again at once with something to add.
+ */
 export const agentContactLimits = {
-  perIp: memoryRateLimiter({ windowMs: 10 * 60_000, max: 5 }),
-  perSender: memoryRateLimiter({ windowMs: 10 * 60_000, max: 1 }),
+  perIp: memoryRateLimiter({ windowMs: 10 * 60_000, max: 20 }),
+  perSender: memoryRateLimiter({ windowMs: 60_000, max: 1 }),
 };
 
 /**

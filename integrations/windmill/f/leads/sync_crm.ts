@@ -21,6 +21,7 @@ const VARIABLES = {
     twenty_base_url: { secret: false },
     twenty_api_key: { secret: true },
     lead_webhook_secret: { secret: true },
+    call_webhook_secret: { secret: true },
     fast2sms_dlr_secret: { secret: true },
     leads_pg_url: { secret: true },
     submission_signing_secret: { secret: true },
@@ -995,7 +996,7 @@ const openNow = (feed, now = new Date()) => feed.openings.filter((o) => !isPastV
 })();
 
 // integrations/windmill/talent/lib/crm.ts
-const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson } = (() => {
+const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson } = (() => {
 const CLUSTER_VALUES = new Set(["HARIDWAR", "UTTARAKHAND", "DELHI_NCR", "BENGALURU", "JALANDHAR", "SAHARANPUR", "OTHER", "PUNJAB", "DEHRADUN", "KAPURTHALA", "VISAKHAPATNAM", "ANDHRA_PRADESH", "HYDERABAD", "TELANGANA"]);
 const ROLE_VALUES = new Set([
     "FACTORY_HELPER", "PACKING", "MACHINE_OPERATOR", "WAREHOUSE", "FORKLIFT_OPERATOR", "DATA_ENTRY_OPERATOR",
@@ -1386,9 +1387,26 @@ async function removeAttachments(crm, field, id) {
             removed++;
     return removed;
 }
+async function removePhoneCalls(crm, by, keepCrewRequests = false) {
+    const filters = [
+        ...(by.phone ? ["phone", "callBackPhone"].map((field) => eq(`${field}.primaryPhoneNumber`, phoneDigits(by.phone))) : []),
+        ...(by.caseId ? [eq("caseId", by.caseId)] : []),
+    ];
+    let removed = 0;
+    for (const filter of filters) {
+        for (const call of await findAll(crm, "phoneCalls", filter)) {
+            if (keepCrewRequests && (call.opportunityId || call.caseId))
+                continue;
+            if (await crm.remove("phoneCalls", call.id))
+                removed++;
+        }
+    }
+    return removed;
+}
 async function erasePerson(crm, phone) {
     const people = await findAll(crm, "people", eq("phones.primaryPhoneNumber", phoneDigits(phone)));
     let files = 0;
+    await removePhoneCalls(crm, { phone }, true);
     for (const person of people) {
         for (const app of await findAll(crm, "applications", eq("personId", person.id))) {
             files += await removeAttachments(crm, "targetApplicationId", app.id);
@@ -1420,7 +1438,7 @@ async function erasePerson(crm, phone) {
     }
     return { people: people.length, files };
 }
-  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson };
+  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson };
 })();
 
 // integrations/windmill/contracts/validate.ts
@@ -1583,7 +1601,7 @@ async function recordEnquiry(crm, lead, personId, opportunityId) {
 })();
 
 // integrations/windmill/leads/lib/sql.ts
-const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
+const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
 const LEADS_SAVE = `
 WITH l AS (
   INSERT INTO leads (case_id, type, channel, payload, idempotency_key, received_at)
@@ -1641,6 +1659,29 @@ SET status = CASE WHEN $3 = 'retry' THEN (CASE WHEN attempts >= max_attempts THE
     last_error = $4, done_at = CASE WHEN $3 = 'done' THEN now() ELSE done_at END, updated_at = now()
 WHERE lead_id = $1::uuid AND target = $2 AND status = 'running'
 RETURNING status;`;
+const CALL_SAVE = `
+INSERT INTO phone_calls (call_id, payload) VALUES ($1, $2::jsonb)
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+const CALLS_RECOVER_STUCK = `
+UPDATE phone_calls
+SET status = CASE WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    last_error = coalesce(last_error, 'Interrupted; picked up again'), next_attempt_at = now(), updated_at = now()
+WHERE status = 'running' AND updated_at < now() - interval '15 minutes'
+RETURNING id;`;
+const CALLS_CLAIM = `
+UPDATE phone_calls SET status = 'running', attempts = attempts + 1, updated_at = now()
+WHERE id = (
+  SELECT id FROM phone_calls WHERE status = 'pending' AND next_attempt_at <= now()
+  ORDER BY next_attempt_at, created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, attempts, payload;`;
+const CALLS_FINISH = `
+UPDATE phone_calls
+SET status = CASE WHEN $2 = 'done' THEN 'done' WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    payload = CASE WHEN $2 = 'done' THEN NULL ELSE payload END,
+    next_attempt_at = CASE WHEN $2 = 'done' THEN next_attempt_at ELSE now() + make_interval(secs => $4::int) END,
+    last_error = $3, done_at = CASE WHEN $2 = 'done' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'running'
+RETURNING status;`;
 const LEADS_SYNC_UNLOCK = `SELECT pg_advisory_unlock(hashtext('leads:sync_crm')) AS unlocked;`;
 const LEADS_ERASURE_RECOVER = `
 UPDATE erasure_requests
@@ -1668,18 +1709,25 @@ FROM claimed c;`;
 const LEADS_ERASURE_DONE = `
 WITH gone AS (
   DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id
+), calls AS (
+  DELETE FROM phone_calls c USING erasure_requests e
+  WHERE e.id = $1::uuid AND c.payload IS NOT NULL AND (
+    c.payload->>'caseId' = e.case_id
+    OR (e.phone IS NOT NULL AND right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+        IN (right(c.payload->>'phone', 10), right(c.payload->>'callBackNumber', 10))))
+  RETURNING c.id
 )
 UPDATE erasure_requests
 SET status = 'done', processed_at = now(), updated_at = now(), case_id = NULL, phone = NULL,
     removed_leads = (SELECT count(*) FROM gone), removed_opportunities = $3::int, removed_people = $4::int,
-    removed_companies = $5::int, removed_crm_files = $6::int
+    removed_companies = $5::int, removed_crm_files = $6::int, removed_calls = $7::int
 WHERE id = $1::uuid AND status = 'running'
 RETURNING id, removed_leads;`;
 const LEADS_ERASURE_FAIL = `
 UPDATE erasure_requests
 SET status = CASE WHEN attempts >= 3 THEN 'failed' ELSE 'pending' END, last_error = $2, updated_at = now()
 WHERE id = $1::uuid AND status = 'running';`;
-  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
+  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
 })();
 
 // integrations/windmill/leads/lib/run-leads.ts
@@ -1828,6 +1876,155 @@ async function runLeadMail(deps, options = {}) {
     return result;
 }
   return { leadMailer, leadEmail, runLeadMail };
+})();
+
+// integrations/windmill/leads/lib/call.ts
+const { CALL_KINDS, CALL_LANGUAGES, checkCall, callName, recordCall } = (() => {
+const CALL_KINDS = {
+    "wants workers": ["WANTS_WORKERS", "Wants workers", "green"],
+    injury: ["INJURY", "Injury", "red"],
+    "client complaint": ["CLIENT_COMPLAINT", "Client complaint", "orange"],
+    "our worker's problem": ["WORKER_PROBLEM", "Our worker's problem", "yellow"],
+    "contractor offering workers": ["CONTRACTOR", "Contractor offering workers", "blue"],
+    "network service": ["NETWORK_SERVICE", "Vayasya Network service", "turquoise"],
+    "job seeker": ["JOB_SEEKER", "Looking for a job", "sky"],
+    "sales call": ["SALES_CALL", "Sales call", "gray"],
+    "wrong number": ["WRONG_NUMBER", "Wrong number", "gray"],
+    "not clear": ["NOT_CLEAR", "Not clear", "purple"],
+    "said nothing": ["SAID_NOTHING", "Said nothing", "gray"],
+    "hung up at the menu": ["HUNG_UP_AT_MENU", "Hung up at the menu", "gray"],
+};
+const CALL_LANGUAGES = ["Hindi", "English", "Kannada", "Telugu", "Other"];
+const TEXTS = {
+    callId: 200, startedAt: 40, phone: 16, callBackNumber: 16, kind: 60, language: 40, name: 300, company: 300, requirement: 2000, city: 300, caseId: 60, transcript: 60_000,
+};
+function checkCall(body) {
+    if (typeof body !== "object" || body === null || Array.isArray(body))
+        return { ok: false, errors: ["not an object"] };
+    const given = body;
+    const errors = [];
+    const text = {};
+    for (const [field, longest] of Object.entries(TEXTS)) {
+        const value = given[field];
+        if (typeof value !== "string" || value.length > longest)
+            errors.push(field);
+        else
+            text[field] = value.replaceAll("\u0000", "").trim();
+    }
+    if (!errors.includes("callId") && !text.callId)
+        errors.push("callId");
+    if (!errors.includes("startedAt") && Number.isNaN(Date.parse(text.startedAt)))
+        errors.push("startedAt");
+    for (const field of ["phone", "callBackNumber"])
+        if (!errors.includes(field) && !/^(\+\d{8,15})?$/.test(text[field]))
+            errors.push(field);
+    const { seconds, technicalProblem } = given;
+    if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0 || seconds > 86_400)
+        errors.push("seconds");
+    if (typeof technicalProblem !== "boolean")
+        errors.push("technicalProblem");
+    if (errors.length)
+        return { ok: false, errors };
+    return {
+        ok: true,
+        call: { ...text, startedAt: new Date(text.startedAt).toISOString(), seconds: Math.round(seconds), technicalProblem: technicalProblem },
+    };
+}
+const kindOf = (kind) => (Object.hasOwn(CALL_KINDS, kind) ? CALL_KINDS[kind] : CALL_KINDS["not clear"]);
+function languageOf(language) {
+    if (!language || language === "not noted")
+        return null;
+    return (CALL_LANGUAGES.includes(language) ? language : "Other").toUpperCase();
+}
+const callPhone = (phone) => (/^\+91\d{10}$/.test(phone) ? phoneValue(phone) : { primaryPhoneNumber: phone });
+function callName(call) {
+    const who = call.company || call.name || call.phone || "Hidden number";
+    const [, label] = kindOf(call.kind);
+    return `${who} · ${call.kind === "wants workers" && call.requirement ? call.requirement : label}`.slice(0, 200);
+}
+async function recordCall(crm, call) {
+    const [opportunity] = call.caseId ? await crm.find("opportunities", eq("caseId", call.caseId)) : [];
+    let personId = typeof opportunity?.pointOfContactId === "string" ? opportunity.pointOfContactId : null;
+    for (const phone of [call.phone, call.callBackNumber]) {
+        if (!personId && phone)
+            personId = (await crm.find("people", eq("phones.primaryPhoneNumber", phoneDigits(phone))))[0]?.id ?? null;
+    }
+    const links = { ...(opportunity ? { opportunityId: opportunity.id } : {}), ...(personId ? { personId } : {}) };
+    const linked = !call.caseId || Boolean(opportunity);
+    const [existing] = await crm.find("phoneCalls", eq("callId", call.callId));
+    if (existing) {
+        const missing = Object.fromEntries(Object.entries(links).filter(([field]) => !existing[field]));
+        if (Object.keys(missing).length)
+            await crm.update("phoneCalls", existing.id, missing);
+        return { phoneCallId: existing.id, linked };
+    }
+    const created = await crm.create("phoneCalls", "PhoneCall", {
+        name: callName(call),
+        startedAt: call.startedAt,
+        kind: kindOf(call.kind)[0],
+        ...(call.phone ? { phone: callPhone(call.phone) } : {}),
+        ...(call.callBackNumber && call.callBackNumber !== call.phone ? { callBackPhone: callPhone(call.callBackNumber) } : {}),
+        callerName: call.name,
+        callerCompany: call.company,
+        requirement: call.requirement,
+        city: call.city,
+        language: languageOf(call.language),
+        seconds: call.seconds,
+        transcript: call.transcript,
+        technicalProblem: call.technicalProblem,
+        caseId: call.caseId,
+        callId: call.callId,
+        ...links,
+    });
+    return { phoneCallId: created.id, linked };
+}
+  return { CALL_KINDS, CALL_LANGUAGES, checkCall, callName, recordCall };
+})();
+
+// integrations/windmill/leads/lib/run-calls.ts
+const { saveCall, CALLS_BATCH, LINK_TRIES, runCallsSync } = (() => {
+async function saveCall(query, call) {
+    return { created: (await query(CALL_SAVE, [call.callId, JSON.stringify(call)])).length > 0 };
+}
+const CALLS_BATCH = 5;
+const LINK_TRIES = 5;
+async function runCallsSync(deps) {
+    const log = deps.log ?? ((m) => console.error(m));
+    const result = { recovered: 0, done: 0, retried: 0, dead: 0 };
+    const [lock] = await deps.query(LEADS_SYNC_LOCK);
+    if (!lock?.locked)
+        return { ...result, skipped: "another sync is running" };
+    result.recovered = (await deps.query(CALLS_RECOVER_STUCK)).length;
+    for (let n = 0; n < CALLS_BATCH; n++) {
+        const [claim] = await deps.query(CALLS_CLAIM);
+        if (!claim)
+            break;
+        let error = null;
+        let retry = false;
+        try {
+            const { linked } = await recordCall(deps.crm, claim.payload);
+            retry = !linked && claim.attempts < LINK_TRIES;
+            if (!linked)
+                error = "In Twenty, without its crew request, which is not there";
+        }
+        catch (err) {
+            retry = true;
+            error = (err instanceof Error ? err.message : "unknown error").slice(0, 500);
+            log(`call ${claim.payload.callId} not in Twenty yet: ${error}`);
+        }
+        const [finished] = await deps.query(CALLS_FINISH, [claim.id, retry ? "retry" : "done", error, leadBackoffSeconds(claim.attempts)]);
+        if (finished?.status === "done")
+            result.done++;
+        else if (finished?.status === "dead")
+            result.dead++;
+        else
+            result.retried++;
+        if (error && /HTTP 429/.test(error))
+            break;
+    }
+    return result;
+}
+  return { saveCall, CALLS_BATCH, LINK_TRIES, runCallsSync };
 })();
 
 // integrations/windmill/notify/lib/db.ts
@@ -2223,7 +2420,9 @@ export async function main(lead_id) {
             console.error("lead emails not run:", mail.error);
         }
         const crm = await twentyFromConfig();
-        return { ...(await runLeadsSync({ query, crm, notify: tryEmit }, { leadId })), mail };
+        const leads = await runLeadsSync({ query, crm, notify: tryEmit }, { leadId });
+        const calls = leadId || leads.skipped || leads.rateLimited ? null : await runCallsSync({ query, crm });
+        return { ...leads, mail, calls };
     });
 }
 

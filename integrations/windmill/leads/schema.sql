@@ -42,6 +42,26 @@ BEGIN
   ALTER TABLE deliveries DROP CONSTRAINT IF EXISTS deliveries_target_check;
   ALTER TABLE deliveries ADD CONSTRAINT deliveries_target_check CHECK (target IN ('crm', 'staff_mail', 'buyer_mail'));
 
+  -- Calls the phone assistant answered (f/leads/call_intake), on their way to
+  -- Twenty's Phone calls (f/leads/sync_crm). The payload, with what was said,
+  -- is cleared once the call is there; the call ID stays, so a call sent
+  -- again is not filed twice.
+  CREATE TABLE IF NOT EXISTS phone_calls (
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    call_id         text NOT NULL UNIQUE,
+    payload         jsonb,
+    status          text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'running', 'done', 'dead')),
+    attempts        int NOT NULL DEFAULT 0,
+    max_attempts    int NOT NULL DEFAULT 8,
+    next_attempt_at timestamptz NOT NULL DEFAULT now(),
+    last_error      text,
+    done_at         timestamptz,
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    updated_at      timestamptz NOT NULL DEFAULT now(),
+    CHECK (status = 'done' OR payload IS NOT NULL)
+  );
+  CREATE INDEX IF NOT EXISTS phone_calls_due_idx ON phone_calls (next_attempt_at) WHERE status = 'pending';
+
   -- Dead rows, rows stuck running, and rows overdue by an hour (f/platform/health).
   CREATE OR REPLACE VIEW deliveries_attention AS
   SELECT d.*, l.case_id,
@@ -51,7 +71,17 @@ BEGIN
   FROM deliveries d JOIN leads l ON l.id = d.lead_id
   WHERE d.status = 'dead'
      OR (d.status = 'running' AND d.updated_at < now() - interval '15 minutes')
-     OR (d.status = 'pending' AND d.next_attempt_at < now() - interval '1 hour');
+     OR (d.status = 'pending' AND d.next_attempt_at < now() - interval '1 hour')
+  UNION ALL
+  SELECT c.id, 'phone_call', c.status, c.attempts, c.max_attempts, c.next_attempt_at, c.last_error, NULL::jsonb, c.done_at, c.created_at, c.updated_at,
+         'call ' || c.call_id,
+         CASE WHEN c.status = 'dead' THEN 'dead'
+              WHEN c.status = 'running' AND c.updated_at < now() - interval '15 minutes' THEN 'stuck'
+              ELSE 'overdue' END
+  FROM phone_calls c
+  WHERE c.status = 'dead'
+     OR (c.status = 'running' AND c.updated_at < now() - interval '15 minutes')
+     OR (c.status = 'pending' AND c.next_attempt_at < now() - interval '1 hour');
 
   -- Erasure of a business enquiry on request (privacy notice §10): by case ID
   -- or by phone (every enquiry from that number). f/leads/erase removes the
@@ -76,6 +106,8 @@ BEGIN
     updated_at            timestamptz NOT NULL DEFAULT now(),
     CHECK (status = 'done' OR case_id IS NOT NULL OR phone IS NOT NULL)
   );
+  -- Added with the phone calls.
+  ALTER TABLE erasure_requests ADD COLUMN IF NOT EXISTS removed_calls int;
   CREATE INDEX IF NOT EXISTS erasure_requests_pending_idx ON erasure_requests (status, requested_at);
 
   -- Idempotency-Key answers of the contact routes (f/platform/idempotency). Kept a day.

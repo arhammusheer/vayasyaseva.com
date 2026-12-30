@@ -80,6 +80,39 @@ SET status = CASE WHEN $3 = 'retry' THEN (CASE WHEN attempts >= max_attempts THE
 WHERE lead_id = $1::uuid AND target = $2 AND status = 'running'
 RETURNING status;`;
 
+// --- phone calls (leads/lib/run-calls.ts) --------------------------------------
+
+/** $1 call ID, $2 the call (JSON). A call sent again saves nothing. */
+export const CALL_SAVE = `
+INSERT INTO phone_calls (call_id, payload) VALUES ($1, $2::jsonb)
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+
+/** Runs stuck for 15 minutes go back, or are dead at their cap. */
+export const CALLS_RECOVER_STUCK = `
+UPDATE phone_calls
+SET status = CASE WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    last_error = coalesce(last_error, 'Interrupted; picked up again'), next_attempt_at = now(), updated_at = now()
+WHERE status = 'running' AND updated_at < now() - interval '15 minutes'
+RETURNING id;`;
+
+/** The oldest due call, claimed. */
+export const CALLS_CLAIM = `
+UPDATE phone_calls SET status = 'running', attempts = attempts + 1, updated_at = now()
+WHERE id = (
+  SELECT id FROM phone_calls WHERE status = 'pending' AND next_attempt_at <= now()
+  ORDER BY next_attempt_at, created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, attempts, payload;`;
+
+/** $1 id, $2 outcome (done, retry), $3 error, $4 seconds before a retry. Once in Twenty, what was said is cleared here. */
+export const CALLS_FINISH = `
+UPDATE phone_calls
+SET status = CASE WHEN $2 = 'done' THEN 'done' WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    payload = CASE WHEN $2 = 'done' THEN NULL ELSE payload END,
+    next_attempt_at = CASE WHEN $2 = 'done' THEN next_attempt_at ELSE now() + make_interval(secs => $4::int) END,
+    last_error = $3, done_at = CASE WHEN $2 = 'done' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'running'
+RETURNING status;`;
+
 // --- erasure (f/leads/erase, leads/lib/erase.ts) ------------------------------
 
 /** Releases the sync lock taken with LEADS_SYNC_LOCK (erasure holds it so no sync runs in between). */
@@ -117,17 +150,25 @@ FROM claimed c;`;
 
 /**
  * $1 request, $2 lead ids (uuid[]), $3 opportunities, $4 people, $5 companies,
- * $6 attachments removed in Twenty. Deletes the leads (their deliveries go
- * with them) and keeps only the counts: case ID and phone are cleared.
+ * $6 attachments, $7 phone calls removed in Twenty. Deletes the leads (their
+ * deliveries go with them) and the phone calls still waiting for Twenty, and
+ * keeps only the counts: case ID and phone are cleared.
  */
 export const LEADS_ERASURE_DONE = `
 WITH gone AS (
   DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id
+), calls AS (
+  DELETE FROM phone_calls c USING erasure_requests e
+  WHERE e.id = $1::uuid AND c.payload IS NOT NULL AND (
+    c.payload->>'caseId' = e.case_id
+    OR (e.phone IS NOT NULL AND right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+        IN (right(c.payload->>'phone', 10), right(c.payload->>'callBackNumber', 10))))
+  RETURNING c.id
 )
 UPDATE erasure_requests
 SET status = 'done', processed_at = now(), updated_at = now(), case_id = NULL, phone = NULL,
     removed_leads = (SELECT count(*) FROM gone), removed_opportunities = $3::int, removed_people = $4::int,
-    removed_companies = $5::int, removed_crm_files = $6::int
+    removed_companies = $5::int, removed_crm_files = $6::int, removed_calls = $7::int
 WHERE id = $1::uuid AND status = 'running'
 RETURNING id, removed_leads;`;
 

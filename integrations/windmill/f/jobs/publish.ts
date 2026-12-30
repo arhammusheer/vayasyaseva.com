@@ -29,6 +29,7 @@ const VARIABLES = {
     twenty_base_url: { secret: false },
     twenty_api_key: { secret: true },
     lead_webhook_secret: { secret: true },
+    call_webhook_secret: { secret: true },
     fast2sms_dlr_secret: { secret: true },
     leads_pg_url: { secret: true },
     submission_signing_secret: { secret: true },
@@ -1356,7 +1357,7 @@ function siteClient(baseUrl, secret, fetchImpl = fetch) {
 })();
 
 // integrations/windmill/talent/lib/crm.ts
-const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson } = (() => {
+const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson } = (() => {
 const CLUSTER_VALUES = new Set(["HARIDWAR", "UTTARAKHAND", "DELHI_NCR", "BENGALURU", "JALANDHAR", "SAHARANPUR", "OTHER", "PUNJAB", "DEHRADUN", "KAPURTHALA", "VISAKHAPATNAM", "ANDHRA_PRADESH", "HYDERABAD", "TELANGANA"]);
 const ROLE_VALUES = new Set([
     "FACTORY_HELPER", "PACKING", "MACHINE_OPERATOR", "WAREHOUSE", "FORKLIFT_OPERATOR", "DATA_ENTRY_OPERATOR",
@@ -1747,9 +1748,26 @@ async function removeAttachments(crm, field, id) {
             removed++;
     return removed;
 }
+async function removePhoneCalls(crm, by, keepCrewRequests = false) {
+    const filters = [
+        ...(by.phone ? ["phone", "callBackPhone"].map((field) => eq(`${field}.primaryPhoneNumber`, phoneDigits(by.phone))) : []),
+        ...(by.caseId ? [eq("caseId", by.caseId)] : []),
+    ];
+    let removed = 0;
+    for (const filter of filters) {
+        for (const call of await findAll(crm, "phoneCalls", filter)) {
+            if (keepCrewRequests && (call.opportunityId || call.caseId))
+                continue;
+            if (await crm.remove("phoneCalls", call.id))
+                removed++;
+        }
+    }
+    return removed;
+}
 async function erasePerson(crm, phone) {
     const people = await findAll(crm, "people", eq("phones.primaryPhoneNumber", phoneDigits(phone)));
     let files = 0;
+    await removePhoneCalls(crm, { phone }, true);
     for (const person of people) {
         for (const app of await findAll(crm, "applications", eq("personId", person.id))) {
             files += await removeAttachments(crm, "targetApplicationId", app.id);
@@ -1781,7 +1799,7 @@ async function erasePerson(crm, phone) {
     }
     return { people: people.length, files };
 }
-  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson };
+  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson };
 })();
 
 // integrations/windmill/jobs/lib/posting.ts

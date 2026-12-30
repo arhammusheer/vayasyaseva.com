@@ -19,6 +19,7 @@ const VARIABLES = {
     twenty_base_url: { secret: false },
     twenty_api_key: { secret: true },
     lead_webhook_secret: { secret: true },
+    call_webhook_secret: { secret: true },
     fast2sms_dlr_secret: { secret: true },
     leads_pg_url: { secret: true },
     submission_signing_secret: { secret: true },
@@ -770,7 +771,7 @@ const openNow = (feed, now = new Date()) => feed.openings.filter((o) => !isPastV
 })();
 
 // integrations/windmill/talent/lib/crm.ts
-const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson } = (() => {
+const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson } = (() => {
 const CLUSTER_VALUES = new Set(["HARIDWAR", "UTTARAKHAND", "DELHI_NCR", "BENGALURU", "JALANDHAR", "SAHARANPUR", "OTHER", "PUNJAB", "DEHRADUN", "KAPURTHALA", "VISAKHAPATNAM", "ANDHRA_PRADESH", "HYDERABAD", "TELANGANA"]);
 const ROLE_VALUES = new Set([
     "FACTORY_HELPER", "PACKING", "MACHINE_OPERATOR", "WAREHOUSE", "FORKLIFT_OPERATOR", "DATA_ENTRY_OPERATOR",
@@ -1161,9 +1162,26 @@ async function removeAttachments(crm, field, id) {
             removed++;
     return removed;
 }
+async function removePhoneCalls(crm, by, keepCrewRequests = false) {
+    const filters = [
+        ...(by.phone ? ["phone", "callBackPhone"].map((field) => eq(`${field}.primaryPhoneNumber`, phoneDigits(by.phone))) : []),
+        ...(by.caseId ? [eq("caseId", by.caseId)] : []),
+    ];
+    let removed = 0;
+    for (const filter of filters) {
+        for (const call of await findAll(crm, "phoneCalls", filter)) {
+            if (keepCrewRequests && (call.opportunityId || call.caseId))
+                continue;
+            if (await crm.remove("phoneCalls", call.id))
+                removed++;
+        }
+    }
+    return removed;
+}
 async function erasePerson(crm, phone) {
     const people = await findAll(crm, "people", eq("phones.primaryPhoneNumber", phoneDigits(phone)));
     let files = 0;
+    await removePhoneCalls(crm, { phone }, true);
     for (const person of people) {
         for (const app of await findAll(crm, "applications", eq("personId", person.id))) {
             files += await removeAttachments(crm, "targetApplicationId", app.id);
@@ -1195,11 +1213,11 @@ async function erasePerson(crm, phone) {
     }
     return { people: people.length, files };
 }
-  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson };
+  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson };
 })();
 
 // integrations/windmill/leads/lib/sql.ts
-const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
+const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
 const LEADS_SAVE = `
 WITH l AS (
   INSERT INTO leads (case_id, type, channel, payload, idempotency_key, received_at)
@@ -1257,6 +1275,29 @@ SET status = CASE WHEN $3 = 'retry' THEN (CASE WHEN attempts >= max_attempts THE
     last_error = $4, done_at = CASE WHEN $3 = 'done' THEN now() ELSE done_at END, updated_at = now()
 WHERE lead_id = $1::uuid AND target = $2 AND status = 'running'
 RETURNING status;`;
+const CALL_SAVE = `
+INSERT INTO phone_calls (call_id, payload) VALUES ($1, $2::jsonb)
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+const CALLS_RECOVER_STUCK = `
+UPDATE phone_calls
+SET status = CASE WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    last_error = coalesce(last_error, 'Interrupted; picked up again'), next_attempt_at = now(), updated_at = now()
+WHERE status = 'running' AND updated_at < now() - interval '15 minutes'
+RETURNING id;`;
+const CALLS_CLAIM = `
+UPDATE phone_calls SET status = 'running', attempts = attempts + 1, updated_at = now()
+WHERE id = (
+  SELECT id FROM phone_calls WHERE status = 'pending' AND next_attempt_at <= now()
+  ORDER BY next_attempt_at, created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, attempts, payload;`;
+const CALLS_FINISH = `
+UPDATE phone_calls
+SET status = CASE WHEN $2 = 'done' THEN 'done' WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    payload = CASE WHEN $2 = 'done' THEN NULL ELSE payload END,
+    next_attempt_at = CASE WHEN $2 = 'done' THEN next_attempt_at ELSE now() + make_interval(secs => $4::int) END,
+    last_error = $3, done_at = CASE WHEN $2 = 'done' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'running'
+RETURNING status;`;
 const LEADS_SYNC_UNLOCK = `SELECT pg_advisory_unlock(hashtext('leads:sync_crm')) AS unlocked;`;
 const LEADS_ERASURE_RECOVER = `
 UPDATE erasure_requests
@@ -1284,18 +1325,25 @@ FROM claimed c;`;
 const LEADS_ERASURE_DONE = `
 WITH gone AS (
   DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id
+), calls AS (
+  DELETE FROM phone_calls c USING erasure_requests e
+  WHERE e.id = $1::uuid AND c.payload IS NOT NULL AND (
+    c.payload->>'caseId' = e.case_id
+    OR (e.phone IS NOT NULL AND right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+        IN (right(c.payload->>'phone', 10), right(c.payload->>'callBackNumber', 10))))
+  RETURNING c.id
 )
 UPDATE erasure_requests
 SET status = 'done', processed_at = now(), updated_at = now(), case_id = NULL, phone = NULL,
     removed_leads = (SELECT count(*) FROM gone), removed_opportunities = $3::int, removed_people = $4::int,
-    removed_companies = $5::int, removed_crm_files = $6::int
+    removed_companies = $5::int, removed_crm_files = $6::int, removed_calls = $7::int
 WHERE id = $1::uuid AND status = 'running'
 RETURNING id, removed_leads;`;
 const LEADS_ERASURE_FAIL = `
 UPDATE erasure_requests
 SET status = CASE WHEN attempts >= 3 THEN 'failed' ELSE 'pending' END, last_error = $2, updated_at = now()
 WHERE id = $1::uuid AND status = 'running';`;
-  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
+  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
 })();
 
 // integrations/windmill/leads/lib/erase.ts
@@ -1313,10 +1361,12 @@ async function removeNotesAndTasks(crm, field, id) {
 const idOf = (value) => (typeof value === "string" && value ? value : null);
 const CLIENT_FIELDS_CLEARED = { personType: "WORKER", companyId: null, jobTitle: "", emails: { primaryEmail: "", additionalEmails: [] } };
 async function eraseLeadsInCrm(crm, leads, phone) {
-    const result = { opportunities: 0, people: 0, companies: 0, files: 0 };
+    const result = { opportunities: 0, people: 0, companies: 0, files: 0, phoneCalls: 0 };
     const contacts = new Set();
     const companies = new Set();
+    result.phoneCalls += await removePhoneCalls(crm, { phone });
     for (const lead of leads) {
+        result.phoneCalls += await removePhoneCalls(crm, { caseId: lead.caseId });
         const opportunities = await findAll(crm, "opportunities", eq("caseId", lead.caseId));
         for (const opp of opportunities) {
             for (const comm of await findAll(crm, "communications", eq("opportunityId", opp.id)))
@@ -1394,6 +1444,7 @@ async function runLeadErasure(deps) {
                 crm.people,
                 crm.companies,
                 crm.files,
+                crm.phoneCalls,
             ]);
             return { recovered, erased: { requestId: claimed.id, leads: Number(done?.removed_leads ?? 0), ...crm } };
         }

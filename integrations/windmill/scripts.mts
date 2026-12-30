@@ -183,11 +183,29 @@ export const SCRIPTS: ScriptSpec[] = [
     route: { path: "webhook/vspl-lead", method: "post", secretHeader: "x-vspl-lead-secret" },
   },
   {
+    name: "call_intake",
+    folder: "leads",
+    summary: "Leads · phone calls",
+    description:
+      "Every call the phone assistant answered, sent when it is over (POST /webhook/vspl-call): checks x-vspl-call-secret, saves the call and answers 202; f/leads/sync_crm files it in Twenty's Phone calls.",
+    schema: {
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        authorized: { type: "boolean", description: "Set by the preprocessor: the secret header matched." },
+        body: { type: "object", description: "The call, as leads/lib/call.ts checks it." },
+      },
+      required: ["authorized", "body"],
+    },
+    hasPreprocessor: true,
+    route: { path: "webhook/vspl-call", method: "post", secretHeader: "x-vspl-call-secret" },
+  },
+  {
     name: "sync_crm",
     folder: "leads",
     summary: "Leads · emails and sync to Twenty CRM",
     description:
-      "Sends the leads' due emails through Resend (the shared inbox's and the buyer's copy, written by the website), then files the inbox's due leads in Twenty (company, contact, crew request, enquiry; each found before it is created), with backoff and an attempt cap. Started by intake for a new lead.",
+      "Sends the leads' due emails through Resend (the shared inbox's and the buyer's copy, written by the website), then files the inbox's due leads in Twenty (company, contact, crew request, enquiry; each found before it is created), then the phone calls, with backoff and an attempt cap. Started by intake for a new lead and by call_intake for a new call.",
     schema: {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",

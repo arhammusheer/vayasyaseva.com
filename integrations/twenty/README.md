@@ -12,6 +12,7 @@ VSPL's back office: job seekers as people with their applications and every mess
 | **Company** | Client companies | (standard) |
 | **Opportunity**, labelled **Crew request** | A crew request | Crew size, Services, Site, Cluster, Start, Lead source, Enquiry, Case ID (unique sync key), from the lead; what workers are told: Job and Place (for workers), Stay and food (select), Interview at, Interview time, Ask for, Map link. No sales stage (removed 19 Nov 2026) |
 | **Crew member** (custom) | A worker invited to interview for a crew request (docs/crew-offers.md) | Status (Invited, Said yes, Said no, No reply, Interview fixed, Can't come, Came, Didn't come, Not needed), Message note, Last reply, Replied, Invite sent, Interview details sent, Reminder sent; → Person (Worker), Crew request |
+| **Phone call** (custom) | Every call the phone assistant answered | Called at, About (Wants workers, Injury, Client complaint…), Phone, Call back on, Caller, Company, Requirement, City, Language, Seconds, What was said (both sides), Technical problem, Case ID, Call ID (unique sync key); → Person, Crew request |
 | **Job posting** (custom) | A real opening on a crew request, published on the website while Open (docs/job-postings.md) | Status (Open, Filled, Closed, Expired), Role, Cluster, Place (for workers), Pincode, Openings, Pay from / up to / per / basis, Shift, Hours a day, Qualification, Experience, Gender, Stay and food, Work type, Start, Apply by, Details (English, Hindi, Hinglish); set by Windmill: Reference (VS-O-XXXXXX, unique), On the website, Publish note, Page, Went up, Taken down, Google told; → Crew request. Applications link to it (Job posting) |
 
 ## How it is laid out (`layout.mts`)
@@ -23,6 +24,7 @@ Applications read as a **log, not a pipeline** (owner, 17 Oct 2026): nothing ask
 - **Sidebar**: Job applications dashboard, Applications, People, Communications, Crew requests, Companies, Tasks, Notes, Dashboards; Workflows after.
 - **Applications**: **Applications log** (every application newest first: reference, submitted, person, phone, role, area, experience, can start, work wanted, shifts, education, skills, source, message), **Last 7 days**, **Calendar** (by submitted date). Raw answers, sync key and consent stay on the record only.
 - **People**: **Workers** (newest applicant first), **Client contacts**. **Communications**: newest first; **Needs attention** (failed or unknown SMS). **Crew requests**: the list. **Crew members**: all, **To call** (Said yes and Can't come, oldest reply first), **By status**.
+- **Phone calls**: newest first; **Wants workers**; **No details** (hung up, said nothing, not clear).
 - **Record pages**: submitted, person, phone and the answers first; bookkeeping last.
 - **Job applications dashboard**: today / 7 days / 30 days / all-time counts; applications per day by role (30 days); per week; cumulative over time; role and area for the last 30 days; the latest applications, newest first.
 
@@ -46,12 +48,13 @@ Idempotent: it creates what is missing and updates select options; it never dele
 - **Applications**: Windmill `f/talent/sync_crm` every minute: each new submission in the talent database becomes (or updates) its person by phone, an application and an SMS-acknowledgement communication; a changed SMS status is written again. The talent database stays the record of truth and consent evidence; `crm_sync` there says what was written. Backfilled on 17 Oct 2026: 37 people, 41 applications, 27 acknowledgements.
 - **Applicants' files**: the dispatcher's `files` target attaches each application's photos and documents to it, labelled `VS-J-XXXXXX-<n>.<ext>` (never the applicant's file name). The Windmill API key's role needs the **Upload files** permission (integrations/windmill/README.md, "Applicants' files into Twenty").
 - **Leads**: the website's `/api/contact` and `/api/agent/contact` post each enquiry (after emailing it, in `after()`) to Windmill `f/leads/intake`, which files the company, the client contact, the crew request at stage New and the enquiry as an inbound communication. Replay-safe by case ID.
+- **Phone calls**: the phone assistant posts each call when it is over to Windmill `f/leads/call_intake`; `f/leads/sync_crm` files it, linked to the person on that number and to the crew request it became (which comes through **Leads**, as before). It never makes a person. Needs the object: run setup before the Windmill deploy that brings it.
 - **Job postings**: the **Post job** button on a crew request (a workflow made in the UI, docs/job-postings.md) creates one; Windmill `f/jobs/publish` puts it on the website and writes back what happened.
 - **By hand**: staff add notes, tasks, calls and anything else in Twenty itself.
 
 ## Erasure and retention
 
-The talent pipeline's erasure (`f/talent/retention`, privacy notice §10) removes the person's Twenty records too (their applications' attachments, trashed ones too, their communications, applications and the person with its own attachments) before the database rows, and stops if Twenty fails. Leads follow the business retention in the privacy notice; delete a company's records in Twenty by hand when asked.
+The talent pipeline's erasure (`f/talent/retention`, privacy notice §10) removes the person's Twenty records too (their applications' attachments, trashed ones too, their communications, applications and the person with its own attachments) before the database rows, and stops if Twenty fails. Phone calls from the number go with an applicant's erasure, unless they became a crew request; an enquiry erasure (`f/leads/erase`) takes them all. Leads follow the business retention in the privacy notice; delete a company's records in Twenty by hand when asked.
 
 ## The API key
 

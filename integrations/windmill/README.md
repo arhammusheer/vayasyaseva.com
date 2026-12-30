@@ -10,6 +10,7 @@ website (SUBMISSION_SIGNING_SECRET set) ──POST envelope.v1, HMAC──► ho
 website without the secret (the older routes, kept as adapters):
                   webhook/vspl-talent-intake → f/talent/intake   (x-vspl-intake-secret)
                   webhook/vspl-lead          → f/leads/intake    (x-vspl-lead-secret)
+                  webhook/vspl-call          → f/leads/call_intake (x-vspl-call-secret; phone assistant)
 
 talent DB         f/talent/dispatch     every minute, and started by intake for the new acknowledgement: the
                                         one worker for the deliveries table (acknowledgement on WhatsApp,
@@ -107,6 +108,7 @@ Scripts read `f/talent/<name>` with `wmill.getVariable` (`talent/lib/config.ts`)
 | `twenty_api_key` | yes | `TWENTY_API_KEY` in `growth/twenty-api` (the workspace key "Windmill (automation)") |
 | `twenty_base_url` | no | `http://twenty.growth.svc.cluster.local` |
 | `lead_webhook_secret` | yes | `LEAD_WEBHOOK_SECRET` in `growth/windmill-leads`; the website has the same value as Vercel `LEAD_WEBHOOK_SECRET` |
+| `call_webhook_secret` | yes | `CALL_WEBHOOK_SECRET` in `growth/windmill-leads`; the phone assistant has the same value as `CALLS_SECRET`. Missing: a random value, so the route refuses everything |
 | `leads_pg_url` | yes | `data/pg-main-leads` password (vayasya-infra, RUNBOOK "Leads inbox"), as `postgres://leads:…@pg-main-rw.data.svc.cluster.local:5432/leads` |
 | `alerts_email_from`, `alerts_reply_to` | no | Constants in `deploy.mts`: the rate alerts' sender (on the hub's verified Resend domain) and reply address. The alerts send with `f/notify/resend_api_key` |
 | `lead_staff_email_from`, `lead_buyer_email_from`, `lead_inbox_email` | no | Constants in `deploy.mts`: the contact forms' emails (leads/lib/lead-mail.ts): the shared inbox email's sender, the buyer copy's sender, and the shared inbox (help@). They send with `f/notify/resend_api_key` |
@@ -176,6 +178,7 @@ The procedure, the refusals and going live are in `docs/crew-offers.md`. Here:
 - **Connections.** The talent role has five. At most: one intake per request in flight, the dispatcher (one at a time, advisory lock; intake's targeted run exits at once if the dispatcher holds the lock), retention (hourly), a delivery report. The dispatcher replaced four every-minute schedules.
 - **Lead inbox.** A lead is saved (inbox row and its `crm` delivery, one statement) before the route answers 202, then filed in Twenty by `f/leads/sync_crm`. A Twenty outage no longer loses a lead; it waits and retries.
 - **Signed route.** `x-vspl-timestamp` (Unix seconds) and `x-vspl-signature: v1=<base64url HMAC-SHA256 of "v1:<timestamp>.<raw body>">`; more than five minutes off is refused. The route is created with `raw_string` so the body is checked exactly as signed.
+- **Phone calls.** The phone assistant sends each call when it is over; `f/leads/call_intake` saves it (`phone_calls`) before it answers 202, and `f/leads/sync_crm` files it in Twenty after the leads (`leads/lib/{call,run-calls}.ts`). A call whose crew request is not in Twenty yet is filed at once and linked later, at most 15 minutes on. Once a call is in Twenty the inbox clears what was said and keeps only the call ID. Run `integrations/twenty/setup.mts` before the deploy that adds this: the erasures look in Twenty's Phone calls and fail without it.
 - **Health.** `POST /api/w/vspl/jobs/run_wait_result/p/f/platform/health` with `{}` answers `{ ok, talent: { dead, unknown, stuck, overdue, erasureFailed }, leads: {…}, errors, notified }`. Each condition is a `platform.*` event in the notification hub when it starts firing and when it clears (`platform/lib/health-notify.ts`), not at every run. The CRM steps raise `application.received` and `lead.received` (`docs/notification-hub.md`, "Producers").
 
 ## Applicants' files into Twenty (the `files` target)

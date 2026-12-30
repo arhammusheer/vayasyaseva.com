@@ -11,7 +11,7 @@ import type { Lead } from "./leads/lib/lead.ts";
 import type { Twenty, TwentyRecord } from "./talent/lib/twenty.ts";
 import type { Query } from "./talent/lib/db.ts";
 
-const PLURALS = ["people", "companies", "opportunities", "communications", "applications", "attachments", "noteTargets", "notes", "taskTargets", "tasks"];
+const PLURALS = ["people", "companies", "opportunities", "communications", "applications", "attachments", "noteTargets", "notes", "taskTargets", "tasks", "phoneCalls"];
 
 function fakeTwenty() {
   const store: Record<string, TwentyRecord[]> = Object.fromEntries(PLURALS.map((p) => [p, []]));

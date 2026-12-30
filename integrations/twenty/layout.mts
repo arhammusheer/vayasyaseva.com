@@ -54,6 +54,10 @@ const WORKER_COLUMNS: Column[] = [
   ["name", 180], ["phones", 150], ["lastAppliedAt", 160], ["workRoles", 220], ["clusters", 160], ["homeArea", 170], "language", ["applications", 180],
 ];
 
+const CALL_COLUMNS: Column[] = [
+  ["name", 260], ["startedAt", 160], ["kind", 170], ["phone", 150], ["requirement", 220], ["city", 130], ["opportunity", 200], ["person", 170], "language", "seconds",
+];
+
 /** Views of the earlier pipeline layout (17 Oct 2026), removed: the owner wants a log, not recruitment management. */
 const RETIRED: [string, string][] = [
   // The crew request's sales stage went on 19 Nov 2026.
@@ -133,7 +137,7 @@ export const VIEWS: ViewSpec[] = [
     type: "FIELDS_WIDGET",
     columns: [
       "phones", "personType", "lastAppliedAt", "applications", "workRoles", "clusters", "homeArea", "language", "lastContactAt",
-      "communications", "company", "jobTitle", "emails", "pointOfContactForOpportunities", "consentVersion", "consentedAt",
+      "communications", "phoneCalls", "company", "jobTitle", "emails", "pointOfContactForOpportunities", "consentVersion", "consentedAt",
     ],
   },
 
@@ -162,6 +166,43 @@ export const VIEWS: ViewSpec[] = [
     columns: ["person", "application", "opportunity", "channel", "direction", "deliveryStatus", "statusAt", "error", "body", "template", "provider", "providerId"],
   },
 
+  // Phone calls answered by the phone assistant: a log, newest first.
+  {
+    object: "phoneCall",
+    index: true,
+    name: "All Phone calls",
+    type: "TABLE",
+    columns: CALL_COLUMNS,
+    sort: ["startedAt", "DESC"],
+  },
+  {
+    object: "phoneCall",
+    name: "Wants workers",
+    type: "TABLE",
+    icon: "IconUsersGroup",
+    columns: CALL_COLUMNS,
+    sort: ["startedAt", "DESC"],
+    filters: [{ field: "kind", operand: "IS", values: ["WANTS_WORKERS"] }],
+  },
+  {
+    object: "phoneCall",
+    name: "No details",
+    type: "TABLE",
+    icon: "IconPhoneX",
+    columns: [["name", 240], ["startedAt", 160], ["phone", 150], ["kind", 170], "seconds", ["technicalProblem", 150]],
+    sort: ["startedAt", "DESC"],
+    filters: [{ field: "kind", operand: "IS", values: ["NOT_CLEAR", "SAID_NOTHING", "HUNG_UP_AT_MENU"] }],
+  },
+  {
+    object: "phoneCall",
+    name: "Phone call Record Page Fields",
+    type: "FIELDS_WIDGET",
+    columns: [
+      "startedAt", "kind", "phone", "callBackPhone", "callerName", "callerCompany", "requirement", "city", "transcript",
+      "opportunity", "person", "language", "seconds", "technicalProblem", "caseId",
+    ],
+  },
+
   // Crew requests (opportunities) and companies.
   {
     object: "opportunity",
@@ -181,7 +222,7 @@ export const VIEWS: ViewSpec[] = [
     columns: [
       "company", "pointOfContact", "crewSize", "services", "cluster", "siteLocation",
       "offerJob", "offerPlace", "stayAndFood", "startDate", "reportAddress", "reportAt", "siteContact", "mapLink",
-      "jobPostings", "crewMembers", "leadSource", "enquiry", "communications", "caseId", "createdAt",
+      "jobPostings", "crewMembers", "leadSource", "enquiry", "phoneCalls", "communications", "caseId", "createdAt",
     ],
   },
 
@@ -619,6 +660,7 @@ const SIDEBAR: ({ dashboard: true } | { view: [string, string] } | { object: str
   { object: "application" },
   { object: "person" },
   { object: "opportunity" },
+  { object: "phoneCall" },
   { object: "jobPosting" },
   { object: "crewMember" },
   { object: "communication" },

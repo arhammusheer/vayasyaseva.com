@@ -504,6 +504,26 @@ export async function removeAttachments(crm: Twenty, field: string, id: string):
   return removed;
 }
 
+/**
+ * Removes the phone calls (leads/lib/call.ts) from a number or of a case ID,
+ * trashed ones too; returns how many. `keepCrewRequests` leaves those that
+ * became a crew request: they are the client's, not the applicant's.
+ */
+export async function removePhoneCalls(crm: Twenty, by: { phone?: string | null; caseId?: string | null }, keepCrewRequests = false): Promise<number> {
+  const filters = [
+    ...(by.phone ? ["phone", "callBackPhone"].map((field) => eq(`${field}.primaryPhoneNumber`, phoneDigits(by.phone!))) : []),
+    ...(by.caseId ? [eq("caseId", by.caseId)] : []),
+  ];
+  let removed = 0;
+  for (const filter of filters) {
+    for (const call of await findAll(crm, "phoneCalls", filter)) {
+      if (keepCrewRequests && (call.opportunityId || call.caseId)) continue;
+      if (await crm.remove("phoneCalls", call.id)) removed++;
+    }
+  }
+  return removed;
+}
+
 export interface ErasedCrm {
   /** People who had applicant data erased. */
   people: number;
@@ -526,6 +546,7 @@ export interface ErasedCrm {
 export async function erasePerson(crm: Twenty, phone: string): Promise<ErasedCrm> {
   const people = await findAll(crm, "people", eq("phones.primaryPhoneNumber", phoneDigits(phone)));
   let files = 0;
+  await removePhoneCalls(crm, { phone }, true);
   for (const person of people) {
     for (const app of await findAll(crm, "applications", eq("personId", person.id))) {
       files += await removeAttachments(crm, "targetApplicationId", app.id);

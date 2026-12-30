@@ -28,6 +28,7 @@ const sent = (over: Partial<PhoneCall> = {}): PhoneCall => ({
   requirement: "20 helpers",
   city: "Haridwar",
   caseId: "",
+  whatsapp: "",
   technicalProblem: false,
   transcript: "Agent: क्या मैं आपका नाम जान सकती हूँ?\nCaller: Test Buyer",
   ...over,

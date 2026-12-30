@@ -192,6 +192,7 @@ test("scripts: the signed routes take the raw body; one dispatcher per database;
   assert.deepEqual(scheduled.sort(), ["crew", "dispatch", "retention"]);
   // Crew offers message workers: only --enable-crew turns the schedule on.
   assert.equal(find("talent", "crew")?.messagesWorkers, true);
+  assert.equal(find("leads", "call_whatsapp")?.messagesCallers, true, "the message after a phone call: only --enable-call-whatsapp");
   assert.deepEqual(find("talent", "whatsapp_inbound")?.route, { path: "webhook/fast2sms-whatsapp-in", method: "post", secretHeader: "x-vspl-wa-secret" });
 });
 

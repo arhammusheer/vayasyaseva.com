@@ -35,6 +35,8 @@ export interface ScriptSpec {
   notifySchedule?: true;
   /** A schedule that sends WhatsApp messages to workers: turned on only with --enable-crew. */
   messagesWorkers?: true;
+  /** A schedule that sends WhatsApp messages to people who phoned: turned on only with --enable-call-whatsapp. */
+  messagesCallers?: true;
   /** A schedule that publishes job postings to the website and Google: turned on only with --enable-jobs. */
   publishesJobs?: true;
 }
@@ -144,7 +146,7 @@ export const SCRIPTS: ScriptSpec[] = [
     name: "whatsapp_inbound",
     summary: "Talent · WhatsApp replies",
     description:
-      "Fast2SMS's WhatsApp webhook for incoming messages (POST /webhook/fast2sms-whatsapp-in): checks x-vspl-wa-secret (or ?key=), saves a reply to a crew message and starts f/talent/crew; ignores everything else.",
+      "Fast2SMS's WhatsApp webhook for incoming messages (POST /webhook/fast2sms-whatsapp-in): checks x-vspl-wa-secret (or ?key=), saves a reply to a crew message and starts f/talent/crew, or a reply to the message after a phone call; ignores everything else.",
     schema: {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",
@@ -213,6 +215,16 @@ export const SCRIPTS: ScriptSpec[] = [
       required: [],
     },
     schedule: { cron: "15 * * * * *", summary: "Every minute: leads into Twenty CRM" },
+  },
+  {
+    name: "call_whatsapp",
+    folder: "leads",
+    summary: "Leads · WhatsApp after a call",
+    description:
+      "The WhatsApp message a caller agreed to on the phone: what was noted, or the jobs page. Sends it once, follows its delivery, and puts it and the replies in Twenty. Only to the staff test numbers until call_whatsapp_to is \"everyone\". Holds the lead sync's lock.",
+    schema: noArgs,
+    schedule: { cron: "45 * * * * *", summary: "Every minute: WhatsApp after a phone call" },
+    messagesCallers: true,
   },
   {
     name: "erase",

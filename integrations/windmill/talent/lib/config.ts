@@ -51,6 +51,11 @@ export const VARIABLES = {
    */
   crew_test_phones: { secret: true, kept: true },
   /**
+   * Who gets the WhatsApp message after a phone call (f/leads/call_whatsapp): "everyone" who agreed to it,
+   * or, unset, only the crew_test_phones. Kept across deploys.
+   */
+  call_whatsapp_to: { secret: false, kept: true },
+  /**
    * The sender and the reply address of the minimum wage rate alerts
    * (leads/lib/alert-mail.ts). They go out with the notification hub's Resend
    * key (f/notify/resend_api_key), so the sender is on its verified domain.

@@ -55,7 +55,7 @@ const WORKER_COLUMNS: Column[] = [
 ];
 
 const CALL_COLUMNS: Column[] = [
-  ["name", 260], ["startedAt", 160], ["kind", 170], ["phone", 150], ["requirement", 220], ["city", 130], ["opportunity", 200], ["person", 170], "language", "seconds",
+  ["name", 260], ["startedAt", 160], ["kind", 170], ["phone", 150], ["requirement", 220], ["city", 130], ["whatsapp", 120], ["opportunity", 200], ["person", 170], "language", "seconds",
 ];
 
 /** Views of the earlier pipeline layout (17 Oct 2026), removed: the owner wants a log, not recruitment management. */
@@ -199,7 +199,7 @@ export const VIEWS: ViewSpec[] = [
     type: "FIELDS_WIDGET",
     columns: [
       "startedAt", "kind", "phone", "callBackPhone", "callerName", "callerCompany", "requirement", "city", "transcript",
-      "opportunity", "person", "language", "seconds", "technicalProblem", "caseId",
+      "whatsapp", "opportunity", "person", "language", "seconds", "technicalProblem", "caseId",
     ],
   },
 

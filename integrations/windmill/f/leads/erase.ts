@@ -25,6 +25,7 @@ const VARIABLES = {
     submission_signing_secret: { secret: true },
     fast2sms_whatsapp_secret: { secret: true },
     crew_test_phones: { secret: true, kept: true },
+    call_whatsapp_to: { secret: false, kept: true },
     alerts_email_from: { secret: false },
     alerts_reply_to: { secret: false },
     lead_staff_email_from: { secret: false },
@@ -1217,7 +1218,7 @@ async function erasePerson(crm, phone) {
 })();
 
 // integrations/windmill/leads/lib/sql.ts
-const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
+const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, CALL_MESSAGE_PLAN, CALL_MESSAGES_RECOVER, CALL_MESSAGES_TOO_LATE, CALL_MESSAGE_CLAIM, CALL_MESSAGE_SENT, CALL_REPORTS_DUE, CALL_REPORT_CHECKED, CALL_REPORT_SAVE, CALL_MESSAGES_CRM_DUE, CALL_MESSAGE_CRM_DONE, CALL_MESSAGES_CLEAR, CALL_MESSAGES_FORGET, CALL_REPLY_SAVE, CALL_REPLIES_DUE, CALL_REPLY_DONE, CALL_REPLY_FAILED, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
 const LEADS_SAVE = `
 WITH l AS (
   INSERT INTO leads (case_id, type, channel, payload, idempotency_key, received_at)
@@ -1298,6 +1299,85 @@ SET status = CASE WHEN $2 = 'done' THEN 'done' WHEN attempts >= max_attempts THE
     last_error = $3, done_at = CASE WHEN $2 = 'done' THEN now() END, updated_at = now()
 WHERE id = $1::uuid AND status = 'running'
 RETURNING status;`;
+const CALL_MESSAGE_PLAN = `
+INSERT INTO call_messages (call_id, kind, phone, locale, variables)
+SELECT $1, $2, $3, $4, $5::jsonb
+WHERE NOT EXISTS (
+  SELECT 1 FROM call_messages m
+  WHERE m.phone = $3 AND m.kind = $2 AND m.variables = $5::jsonb
+    AND m.status IN ('pending', 'sending', 'accepted') AND m.created_at > now() - interval '1 day')
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+const CALL_MESSAGES_RECOVER = `
+UPDATE call_messages
+SET status = 'unknown', error = 'Interrupted while sending: it may or may not have gone', updated_at = now()
+WHERE status = 'sending' AND updated_at < now() - interval '5 minutes';`;
+const CALL_MESSAGES_TOO_LATE = `
+UPDATE call_messages
+SET status = 'skipped', error = 'Not sent within two hours of the call', updated_at = now()
+WHERE status = 'pending' AND created_at < now() - interval '2 hours';`;
+const CALL_MESSAGE_CLAIM = `
+UPDATE call_messages SET status = 'sending', updated_at = now()
+WHERE id = (SELECT id FROM call_messages WHERE status = 'pending' ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, kind, phone, locale, variables;`;
+const CALL_MESSAGE_SENT = `
+UPDATE call_messages
+SET status = $2, request_id = $3, error = $4, template_id = $5::int,
+    sent_at = CASE WHEN $2 = 'accepted' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'sending';`;
+const CALL_REPORTS_DUE = `
+SELECT id, request_id FROM call_messages
+WHERE status = 'accepted' AND request_id IS NOT NULL
+  AND (delivery IS NULL OR delivery IN ('pending', 'delivered'))
+  AND sent_at > now() - interval '2 days'
+  AND (checked_at IS NULL
+       OR (sent_at > now() - interval '30 minutes' AND checked_at < now() - interval '50 seconds')
+       OR checked_at < now() - interval '15 minutes')
+ORDER BY checked_at NULLS FIRST, sent_at LIMIT $1;`;
+const CALL_REPORT_CHECKED = `UPDATE call_messages SET checked_at = now() WHERE id = $1::uuid;`;
+const CALL_REPORT_SAVE = `
+UPDATE call_messages SET delivery = $2, delivery_detail = $3, checked_at = now(), updated_at = now()
+WHERE id = $1::uuid AND status = 'accepted' AND delivery IS DISTINCT FROM 'read'
+  AND (delivery IS DISTINCT FROM 'delivered' OR $2 = 'read');`;
+const CALL_MESSAGE_STATE = `
+CASE WHEN m.replied_at IS NOT NULL THEN 'REPLIED'
+     WHEN m.status = 'skipped' THEN 'NOT_SENT'
+     WHEN m.status = 'failed' OR m.delivery = 'failed' THEN 'FAILED'
+     WHEN m.status = 'accepted' AND m.delivery = 'read' THEN 'READ'
+     WHEN m.status = 'accepted' AND m.delivery = 'delivered' THEN 'DELIVERED'
+     ELSE 'SENT' END`;
+const CALL_MESSAGES_CRM_DUE = `
+SELECT m.id, m.call_id, m.kind, m.locale, m.variables, m.status, m.request_id, m.error, m.delivery, m.delivery_detail,
+       m.sent_at, m.updated_at, ${CALL_MESSAGE_STATE} AS state
+FROM call_messages m JOIN phone_calls c ON c.call_id = m.call_id AND c.status = 'done'
+WHERE m.status NOT IN ('pending', 'sending') AND m.crm_state IS DISTINCT FROM ${CALL_MESSAGE_STATE}
+ORDER BY m.updated_at LIMIT $1;`;
+const CALL_MESSAGE_CRM_DONE = `UPDATE call_messages m SET crm_state = $2 WHERE m.id = $1::uuid;`;
+const CALL_MESSAGES_CLEAR = `
+UPDATE call_messages SET variables = NULL
+WHERE variables IS NOT NULL AND crm_state IS NOT NULL AND created_at < now() - interval '3 days';`;
+const CALL_MESSAGES_FORGET = `
+DELETE FROM call_messages WHERE created_at < now() - interval '14 days' AND status NOT IN ('pending', 'sending');`;
+const CALL_REPLY_SAVE = `
+INSERT INTO call_replies (key, message_id, message_type, body)
+SELECT $2, m.id, $3, $4 FROM call_messages m
+WHERE m.phone = $1 AND m.status = 'accepted' AND m.sent_at > now() - interval '7 days'
+ORDER BY m.sent_at DESC LIMIT 1
+ON CONFLICT (key) DO NOTHING RETURNING key;`;
+const CALL_REPLIES_DUE = `
+SELECT r.key, r.message_type, r.body, r.received_at, m.id AS message_id, m.call_id, m.kind, m.phone
+FROM call_replies r JOIN call_messages m ON m.id = r.message_id JOIN phone_calls c ON c.call_id = m.call_id AND c.status = 'done'
+WHERE r.status = 'pending' ORDER BY r.received_at LIMIT $1;`;
+const CALL_REPLY_DONE = `
+WITH done AS (
+  UPDATE call_replies SET status = 'done', body = NULL, last_error = NULL WHERE key = $1 RETURNING message_id, received_at
+)
+UPDATE call_messages m SET replied_at = coalesce(m.replied_at, done.received_at), updated_at = now() FROM done WHERE m.id = done.message_id;`;
+const CALL_REPLY_FAILED = `
+UPDATE call_replies
+SET attempts = attempts + 1, last_error = $2,
+    status = CASE WHEN attempts + 1 >= 8 THEN 'failed' ELSE status END,
+    body = CASE WHEN attempts + 1 >= 8 THEN NULL ELSE body END
+WHERE key = $1;`;
 const LEADS_SYNC_UNLOCK = `SELECT pg_advisory_unlock(hashtext('leads:sync_crm')) AS unlocked;`;
 const LEADS_ERASURE_RECOVER = `
 UPDATE erasure_requests
@@ -1324,7 +1404,7 @@ SELECT c.id, c.case_id, c.phone,
 FROM claimed c;`;
 const LEADS_ERASURE_DONE = `
 WITH gone AS (
-  DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id
+  DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id, right(regexp_replace(payload->>'phone', '\\D', '', 'g'), 10) AS digits
 ), calls AS (
   DELETE FROM phone_calls c USING erasure_requests e
   WHERE e.id = $1::uuid AND c.payload IS NOT NULL AND (
@@ -1332,6 +1412,11 @@ WITH gone AS (
     OR (e.phone IS NOT NULL AND right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
         IN (right(c.payload->>'phone', 10), right(c.payload->>'callBackNumber', 10))))
   RETURNING c.id
+), messages AS (
+  DELETE FROM call_messages m USING erasure_requests e
+  WHERE e.id = $1::uuid AND (right(m.phone, 10) = right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+    OR right(m.phone, 10) IN (SELECT digits FROM gone))
+  RETURNING m.id
 )
 UPDATE erasure_requests
 SET status = 'done', processed_at = now(), updated_at = now(), case_id = NULL, phone = NULL,
@@ -1343,7 +1428,7 @@ const LEADS_ERASURE_FAIL = `
 UPDATE erasure_requests
 SET status = CASE WHEN attempts >= 3 THEN 'failed' ELSE 'pending' END, last_error = $2, updated_at = now()
 WHERE id = $1::uuid AND status = 'running';`;
-  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
+  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, CALL_MESSAGE_PLAN, CALL_MESSAGES_RECOVER, CALL_MESSAGES_TOO_LATE, CALL_MESSAGE_CLAIM, CALL_MESSAGE_SENT, CALL_REPORTS_DUE, CALL_REPORT_CHECKED, CALL_REPORT_SAVE, CALL_MESSAGES_CRM_DUE, CALL_MESSAGE_CRM_DONE, CALL_MESSAGES_CLEAR, CALL_MESSAGES_FORGET, CALL_REPLY_SAVE, CALL_REPLIES_DUE, CALL_REPLY_DONE, CALL_REPLY_FAILED, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
 })();
 
 // integrations/windmill/leads/lib/erase.ts

@@ -27,6 +27,7 @@ const VARIABLES = {
     submission_signing_secret: { secret: true },
     fast2sms_whatsapp_secret: { secret: true },
     crew_test_phones: { secret: true, kept: true },
+    call_whatsapp_to: { secret: false, kept: true },
     alerts_email_from: { secret: false },
     alerts_reply_to: { secret: false },
     lead_staff_email_from: { secret: false },
@@ -1601,7 +1602,7 @@ async function recordEnquiry(crm, lead, personId, opportunityId) {
 })();
 
 // integrations/windmill/leads/lib/sql.ts
-const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
+const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, CALL_MESSAGE_PLAN, CALL_MESSAGES_RECOVER, CALL_MESSAGES_TOO_LATE, CALL_MESSAGE_CLAIM, CALL_MESSAGE_SENT, CALL_REPORTS_DUE, CALL_REPORT_CHECKED, CALL_REPORT_SAVE, CALL_MESSAGES_CRM_DUE, CALL_MESSAGE_CRM_DONE, CALL_MESSAGES_CLEAR, CALL_MESSAGES_FORGET, CALL_REPLY_SAVE, CALL_REPLIES_DUE, CALL_REPLY_DONE, CALL_REPLY_FAILED, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
 const LEADS_SAVE = `
 WITH l AS (
   INSERT INTO leads (case_id, type, channel, payload, idempotency_key, received_at)
@@ -1682,6 +1683,85 @@ SET status = CASE WHEN $2 = 'done' THEN 'done' WHEN attempts >= max_attempts THE
     last_error = $3, done_at = CASE WHEN $2 = 'done' THEN now() END, updated_at = now()
 WHERE id = $1::uuid AND status = 'running'
 RETURNING status;`;
+const CALL_MESSAGE_PLAN = `
+INSERT INTO call_messages (call_id, kind, phone, locale, variables)
+SELECT $1, $2, $3, $4, $5::jsonb
+WHERE NOT EXISTS (
+  SELECT 1 FROM call_messages m
+  WHERE m.phone = $3 AND m.kind = $2 AND m.variables = $5::jsonb
+    AND m.status IN ('pending', 'sending', 'accepted') AND m.created_at > now() - interval '1 day')
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+const CALL_MESSAGES_RECOVER = `
+UPDATE call_messages
+SET status = 'unknown', error = 'Interrupted while sending: it may or may not have gone', updated_at = now()
+WHERE status = 'sending' AND updated_at < now() - interval '5 minutes';`;
+const CALL_MESSAGES_TOO_LATE = `
+UPDATE call_messages
+SET status = 'skipped', error = 'Not sent within two hours of the call', updated_at = now()
+WHERE status = 'pending' AND created_at < now() - interval '2 hours';`;
+const CALL_MESSAGE_CLAIM = `
+UPDATE call_messages SET status = 'sending', updated_at = now()
+WHERE id = (SELECT id FROM call_messages WHERE status = 'pending' ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, kind, phone, locale, variables;`;
+const CALL_MESSAGE_SENT = `
+UPDATE call_messages
+SET status = $2, request_id = $3, error = $4, template_id = $5::int,
+    sent_at = CASE WHEN $2 = 'accepted' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'sending';`;
+const CALL_REPORTS_DUE = `
+SELECT id, request_id FROM call_messages
+WHERE status = 'accepted' AND request_id IS NOT NULL
+  AND (delivery IS NULL OR delivery IN ('pending', 'delivered'))
+  AND sent_at > now() - interval '2 days'
+  AND (checked_at IS NULL
+       OR (sent_at > now() - interval '30 minutes' AND checked_at < now() - interval '50 seconds')
+       OR checked_at < now() - interval '15 minutes')
+ORDER BY checked_at NULLS FIRST, sent_at LIMIT $1;`;
+const CALL_REPORT_CHECKED = `UPDATE call_messages SET checked_at = now() WHERE id = $1::uuid;`;
+const CALL_REPORT_SAVE = `
+UPDATE call_messages SET delivery = $2, delivery_detail = $3, checked_at = now(), updated_at = now()
+WHERE id = $1::uuid AND status = 'accepted' AND delivery IS DISTINCT FROM 'read'
+  AND (delivery IS DISTINCT FROM 'delivered' OR $2 = 'read');`;
+const CALL_MESSAGE_STATE = `
+CASE WHEN m.replied_at IS NOT NULL THEN 'REPLIED'
+     WHEN m.status = 'skipped' THEN 'NOT_SENT'
+     WHEN m.status = 'failed' OR m.delivery = 'failed' THEN 'FAILED'
+     WHEN m.status = 'accepted' AND m.delivery = 'read' THEN 'READ'
+     WHEN m.status = 'accepted' AND m.delivery = 'delivered' THEN 'DELIVERED'
+     ELSE 'SENT' END`;
+const CALL_MESSAGES_CRM_DUE = `
+SELECT m.id, m.call_id, m.kind, m.locale, m.variables, m.status, m.request_id, m.error, m.delivery, m.delivery_detail,
+       m.sent_at, m.updated_at, ${CALL_MESSAGE_STATE} AS state
+FROM call_messages m JOIN phone_calls c ON c.call_id = m.call_id AND c.status = 'done'
+WHERE m.status NOT IN ('pending', 'sending') AND m.crm_state IS DISTINCT FROM ${CALL_MESSAGE_STATE}
+ORDER BY m.updated_at LIMIT $1;`;
+const CALL_MESSAGE_CRM_DONE = `UPDATE call_messages m SET crm_state = $2 WHERE m.id = $1::uuid;`;
+const CALL_MESSAGES_CLEAR = `
+UPDATE call_messages SET variables = NULL
+WHERE variables IS NOT NULL AND crm_state IS NOT NULL AND created_at < now() - interval '3 days';`;
+const CALL_MESSAGES_FORGET = `
+DELETE FROM call_messages WHERE created_at < now() - interval '14 days' AND status NOT IN ('pending', 'sending');`;
+const CALL_REPLY_SAVE = `
+INSERT INTO call_replies (key, message_id, message_type, body)
+SELECT $2, m.id, $3, $4 FROM call_messages m
+WHERE m.phone = $1 AND m.status = 'accepted' AND m.sent_at > now() - interval '7 days'
+ORDER BY m.sent_at DESC LIMIT 1
+ON CONFLICT (key) DO NOTHING RETURNING key;`;
+const CALL_REPLIES_DUE = `
+SELECT r.key, r.message_type, r.body, r.received_at, m.id AS message_id, m.call_id, m.kind, m.phone
+FROM call_replies r JOIN call_messages m ON m.id = r.message_id JOIN phone_calls c ON c.call_id = m.call_id AND c.status = 'done'
+WHERE r.status = 'pending' ORDER BY r.received_at LIMIT $1;`;
+const CALL_REPLY_DONE = `
+WITH done AS (
+  UPDATE call_replies SET status = 'done', body = NULL, last_error = NULL WHERE key = $1 RETURNING message_id, received_at
+)
+UPDATE call_messages m SET replied_at = coalesce(m.replied_at, done.received_at), updated_at = now() FROM done WHERE m.id = done.message_id;`;
+const CALL_REPLY_FAILED = `
+UPDATE call_replies
+SET attempts = attempts + 1, last_error = $2,
+    status = CASE WHEN attempts + 1 >= 8 THEN 'failed' ELSE status END,
+    body = CASE WHEN attempts + 1 >= 8 THEN NULL ELSE body END
+WHERE key = $1;`;
 const LEADS_SYNC_UNLOCK = `SELECT pg_advisory_unlock(hashtext('leads:sync_crm')) AS unlocked;`;
 const LEADS_ERASURE_RECOVER = `
 UPDATE erasure_requests
@@ -1708,7 +1788,7 @@ SELECT c.id, c.case_id, c.phone,
 FROM claimed c;`;
 const LEADS_ERASURE_DONE = `
 WITH gone AS (
-  DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id
+  DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id, right(regexp_replace(payload->>'phone', '\\D', '', 'g'), 10) AS digits
 ), calls AS (
   DELETE FROM phone_calls c USING erasure_requests e
   WHERE e.id = $1::uuid AND c.payload IS NOT NULL AND (
@@ -1716,6 +1796,11 @@ WITH gone AS (
     OR (e.phone IS NOT NULL AND right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
         IN (right(c.payload->>'phone', 10), right(c.payload->>'callBackNumber', 10))))
   RETURNING c.id
+), messages AS (
+  DELETE FROM call_messages m USING erasure_requests e
+  WHERE e.id = $1::uuid AND (right(m.phone, 10) = right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+    OR right(m.phone, 10) IN (SELECT digits FROM gone))
+  RETURNING m.id
 )
 UPDATE erasure_requests
 SET status = 'done', processed_at = now(), updated_at = now(), case_id = NULL, phone = NULL,
@@ -1727,7 +1812,7 @@ const LEADS_ERASURE_FAIL = `
 UPDATE erasure_requests
 SET status = CASE WHEN attempts >= 3 THEN 'failed' ELSE 'pending' END, last_error = $2, updated_at = now()
 WHERE id = $1::uuid AND status = 'running';`;
-  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
+  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, CALL_MESSAGE_PLAN, CALL_MESSAGES_RECOVER, CALL_MESSAGES_TOO_LATE, CALL_MESSAGE_CLAIM, CALL_MESSAGE_SENT, CALL_REPORTS_DUE, CALL_REPORT_CHECKED, CALL_REPORT_SAVE, CALL_MESSAGES_CRM_DUE, CALL_MESSAGE_CRM_DONE, CALL_MESSAGES_CLEAR, CALL_MESSAGES_FORGET, CALL_REPLY_SAVE, CALL_REPLIES_DUE, CALL_REPLY_DONE, CALL_REPLY_FAILED, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
 })();
 
 // integrations/windmill/leads/lib/run-leads.ts
@@ -1879,7 +1964,7 @@ async function runLeadMail(deps, options = {}) {
 })();
 
 // integrations/windmill/leads/lib/call.ts
-const { CALL_KINDS, CALL_LANGUAGES, checkCall, callName, recordCall } = (() => {
+const { CALL_KINDS, CALL_LANGUAGES, CALL_WHATSAPP, checkCall, callName, recordCall } = (() => {
 const CALL_KINDS = {
     "wants workers": ["WANTS_WORKERS", "Wants workers", "green"],
     injury: ["INJURY", "Injury", "red"],
@@ -1895,8 +1980,17 @@ const CALL_KINDS = {
     "hung up at the menu": ["HUNG_UP_AT_MENU", "Hung up at the menu", "gray"],
 };
 const CALL_LANGUAGES = ["Hindi", "English", "Kannada", "Telugu", "Other"];
+const CALL_WHATSAPP = {
+    SAID_NO: ["Said no", "gray"],
+    NOT_SENT: ["Not sent", "orange"],
+    SENT: ["Sent", "sky"],
+    DELIVERED: ["Delivered", "blue"],
+    READ: ["Read", "turquoise"],
+    REPLIED: ["Replied", "green"],
+    FAILED: ["Failed", "red"],
+};
 const TEXTS = {
-    callId: 200, startedAt: 40, phone: 16, callBackNumber: 16, kind: 60, language: 40, name: 300, company: 300, requirement: 2000, city: 300, caseId: 60, transcript: 60_000,
+    callId: 200, startedAt: 40, phone: 16, callBackNumber: 16, kind: 60, language: 40, name: 300, company: 300, requirement: 2000, city: 300, caseId: 60, whatsapp: 3, transcript: 60_000,
 };
 function checkCall(body) {
     if (typeof body !== "object" || body === null || Array.isArray(body))
@@ -1918,6 +2012,8 @@ function checkCall(body) {
     for (const field of ["phone", "callBackNumber"])
         if (!errors.includes(field) && !/^(\+\d{8,15})?$/.test(text[field]))
             errors.push(field);
+    if (!errors.includes("whatsapp") && !["", "yes", "no"].includes(text.whatsapp))
+        errors.push("whatsapp");
     const { seconds, technicalProblem } = given;
     if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0 || seconds > 86_400)
         errors.push("seconds");
@@ -1972,19 +2068,324 @@ async function recordCall(crm, call) {
         seconds: call.seconds,
         transcript: call.transcript,
         technicalProblem: call.technicalProblem,
+        ...(call.whatsapp === "no" ? { whatsapp: "SAID_NO" } : {}),
         caseId: call.caseId,
         callId: call.callId,
         ...links,
     });
     return { phoneCallId: created.id, linked };
 }
-  return { CALL_KINDS, CALL_LANGUAGES, checkCall, callName, recordCall };
+  return { CALL_KINDS, CALL_LANGUAGES, CALL_WHATSAPP, checkCall, callName, recordCall };
+})();
+
+// integrations/windmill/talent/lib/crew-templates.ts
+const { CREW_KINDS, templateKey, CREW_LOCALES, CREW_TEMPLATE_TEXT, CREW_TEMPLATES, templateText, STAY_TEXT, crewLocale, variableValue, renderTemplate, variableCount } = (() => {
+const CREW_KINDS = ["offer", "confirmed", "reminder", "not_needed"];
+const templateKey = (kind, stay = false) => (kind === "offer" && stay ? "offer_stay" : kind);
+const CREW_LOCALES = ["en-IN", "hi-IN", "hi-Latn-IN"];
+const hinglish = (name) => `${name}_hinglish`;
+const INVITE = {
+    "en-IN": {
+        head: "Update on your job application {{1}} with Vayasya Seva.\n\nYou are shortlisted for an interview for this job:\nJob: {{2}}\nPlace: {{3}}\nStarts: {{4}}",
+        stay: "\nStay and food: {{5}}",
+        tail: "\n\nTap \"Yes\" if you want the interview. Our team will call you to fix the time.\nVayasya Seva never charges a fee. If anyone asks you for money, tell us here.",
+        buttons: ["Yes, I'm interested", "No"],
+        example: ["VS-J-ABC234", "Packing helper", "SIDCUL, Haridwar", "Wednesday, 25 November", "Room and food given"],
+    },
+    "hi-IN": {
+        head: "Vayasya Seva में आपके नौकरी के आवेदन {{1}} पर अपडेट।\n\nइस काम के इंटरव्यू के लिए आपका नाम चुना गया है:\nकाम: {{2}}\nजगह: {{3}}\nशुरू: {{4}}",
+        stay: "\nरहना और खाना: {{5}}",
+        tail: "\n\nइंटरव्यू देना है तो \"हाँ\" दबाएँ। हमारी टीम कॉल करके समय तय करेगी।\nVayasya Seva कोई फ़ीस नहीं लेती। कोई पैसे माँगे तो हमें यहीं बताएँ।",
+        buttons: ["हाँ, इंटरव्यू देना है", "नहीं"],
+        example: ["VS-J-ABC234", "Packing helper", "SIDCUL, हरिद्वार", "बुधवार, 25 नवंबर", "कमरा और खाना मिलेगा"],
+    },
+    "hi-Latn-IN": {
+        head: "Vayasya Seva mein aapke job application {{1}} par update.\n\nIs kaam ke interview ke liye aapka naam chuna gaya hai:\nKaam: {{2}}\nJagah: {{3}}\nShuru: {{4}}",
+        stay: "\nRehna aur khana: {{5}}",
+        tail: "\n\nInterview dena hai to \"Haan\" dabayein. Hamari team call karke samay tay karegi.\nVayasya Seva koi fees nahi leti. Koi paise maange to humein yahin batayein.",
+        buttons: ["Haan, interview dena hai", "Nahi"],
+        example: ["VS-J-ABC234", "Packing helper", "SIDCUL, Haridwar", "Wednesday, 25 November", "Kamra aur khana milega"],
+    },
+};
+const invite = (locale, stay) => {
+    const w = INVITE[locale];
+    const base = stay ? "vspl_interview_invite_stay" : "vspl_interview_invite";
+    return {
+        kind: "offer",
+        ...(stay ? { stay: true } : {}),
+        locale,
+        name: locale === "hi-Latn-IN" ? hinglish(base) : base,
+        language: locale === "en-IN" ? "en" : "hi",
+        text: w.head + (stay ? w.stay : "") + w.tail,
+        buttons: w.buttons,
+        example: stay ? w.example : w.example.slice(0, 4),
+    };
+};
+const CREW_TEMPLATE_TEXT = [
+    ...CREW_LOCALES.flatMap((locale) => [invite(locale, false), invite(locale, true)]),
+    {
+        kind: "confirmed",
+        locale: "en-IN",
+        name: "vspl_interview_details",
+        language: "en",
+        text: "Your interview with Vayasya Seva is fixed.\n\nWhere: {{1}}\nWhen: {{2}}\nAsk for: {{3}}\n\n" +
+            "Bring your Aadhaar card, bank passbook, 2 photos, and your PF UAN number if you have one.\nIf you cannot come, tell us here before the day.",
+        example: ["Gate 2, Plot 12, Sector 4, SIDCUL Haridwar (map: https://maps.app.goo.gl/abc)", "Wednesday, 25 November, 8:00 am", "Ramesh, 98765 43210"],
+    },
+    {
+        kind: "confirmed",
+        locale: "hi-IN",
+        name: "vspl_interview_details",
+        language: "hi",
+        text: "Vayasya Seva के साथ आपका इंटरव्यू तय हुआ।\n\nकहाँ आना है: {{1}}\nकब: {{2}}\nकिससे मिलना है: {{3}}\n\n" +
+            "साथ लाएँ: आधार कार्ड, बैंक पासबुक, 2 फ़ोटो। PF का UAN नंबर हो तो वह भी।\nनहीं आ पाएँ तो पहले यहीं बता दें।",
+        example: ["गेट 2, प्लॉट 12, सेक्टर 4, SIDCUL हरिद्वार (map: https://maps.app.goo.gl/abc)", "बुधवार, 25 नवंबर, सुबह 8:00 बजे", "रमेश, 98765 43210"],
+    },
+    {
+        kind: "confirmed",
+        locale: "hi-Latn-IN",
+        name: hinglish("vspl_interview_details"),
+        language: "hi",
+        text: "Vayasya Seva ke saath aapka interview tay hua.\n\nKahan aana hai: {{1}}\nKab: {{2}}\nKisse milna hai: {{3}}\n\n" +
+            "Saath laayein: Aadhaar card, bank passbook, 2 photo. PF ka UAN number ho to woh bhi.\nNahi aa paayein to pehle yahin bata dein.",
+        example: ["Gate 2, Plot 12, Sector 4, SIDCUL Haridwar (map: https://maps.app.goo.gl/abc)", "Wednesday, 25 November, subah 8:00 baje", "Ramesh, 98765 43210"],
+    },
+    {
+        kind: "reminder",
+        locale: "en-IN",
+        name: "vspl_interview_reminder",
+        language: "en",
+        text: "A reminder from Vayasya Seva: your interview is tomorrow at {{1}}, at {{2}}.\n\nAre you coming?",
+        buttons: ["Yes, coming", "Can't come"],
+        example: ["8:00 am", "Gate 2, Plot 12, Sector 4, SIDCUL Haridwar"],
+    },
+    {
+        kind: "reminder",
+        locale: "hi-IN",
+        name: "vspl_interview_reminder",
+        language: "hi",
+        text: "Vayasya Seva से याद दिला रहे हैं: कल {{1}} आपका इंटरव्यू है, {{2}} पर।\n\nक्या आप आ रहे हैं?",
+        buttons: ["हाँ, आ रहे हैं", "नहीं आ पाएँगे"],
+        example: ["सुबह 8:00 बजे", "गेट 2, प्लॉट 12, सेक्टर 4, SIDCUL हरिद्वार"],
+    },
+    {
+        kind: "reminder",
+        locale: "hi-Latn-IN",
+        name: hinglish("vspl_interview_reminder"),
+        language: "hi",
+        text: "Vayasya Seva se yaad dila rahe hain: kal {{1}} aapka interview hai, {{2}} par.\n\nKya aap aa rahe hain?",
+        buttons: ["Haan, aa rahe hain", "Nahi aa paayenge"],
+        example: ["subah 8:00 baje", "Gate 2, Plot 12, Sector 4, SIDCUL Haridwar"],
+    },
+    {
+        kind: "not_needed",
+        locale: "en-IN",
+        name: "vspl_interview_full",
+        language: "en",
+        text: "Update on your job application {{1}} with Vayasya Seva.\n\nThe interviews for {{2}} are full, so we will not call you for this one. Your application stays open with us.",
+        example: ["VS-J-ABC234", "Packing helper"],
+    },
+    {
+        kind: "not_needed",
+        locale: "hi-IN",
+        name: "vspl_interview_full",
+        language: "hi",
+        text: "Vayasya Seva में आपके नौकरी के आवेदन {{1}} पर अपडेट।\n\n{{2}} के इंटरव्यू पूरे हो गए हैं, इसलिए इसके लिए हम आपको कॉल नहीं करेंगे। आपका आवेदन हमारे पास खुला रहेगा।",
+        example: ["VS-J-ABC234", "Packing helper"],
+    },
+    {
+        kind: "not_needed",
+        locale: "hi-Latn-IN",
+        name: hinglish("vspl_interview_full"),
+        language: "hi",
+        text: "Vayasya Seva mein aapke job application {{1}} par update.\n\n{{2}} ke interview poore ho gaye hain, isliye iske liye hum aapko call nahi karenge. Aapka application hamare paas khula rahega.",
+        example: ["VS-J-ABC234", "Packing helper"],
+    },
+];
+const CREW_TEMPLATES = {
+    offer: { "en-IN": 46026, "hi-IN": 46028, "hi-Latn-IN": 46030 },
+    offer_stay: { "en-IN": 46027, "hi-IN": 46029, "hi-Latn-IN": 46031 },
+    confirmed: { "en-IN": 46032, "hi-IN": 46033, "hi-Latn-IN": 46034 },
+    reminder: { "en-IN": 46035, "hi-IN": 46036, "hi-Latn-IN": 46037 },
+    not_needed: { "en-IN": 46038, "hi-IN": 46039, "hi-Latn-IN": 46040 },
+};
+function templateText(kind, locale, stay = false) {
+    const withStay = kind === "offer" && stay;
+    const t = CREW_TEMPLATE_TEXT.find((x) => x.kind === kind && x.locale === locale && Boolean(x.stay) === withStay);
+    if (!t)
+        throw new Error(`no ${kind}${withStay ? " (stay)" : ""} template for ${locale}`);
+    return t;
+}
+const STAY_TEXT = {
+    ROOM: { "en-IN": "Room given", "hi-IN": "कमरा मिलेगा", "hi-Latn-IN": "Kamra milega" },
+    FOOD: { "en-IN": "Food given", "hi-IN": "खाना मिलेगा", "hi-Latn-IN": "Khana milega" },
+    ROOM_AND_FOOD: { "en-IN": "Room and food given", "hi-IN": "कमरा और खाना मिलेगा", "hi-Latn-IN": "Kamra aur khana milega" },
+};
+function crewLocale(language) {
+    switch (language) {
+        case "EN":
+        case "KN":
+            return "en-IN";
+        case "HI_LATN":
+            return "hi-Latn-IN";
+        default:
+            return "hi-IN";
+    }
+}
+function variableValue(value) {
+    const v = value.replace(/[\r\n\t]+/g, " ").replace(/\|/g, "/").replace(/ {2,}/g, " ").trim();
+    return (v || "-").slice(0, 200);
+}
+function renderTemplate(t, values) {
+    const body = t.text.replace(/\{\{(\d+)\}\}/g, (_m, n) => values[Number(n) - 1] ?? "");
+    return t.buttons ? `${body}\n[${t.buttons[0]}] [${t.buttons[1]}]` : body;
+}
+const variableCount = (t) => new Set(t.text.match(/\{\{\d+\}\}/g) ?? []).size;
+  return { CREW_KINDS, templateKey, CREW_LOCALES, CREW_TEMPLATE_TEXT, CREW_TEMPLATES, templateText, STAY_TEXT, crewLocale, variableValue, renderTemplate, variableCount };
+})();
+
+// integrations/windmill/leads/lib/call-messages.ts
+const { CALL_MESSAGE_KINDS, CALL_LOCALES, CALL_TEMPLATE_TEXT, CALL_TEMPLATES, callTemplate, renderCallMessage, callLocale, jobsPage, workPage, messageFor } = (() => {
+const CALL_MESSAGE_KINDS = ["summary", "jobs"];
+const CALL_LOCALES = ["en-IN", "hi-IN", "kn-IN", "te-IN"];
+const SITE = "https://www.vayasyaseva.com";
+const WORDS = {
+    "en-IN": {
+        summary: "Thank you for calling Vayasya Seva. This is what we noted on the call:\n\nWork: {{1}}\nPlace: {{2}}\nCompany: {{3}}\n\n" +
+            "Our team will call you soon. If anything is not right, please tell us here.\n\n" +
+            "To help us prepare, could you please send your company's GST certificate and the site's address here?\n\n" +
+            `About this work: {{4}}\nOur company details: ${SITE}/en-in/about\n\nThis number takes messages only, not calls.`,
+        jobs: "You called Vayasya Seva about a job. You can see the work and apply on this page:\n{{1}}\n\n" +
+            "If you have a question, please ask it here. You can send a voice note too.\n\n" +
+            "Vayasya Seva never charges a fee. If anyone asks you for money, please tell us here.\n\nThis number takes messages only, not calls.",
+        later: "we will ask you on the call",
+    },
+    "hi-IN": {
+        summary: "Vayasya Seva को कॉल करने के लिए धन्यवाद। कॉल पर हमने यह नोट किया है:\n\nकाम: {{1}}\nजगह: {{2}}\nकंपनी: {{3}}\n\n" +
+            "हमारी टीम आपको जल्दी कॉल करेगी। कुछ ठीक न हो तो कृपया यहीं बता दीजिए।\n\n" +
+            "हम तैयारी कर सकें, इसके लिए क्या आप अपनी कंपनी का GST certificate और काम की जगह का पता यहीं भेज सकते हैं?\n\n" +
+            `इस काम के बारे में: {{4}}\nहमारी कंपनी की जानकारी: ${SITE}/en-in/about\n\nइस नंबर पर सिर्फ़ मैसेज आते हैं, कॉल नहीं।`,
+        jobs: "आपने नौकरी के लिए Vayasya Seva को कॉल किया था। इस पेज पर आप काम देखकर आवेदन कर सकते हैं:\n{{1}}\n\n" +
+            "कोई सवाल हो तो कृपया यहीं पूछिए। आप वॉइस नोट भी भेज सकते हैं।\n\n" +
+            "Vayasya Seva कोई फ़ीस नहीं लेती। कोई पैसे माँगे तो कृपया हमें यहीं बताइए।\n\nइस नंबर पर सिर्फ़ मैसेज आते हैं, कॉल नहीं।",
+        later: "कॉल पर पूछ लेंगे",
+    },
+    "kn-IN": {
+        summary: "Vayasya Seva ಗೆ ಕರೆ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಕರೆಯಲ್ಲಿ ನಾವು ಬರೆದುಕೊಂಡದ್ದು:\n\nಕೆಲಸ: {{1}}\nಸ್ಥಳ: {{2}}\nಕಂಪನಿ: {{3}}\n\n" +
+            "ನಮ್ಮ ತಂಡ ನಿಮಗೆ ಬೇಗ ಕರೆ ಮಾಡುತ್ತದೆ. ಏನಾದರೂ ಸರಿಯಿಲ್ಲದಿದ್ದರೆ ದಯವಿಟ್ಟು ಇಲ್ಲೇ ತಿಳಿಸಿ.\n\n" +
+            "ನಾವು ಸಿದ್ಧತೆ ಮಾಡಿಕೊಳ್ಳಲು, ನಿಮ್ಮ ಕಂಪನಿಯ GST certificate ಮತ್ತು ಕೆಲಸದ ಸ್ಥಳದ ವಿಳಾಸವನ್ನು ದಯವಿಟ್ಟು ಇಲ್ಲಿ ಕಳುಹಿಸುತ್ತೀರಾ?\n\n" +
+            `ಈ ಕೆಲಸದ ಬಗ್ಗೆ: {{4}}\nನಮ್ಮ ಕಂಪನಿಯ ವಿವರ: ${SITE}/en-in/about\n\nಈ ನಂಬರ್ ಸಂದೇಶಗಳನ್ನು ಮಾತ್ರ ಸ್ವೀಕರಿಸುತ್ತದೆ, ಕರೆಗಳನ್ನು ಅಲ್ಲ.`,
+        jobs: "ನೀವು ಕೆಲಸಕ್ಕಾಗಿ Vayasya Seva ಗೆ ಕರೆ ಮಾಡಿದ್ದಿರಿ. ಈ ಪುಟದಲ್ಲಿ ಕೆಲಸಗಳನ್ನು ನೋಡಿ ಅರ್ಜಿ ಹಾಕಬಹುದು:\n{{1}}\n\n" +
+            "ಏನಾದರೂ ಪ್ರಶ್ನೆ ಇದ್ದರೆ ದಯವಿಟ್ಟು ಇಲ್ಲೇ ಕೇಳಿ. ನೀವು ವಾಯ್ಸ್ ನೋಟ್ ಕೂಡ ಕಳುಹಿಸಬಹುದು.\n\n" +
+            "Vayasya Seva ಯಾವುದೇ ಶುಲ್ಕ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ. ಯಾರಾದರೂ ಹಣ ಕೇಳಿದರೆ ದಯವಿಟ್ಟು ನಮಗೆ ಇಲ್ಲೇ ತಿಳಿಸಿ.\n\nಈ ನಂಬರ್ ಸಂದೇಶಗಳನ್ನು ಮಾತ್ರ ಸ್ವೀಕರಿಸುತ್ತದೆ, ಕರೆಗಳನ್ನು ಅಲ್ಲ.",
+        later: "ಕರೆಯಲ್ಲಿ ಕೇಳುತ್ತೇವೆ",
+    },
+    "te-IN": {
+        summary: "Vayasya Seva కు కాల్ చేసినందుకు ధన్యవాదాలు. కాల్‌లో మేము రాసుకున్నది:\n\nపని: {{1}}\nస్థలం: {{2}}\nకంపెనీ: {{3}}\n\n" +
+            "మా టీమ్ మీకు త్వరగా కాల్ చేస్తుంది. ఏదైనా సరిగ్గా లేకపోతే దయచేసి ఇక్కడే చెప్పండి.\n\n" +
+            "మేము సిద్ధం కావడానికి, మీ కంపెనీ GST certificate మరియు పని జరిగే చోటు చిరునామా దయచేసి ఇక్కడ పంపగలరా?\n\n" +
+            `ఈ పని గురించి: {{4}}\nమా కంపెనీ వివరాలు: ${SITE}/en-in/about\n\nఈ నంబర్‌కు మెసేజ్‌లు మాత్రమే వస్తాయి, కాల్స్ కాదు.`,
+        jobs: "మీరు ఉద్యోగం కోసం Vayasya Seva కు కాల్ చేశారు. ఈ పేజీలో పనులు చూసి దరఖాస్తు చేయవచ్చు:\n{{1}}\n\n" +
+            "ఏదైనా ప్రశ్న ఉంటే దయచేసి ఇక్కడే అడగండి. మీరు వాయిస్ నోట్ కూడా పంపవచ్చు.\n\n" +
+            "Vayasya Seva ఎలాంటి ఫీజు తీసుకోదు. ఎవరైనా డబ్బు అడిగితే దయచేసి మాకు ఇక్కడే చెప్పండి.\n\nఈ నంబర్‌కు మెసేజ్‌లు మాత్రమే వస్తాయి, కాల్స్ కాదు.",
+        later: "కాల్‌లో అడుగుతాము",
+    },
+};
+const NAMES = { summary: "vspl_call_summary", jobs: "vspl_call_jobs_page" };
+const CALL_TEMPLATE_TEXT = CALL_LOCALES.flatMap((locale) => CALL_MESSAGE_KINDS.map((kind) => ({
+    kind,
+    locale,
+    name: NAMES[kind],
+    language: locale.slice(0, 2),
+    text: WORDS[locale][kind],
+    example: kind === "summary"
+        ? ["10 loaders and 5 packers", "Haridwar", "Example Plastics", `${SITE}/en-in/services/loading-unloading-labour`]
+        : [locale === "hi-IN" ? `${SITE}/hi-in/jobs/haridwar` : locale === "kn-IN" ? `${SITE}/kn-in/jobs/bengaluru` : `${SITE}/en-in/jobs/haridwar`],
+})));
+const CALL_TEMPLATES = { summary: {}, jobs: {} };
+function callTemplate(kind, locale) {
+    return CALL_TEMPLATE_TEXT.find((t) => t.kind === kind && t.locale === locale);
+}
+const renderCallMessage = (kind, locale, values) => callTemplate(kind, locale).text.replace(/\{\{(\d+)\}\}/g, (_m, n) => values[Number(n) - 1] ?? "");
+function callLocale(language) {
+    return { English: "en-IN", Kannada: "kn-IN", Telugu: "te-IN" }[language] ?? "hi-IN";
+}
+const PLACES = [
+    ["haridwar", /haridwar|sidcul|roorkee|bhagwanpur|bahadrabad/i],
+    ["dehradun", /dehradun|selaqui/i],
+    ["bengaluru", /bengaluru|bangalore|peenya|whitefield|bommasandra|jigani|hoskote|nelamangala|dabaspet|bidadi|devanahalli|doddaballapur/i],
+    ["hyderabad", /hyderabad|secunderabad|patancheru|medchal|jeedimetla|cherlapally|shamshabad/i],
+    ["visakhapatnam", /visakhapatnam|vishakhapatnam|vizag|gajuwaka|atchutapuram|parawada|duvvada/i],
+    ["kapurthala", /kapurthala/i],
+    ["jalandhar", /jalandhar|phagwara|goraya/i],
+    ["delhi-ncr", /delhi|noida|gurugram|gurgaon|manesar|faridabad|ghaziabad/i],
+    ["uttarakhand", /uttarakhand|rudrapur|pantnagar|kashipur/i],
+    ["punjab", /punjab|ludhiana|amritsar|mohali/i],
+    ["andhra-pradesh", /andhra|vijayawada|guntur|tirupati/i],
+    ["telangana", /telangana|warangal/i],
+];
+const ROLES = [
+    ["data-entry-operator", /data entry|computer|typing/i],
+    ["forklift-operator", /forklift/i],
+    ["electrician", /electric/i],
+    ["welder", /weld/i],
+    ["fitter", /fitter/i],
+    ["iti-trades", /\biti\b|technician|mechanic/i],
+    ["machine-operator", /machine|operator/i],
+    ["housekeeping", /housekeep|clean|sweep/i],
+    ["packing", /pack/i],
+    ["warehouse", /warehouse|load|godown|picker/i],
+    ["factory-helper", /helper|factory|labou?r|production/i],
+];
+const SERVICES = [
+    ["housekeeping", /housekeep|clean|sweep/i],
+    ["facility-management", /pantry|garden|facility|office boy/i],
+    ["loading-unloading-labour", /load/i],
+    ["factory-labour", /helper|pack|factory|machine|operator|production|labou?r|fitter|weld|electric|technician|forklift|warehouse/i],
+];
+const HOUSEKEEPING_PLACES = ["delhi-ncr", "bengaluru", "hyderabad", "dehradun"];
+const NO_JOBS_PAGE = ["delhi-ncr"];
+const LOCATION_PLACES = ["haridwar", "dehradun", "bengaluru", "hyderabad", "visakhapatnam", "jalandhar", "delhi-ncr", "uttarakhand"];
+const match = (pairs, text) => pairs.find(([, words]) => words.test(text))?.[0] ?? null;
+function jobsPage(city, work, locale) {
+    const place = match(PLACES, city);
+    const slug = place && !NO_JOBS_PAGE.includes(place) ? place : match(ROLES, work);
+    const segment = locale === "hi-IN" ? "hi-in" : locale === "kn-IN" && (!slug || slug === "bengaluru") ? "kn-in" : "en-in";
+    return `${SITE}/${segment}/jobs${slug ? `/${slug}` : ""}`;
+}
+function workPage(requirement, city) {
+    const place = match(PLACES, city);
+    const service = match(SERVICES, requirement);
+    if (service === "housekeeping" && place && HOUSEKEEPING_PLACES.includes(place))
+        return `${SITE}/en-in/services/housekeeping/${place}`;
+    if (service)
+        return `${SITE}/en-in/services/${service}`;
+    return place && LOCATION_PLACES.includes(place) ? `${SITE}/en-in/locations/${place}` : `${SITE}/en-in/services`;
+}
+function messageFor(call) {
+    if (call.whatsapp !== "yes" || !/^\+91[6-9]\d{9}$/.test(call.phone))
+        return null;
+    const locale = callLocale(call.language);
+    const later = WORDS[locale].later;
+    const said = (text) => variableValue(text || later);
+    if (call.kind === "wants workers") {
+        return { kind: "summary", phone: call.phone, locale, values: [said(call.requirement), said(call.city), said(call.company), workPage(call.requirement, call.city)] };
+    }
+    if (call.kind === "job seeker")
+        return { kind: "jobs", phone: call.phone, locale, values: [jobsPage(call.city, call.requirement, locale)] };
+    return null;
+}
+  return { CALL_MESSAGE_KINDS, CALL_LOCALES, CALL_TEMPLATE_TEXT, CALL_TEMPLATES, callTemplate, renderCallMessage, callLocale, jobsPage, workPage, messageFor };
 })();
 
 // integrations/windmill/leads/lib/run-calls.ts
 const { saveCall, CALLS_BATCH, LINK_TRIES, runCallsSync } = (() => {
 async function saveCall(query, call) {
-    return { created: (await query(CALL_SAVE, [call.callId, JSON.stringify(call)])).length > 0 };
+    const created = (await query(CALL_SAVE, [call.callId, JSON.stringify(call)])).length > 0;
+    const message = messageFor(call);
+    if (message)
+        await query(CALL_MESSAGE_PLAN, [call.callId, message.kind, message.phone, message.locale, JSON.stringify(message.values)]);
+    return { created };
 }
 const CALLS_BATCH = 5;
 const LINK_TRIES = 5;

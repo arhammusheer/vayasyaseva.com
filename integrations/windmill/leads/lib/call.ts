@@ -40,13 +40,27 @@ export interface PhoneCall {
   city: string;
   /** The crew request filed from the call, or "". */
   caseId: string;
+  /** Asked on the call whether we may write on WhatsApp: "yes", "no", or "" when not asked or not answered. */
+  whatsapp: string;
   technicalProblem: boolean;
   transcript: string;
 }
 
+/** What became of the WhatsApp message after the call (run-call-messages.ts): Twenty's options. */
+export const CALL_WHATSAPP = {
+  SAID_NO: ["Said no", "gray"],
+  NOT_SENT: ["Not sent", "orange"],
+  SENT: ["Sent", "sky"],
+  DELIVERED: ["Delivered", "blue"],
+  READ: ["Read", "turquoise"],
+  REPLIED: ["Replied", "green"],
+  FAILED: ["Failed", "red"],
+} as const;
+export type CallWhatsApp = keyof typeof CALL_WHATSAPP;
+
 /** The longest each text may be. The transcript's is above what the assistant sends (50,000). */
 const TEXTS = {
-  callId: 200, startedAt: 40, phone: 16, callBackNumber: 16, kind: 60, language: 40, name: 300, company: 300, requirement: 2000, city: 300, caseId: 60, transcript: 60_000,
+  callId: 200, startedAt: 40, phone: 16, callBackNumber: 16, kind: 60, language: 40, name: 300, company: 300, requirement: 2000, city: 300, caseId: 60, whatsapp: 3, transcript: 60_000,
 } as const;
 
 export function checkCall(body: unknown): { ok: true; call: PhoneCall } | { ok: false; errors: string[] } {
@@ -63,6 +77,7 @@ export function checkCall(body: unknown): { ok: true; call: PhoneCall } | { ok: 
   if (!errors.includes("callId") && !text.callId) errors.push("callId");
   if (!errors.includes("startedAt") && Number.isNaN(Date.parse(text.startedAt))) errors.push("startedAt");
   for (const field of ["phone", "callBackNumber"] as const) if (!errors.includes(field) && !/^(\+\d{8,15})?$/.test(text[field])) errors.push(field);
+  if (!errors.includes("whatsapp") && !["", "yes", "no"].includes(text.whatsapp)) errors.push("whatsapp");
   const { seconds, technicalProblem } = given;
   if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds < 0 || seconds > 86_400) errors.push("seconds");
   if (typeof technicalProblem !== "boolean") errors.push("technicalProblem");
@@ -130,6 +145,7 @@ export async function recordCall(crm: Twenty, call: PhoneCall): Promise<CallResu
     seconds: call.seconds,
     transcript: call.transcript,
     technicalProblem: call.technicalProblem,
+    ...(call.whatsapp === "no" ? { whatsapp: "SAID_NO" satisfies CallWhatsApp } : {}),
     caseId: call.caseId,
     callId: call.callId,
     ...links,

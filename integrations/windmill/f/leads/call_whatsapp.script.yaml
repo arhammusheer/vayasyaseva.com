@@ -1,0 +1,13 @@
+{
+  "summary": "Leads · WhatsApp after a call",
+  "description": "The WhatsApp message a caller agreed to on the phone: what was noted, or the jobs page. Sends it once, follows its delivery, and puts it and the replies in Twenty. Only to the staff test numbers until call_whatsapp_to is \"everyone\". Holds the lead sync's lock.",
+  "lock": "",
+  "kind": "script",
+  "language": "bun",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {},
+    "required": []
+  }
+}

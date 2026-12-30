@@ -3,7 +3,7 @@
  * `vspl`), over its API through a kubectl port-forward.
  *
  *   pnpm windmill:build && pnpm windmill:deploy [--dry-run] [--enable-schedules] [--enable-retention]
- *                                               [--enable-notify] [--reset-notify-policy] [--enable-crew] [--enable-jobs]
+ *                                               [--enable-notify] [--reset-notify-policy] [--enable-crew] [--enable-call-whatsapp] [--enable-jobs]
  *
  * Needs kubectl access to the cluster (WARP on). Idempotent; a re-run
  * updates in place. Nothing secret is printed or written locally: secrets
@@ -80,6 +80,8 @@ const ENABLE_RETENTION = args.includes("--enable-retention");
 const ENABLE_NOTIFY = args.includes("--enable-notify");
 /** f/talent/crew messages workers: its schedule goes on only when asked for by name, never with --enable-schedules. */
 const ENABLE_CREW = args.includes("--enable-crew");
+/** f/leads/call_whatsapp messages callers: on only when asked for by name. */
+const ENABLE_CALL_WHATSAPP = args.includes("--enable-call-whatsapp");
 /** f/jobs/publish puts job postings on the website and tells Google: on only when asked for by name (docs/job-postings.md). */
 const ENABLE_JOBS = args.includes("--enable-jobs");
 const RESET_NOTIFY_POLICY = args.includes("--reset-notify-policy");
@@ -161,6 +163,7 @@ function readValues(): Record<ConfigName, string> {
     fast2sms_whatsapp_secret: whatsAppSecret(),
     // Hand-edited in Windmill after the first deploy (config.ts): "-" is none.
     crew_test_phones: "-",
+    call_whatsapp_to: "test numbers",
     leads_pg_url: `postgres://leads:${encodeURIComponent(leadsPassword)}@${TALENT_DB_HOST}:5432/leads`,
     submission_signing_secret: secretOrRefuseAll("windmill-submission", "SUBMISSION_SIGNING_SECRET", "the signed routes"),
     alerts_email_from: ALERTS_EMAIL_FROM,
@@ -516,6 +519,8 @@ async function schedule(w: Api, exists: (path: string) => Promise<boolean>, spec
       ? ENABLE_NOTIFY
       : spec.messagesWorkers
         ? ENABLE_CREW
+        : spec.messagesCallers
+        ? ENABLE_CALL_WHATSAPP
         : spec.publishesJobs
           ? ENABLE_JOBS
           : spec.name === "retention" || (spec.folder === "leads" && spec.name === "erase")

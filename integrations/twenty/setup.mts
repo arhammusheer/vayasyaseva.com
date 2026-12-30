@@ -26,7 +26,7 @@
  *                  while Open (Windmill f/jobs/publish, docs/job-postings.md)
  */
 import { ANSWER_OPTIONS } from "../windmill/talent/lib/crm.ts";
-import { CALL_KINDS, CALL_LANGUAGES } from "../windmill/leads/lib/call.ts";
+import { CALL_KINDS, CALL_LANGUAGES, CALL_WHATSAPP } from "../windmill/leads/lib/call.ts";
 import { applyLayout } from "./layout.mts";
 import { client, loadObjects, portForward, secret, type Gql, type MetaField, type Option } from "./lib.mts";
 
@@ -383,6 +383,7 @@ MODEL.push({
     { name: "language", label: "Language", type: "SELECT", icon: "IconLanguage", options: options(CALL_LANGUAGES.map((l) => [l.toUpperCase(), l])) },
     { name: "seconds", label: "Seconds", type: "NUMBER", icon: "IconClock", description: "How long the call lasted." },
     { name: "transcript", label: "What was said", type: "TEXT", icon: "IconMessages", settings: { displayedMaxRows: 99 }, description: "Both sides, written down by the phone assistant. It can mishear names and numbers." },
+    { name: "whatsapp", label: "WhatsApp", type: "SELECT", icon: "IconBrandWhatsapp", options: Object.entries(CALL_WHATSAPP).map(([value, [label, color]]) => ({ value, label, color })), description: "The message sent after the call, if they agreed to one. Files they send back are in the WhatsApp Business app." },
     { name: "technicalProblem", label: "Technical problem", type: "BOOLEAN", icon: "IconAlertTriangle", description: "The assistant failed during this call: call them back." },
     { name: "caseId", label: "Case ID", type: "TEXT", icon: "IconHash", description: "The crew request it became, if any." },
     { name: "callId", label: "Call ID", type: "TEXT", icon: "IconKey", isUnique: true, description: "The phone company's ID for the call (the sync key)." },

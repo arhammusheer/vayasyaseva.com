@@ -27,6 +27,7 @@ const VARIABLES = {
     submission_signing_secret: { secret: true },
     fast2sms_whatsapp_secret: { secret: true },
     crew_test_phones: { secret: true, kept: true },
+    call_whatsapp_to: { secret: false, kept: true },
     alerts_email_from: { secret: false },
     alerts_reply_to: { secret: false },
     lead_staff_email_from: { secret: false },

@@ -62,6 +62,46 @@ BEGIN
   );
   CREATE INDEX IF NOT EXISTS phone_calls_due_idx ON phone_calls (next_attempt_at) WHERE status = 'pending';
 
+  -- The WhatsApp message a caller agreed to (f/leads/call_whatsapp), planned
+  -- when the call arrives: at most one a call. The values hold what they asked
+  -- for and their company, and are cleared once the outcome is final in Twenty.
+  CREATE TABLE IF NOT EXISTS call_messages (
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    call_id         text NOT NULL UNIQUE REFERENCES phone_calls (call_id) ON DELETE CASCADE,
+    kind            text NOT NULL CHECK (kind IN ('summary', 'jobs')),
+    phone           text NOT NULL,
+    locale          text NOT NULL,
+    variables       jsonb,
+    status          text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sending', 'accepted', 'failed', 'unknown', 'skipped')),
+    template_id     int,
+    request_id      text,
+    error           text,
+    sent_at         timestamptz,
+    delivery        text CHECK (delivery IN ('read', 'delivered', 'failed', 'pending')),
+    delivery_detail text,
+    checked_at      timestamptz,
+    replied_at      timestamptz,
+    crm_state       text,
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    updated_at      timestamptz NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS call_messages_phone_idx ON call_messages (phone, sent_at);
+  CREATE INDEX IF NOT EXISTS call_messages_open_idx ON call_messages (created_at) WHERE status IN ('pending', 'sending');
+
+  -- What a caller wrote back (f/talent/whatsapp_inbound). The text is cleared
+  -- once it is in Twenty. A file they send stays in the WhatsApp Business app.
+  CREATE TABLE IF NOT EXISTS call_replies (
+    key          text PRIMARY KEY,
+    message_id   uuid NOT NULL REFERENCES call_messages (id) ON DELETE CASCADE,
+    message_type text,
+    body         text,
+    status       text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done', 'failed')),
+    attempts     int NOT NULL DEFAULT 0,
+    last_error   text,
+    received_at  timestamptz NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS call_replies_pending_idx ON call_replies (received_at) WHERE status = 'pending';
+
   -- Dead rows, rows stuck running, and rows overdue by an hour (f/platform/health).
   CREATE OR REPLACE VIEW deliveries_attention AS
   SELECT d.*, l.case_id,

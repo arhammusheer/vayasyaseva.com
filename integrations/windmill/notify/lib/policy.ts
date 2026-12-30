@@ -90,6 +90,13 @@ export const DEFAULT_POLICY: Policy = {
       push: { mode: "instant", pii: "full", call: true, topic: "vspl-jobs", priority: { info: 4, warning: 5 } },
       email: "none",
     },
+    // A caller answered the WhatsApp message after their call (leads/lib/run-call-messages.ts), perhaps with their papers.
+    {
+      name: "Reply after a phone call: instant, name and full phone, Call",
+      match: { type: "call.whatsapp_reply" },
+      push: { mode: "instant", pii: "full", call: true, topic: "vspl-leads", priority: { info: 4 } },
+      email: "none",
+    },
     {
       name: "Business lead: instant, masked phone; qualified (notice) higher",
       match: { type: "lead.received" },

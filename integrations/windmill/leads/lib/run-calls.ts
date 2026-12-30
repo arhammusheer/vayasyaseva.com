@@ -8,13 +8,19 @@
  *                 a cap. Under the leads' lock, so erasure never runs in between
  */
 import { recordCall, type PhoneCall } from "./call.ts";
+import { messageFor } from "./call-messages.ts";
 import { leadBackoffSeconds } from "./run-leads.ts";
-import { CALLS_CLAIM, CALLS_FINISH, CALLS_RECOVER_STUCK, CALL_SAVE, LEADS_SYNC_LOCK } from "./sql.ts";
+import { CALLS_CLAIM, CALLS_FINISH, CALLS_RECOVER_STUCK, CALL_MESSAGE_PLAN, CALL_SAVE, LEADS_SYNC_LOCK } from "./sql.ts";
 import type { Twenty } from "../../talent/lib/twenty.ts";
 import type { Query } from "../../talent/lib/db.ts";
 
+/** The WhatsApp message they agreed to is planned here, and sent by f/leads/call_whatsapp. */
 export async function saveCall(query: Query, call: PhoneCall): Promise<{ created: boolean }> {
-  return { created: (await query(CALL_SAVE, [call.callId, JSON.stringify(call)])).length > 0 };
+  const created = (await query(CALL_SAVE, [call.callId, JSON.stringify(call)])).length > 0;
+  // Also for a call sent again: the first time may have stopped between the two.
+  const message = messageFor(call);
+  if (message) await query(CALL_MESSAGE_PLAN, [call.callId, message.kind, message.phone, message.locale, JSON.stringify(message.values)]);
+  return { created };
 }
 
 /** A call takes about five of the 100 requests a minute Twenty allows, shared with the other syncs. */

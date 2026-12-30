@@ -6,16 +6,20 @@
  *   - the crew messages (talent/lib/crew-templates.ts): offer, confirmed,
  *     reminder, not needed, with quick-reply buttons on the offer and the
  *     reminder. Drafted 19 Nov 2026.
+ *   - the message after a phone call (leads/lib/call-messages.ts): the
+ *     summary, and the jobs page. Drafted 30 Dec 2026.
  *
  *   node integrations/windmill/whatsapp-templates.mts                       each template's status and Fast2SMS message id
  *   node integrations/windmill/whatsapp-templates.mts --create              submits the ones not there yet
- *   node integrations/windmill/whatsapp-templates.mts --create --only=crew  only the crew messages
+ *   node integrations/windmill/whatsapp-templates.mts --create --only=crew  only the crew messages (or ack, call)
  *
  * Once a template is approved, put its message id in WA_TEMPLATES
- * (whatsapp-ack.ts) or CREW_TEMPLATES (crew-templates.ts) and deploy.
+ * (whatsapp-ack.ts), CREW_TEMPLATES (crew-templates.ts) or CALL_TEMPLATES
+ * (call-messages.ts) and deploy.
  * Reads the Fast2SMS key from the cluster (growth/windmill-talent, as deploy.mts) and never prints it.
  */
 import { execFileSync } from "node:child_process";
+import { CALL_TEMPLATE_TEXT } from "./leads/lib/call-messages.ts";
 import { CREW_TEMPLATE_TEXT } from "./talent/lib/crew-templates.ts";
 
 export const WABA_ID = "1402225688528309";
@@ -30,7 +34,7 @@ export interface Template {
   buttons?: readonly string[];
   /** One example per variable, for Meta's review. */
   example?: string[];
-  group: "ack" | "crew";
+  group: "ack" | "crew" | "call";
 }
 
 export const ACK_TEMPLATES: Omit<Template, "group">[] = [
@@ -66,7 +70,7 @@ export const ACK_TEMPLATES: Omit<Template, "group">[] = [
   },
 ];
 
-/** Every template this script knows: the acknowledgement's, then the crew messages'. */
+/** Every template this script knows: the acknowledgement's, then the crew messages', then the calls'. */
 export const TEMPLATES: Template[] = [
   ...ACK_TEMPLATES.map((t) => ({ ...t, example: ["VS-J-ABC234"], group: "ack" as const })),
   ...CREW_TEMPLATE_TEXT.map((t) => ({
@@ -78,6 +82,7 @@ export const TEMPLATES: Template[] = [
     example: t.example,
     group: "crew" as const,
   })),
+  ...CALL_TEMPLATE_TEXT.map(({ locale, name, language, text, example }) => ({ locale, name, language, text, example, group: "call" as const })),
 ];
 
 /** The Meta template body Fast2SMS takes: the text with its examples, and the quick-reply buttons. */

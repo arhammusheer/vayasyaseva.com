@@ -2302,7 +2302,10 @@ const CALL_TEMPLATE_TEXT = CALL_LOCALES.flatMap((locale) => CALL_MESSAGE_KINDS.m
         ? ["10 loaders and 5 packers", "Haridwar", "Example Plastics", `${SITE}/en-in/services/loading-unloading-labour`]
         : [locale === "hi-IN" ? `${SITE}/hi-in/jobs/haridwar` : locale === "kn-IN" ? `${SITE}/kn-in/jobs/bengaluru` : `${SITE}/en-in/jobs/haridwar`],
 })));
-const CALL_TEMPLATES = { summary: {}, jobs: {} };
+const CALL_TEMPLATES = {
+    summary: { "en-IN": 59103, "hi-IN": 59105 },
+    jobs: { "en-IN": 59104, "hi-IN": 59106 },
+};
 function callTemplate(kind, locale) {
     return CALL_TEMPLATE_TEXT.find((t) => t.kind === kind && t.locale === locale);
 }

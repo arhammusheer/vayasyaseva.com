@@ -101,8 +101,15 @@ export const CALL_TEMPLATE_TEXT: CallTemplate[] = CALL_LOCALES.flatMap((locale) 
   })),
 );
 
-/** Fast2SMS message ids of the approved templates. None is submitted yet. */
-export const CALL_TEMPLATES: Record<CallMessageKind, Partial<Record<CallLocale, number>>> = { summary: {}, jobs: {} };
+/**
+ * Fast2SMS message ids of the approved templates (30 Dec 2026). Kannada and
+ * Telugu wait for a native speaker to read them: until their ids are here, the
+ * phone agent must not offer WhatsApp in those languages (WHATSAPP_AFTER_CALL).
+ */
+export const CALL_TEMPLATES: Record<CallMessageKind, Partial<Record<CallLocale, number>>> = {
+  summary: { "en-IN": 59103, "hi-IN": 59105 },
+  jobs: { "en-IN": 59104, "hi-IN": 59106 },
+};
 
 export function callTemplate(kind: CallMessageKind, locale: CallLocale): CallTemplate {
   return CALL_TEMPLATE_TEXT.find((t) => t.kind === kind && t.locale === locale)!;

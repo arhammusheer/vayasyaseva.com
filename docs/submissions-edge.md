@@ -90,7 +90,7 @@ floods that the per-instance counters cannot see.
 | Path | Window | Limit per IP | App limit (per instance) |
 |---|---|---|---|
 | `/api/contact` | 60 s | 10 | 1 a minute; same email and phone once in 5 minutes |
-| `/api/agent/contact` | 10 min | 20 | 5 per IP, 1 per sender |
+| `/api/agent/contact` | 10 min | 20 | 20 per IP; same email and phone once a minute |
 | `/api/agent/jobs` | 10 min | 30 | 10 per IP, 3 per phone an hour |
 | `/api/agent/jobs/start` | 10 min | 30 | 10 per IP |
 | `/api/agent/jobs/submit` | 10 min | 30 | 10 per IP, 3 per phone an hour |

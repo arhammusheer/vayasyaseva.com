@@ -8,7 +8,9 @@
  *            another crew request still names them (an applicant's record
  *            keeps the worker side only); then its company, unless anyone or
  *            anything else is still on it
- *            Phone calls of the case ID, or from the number, go as well
+ *            Phone calls of the case ID, or from the number, go as well,
+ *            with their recordings
+ *   phone    what the phone assistant remembers of the number for its next call
  *   inbox    the leads rows (their deliveries go with them), and a phone call
  *            not yet in Twenty
  *
@@ -19,6 +21,7 @@
  */
 import { findAll, phoneDigits, removeAttachments, removePhoneCalls } from "../../talent/lib/crm.ts";
 import { eq, type Twenty } from "../../talent/lib/twenty.ts";
+import type { Recordings } from "./call-recordings.ts";
 import type { Query } from "../../talent/lib/db.ts";
 import { LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL, LEADS_ERASURE_RECOVER, LEADS_SYNC_LOCK, LEADS_SYNC_UNLOCK } from "./sql.ts";
 
@@ -128,7 +131,7 @@ export interface LeadErasureResult {
 }
 
 /** One queued request per run (f/leads/erase). */
-export async function runLeadErasure(deps: { query: Query; crm: Twenty }): Promise<LeadErasureResult> {
+export async function runLeadErasure(deps: { query: Query; crm: Twenty; agent?: Pick<Recordings, "forget"> }): Promise<LeadErasureResult> {
   const recovered = (await deps.query(LEADS_ERASURE_RECOVER)).length;
   const [lock] = await deps.query<{ locked: boolean }>(LEADS_SYNC_LOCK);
   if (!lock?.locked) return { recovered, skipped: "the lead sync is running", erased: null };
@@ -137,6 +140,7 @@ export async function runLeadErasure(deps: { query: Query; crm: Twenty }): Promi
     if (!claimed?.id) return { recovered, erased: null };
     try {
       const crm = await eraseLeadsInCrm(deps.crm, claimed.leads, claimed.phone);
+      for (const phone of new Set([claimed.phone, ...claimed.leads.map((l) => l.phone)])) if (phone) await deps.agent?.forget(phone);
       const [done] = await deps.query<{ removed_leads: number }>(LEADS_ERASURE_DONE, [
         claimed.id,
         claimed.leads.map((l) => l.id),

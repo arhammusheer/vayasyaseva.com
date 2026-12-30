@@ -253,6 +253,72 @@ async function twentyFilesFromConfig() {
   return { isIn, findEvery, eq, twentyClient, twentyFromConfig, TwentyGraphqlError, inClusterUploadUrl, twentyFilesClient, twentyFilesFromConfig };
 })();
 
+// integrations/windmill/leads/lib/call-recordings.ts
+const { RECORDINGS_BATCH, RECORDING_MOST_BYTES, PHONE_AGENT_URL, phoneAgent, runCallRecordings } = (() => {
+const RECORDINGS_BATCH = 3;
+const RECORDING_MOST_BYTES = 5_000_000;
+const PHONE_AGENT_URL = "http://phone-agent.growth.svc.cluster.local";
+function phoneAgent(secret, fetchImpl = fetch, base = PHONE_AGENT_URL) {
+    async function ask(path, method = "GET", gone = false) {
+        const res = await fetchImpl(`${base}${path}`, { method, headers: { "x-vspl-call-secret": secret }, signal: AbortSignal.timeout(20_000) });
+        if (gone && res.status === 404)
+            return null;
+        if (!res.ok)
+            throw new Error(`Phone assistant ${method} /${path.split("/")[1]}: HTTP ${res.status}`);
+        return res;
+    }
+    return {
+        waiting: async () => (await (await ask("/recordings")).json()).waiting,
+        fetch: async (callId) => (await ask(`/recordings/${encodeURIComponent(callId)}`, "GET", true))?.blob() ?? null,
+        taken: async (callId) => void (await ask(`/recordings/${encodeURIComponent(callId)}`, "DELETE")),
+        forget: async (phone) => void (await ask(`/callers/${phone.replace(/\D/g, "")}`, "DELETE")),
+    };
+}
+async function runCallRecordings(deps) {
+    const result = { attached: 0, waiting: 0 };
+    try {
+        let tried = 0;
+        for (const callId of await deps.agent.waiting()) {
+            if (tried === RECORDINGS_BATCH) {
+                result.waiting++;
+                continue;
+            }
+            tried++;
+            const [call] = await deps.crm.find("phoneCalls", eq("callId", callId));
+            if (!call) {
+                result.waiting++;
+                continue;
+            }
+            const label = `call-${callId}.mp3`;
+            const there = (await deps.crm.find("attachments", eq("targetPhoneCallId", call.id))).some((a) => a.name === label);
+            if (!there) {
+                const sound = await deps.agent.fetch(callId);
+                if (!sound)
+                    continue;
+                if (sound.size > RECORDING_MOST_BYTES)
+                    throw new Error(`the recording of call ${callId} is too large (${sound.size} bytes)`);
+                const target = await deps.files.createFileUpload(label, sound.size, await deps.files.attachmentFileFieldId());
+                await deps.files.put(target.uploadUrl, sound);
+                await deps.files.completeFileUpload(target.fileId);
+                await deps.crm.create("attachments", "Attachment", {
+                    name: label,
+                    file: [{ fileId: target.fileId, label }],
+                    fileCategory: "AUDIO",
+                    targetPhoneCallId: call.id,
+                });
+                result.attached++;
+            }
+            await deps.agent.taken(callId);
+        }
+    }
+    catch (err) {
+        result.error = (err instanceof Error ? err.message : "unknown error").slice(0, 300);
+    }
+    return result;
+}
+  return { RECORDINGS_BATCH, RECORDING_MOST_BYTES, PHONE_AGENT_URL, phoneAgent, runCallRecordings };
+})();
+
 // packages/contracts/src/rules.ts
 const { REF_PATTERN, INTAKE_SOURCES, WEB_SOURCE, WHATSAPP_SOURCE, isSubmissionSource, INTAKE_LOCALES, isIntakeLocale, LEGACY_SOURCE_LOCALES, INTAKE_CLUSTERS, isIntakeCluster, PAGE_PATH_PATTERN, MAX_PAGE_PATH_LENGTH, isPagePath, INTAKE_CHANNELS, AGENT_LANGUAGE_SOURCES, MAX_AGENT_NAME_LENGTH, JOB_ROLES, JOB_ROLE_SLUGS, isJobRole, JOB_HUBS, JOB_HUB_SLUGS, isJobHub, INTAKE_FORMS, INTAKE_FORM_KEYS, MAX_APPLICANT_NAME_LENGTH, HOME_STATES, HOME_CITIES, homeStateOf, HOME_PLACE_PATTERN, MAX_HOME_LENGTH, homeSlug, isHomePlace, homeName, homeLabel, QUICK_ANSWERS, AREA_CLUSTERS, FORMLESS_AREAS, submissionCluster, QUICK_QUESTIONS, cleanQuickAnswers, ATTACHMENT_KINDS, ATTACHMENT_MIME, INTAKE_LIMITS, attachmentKeyPrefix, isAttachmentKeyFor, normaliseIndianMobile } = (() => {
 const REF_PATTERN = /^VS-J-[A-Z0-9]{6}$/;
@@ -1173,6 +1239,7 @@ async function removePhoneCalls(crm, by, keepCrewRequests = false) {
         for (const call of await findAll(crm, "phoneCalls", filter)) {
             if (keepCrewRequests && (call.opportunityId || call.caseId))
                 continue;
+            await removeAttachments(crm, "targetPhoneCallId", call.id);
             if (await crm.remove("phoneCalls", call.id))
                 removed++;
         }
@@ -1522,6 +1589,9 @@ async function runLeadErasure(deps) {
             return { recovered, erased: null };
         try {
             const crm = await eraseLeadsInCrm(deps.crm, claimed.leads, claimed.phone);
+            for (const phone of new Set([claimed.phone, ...claimed.leads.map((l) => l.phone)]))
+                if (phone)
+                    await deps.agent?.forget(phone);
             const [done] = await deps.query(LEADS_ERASURE_DONE, [
                 claimed.id,
                 claimed.leads.map((l) => l.id),
@@ -1547,6 +1617,7 @@ async function runLeadErasure(deps) {
 
 export async function main() {
     const crm = await twentyFromConfig();
-    return withDatabase("leads_pg_url", (query) => runLeadErasure({ query, crm }));
+    const agent = phoneAgent(await config("call_webhook_secret"));
+    return withDatabase("leads_pg_url", (query) => runLeadErasure({ query, crm, agent }));
 }
 

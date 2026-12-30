@@ -518,6 +518,7 @@ export async function removePhoneCalls(crm: Twenty, by: { phone?: string | null;
   for (const filter of filters) {
     for (const call of await findAll(crm, "phoneCalls", filter)) {
       if (keepCrewRequests && (call.opportunityId || call.caseId)) continue;
+      await removeAttachments(crm, "targetPhoneCallId", call.id); // Its recording.
       if (await crm.remove("phoneCalls", call.id)) removed++;
     }
   }

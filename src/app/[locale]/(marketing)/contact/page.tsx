@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { pageMetadata } from "@/lib/metadata";
 import { Section } from "@/components/layout/section";
 import { siteConfig } from "@/content/site";
-import { businessPhone, businessPhoneHref } from "@/content/business-contact";
+import { businessPhone, businessPhoneHref, enquiryWhatsApp } from "@/content/business-contact";
 import { JsonLd, webPageSchema, breadcrumbSchema } from "@/lib/structured-data";
 import { HEADINGS } from "./contact-headings";
 import { ContactFormForMode, ContactHeading } from "./contact-mode";
@@ -45,8 +45,8 @@ function ContactFormFallback() {
   );
 }
 
-/** WhatsApp on the business line (owner, 24 Nov 2026), opening with the three questions. */
-const WHATSAPP_HREF = `https://wa.me/${businessPhoneHref.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+/** WhatsApp for enquiries (owner, 24 Nov 2026), opening with the three questions. */
+const WHATSAPP_HREF = `https://wa.me/${enquiryWhatsApp}?text=${encodeURIComponent(
   "Hi Vayasya Seva, we need manpower.\nWork: \nHow many workers: \nSite (town or industrial area): ",
 )}`;
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
                     {businessPhone.display}
                   </a>
                 </span>
-                <span className="talk-row-note">Monday to Saturday</span>
+                <span className="talk-row-note">Any time</span>
               </div>
               <a className="talk-row" href={`mailto:${siteConfig.email}`}>
                 <Mail className="talk-row-icon" aria-hidden="true" />

@@ -33,14 +33,14 @@ const PHONE_FREE = [/^\/jobs(\/|$)/, /^\/privacy$/, /^\/terms$/];
 /** A URL under /jobs that is no page, in every jobs language: each answers the jobs 404. */
 const JOBS_404_PROBES = ["en-in", "hi-in", "hi-latn-in", "pa-in", "kn-in"].map((segment) => `/${segment}/jobs/c7-no-such-role`);
 
-const { businessPhone } = await import("../src/content/business-contact.ts");
+const { businessPhone, enquiryWhatsApp } = await import("../src/content/business-contact.ts");
 const { WHATSAPP_NUMBER } = await import("../src/content/whatsapp-number.ts");
 const { CALL_DESKS } = await import("../src/content/jobs-call-lines.ts");
 const HIRING_LINES = new Set(CALL_DESKS.flatMap((d) => d.lines));
 
-/** Ten digits with any spacing or punctuation between them: 72920 14101, 72920-14101, 7292014101. */
+/** Ten digits with any spacing or punctuation between them: 80-6558-8000, 80 6558 8000, 8065588000. */
 const spaced = (digits) => new RegExp(digits.split("").join("[\\s\\u00a0().\\-]*"));
-const digitsPattern = spaced(businessPhone.digits);
+const digitsPattern = new RegExp([businessPhone.digits, enquiryWhatsApp.slice(-10)].map((d) => spaced(d).source).join("|"));
 /** The WhatsApp number, in any spacing (a wa.me link carries the digits too). */
 const whatsappPattern = spaced(WHATSAPP_NUMBER.slice(-10));
 

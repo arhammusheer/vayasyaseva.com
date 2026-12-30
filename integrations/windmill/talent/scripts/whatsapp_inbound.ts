@@ -3,7 +3,9 @@
  * number, through the HTTP route `webhook/fast2sms-whatsapp` (made in the
  * Fast2SMS dashboard as fast2sms-whatsapp-webhook.mts describes). A reply to
  * a crew message is saved (talent/lib/crew-inbound.ts) and f/talent/crew is
- * started to write it to Twenty; anything else is left alone.
+ * started to write it to Twenty. Otherwise a reply to the message sent after
+ * a phone call (leads/lib/call-messages.ts) is saved for f/leads/call_whatsapp.
+ * Anything else is left alone.
  *
  * The secret comes as the x-vspl-wa-secret header, or as ?key= when the
  * dashboard form has no custom headers. The preprocessor keeps only the
@@ -14,9 +16,10 @@
 import * as wmill from "windmill-client";
 import { config } from "../lib/config.ts";
 import { INBOUND_FIELDS, parseInbound, saveInbound } from "../lib/crew-inbound.ts";
-import { withTalentDb } from "../lib/db.ts";
+import { withDatabase, withTalentDb } from "../lib/db.ts";
 import { failed, forbidden, respond } from "../lib/response.ts";
 import { secretMatches } from "../lib/secret.ts";
+import { CALL_REPLY_SAVE } from "../../leads/lib/sql.ts";
 
 export const SECRET_HEADER = "x-vspl-wa-secret";
 export const SECRET_PARAM = "key";
@@ -46,6 +49,11 @@ export async function main(authorized: boolean, body: unknown) {
       // f/talent/crew writes it to Twenty now; if a run holds the lock, the next minute does.
       await wmill.runScriptByPathAsync("f/talent/crew", {}).catch(() => {});
       return respond(200, { ok: true, answer: outcome.answer });
+    }
+    if (outcome.reason === "no open crew message") {
+      // Its own schedule writes it to Twenty within a minute, once that is turned on.
+      const [saved] = await withDatabase("leads_pg_url", (query) => query(CALL_REPLY_SAVE, [msg.phone, msg.key, msg.type, msg.text || null]));
+      if (saved) return respond(200, { ok: true, answer: "after a call" });
     }
     return respond(200, { ok: true, ignored: true });
   } catch (err) {

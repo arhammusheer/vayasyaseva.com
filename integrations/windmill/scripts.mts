@@ -35,6 +35,8 @@ export interface ScriptSpec {
   notifySchedule?: true;
   /** A schedule that sends WhatsApp messages to workers: turned on only with --enable-crew. */
   messagesWorkers?: true;
+  /** A schedule that sends WhatsApp messages to people who phoned: turned on only with --enable-call-whatsapp. */
+  messagesCallers?: true;
   /** A schedule that publishes job postings to the website and Google: turned on only with --enable-jobs. */
   publishesJobs?: true;
 }
@@ -144,7 +146,7 @@ export const SCRIPTS: ScriptSpec[] = [
     name: "whatsapp_inbound",
     summary: "Talent · WhatsApp replies",
     description:
-      "Fast2SMS's WhatsApp webhook for incoming messages (POST /webhook/fast2sms-whatsapp-in): checks x-vspl-wa-secret (or ?key=), saves a reply to a crew message and starts f/talent/crew; ignores everything else.",
+      "Fast2SMS's WhatsApp webhook for incoming messages (POST /webhook/fast2sms-whatsapp-in): checks x-vspl-wa-secret (or ?key=), saves a reply to a crew message and starts f/talent/crew, or a reply to the message after a phone call; ignores everything else.",
     schema: {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",
@@ -183,11 +185,29 @@ export const SCRIPTS: ScriptSpec[] = [
     route: { path: "webhook/vspl-lead", method: "post", secretHeader: "x-vspl-lead-secret" },
   },
   {
+    name: "call_intake",
+    folder: "leads",
+    summary: "Leads · phone calls",
+    description:
+      "Every call the phone assistant answered, sent when it is over (POST /webhook/vspl-call): checks x-vspl-call-secret, saves the call and answers 202; f/leads/sync_crm files it in Twenty's Phone calls.",
+    schema: {
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        authorized: { type: "boolean", description: "Set by the preprocessor: the secret header matched." },
+        body: { type: "object", description: "The call, as leads/lib/call.ts checks it." },
+      },
+      required: ["authorized", "body"],
+    },
+    hasPreprocessor: true,
+    route: { path: "webhook/vspl-call", method: "post", secretHeader: "x-vspl-call-secret" },
+  },
+  {
     name: "sync_crm",
     folder: "leads",
     summary: "Leads · emails and sync to Twenty CRM",
     description:
-      "Sends the leads' due emails through Resend (the shared inbox's and the buyer's copy, written by the website), then files the inbox's due leads in Twenty (company, contact, crew request, enquiry; each found before it is created), with backoff and an attempt cap. Started by intake for a new lead.",
+      "Sends the leads' due emails through Resend (the shared inbox's and the buyer's copy, written by the website), then files the inbox's due leads in Twenty (company, contact, crew request, enquiry; each found before it is created), then the phone calls, with backoff and an attempt cap. Started by intake for a new lead and by call_intake for a new call.",
     schema: {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",
@@ -195,6 +215,16 @@ export const SCRIPTS: ScriptSpec[] = [
       required: [],
     },
     schedule: { cron: "15 * * * * *", summary: "Every minute: leads into Twenty CRM" },
+  },
+  {
+    name: "call_whatsapp",
+    folder: "leads",
+    summary: "Leads · WhatsApp after a call",
+    description:
+      "The WhatsApp message a caller agreed to on the phone: what was noted, or the jobs page. Sends it once, follows its delivery, and puts it and the replies in Twenty. Only to the staff test numbers until call_whatsapp_to is \"everyone\". Holds the lead sync's lock.",
+    schema: noArgs,
+    schedule: { cron: "45 * * * * *", summary: "Every minute: WhatsApp after a phone call" },
+    messagesCallers: true,
   },
   {
     name: "erase",

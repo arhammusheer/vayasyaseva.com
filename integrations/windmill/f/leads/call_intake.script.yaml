@@ -1,0 +1,26 @@
+{
+  "summary": "Leads · phone calls",
+  "description": "Every call the phone assistant answered, sent when it is over (POST /webhook/vspl-call): checks x-vspl-call-secret, saves the call and answers 202; f/leads/sync_crm files it in Twenty's Phone calls.",
+  "lock": "",
+  "kind": "script",
+  "language": "bun",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "authorized": {
+        "type": "boolean",
+        "description": "Set by the preprocessor: the secret header matched."
+      },
+      "body": {
+        "type": "object",
+        "description": "The call, as leads/lib/call.ts checks it."
+      }
+    },
+    "required": [
+      "authorized",
+      "body"
+    ]
+  },
+  "has_preprocessor": true
+}

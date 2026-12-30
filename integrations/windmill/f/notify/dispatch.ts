@@ -534,6 +534,12 @@ const DEFAULT_POLICY = {
             email: "none",
         },
         {
+            name: "Reply after a phone call: instant, name and full phone, Call",
+            match: { type: "call.whatsapp_reply" },
+            push: { mode: "instant", pii: "full", call: true, topic: "vspl-leads", priority: { info: 4 } },
+            email: "none",
+        },
+        {
             name: "Business lead: instant, masked phone; qualified (notice) higher",
             match: { type: "lead.received" },
             push: { mode: "instant", pii: "masked", topic: "vspl-leads", priority: { info: 3, notice: 4 } },

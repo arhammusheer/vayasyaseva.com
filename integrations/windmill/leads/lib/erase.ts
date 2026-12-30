@@ -8,14 +8,16 @@
  *            another crew request still names them (an applicant's record
  *            keeps the worker side only); then its company, unless anyone or
  *            anything else is still on it
- *   inbox    the leads rows (their deliveries go with them)
+ *            Phone calls of the case ID, or from the number, go as well
+ *   inbox    the leads rows (their deliveries go with them), and a phone call
+ *            not yet in Twenty
  *
  * The run holds the lead sync's lock, so no sync writes in between. A Twenty
  * failure stops the run before a row is deleted; the request goes back to
  * pending and fails after three attempts. Nothing here is automatic: requests
  * are queued by hand (OPERATIONS.md).
  */
-import { findAll, phoneDigits, removeAttachments } from "../../talent/lib/crm.ts";
+import { findAll, phoneDigits, removeAttachments, removePhoneCalls } from "../../talent/lib/crm.ts";
 import { eq, type Twenty } from "../../talent/lib/twenty.ts";
 import type { Query } from "../../talent/lib/db.ts";
 import { LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL, LEADS_ERASURE_RECOVER, LEADS_SYNC_LOCK, LEADS_SYNC_UNLOCK } from "./sql.ts";
@@ -33,6 +35,7 @@ export interface ErasedLeadsCrm {
   people: number;
   companies: number;
   files: number;
+  phoneCalls: number;
 }
 
 /**
@@ -55,11 +58,13 @@ const idOf = (value: unknown) => (typeof value === "string" && value ? value : n
 const CLIENT_FIELDS_CLEARED = { personType: "WORKER", companyId: null, jobTitle: "", emails: { primaryEmail: "", additionalEmails: [] } } as const;
 
 export async function eraseLeadsInCrm(crm: Twenty, leads: ErasableLead[], phone: string | null): Promise<ErasedLeadsCrm> {
-  const result: ErasedLeadsCrm = { opportunities: 0, people: 0, companies: 0, files: 0 };
+  const result: ErasedLeadsCrm = { opportunities: 0, people: 0, companies: 0, files: 0, phoneCalls: 0 };
   const contacts = new Set<string>();
   const companies = new Set<string>();
 
+  result.phoneCalls += await removePhoneCalls(crm, { phone });
   for (const lead of leads) {
+    result.phoneCalls += await removePhoneCalls(crm, { caseId: lead.caseId });
     const opportunities = await findAll(crm, "opportunities", eq("caseId", lead.caseId));
     for (const opp of opportunities) {
       for (const comm of await findAll(crm, "communications", eq("opportunityId", opp.id))) await crm.remove("communications", comm.id);
@@ -139,6 +144,7 @@ export async function runLeadErasure(deps: { query: Query; crm: Twenty }): Promi
         crm.people,
         crm.companies,
         crm.files,
+        crm.phoneCalls,
       ]);
       return { recovered, erased: { requestId: claimed.id, leads: Number(done?.removed_leads ?? 0), ...crm } };
     } catch (error) {

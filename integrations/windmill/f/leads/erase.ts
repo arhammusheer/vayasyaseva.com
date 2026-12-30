@@ -19,11 +19,13 @@ const VARIABLES = {
     twenty_base_url: { secret: false },
     twenty_api_key: { secret: true },
     lead_webhook_secret: { secret: true },
+    call_webhook_secret: { secret: true },
     fast2sms_dlr_secret: { secret: true },
     leads_pg_url: { secret: true },
     submission_signing_secret: { secret: true },
     fast2sms_whatsapp_secret: { secret: true },
     crew_test_phones: { secret: true, kept: true },
+    call_whatsapp_to: { secret: false, kept: true },
     alerts_email_from: { secret: false },
     alerts_reply_to: { secret: false },
     lead_staff_email_from: { secret: false },
@@ -770,7 +772,7 @@ const openNow = (feed, now = new Date()) => feed.openings.filter((o) => !isPastV
 })();
 
 // integrations/windmill/talent/lib/crm.ts
-const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson } = (() => {
+const { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson } = (() => {
 const CLUSTER_VALUES = new Set(["HARIDWAR", "UTTARAKHAND", "DELHI_NCR", "BENGALURU", "JALANDHAR", "SAHARANPUR", "OTHER", "PUNJAB", "DEHRADUN", "KAPURTHALA", "VISAKHAPATNAM", "ANDHRA_PRADESH", "HYDERABAD", "TELANGANA"]);
 const ROLE_VALUES = new Set([
     "FACTORY_HELPER", "PACKING", "MACHINE_OPERATOR", "WAREHOUSE", "FORKLIFT_OPERATOR", "DATA_ENTRY_OPERATOR",
@@ -1161,9 +1163,26 @@ async function removeAttachments(crm, field, id) {
             removed++;
     return removed;
 }
+async function removePhoneCalls(crm, by, keepCrewRequests = false) {
+    const filters = [
+        ...(by.phone ? ["phone", "callBackPhone"].map((field) => eq(`${field}.primaryPhoneNumber`, phoneDigits(by.phone))) : []),
+        ...(by.caseId ? [eq("caseId", by.caseId)] : []),
+    ];
+    let removed = 0;
+    for (const filter of filters) {
+        for (const call of await findAll(crm, "phoneCalls", filter)) {
+            if (keepCrewRequests && (call.opportunityId || call.caseId))
+                continue;
+            if (await crm.remove("phoneCalls", call.id))
+                removed++;
+        }
+    }
+    return removed;
+}
 async function erasePerson(crm, phone) {
     const people = await findAll(crm, "people", eq("phones.primaryPhoneNumber", phoneDigits(phone)));
     let files = 0;
+    await removePhoneCalls(crm, { phone }, true);
     for (const person of people) {
         for (const app of await findAll(crm, "applications", eq("personId", person.id))) {
             files += await removeAttachments(crm, "targetApplicationId", app.id);
@@ -1195,11 +1214,11 @@ async function erasePerson(crm, phone) {
     }
     return { people: people.length, files };
 }
-  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, erasePerson };
+  return { optionValue, clusterValue, roleValue, languageValue, sourceValue, phoneDigits, workRoles, clusters, homeAreaText, personFields, ANSWER_OPTIONS, screeningFields, phoneValue, applicationFields, ACK_TEMPLATE, ackText, deliveryStatus, ackSyncState, smsWasSent, whatsAppWasSent, WA_ACK_TEMPLATE, waAckText, whatsAppDeliveryStatus, waAckKey, waAckFields, ackKey, ackFields, upsertPerson, ensureApplication, postingOfPage, upsertAcknowledgement, findAll, removeAttachments, removePhoneCalls, erasePerson };
 })();
 
 // integrations/windmill/leads/lib/sql.ts
-const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
+const { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, CALL_MESSAGE_PLAN, CALL_MESSAGES_RECOVER, CALL_MESSAGES_TOO_LATE, CALL_MESSAGE_CLAIM, CALL_MESSAGE_SENT, CALL_REPORTS_DUE, CALL_REPORT_CHECKED, CALL_REPORT_SAVE, CALL_MESSAGES_CRM_DUE, CALL_MESSAGE_CRM_DONE, CALL_MESSAGES_CLEAR, CALL_MESSAGES_FORGET, CALL_REPLY_SAVE, CALL_REPLIES_DUE, CALL_REPLY_DONE, CALL_REPLY_FAILED, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL } = (() => {
 const LEADS_SAVE = `
 WITH l AS (
   INSERT INTO leads (case_id, type, channel, payload, idempotency_key, received_at)
@@ -1257,6 +1276,108 @@ SET status = CASE WHEN $3 = 'retry' THEN (CASE WHEN attempts >= max_attempts THE
     last_error = $4, done_at = CASE WHEN $3 = 'done' THEN now() ELSE done_at END, updated_at = now()
 WHERE lead_id = $1::uuid AND target = $2 AND status = 'running'
 RETURNING status;`;
+const CALL_SAVE = `
+INSERT INTO phone_calls (call_id, payload) VALUES ($1, $2::jsonb)
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+const CALLS_RECOVER_STUCK = `
+UPDATE phone_calls
+SET status = CASE WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    last_error = coalesce(last_error, 'Interrupted; picked up again'), next_attempt_at = now(), updated_at = now()
+WHERE status = 'running' AND updated_at < now() - interval '15 minutes'
+RETURNING id;`;
+const CALLS_CLAIM = `
+UPDATE phone_calls SET status = 'running', attempts = attempts + 1, updated_at = now()
+WHERE id = (
+  SELECT id FROM phone_calls WHERE status = 'pending' AND next_attempt_at <= now()
+  ORDER BY next_attempt_at, created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, attempts, payload;`;
+const CALLS_FINISH = `
+UPDATE phone_calls
+SET status = CASE WHEN $2 = 'done' THEN 'done' WHEN attempts >= max_attempts THEN 'dead' ELSE 'pending' END,
+    payload = CASE WHEN $2 = 'done' THEN NULL ELSE payload END,
+    next_attempt_at = CASE WHEN $2 = 'done' THEN next_attempt_at ELSE now() + make_interval(secs => $4::int) END,
+    last_error = $3, done_at = CASE WHEN $2 = 'done' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'running'
+RETURNING status;`;
+const CALL_MESSAGE_PLAN = `
+INSERT INTO call_messages (call_id, kind, phone, locale, variables)
+SELECT $1, $2, $3, $4, $5::jsonb
+WHERE NOT EXISTS (
+  SELECT 1 FROM call_messages m
+  WHERE m.phone = $3 AND m.kind = $2 AND m.variables = $5::jsonb
+    AND m.status IN ('pending', 'sending', 'accepted') AND m.created_at > now() - interval '1 day')
+ON CONFLICT (call_id) DO NOTHING RETURNING id;`;
+const CALL_MESSAGES_RECOVER = `
+UPDATE call_messages
+SET status = 'unknown', error = 'Interrupted while sending: it may or may not have gone', updated_at = now()
+WHERE status = 'sending' AND updated_at < now() - interval '5 minutes';`;
+const CALL_MESSAGES_TOO_LATE = `
+UPDATE call_messages
+SET status = 'skipped', error = 'Not sent within two hours of the call', updated_at = now()
+WHERE status = 'pending' AND created_at < now() - interval '2 hours';`;
+const CALL_MESSAGE_CLAIM = `
+UPDATE call_messages SET status = 'sending', updated_at = now()
+WHERE id = (SELECT id FROM call_messages WHERE status = 'pending' ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED)
+RETURNING id, kind, phone, locale, variables;`;
+const CALL_MESSAGE_SENT = `
+UPDATE call_messages
+SET status = $2, request_id = $3, error = $4, template_id = $5::int,
+    sent_at = CASE WHEN $2 = 'accepted' THEN now() END, updated_at = now()
+WHERE id = $1::uuid AND status = 'sending';`;
+const CALL_REPORTS_DUE = `
+SELECT id, request_id FROM call_messages
+WHERE status = 'accepted' AND request_id IS NOT NULL
+  AND (delivery IS NULL OR delivery IN ('pending', 'delivered'))
+  AND sent_at > now() - interval '2 days'
+  AND (checked_at IS NULL
+       OR (sent_at > now() - interval '30 minutes' AND checked_at < now() - interval '50 seconds')
+       OR checked_at < now() - interval '15 minutes')
+ORDER BY checked_at NULLS FIRST, sent_at LIMIT $1;`;
+const CALL_REPORT_CHECKED = `UPDATE call_messages SET checked_at = now() WHERE id = $1::uuid;`;
+const CALL_REPORT_SAVE = `
+UPDATE call_messages SET delivery = $2, delivery_detail = $3, checked_at = now(), updated_at = now()
+WHERE id = $1::uuid AND status = 'accepted' AND delivery IS DISTINCT FROM 'read'
+  AND (delivery IS DISTINCT FROM 'delivered' OR $2 = 'read');`;
+const CALL_MESSAGE_STATE = `
+CASE WHEN m.replied_at IS NOT NULL THEN 'REPLIED'
+     WHEN m.status = 'skipped' THEN 'NOT_SENT'
+     WHEN m.status = 'failed' OR m.delivery = 'failed' THEN 'FAILED'
+     WHEN m.status = 'accepted' AND m.delivery = 'read' THEN 'READ'
+     WHEN m.status = 'accepted' AND m.delivery = 'delivered' THEN 'DELIVERED'
+     ELSE 'SENT' END`;
+const CALL_MESSAGES_CRM_DUE = `
+SELECT m.id, m.call_id, m.kind, m.locale, m.variables, m.status, m.request_id, m.error, m.delivery, m.delivery_detail,
+       m.sent_at, m.updated_at, ${CALL_MESSAGE_STATE} AS state
+FROM call_messages m JOIN phone_calls c ON c.call_id = m.call_id AND c.status = 'done'
+WHERE m.status NOT IN ('pending', 'sending') AND m.crm_state IS DISTINCT FROM ${CALL_MESSAGE_STATE}
+ORDER BY m.updated_at LIMIT $1;`;
+const CALL_MESSAGE_CRM_DONE = `UPDATE call_messages m SET crm_state = $2 WHERE m.id = $1::uuid;`;
+const CALL_MESSAGES_CLEAR = `
+UPDATE call_messages SET variables = NULL
+WHERE variables IS NOT NULL AND crm_state IS NOT NULL AND created_at < now() - interval '3 days';`;
+const CALL_MESSAGES_FORGET = `
+DELETE FROM call_messages WHERE created_at < now() - interval '14 days' AND status NOT IN ('pending', 'sending');`;
+const CALL_REPLY_SAVE = `
+INSERT INTO call_replies (key, message_id, message_type, body)
+SELECT $2, m.id, $3, $4 FROM call_messages m
+WHERE m.phone = $1 AND m.status = 'accepted' AND m.sent_at > now() - interval '7 days'
+ORDER BY m.sent_at DESC LIMIT 1
+ON CONFLICT (key) DO NOTHING RETURNING key;`;
+const CALL_REPLIES_DUE = `
+SELECT r.key, r.message_type, r.body, r.received_at, m.id AS message_id, m.call_id, m.kind, m.phone
+FROM call_replies r JOIN call_messages m ON m.id = r.message_id JOIN phone_calls c ON c.call_id = m.call_id AND c.status = 'done'
+WHERE r.status = 'pending' ORDER BY r.received_at LIMIT $1;`;
+const CALL_REPLY_DONE = `
+WITH done AS (
+  UPDATE call_replies SET status = 'done', body = NULL, last_error = NULL WHERE key = $1 RETURNING message_id, received_at
+)
+UPDATE call_messages m SET replied_at = coalesce(m.replied_at, done.received_at), updated_at = now() FROM done WHERE m.id = done.message_id;`;
+const CALL_REPLY_FAILED = `
+UPDATE call_replies
+SET attempts = attempts + 1, last_error = $2,
+    status = CASE WHEN attempts + 1 >= 8 THEN 'failed' ELSE status END,
+    body = CASE WHEN attempts + 1 >= 8 THEN NULL ELSE body END
+WHERE key = $1;`;
 const LEADS_SYNC_UNLOCK = `SELECT pg_advisory_unlock(hashtext('leads:sync_crm')) AS unlocked;`;
 const LEADS_ERASURE_RECOVER = `
 UPDATE erasure_requests
@@ -1283,19 +1404,31 @@ SELECT c.id, c.case_id, c.phone,
 FROM claimed c;`;
 const LEADS_ERASURE_DONE = `
 WITH gone AS (
-  DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id
+  DELETE FROM leads WHERE id = ANY($2::uuid[]) RETURNING id, right(regexp_replace(payload->>'phone', '\\D', '', 'g'), 10) AS digits
+), calls AS (
+  DELETE FROM phone_calls c USING erasure_requests e
+  WHERE e.id = $1::uuid AND c.payload IS NOT NULL AND (
+    c.payload->>'caseId' = e.case_id
+    OR (e.phone IS NOT NULL AND right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+        IN (right(c.payload->>'phone', 10), right(c.payload->>'callBackNumber', 10))))
+  RETURNING c.id
+), messages AS (
+  DELETE FROM call_messages m USING erasure_requests e
+  WHERE e.id = $1::uuid AND (right(m.phone, 10) = right(regexp_replace(e.phone, '\\D', '', 'g'), 10)
+    OR right(m.phone, 10) IN (SELECT digits FROM gone))
+  RETURNING m.id
 )
 UPDATE erasure_requests
 SET status = 'done', processed_at = now(), updated_at = now(), case_id = NULL, phone = NULL,
     removed_leads = (SELECT count(*) FROM gone), removed_opportunities = $3::int, removed_people = $4::int,
-    removed_companies = $5::int, removed_crm_files = $6::int
+    removed_companies = $5::int, removed_crm_files = $6::int, removed_calls = $7::int
 WHERE id = $1::uuid AND status = 'running'
 RETURNING id, removed_leads;`;
 const LEADS_ERASURE_FAIL = `
 UPDATE erasure_requests
 SET status = CASE WHEN attempts >= 3 THEN 'failed' ELSE 'pending' END, last_error = $2, updated_at = now()
 WHERE id = $1::uuid AND status = 'running';`;
-  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
+  return { LEADS_SAVE, LEADS_SYNC_LOCK, LEADS_RECOVER_STUCK, LEADS_CLAIM, LEADS_FINISH, LEAD_MAIL_CLAIM, LEAD_MAIL_FINISH, CALL_SAVE, CALLS_RECOVER_STUCK, CALLS_CLAIM, CALLS_FINISH, CALL_MESSAGE_PLAN, CALL_MESSAGES_RECOVER, CALL_MESSAGES_TOO_LATE, CALL_MESSAGE_CLAIM, CALL_MESSAGE_SENT, CALL_REPORTS_DUE, CALL_REPORT_CHECKED, CALL_REPORT_SAVE, CALL_MESSAGES_CRM_DUE, CALL_MESSAGE_CRM_DONE, CALL_MESSAGES_CLEAR, CALL_MESSAGES_FORGET, CALL_REPLY_SAVE, CALL_REPLIES_DUE, CALL_REPLY_DONE, CALL_REPLY_FAILED, LEADS_SYNC_UNLOCK, LEADS_ERASURE_RECOVER, LEADS_ERASURE_CLAIM, LEADS_ERASURE_DONE, LEADS_ERASURE_FAIL };
 })();
 
 // integrations/windmill/leads/lib/erase.ts
@@ -1313,10 +1446,12 @@ async function removeNotesAndTasks(crm, field, id) {
 const idOf = (value) => (typeof value === "string" && value ? value : null);
 const CLIENT_FIELDS_CLEARED = { personType: "WORKER", companyId: null, jobTitle: "", emails: { primaryEmail: "", additionalEmails: [] } };
 async function eraseLeadsInCrm(crm, leads, phone) {
-    const result = { opportunities: 0, people: 0, companies: 0, files: 0 };
+    const result = { opportunities: 0, people: 0, companies: 0, files: 0, phoneCalls: 0 };
     const contacts = new Set();
     const companies = new Set();
+    result.phoneCalls += await removePhoneCalls(crm, { phone });
     for (const lead of leads) {
+        result.phoneCalls += await removePhoneCalls(crm, { caseId: lead.caseId });
         const opportunities = await findAll(crm, "opportunities", eq("caseId", lead.caseId));
         for (const opp of opportunities) {
             for (const comm of await findAll(crm, "communications", eq("opportunityId", opp.id)))
@@ -1394,6 +1529,7 @@ async function runLeadErasure(deps) {
                 crm.people,
                 crm.companies,
                 crm.files,
+                crm.phoneCalls,
             ]);
             return { recovered, erased: { requestId: claimed.id, leads: Number(done?.removed_leads ?? 0), ...crm } };
         }

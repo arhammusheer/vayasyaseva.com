@@ -3,7 +3,7 @@
  * `vspl`), over its API through a kubectl port-forward.
  *
  *   pnpm windmill:build && pnpm windmill:deploy [--dry-run] [--enable-schedules] [--enable-retention]
- *                                               [--enable-notify] [--reset-notify-policy] [--enable-crew] [--enable-jobs]
+ *                                               [--enable-notify] [--reset-notify-policy] [--enable-crew] [--enable-call-whatsapp] [--enable-jobs]
  *
  * Needs kubectl access to the cluster (WARP on). Idempotent; a re-run
  * updates in place. Nothing secret is printed or written locally: secrets
@@ -80,6 +80,8 @@ const ENABLE_RETENTION = args.includes("--enable-retention");
 const ENABLE_NOTIFY = args.includes("--enable-notify");
 /** f/talent/crew messages workers: its schedule goes on only when asked for by name, never with --enable-schedules. */
 const ENABLE_CREW = args.includes("--enable-crew");
+/** f/leads/call_whatsapp messages callers: on only when asked for by name. */
+const ENABLE_CALL_WHATSAPP = args.includes("--enable-call-whatsapp");
 /** f/jobs/publish puts job postings on the website and tells Google: on only when asked for by name (docs/job-postings.md). */
 const ENABLE_JOBS = args.includes("--enable-jobs");
 const RESET_NOTIFY_POLICY = args.includes("--reset-notify-policy");
@@ -156,12 +158,14 @@ function readValues(): Record<ConfigName, string> {
     twenty_base_url: "http://twenty.growth.svc.cluster.local",
     twenty_api_key: secretValue("growth", "twenty-api", "TWENTY_API_KEY"),
     lead_webhook_secret: secretValue("growth", "windmill-leads", "LEAD_WEBHOOK_SECRET"),
+    call_webhook_secret: secretOrRefuseAll("windmill-leads", "CALL_WEBHOOK_SECRET", "the phone call route"),
     fast2sms_dlr_secret: secretValue("growth", "windmill-fast2sms", "FAST2SMS_DLR_SECRET"),
     fast2sms_whatsapp_secret: whatsAppSecret(),
     // Hand-edited in Windmill after the first deploy (config.ts): "-" is none.
     crew_test_phones: "-",
+    call_whatsapp_to: "test numbers",
     leads_pg_url: `postgres://leads:${encodeURIComponent(leadsPassword)}@${TALENT_DB_HOST}:5432/leads`,
-    submission_signing_secret: signingSecret(),
+    submission_signing_secret: secretOrRefuseAll("windmill-submission", "SUBMISSION_SIGNING_SECRET", "the signed routes"),
     alerts_email_from: ALERTS_EMAIL_FROM,
     alerts_reply_to: ALERTS_REPLY_TO,
     lead_staff_email_from: LEAD_STAFF_EMAIL_FROM,
@@ -178,22 +182,21 @@ function readValues(): Record<ConfigName, string> {
 }
 
 /**
- * SUBMISSION_SIGNING_SECRET in growth/windmill-submission (the site has the
- * same value in Vercel). Until the owner creates that Secret, a random value
- * nobody knows: the signed routes then refuse every request, and the site
- * keeps using the older routes (it switches only when it has the secret).
- * Only a missing Secret or key falls back: any other kubectl failure (a
- * timeout, RBAC) stops the deploy, since a random value would make every
- * signed route refuse the site, which already has the real one.
+ * A webhook's secret from a growth Secret. Until the owner adds it, a random
+ * value nobody knows: the routes then refuse every request (the site keeps
+ * using the older routes without SUBMISSION_SIGNING_SECRET, and the phone
+ * assistant keeps its calls in files). Only a missing Secret or key falls
+ * back: any other kubectl failure (a timeout, RBAC) stops the deploy, since a
+ * random value would make a route refuse the sender, which has the real one.
  */
-function signingSecret(): string {
+function secretOrRefuseAll(secret: string, key: string, routes: string): string {
   try {
-    return secretValue("growth", "windmill-submission", "SUBMISSION_SIGNING_SECRET");
+    return secretValue("growth", secret, key);
   } catch (error) {
     const stderr = String((error as { stderr?: unknown }).stderr ?? "");
-    const missing = /\(NotFound\)/.test(stderr) || /has no SUBMISSION_SIGNING_SECRET/.test((error as Error).message);
+    const missing = /\(NotFound\)/.test(stderr) || (error as Error).message.includes(`has no ${key}`);
     if (!missing) throw error;
-    step("growth/windmill-submission not found: the signed routes will refuse everything until it exists");
+    step(`growth/${secret} has no ${key}: ${routes} will refuse everything until it exists`);
     return randomBytes(32).toString("base64url");
   }
 }
@@ -516,6 +519,8 @@ async function schedule(w: Api, exists: (path: string) => Promise<boolean>, spec
       ? ENABLE_NOTIFY
       : spec.messagesWorkers
         ? ENABLE_CREW
+        : spec.messagesCallers
+        ? ENABLE_CALL_WHATSAPP
         : spec.publishesJobs
           ? ENABLE_JOBS
           : spec.name === "retention" || (spec.folder === "leads" && spec.name === "erase")

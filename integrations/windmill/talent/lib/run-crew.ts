@@ -158,7 +158,7 @@ async function first(crm: Twenty, plural: string, id: string | null): Promise<Tw
 }
 
 /** Creates the Communication with this sync key, or updates the one there. Returns its id. */
-async function upsertCommunication(crm: Twenty, fields: Record<string, unknown>, knownId: string | null = null): Promise<string> {
+export async function upsertCommunication(crm: Twenty, fields: Record<string, unknown>, knownId: string | null = null): Promise<string> {
   if (knownId) {
     try {
       await crm.update("communications", knownId, fields);

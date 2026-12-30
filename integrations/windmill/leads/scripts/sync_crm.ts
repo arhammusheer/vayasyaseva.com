@@ -3,13 +3,16 @@
  * First the lead's emails (the shared inbox's and the buyer's copy, through
  * Resend; leads/lib/lead-mail.ts), then Twenty CRM: the inbox's due leads
  * (company, contact, crew request, enquiry), each step found before it is
- * created. Both with backoff and a cap. See leads/lib/run-leads.ts.
+ * created. Then the calls the phone assistant answered (leads/lib/run-calls.ts),
+ * after the leads, so a call finds the crew request it became. All with
+ * backoff and a cap. See leads/lib/run-leads.ts.
  */
 import { config } from "../../talent/lib/config.ts";
 import { withDatabase } from "../../talent/lib/db.ts";
 import { twentyFromConfig } from "../../talent/lib/twenty.ts";
 import { notifyConfig } from "../../notify/lib/config.ts";
 import { leadMailer, runLeadMail, type LeadMailResult } from "../lib/lead-mail.ts";
+import { runCallsSync } from "../lib/run-calls.ts";
 import { runLeadsSync } from "../lib/run-leads.ts";
 import { tryEmit } from "../../notify/lib/emit.ts";
 
@@ -36,6 +39,9 @@ export async function main(lead_id?: string | null) {
       console.error("lead emails not run:", mail.error);
     }
     const crm = await twentyFromConfig();
-    return { ...(await runLeadsSync({ query, crm, notify: tryEmit }, { leadId })), mail };
+    const leads = await runLeadsSync({ query, crm, notify: tryEmit }, { leadId });
+    // A run for one new lead, or one Twenty has slowed down, leaves the calls to the next minute.
+    const calls = leadId || leads.skipped || leads.rateLimited ? null : await runCallsSync({ query, crm });
+    return { ...leads, mail, calls };
   });
 }

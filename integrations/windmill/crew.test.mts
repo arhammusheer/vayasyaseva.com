@@ -287,7 +287,7 @@ test("the webhook: an incoming message on our number from an Indian mobile; plac
 
 function fakeTwenty(seed: { people?: TwentyRecord[]; opportunities?: TwentyRecord[]; crewMembers?: TwentyRecord[]; applications?: TwentyRecord[] } = {}) {
   const store: Record<string, TwentyRecord[]> = {
-    people: seed.people ?? [], opportunities: seed.opportunities ?? [], crewMembers: seed.crewMembers ?? [], communications: [], applications: seed.applications ?? [], attachments: [],
+    people: seed.people ?? [], opportunities: seed.opportunities ?? [], crewMembers: seed.crewMembers ?? [], communications: [], applications: seed.applications ?? [], attachments: [], phoneCalls: [],
   };
   let limited = false;
   const match = (r: TwentyRecord, filter: string): boolean => {

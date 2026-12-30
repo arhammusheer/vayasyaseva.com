@@ -44,6 +44,14 @@ UPDATE deliveries SET status = 'pending', attempts = 0, next_attempt_at = now(),
 WHERE lead_id = (SELECT id FROM leads WHERE case_id = 'REQ-…');
 ```
 
+Phone calls (`phone_calls`, eight attempts, shown in `deliveries_attention` as
+`phone_call`) are worked by the same script:
+
+```sql
+UPDATE phone_calls SET status = 'pending', attempts = 0, next_attempt_at = now(), last_error = NULL, updated_at = now()
+WHERE call_id = '…' AND status = 'dead';
+```
+
 ## Applicants' files in Twenty
 
 The `files` target copies each application's photos and documents from R2 into Twenty, as attachments on the Application named `VS-J-XXXXXX-<n>.<ext>` (README, "Applicants' files into Twenty"). R2 keeps files 90 days: the backfill of earlier applications must finish before about **25 December 2026**, when the first ones (from 26 September) expire.
@@ -184,7 +192,7 @@ INSERT INTO erasure_requests (case_id) VALUES ('REQ-20261018-XXXXXXXX');
 INSERT INTO erasure_requests (phone) VALUES ('+91XXXXXXXXXX');
 
 -- Progress
-SELECT status, attempts, last_error, removed_leads, removed_opportunities, removed_people, removed_companies, removed_crm_files, requested_at, processed_at
+SELECT status, attempts, last_error, removed_leads, removed_opportunities, removed_people, removed_companies, removed_crm_files, removed_calls, requested_at, processed_at
 FROM erasure_requests ORDER BY requested_at DESC LIMIT 20;
 ```
 
@@ -193,7 +201,8 @@ Each run takes one request and, holding the lead sync's lock:
 1. in Twenty, deletes each enquiry's crew request (opportunity) with its enquiry communications, files, notes and tasks (a note or task linked to another record stays, without its link);
 2. deletes the contact unless another crew request still names them; a contact who is also an applicant keeps the worker side, renamed `Applicant VS-J-…` and without company, job title or email; by phone, client contacts on the number go too;
 3. deletes the company only when no person, crew request, note or task is left on it;
-4. deletes the inbox rows (their deliveries go with them) and marks the request `done`, keeping only the counts: case ID and phone are cleared.
+4. deletes the phone calls of the case ID or from the number, in Twenty and those still waiting in the inbox, and the WhatsApp messages sent to the number after a call, with the replies;
+5. deletes the inbox rows (their deliveries go with them) and marks the request `done`, keeping only the counts: case ID and phone are cleared.
 
 A Twenty failure stops the run before any row is deleted; the request goes back to `pending` and fails after three attempts, which `f/platform/health` reports (`platform.erasure_failed`, leads). The staff email already sent and the hub's event (case ID and counts; its `pii` is cleared within a day) are not touched. An applicant erasure for the same number is separate: queue it in `talent` (above).
 

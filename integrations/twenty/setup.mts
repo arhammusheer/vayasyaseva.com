@@ -20,10 +20,13 @@
  *                  (+ what workers are told: offer and reporting fields)
  *   crewMember     a worker offered a place on a crew request; its status
  *                  drives the WhatsApp messages (Windmill f/talent/crew)
+ *   phoneCall      a call to the company number, answered by the phone
+ *                  assistant, with both sides of the talk in writing
  *   jobPosting     a real opening on a crew request, published on the website
  *                  while Open (Windmill f/jobs/publish, docs/job-postings.md)
  */
 import { ANSWER_OPTIONS } from "../windmill/talent/lib/crm.ts";
+import { CALL_KINDS, CALL_LANGUAGES, CALL_WHATSAPP } from "../windmill/leads/lib/call.ts";
 import { applyLayout } from "./layout.mts";
 import { client, loadObjects, portForward, secret, type Gql, type MetaField, type Option } from "./lib.mts";
 
@@ -84,6 +87,8 @@ type Field = {
   description?: string;
   options?: Option[];
   isUnique?: boolean;
+  /** Twenty's own settings of the field type (TEXT: how many lines a record page shows). */
+  settings?: Record<string, unknown>;
 };
 type Relation = { name: string; label: string; target: string; inverseName: string; inverseLabel: string; icon?: string; inverseIcon?: string };
 type ObjectSpec = {
@@ -357,6 +362,38 @@ MODEL.push({
   ],
 });
 
+// A call to the company number (Windmill f/leads/call_intake). Everything here is filled by the automation.
+MODEL.push({
+  nameSingular: "phoneCall",
+  namePlural: "phoneCalls",
+  labelSingular: "Phone call",
+  labelPlural: "Phone calls",
+  icon: "IconPhoneIncoming",
+  description: "Every call the phone assistant answered, with what was said. Name = who called and what for.",
+  custom: true,
+  fields: [
+    { name: "startedAt", label: "Called at", type: "DATE_TIME", icon: "IconCalendar" },
+    { name: "kind", label: "About", type: "SELECT", icon: "IconTag", options: Object.values(CALL_KINDS).map(([value, label, color]) => ({ value, label, color })) },
+    { name: "phone", label: "Phone", type: "PHONES", icon: "IconPhone", description: "The number they called from. Empty: hidden." },
+    { name: "callBackPhone", label: "Call back on", type: "PHONES", icon: "IconPhoneOutgoing", description: "Only when they gave another number to call back on." },
+    { name: "callerName", label: "Caller", type: "TEXT", icon: "IconUser", description: "As heard on the call." },
+    { name: "callerCompany", label: "Company", type: "TEXT", icon: "IconBuilding", description: "As heard on the call." },
+    { name: "requirement", label: "Requirement", type: "TEXT", icon: "IconUsers", description: "How many people and for what work, as heard on the call." },
+    { name: "city", label: "City", type: "TEXT", icon: "IconMapPin" },
+    { name: "language", label: "Language", type: "SELECT", icon: "IconLanguage", options: options(CALL_LANGUAGES.map((l) => [l.toUpperCase(), l])) },
+    { name: "seconds", label: "Seconds", type: "NUMBER", icon: "IconClock", description: "How long the call lasted." },
+    { name: "transcript", label: "What was said", type: "TEXT", icon: "IconMessages", settings: { displayedMaxRows: 99 }, description: "Both sides, written down by the phone assistant. It can mishear names and numbers." },
+    { name: "whatsapp", label: "WhatsApp", type: "SELECT", icon: "IconBrandWhatsapp", options: Object.entries(CALL_WHATSAPP).map(([value, [label, color]]) => ({ value, label, color })), description: "The message sent after the call, if they agreed to one. Files they send back are in the WhatsApp Business app." },
+    { name: "technicalProblem", label: "Technical problem", type: "BOOLEAN", icon: "IconAlertTriangle", description: "The assistant failed during this call: call them back." },
+    { name: "caseId", label: "Case ID", type: "TEXT", icon: "IconHash", description: "The crew request it became, if any." },
+    { name: "callId", label: "Call ID", type: "TEXT", icon: "IconKey", isUnique: true, description: "The phone company's ID for the call (the sync key)." },
+  ],
+  relations: [
+    { name: "person", label: "Person", target: "person", inverseName: "phoneCalls", inverseLabel: "Phone calls", icon: "IconUser", inverseIcon: "IconPhoneIncoming" },
+    { name: "opportunity", label: "Crew request", target: "opportunity", inverseName: "phoneCalls", inverseLabel: "Phone calls", icon: "IconUsersGroup", inverseIcon: "IconPhoneIncoming" },
+  ],
+});
+
 /**
  * Fields taken out of the model: deactivated, then deleted with their data.
  * opportunity.offerStay (free text) became the stayAndFood select on 19 Nov 2026.
@@ -445,6 +482,7 @@ async function main() {
                   isNullable: true,
                   ...(f.options ? { options: f.options.map((o, position) => ({ ...o, position })) } : {}),
                   ...(f.isUnique ? { isUnique: true } : {}),
+                  ...(f.settings ? { settings: f.settings } : {}),
                   isLabelSyncedWithName: false,
                 },
               },

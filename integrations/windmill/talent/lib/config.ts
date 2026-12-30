@@ -25,6 +25,8 @@ export const VARIABLES = {
   twenty_api_key: { secret: true },
   /** The x-vspl-lead-secret header the website sends to f/leads/intake (Secret growth/windmill-leads). */
   lead_webhook_secret: { secret: true },
+  /** The x-vspl-call-secret header the phone assistant sends to f/leads/call_intake (Secret growth/windmill-leads). */
+  call_webhook_secret: { secret: true },
   /** The x-vspl-dlr-secret header Fast2SMS sends with delivery reports (Secret growth/windmill-fast2sms). */
   fast2sms_dlr_secret: { secret: true },
   /** postgres://leads:…@pg-main-rw.data.svc.cluster.local:5432/leads: the lead inbox (vayasya-infra pg-main-leads). */
@@ -48,6 +50,11 @@ export const VARIABLES = {
    * edited by hand in Windmill; deploy never overwrites it.
    */
   crew_test_phones: { secret: true, kept: true },
+  /**
+   * Who gets the WhatsApp message after a phone call (f/leads/call_whatsapp): "everyone" who agreed to it,
+   * or, unset, only the crew_test_phones. Kept across deploys.
+   */
+  call_whatsapp_to: { secret: false, kept: true },
   /**
    * The sender and the reply address of the minimum wage rate alerts
    * (leads/lib/alert-mail.ts). They go out with the notification hub's Resend

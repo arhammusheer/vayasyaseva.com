@@ -42,6 +42,66 @@ BEGIN
   ALTER TABLE deliveries DROP CONSTRAINT IF EXISTS deliveries_target_check;
   ALTER TABLE deliveries ADD CONSTRAINT deliveries_target_check CHECK (target IN ('crm', 'staff_mail', 'buyer_mail'));
 
+  -- Calls the phone assistant answered (f/leads/call_intake), on their way to
+  -- Twenty's Phone calls (f/leads/sync_crm). The payload, with what was said,
+  -- is cleared once the call is there; the call ID stays, so a call sent
+  -- again is not filed twice.
+  CREATE TABLE IF NOT EXISTS phone_calls (
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    call_id         text NOT NULL UNIQUE,
+    payload         jsonb,
+    status          text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'running', 'done', 'dead')),
+    attempts        int NOT NULL DEFAULT 0,
+    max_attempts    int NOT NULL DEFAULT 8,
+    next_attempt_at timestamptz NOT NULL DEFAULT now(),
+    last_error      text,
+    done_at         timestamptz,
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    updated_at      timestamptz NOT NULL DEFAULT now(),
+    CHECK (status = 'done' OR payload IS NOT NULL)
+  );
+  CREATE INDEX IF NOT EXISTS phone_calls_due_idx ON phone_calls (next_attempt_at) WHERE status = 'pending';
+
+  -- The WhatsApp message a caller agreed to (f/leads/call_whatsapp), planned
+  -- when the call arrives: at most one a call. The values hold what they asked
+  -- for and their company, and are cleared once the outcome is final in Twenty.
+  CREATE TABLE IF NOT EXISTS call_messages (
+    id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    call_id         text NOT NULL UNIQUE REFERENCES phone_calls (call_id) ON DELETE CASCADE,
+    kind            text NOT NULL CHECK (kind IN ('summary', 'jobs')),
+    phone           text NOT NULL,
+    locale          text NOT NULL,
+    variables       jsonb,
+    status          text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sending', 'accepted', 'failed', 'unknown', 'skipped')),
+    template_id     int,
+    request_id      text,
+    error           text,
+    sent_at         timestamptz,
+    delivery        text CHECK (delivery IN ('read', 'delivered', 'failed', 'pending')),
+    delivery_detail text,
+    checked_at      timestamptz,
+    replied_at      timestamptz,
+    crm_state       text,
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    updated_at      timestamptz NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS call_messages_phone_idx ON call_messages (phone, sent_at);
+  CREATE INDEX IF NOT EXISTS call_messages_open_idx ON call_messages (created_at) WHERE status IN ('pending', 'sending');
+
+  -- What a caller wrote back (f/talent/whatsapp_inbound). The text is cleared
+  -- once it is in Twenty. A file they send stays in the WhatsApp Business app.
+  CREATE TABLE IF NOT EXISTS call_replies (
+    key          text PRIMARY KEY,
+    message_id   uuid NOT NULL REFERENCES call_messages (id) ON DELETE CASCADE,
+    message_type text,
+    body         text,
+    status       text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'done', 'failed')),
+    attempts     int NOT NULL DEFAULT 0,
+    last_error   text,
+    received_at  timestamptz NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS call_replies_pending_idx ON call_replies (received_at) WHERE status = 'pending';
+
   -- Dead rows, rows stuck running, and rows overdue by an hour (f/platform/health).
   CREATE OR REPLACE VIEW deliveries_attention AS
   SELECT d.*, l.case_id,
@@ -51,7 +111,17 @@ BEGIN
   FROM deliveries d JOIN leads l ON l.id = d.lead_id
   WHERE d.status = 'dead'
      OR (d.status = 'running' AND d.updated_at < now() - interval '15 minutes')
-     OR (d.status = 'pending' AND d.next_attempt_at < now() - interval '1 hour');
+     OR (d.status = 'pending' AND d.next_attempt_at < now() - interval '1 hour')
+  UNION ALL
+  SELECT c.id, 'phone_call', c.status, c.attempts, c.max_attempts, c.next_attempt_at, c.last_error, NULL::jsonb, c.done_at, c.created_at, c.updated_at,
+         'call ' || c.call_id,
+         CASE WHEN c.status = 'dead' THEN 'dead'
+              WHEN c.status = 'running' AND c.updated_at < now() - interval '15 minutes' THEN 'stuck'
+              ELSE 'overdue' END
+  FROM phone_calls c
+  WHERE c.status = 'dead'
+     OR (c.status = 'running' AND c.updated_at < now() - interval '15 minutes')
+     OR (c.status = 'pending' AND c.next_attempt_at < now() - interval '1 hour');
 
   -- Erasure of a business enquiry on request (privacy notice §10): by case ID
   -- or by phone (every enquiry from that number). f/leads/erase removes the
@@ -76,6 +146,8 @@ BEGIN
     updated_at            timestamptz NOT NULL DEFAULT now(),
     CHECK (status = 'done' OR case_id IS NOT NULL OR phone IS NOT NULL)
   );
+  -- Added with the phone calls.
+  ALTER TABLE erasure_requests ADD COLUMN IF NOT EXISTS removed_calls int;
   CREATE INDEX IF NOT EXISTS erasure_requests_pending_idx ON erasure_requests (status, requested_at);
 
   -- Idempotency-Key answers of the contact routes (f/platform/idempotency). Kept a day.

@@ -19,11 +19,13 @@ const VARIABLES = {
     twenty_base_url: { secret: false },
     twenty_api_key: { secret: true },
     lead_webhook_secret: { secret: true },
+    call_webhook_secret: { secret: true },
     fast2sms_dlr_secret: { secret: true },
     leads_pg_url: { secret: true },
     submission_signing_secret: { secret: true },
     fast2sms_whatsapp_secret: { secret: true },
     crew_test_phones: { secret: true, kept: true },
+    call_whatsapp_to: { secret: false, kept: true },
     alerts_email_from: { secret: false },
     alerts_reply_to: { secret: false },
     lead_staff_email_from: { secret: false },
@@ -1622,7 +1624,7 @@ async function runWhatsAppAck(submissionId, deps) {
 })();
 
 // integrations/windmill/talent/lib/run-crew.ts
-const { SENDS_PER_RUN, parseTestPhones, runCrew, WATCH_DAYS, watchedFilter, crewCommunicationFields } = (() => {
+const { SENDS_PER_RUN, parseTestPhones, runCrew, upsertCommunication, WATCH_DAYS, watchedFilter, crewCommunicationFields } = (() => {
 const SENDS_PER_RUN = 10;
 const REPLIES_PER_RUN = 20;
 const REPORTS_PER_RUN = 20;
@@ -1881,7 +1883,7 @@ async function syncCrm(deps, crm, result) {
         }
     }
 }
-  return { SENDS_PER_RUN, parseTestPhones, runCrew, WATCH_DAYS, watchedFilter, crewCommunicationFields };
+  return { SENDS_PER_RUN, parseTestPhones, runCrew, upsertCommunication, WATCH_DAYS, watchedFilter, crewCommunicationFields };
 })();
 
 // integrations/windmill/notify/lib/config.ts

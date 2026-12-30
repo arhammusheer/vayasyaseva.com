@@ -47,7 +47,7 @@ const REASONS: Record<Reason, { type: string; severity: Severity; what: (target:
 
 const DATABASES = { talent: "Job applications", leads: "Lead inbox" } as const;
 type Database = keyof typeof DATABASES;
-const TARGETS: Record<string, string> = { sms: "SMS", crm: "Twenty", files: "Twenty files" };
+const TARGETS: Record<string, string> = { sms: "SMS", crm: "Twenty", files: "Twenty files", phone_call: "Phone calls to Twenty" };
 
 export interface Condition {
   key: string;

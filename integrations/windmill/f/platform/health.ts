@@ -19,11 +19,13 @@ const VARIABLES = {
     twenty_base_url: { secret: false },
     twenty_api_key: { secret: true },
     lead_webhook_secret: { secret: true },
+    call_webhook_secret: { secret: true },
     fast2sms_dlr_secret: { secret: true },
     leads_pg_url: { secret: true },
     submission_signing_secret: { secret: true },
     fast2sms_whatsapp_secret: { secret: true },
     crew_test_phones: { secret: true, kept: true },
+    call_whatsapp_to: { secret: false, kept: true },
     alerts_email_from: { secret: false },
     alerts_reply_to: { secret: false },
     lead_staff_email_from: { secret: false },
@@ -528,7 +530,7 @@ const REASONS = {
     },
 };
 const DATABASES = { talent: "Job applications", leads: "Lead inbox" };
-const TARGETS = { sms: "SMS", crm: "Twenty", files: "Twenty files" };
+const TARGETS = { sms: "SMS", crm: "Twenty", files: "Twenty files", phone_call: "Phone calls to Twenty" };
 function describeKey(key) {
     const [db, reason, target = ""] = key.slice(HEALTH_KEY_PREFIX.length).split(":");
     const where = DATABASES[db] ?? db;

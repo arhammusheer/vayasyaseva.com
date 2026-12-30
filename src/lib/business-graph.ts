@@ -21,16 +21,16 @@ export function businessGraphSchema() {
       {
         ...org,
         email: siteConfig.email,
-        telephone: businessPhone.display,
+        telephone: businessPhone.e164,
         contactPoint: [
           {
             "@type": "ContactPoint",
             contactType: "sales",
             description: "For businesses hiring workers or services. Not for job applications.",
-            telephone: businessPhone.display,
+            telephone: businessPhone.e164,
             email: siteConfig.email,
             areaServed: "IN",
-            availableLanguage: ["en", "hi"],
+            availableLanguage: ["en", "hi", "kn", "te"],
           },
           jobApplicationsContactPoint,
         ],

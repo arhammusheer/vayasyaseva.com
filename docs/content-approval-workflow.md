@@ -58,7 +58,7 @@ Before approving, the brand owner must confirm each item:
 
 - [ ] GSTIN displayed correctly: `05AAJCV4562E1ZB`
 - [ ] MSME number displayed correctly: `UDYAM-UK-06-0029670`
-- [ ] Contact details are current: `help@vayasyaseva.com`, `+91 72920 14101`
+- [ ] Contact details are current: `help@vayasyaseva.com`, `080-6558-8000`
 - [ ] No claims that could create unintended contractual obligations.
 
 ### Technical Review

@@ -12,6 +12,7 @@
  *   node integrations/windmill/whatsapp-templates.mts                       each template's status and Fast2SMS message id
  *   node integrations/windmill/whatsapp-templates.mts --create              submits the ones not there yet
  *   node integrations/windmill/whatsapp-templates.mts --create --only=crew  only the crew messages (or ack, call)
+ *   ... --lang=en,hi                                                        only these languages
  *
  * Once a template is approved, put its message id in WA_TEMPLATES
  * (whatsapp-ack.ts), CREW_TEMPLATES (crew-templates.ts) or CALL_TEMPLATES
@@ -137,7 +138,8 @@ if (import.meta.main) {
   const have = await listed(key);
   const find = (t: Template) => have.find((h) => h.template_name === t.name && h.language === t.language);
   const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1];
-  const chosen = TEMPLATES.filter((t) => !only || t.group === only);
+  const langs = process.argv.find((a) => a.startsWith("--lang="))?.split("=")[1].split(",");
+  const chosen = TEMPLATES.filter((t) => (!only || t.group === only) && (!langs || langs.includes(t.language)));
   if (process.argv.includes("--create")) {
     for (const t of chosen) if (!find(t)) await create(key, t);
   } else {

@@ -91,5 +91,5 @@ Primary nav items in order: **Home, Services, Industries, How We Operate, Compli
 | GSTIN | 05AAJCV4562E1ZB |
 | MSME | UDYAM-UK-06-0029670 |
 | Email | help@vayasyaseva.com |
-| Phone | +91 72920 14101 |
+| Phone | 080-6558-8000 |
 | Primary region | SIDCUL and across Haridwar, Uttarakhand |

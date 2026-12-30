@@ -1,5 +1,7 @@
 /**
- * The business phone line, for businesses hiring workers or services. It
+ * The business phone line, for businesses hiring workers or services:
+ * answered at any hour by our phone assistant (vayasyaseva/vspl-phone-agent),
+ * which files each request in Twenty (owner, 30 Dec 2026). It
  * appears on business, location and reference pages (wages, statutory
  * topics, guides), never on a jobs page or the privacy notice and terms the
  * jobs forms link to (owner decision, 29 Nov 2026).
@@ -15,11 +17,14 @@
  */
 export const businessPhone = {
   /** As shown on the page. */
-  display: "+91 72920 14101",
+  display: "080-6558-8000",
   /** For tel: links and JSON-LD. */
-  e164: "+917292014101",
+  e164: "+918065588000",
   /** The ten digits, for checks that look for the number in any spacing. */
-  digits: "7292014101",
+  digits: "8065588000",
 } as const;
 
 export const businessPhoneHref = `tel:${businessPhone.e164}`;
+
+/** WhatsApp for enquiries, on a mobile our team answers: the phone line above has no WhatsApp. The contact page only. */
+export const enquiryWhatsApp = "917292014101";

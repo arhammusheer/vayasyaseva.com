@@ -254,7 +254,7 @@ function fakeFiles() {
 test("a call's recording is attached to it once, and only then let go by the assistant", async () => {
   const t = fakeTwenty({ phoneCalls: [{ id: "call-1", callId: "a" }] });
   const f = fakeFiles();
-  const a = fakeAgent({ a: new Blob(["sound"]), "not-in-twenty-yet": new Blob(["sound"]) });
+  const a = fakeAgent({ a: new Blob(["sound"], { type: "video/mp4" }), "not-in-twenty-yet": new Blob(["sound"]) });
 
   f.state.failing = true;
   assert.match((await runCallRecordings({ crm: t.crm, files: f.files, agent: a.agent })).error!, /503/);
@@ -263,12 +263,19 @@ test("a call's recording is attached to it once, and only then let go by the ass
   f.state.failing = false;
   assert.deepEqual(await runCallRecordings({ crm: t.crm, files: f.files, agent: a.agent }), { attached: 1, waiting: 1 });
   assert.deepEqual(a.taken, ["a"]);
-  assert.partialDeepStrictEqual(t.store.attachments, [{ name: "call-a.mp3", fileCategory: "AUDIO", targetPhoneCallId: "call-1", file: [{ fileId: "file-1", label: "call-a.mp3" }] }]);
+  assert.partialDeepStrictEqual(t.store.attachments, [{ name: "call-a.mp4", fileCategory: "AUDIO", targetPhoneCallId: "call-1", file: [{ fileId: "file-1", label: "call-a.mp4" }] }]);
 
   // The assistant was not told: the second run finds the file and only tells it.
   a.taken.length = 0;
   assert.equal((await runCallRecordings({ crm: t.crm, files: f.files, agent: a.agent })).attached, 0);
   assert.deepEqual([a.taken, f.put.length, t.store.attachments.length], [["a"], 1, 1]);
+});
+
+test("a call that has its recording as an MP3 from before is not given another", async () => {
+  const t = fakeTwenty({ phoneCalls: [{ id: "call-1", callId: "a" }], attachments: [{ id: "old", name: "call-a.mp3", targetPhoneCallId: "call-1" }] });
+  const a = fakeAgent({ a: new Blob(["sound"], { type: "video/mp4" }) });
+  assert.equal((await runCallRecordings({ crm: t.crm, files: fakeFiles().files, agent: a.agent })).attached, 0);
+  assert.deepEqual([a.taken, t.store.attachments.length], [["a"], 1]);
 });
 
 test("a recording that is gone stops nothing, and one run takes only a few", async () => {

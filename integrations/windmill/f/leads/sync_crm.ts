@@ -2000,14 +2000,15 @@ async function runCallRecordings(deps) {
                 result.waiting++;
                 continue;
             }
-            const label = `call-${callId}.mp3`;
-            const there = (await deps.crm.find("attachments", eq("targetPhoneCallId", call.id))).some((a) => a.name === label);
+            const name = `call-${callId}`;
+            const there = (await deps.crm.find("attachments", eq("targetPhoneCallId", call.id))).some((a) => String(a.name).startsWith(`${name}.`));
             if (!there) {
                 const sound = await deps.agent.fetch(callId);
                 if (!sound)
                     continue;
                 if (sound.size > RECORDING_MOST_BYTES)
                     throw new Error(`the recording of call ${callId} is too large (${sound.size} bytes)`);
+                const label = `${name}.${sound.type.startsWith("video/mp4") ? "mp4" : "mp3"}`;
                 const target = await deps.files.createFileUpload(label, sound.size, await deps.files.attachmentFileFieldId());
                 await deps.files.put(target.uploadUrl, sound);
                 await deps.files.completeFileUpload(target.fileId);

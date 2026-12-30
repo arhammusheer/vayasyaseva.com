@@ -11,7 +11,7 @@ import { eq, type Twenty, type TwentyFiles } from "../../talent/lib/twenty.ts";
 
 /** Each takes about four requests of the 100 a minute Twenty allows, and leaves the calls their share. */
 export const RECORDINGS_BATCH = 3;
-/** The longest call is six minutes, at 120 KB a minute. */
+/** The longest call is six minutes, at 350 KB a minute. */
 export const RECORDING_MOST_BYTES = 5_000_000;
 
 export interface Recordings {
@@ -61,12 +61,14 @@ export async function runCallRecordings(deps: { crm: Twenty; files: TwentyFiles;
         result.waiting++;
         continue;
       }
-      const label = `call-${callId}.mp3`;
-      const there = (await deps.crm.find("attachments", eq("targetPhoneCallId", call.id))).some((a) => a.name === label);
+      const name = `call-${callId}`;
+      const there = (await deps.crm.find("attachments", eq("targetPhoneCallId", call.id))).some((a) => String(a.name).startsWith(`${name}.`));
       if (!there) {
         const sound = await deps.agent.fetch(callId);
         if (!sound) continue;
         if (sound.size > RECORDING_MOST_BYTES) throw new Error(`the recording of call ${callId} is too large (${sound.size} bytes)`);
+        // An MP4 with only sound in it. Twenty plays that on the page, and offers an MP3 only as a download.
+        const label = `${name}.${sound.type.startsWith("video/mp4") ? "mp4" : "mp3"}`;
         const target = await deps.files.createFileUpload(label, sound.size, await deps.files.attachmentFileFieldId());
         await deps.files.put(target.uploadUrl, sound);
         await deps.files.completeFileUpload(target.fileId);
